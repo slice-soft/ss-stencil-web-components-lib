@@ -1636,6 +1636,39 @@
       ]
     },
     {
+      "name": "ss-file-drop",
+      "description": {
+        "kind": "markdown",
+        "value": "A zone to drop files on, or to pick them from the device.\n\nIt only reports. It keeps no list: each drop or pick emits\n`ssFilesSelected` with the files to take and the ones refused, and the zone\nis empty again. Size limits, uploads and the list of files (`ss-file-item`)\nare the shell's."
+      },
+      "attributes": [
+        {
+          "name": "accept",
+          "description": "The files to take, as on `<input accept>`: extensions, MIME types, wildcards. Absent: any file."
+        },
+        {
+          "name": "button-label",
+          "description": "Text of the button that opens the picker. Translate it."
+        },
+        {
+          "name": "disabled",
+          "description": "Takes no files."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the zone."
+        },
+        {
+          "name": "multiple",
+          "description": "Takes several files. Otherwise the first accepted file is taken and the rest refused."
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the zone."
+        }
+      ]
+    },
+    {
       "name": "ss-icon",
       "description": {
         "kind": "markdown",

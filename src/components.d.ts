@@ -28,6 +28,7 @@ import { SsDropdownOpenChangeEvent, SsDropdownSelectEvent } from "./components/o
 import { DropdownItemVariant } from "./components/organisms/ss-dropdown-item/ss-dropdown-item";
 import { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-state/ss-empty-state";
 import { FieldOrientation } from "./components/molecules/ss-field/ss-field";
+import { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-file-drop";
 import { IconSize } from "./components/atoms/ss-icon/ss-icon";
 import { SsInputType } from "./components/atoms/ss-input/ss-input";
 import { LinkSize as LinkSize1, LinkTarget, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
@@ -81,6 +82,7 @@ export { SsDropdownOpenChangeEvent, SsDropdownSelectEvent } from "./components/o
 export { DropdownItemVariant } from "./components/organisms/ss-dropdown-item/ss-dropdown-item";
 export { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-state/ss-empty-state";
 export { FieldOrientation } from "./components/molecules/ss-field/ss-field";
+export { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-file-drop";
 export { IconSize } from "./components/atoms/ss-icon/ss-icon";
 export { SsInputType } from "./components/atoms/ss-input/ss-input";
 export { LinkSize as LinkSize1, LinkTarget, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
@@ -1156,6 +1158,42 @@ export namespace Components {
         "size": Size;
         /**
           * Id of the container; also the seed for the generated control and message ids.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A zone to drop files on, or to pick them from the device.
+     * It only reports. It keeps no list: each drop or pick emits
+     * `ssFilesSelected` with the files to take and the ones refused, and the zone
+     * is empty again. Size limits, uploads and the list of files (`ss-file-item`)
+     * are the shell's.
+     */
+    interface SsFileDrop {
+        /**
+          * The files to take, as on `<input accept>`: extensions, MIME types, wildcards. Absent: any file.
+         */
+        "accept"?: string;
+        /**
+          * Text of the button that opens the picker. Translate it.
+          * @default 'Choose files'
+         */
+        "buttonLabel": string;
+        /**
+          * Takes no files.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Inline CSS styles applied to the zone.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Takes several files. Otherwise the first accepted file is taken and the rest refused.
+          * @default false
+         */
+        "multiple": boolean;
+        /**
+          * Id applied to the zone.
          */
         "xId"?: string;
     }
@@ -3002,6 +3040,10 @@ export interface SsDropdownCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSsDropdownElement;
 }
+export interface SsFileDropCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSsFileDropElement;
+}
 export interface SsInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSsInputElement;
@@ -3496,6 +3538,30 @@ declare global {
     var HTMLSsFieldElement: {
         prototype: HTMLSsFieldElement;
         new (): HTMLSsFieldElement;
+    };
+    interface HTMLSsFileDropElementEventMap {
+        "ssFilesSelected": SsFilesSelectedEvent;
+    }
+    /**
+     * A zone to drop files on, or to pick them from the device.
+     * It only reports. It keeps no list: each drop or pick emits
+     * `ssFilesSelected` with the files to take and the ones refused, and the zone
+     * is empty again. Size limits, uploads and the list of files (`ss-file-item`)
+     * are the shell's.
+     */
+    interface HTMLSsFileDropElement extends Components.SsFileDrop, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSsFileDropElementEventMap>(type: K, listener: (this: HTMLSsFileDropElement, ev: SsFileDropCustomEvent<HTMLSsFileDropElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSsFileDropElementEventMap>(type: K, listener: (this: HTMLSsFileDropElement, ev: SsFileDropCustomEvent<HTMLSsFileDropElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSsFileDropElement: {
+        prototype: HTMLSsFileDropElement;
+        new (): HTMLSsFileDropElement;
     };
     interface HTMLSsIconElement extends Components.SsIcon, HTMLStencilElement {
     }
@@ -4181,6 +4247,7 @@ declare global {
         "ss-dropdown-item": HTMLSsDropdownItemElement;
         "ss-empty-state": HTMLSsEmptyStateElement;
         "ss-field": HTMLSsFieldElement;
+        "ss-file-drop": HTMLSsFileDropElement;
         "ss-icon": HTMLSsIconElement;
         "ss-input": HTMLSsInputElement;
         "ss-input-group": HTMLSsInputGroupElement;
@@ -5344,6 +5411,46 @@ declare namespace LocalJSX {
         "size"?: Size;
         /**
           * Id of the container; also the seed for the generated control and message ids.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A zone to drop files on, or to pick them from the device.
+     * It only reports. It keeps no list: each drop or pick emits
+     * `ssFilesSelected` with the files to take and the ones refused, and the zone
+     * is empty again. Size limits, uploads and the list of files (`ss-file-item`)
+     * are the shell's.
+     */
+    interface SsFileDrop {
+        /**
+          * The files to take, as on `<input accept>`: extensions, MIME types, wildcards. Absent: any file.
+         */
+        "accept"?: string;
+        /**
+          * Text of the button that opens the picker. Translate it.
+          * @default 'Choose files'
+         */
+        "buttonLabel"?: string;
+        /**
+          * Takes no files.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Inline CSS styles applied to the zone.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Takes several files. Otherwise the first accepted file is taken and the rest refused.
+          * @default false
+         */
+        "multiple"?: boolean;
+        /**
+          * Emitted once per drop or pick that brought any file; detail holds the files taken and the files refused, with why.
+         */
+        "onSsFilesSelected"?: (event: SsFileDropCustomEvent<SsFilesSelectedEvent>) => void;
+        /**
+          * Id applied to the zone.
          */
         "xId"?: string;
     }
@@ -7356,6 +7463,7 @@ declare namespace LocalJSX {
         "ss-dropdown-item": SsDropdownItem;
         "ss-empty-state": SsEmptyState;
         "ss-field": SsField;
+        "ss-file-drop": SsFileDrop;
         "ss-icon": SsIcon;
         "ss-input": SsInput;
         "ss-input-group": SsInputGroup;
@@ -7567,6 +7675,14 @@ declare module "@stencil/core" {
              * control; the field only clears what it applied itself.
              */
             "ss-field": LocalJSX.SsField & JSXBase.HTMLAttributes<HTMLSsFieldElement>;
+            /**
+             * A zone to drop files on, or to pick them from the device.
+             * It only reports. It keeps no list: each drop or pick emits
+             * `ssFilesSelected` with the files to take and the ones refused, and the zone
+             * is empty again. Size limits, uploads and the list of files (`ss-file-item`)
+             * are the shell's.
+             */
+            "ss-file-drop": LocalJSX.SsFileDrop & JSXBase.HTMLAttributes<HTMLSsFileDropElement>;
             "ss-icon": LocalJSX.SsIcon & JSXBase.HTMLAttributes<HTMLSsIconElement>;
             "ss-input": LocalJSX.SsInput & JSXBase.HTMLAttributes<HTMLSsInputElement>;
             /**
