@@ -1,0 +1,72 @@
+@use '../../../global/styles/control' as c;
+
+// `reset.css` sets `:defined { display: revert }` on the document, which
+// outranks `:host`.
+:host {
+  display: block !important;
+}
+
+.ss-timeline-item {
+  display: flex;
+  gap: c.t(timeline-item, gap);
+}
+
+.ss-timeline-item__rail {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  inline-size: c.t(timeline-item, marker-icon-size);
+}
+
+.ss-timeline-item__marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: c.t(timeline-item, marker-icon-size);
+  color: c.t(timeline-item, neutral-marker-color);
+}
+
+.ss-timeline-item__dot {
+  inline-size: c.t(timeline-item, marker-size);
+  block-size: c.t(timeline-item, marker-size);
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@each $color in neutral, primary, success, warning, error, info {
+  .ss-timeline-item--#{$color} .ss-timeline-item__marker { color: c.t(timeline-item, #{$color}-marker-color); }
+}
+
+.ss-timeline-item__connector {
+  flex: 1;
+  inline-size: c.t(timeline-item, connector-width);
+  background: c.t(timeline-item, connector-color);
+}
+
+.ss-timeline-item__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  padding-block-end: var(--_ss-timeline-gap, 0px);
+  color: c.t(timeline-item, content-color);
+}
+
+.ss-timeline-item__time {
+  display: flex;
+  align-items: center;
+  min-block-size: c.t(timeline-item, marker-icon-size);
+  color: c.t(timeline-item, time-color);
+  font-size: c.t(timeline-item, time-font-size);
+}
+
+/* Read, not seen: the marker's color shows it. */
+.ss-timeline-item__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

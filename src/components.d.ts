@@ -54,6 +54,7 @@ import { SwitchLabelPosition } from "./components/atoms/ss-switch/ss-switch";
 import { SsTableColumn, SsTableSortEvent, TableRow, TableSize, TableSortDirection } from "./components/organisms/ss-table/ss-table";
 import { SsTabsChangeEvent, TabsActivation } from "./components/organisms/ss-tabs/ss-tabs";
 import { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
+import { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
 import { AlertVariant as AlertVariant1 } from "./components/molecules/ss-alert/ss-alert";
 import { SsToastOpenChangeEvent } from "./components/organisms/ss-toast/ss-toast";
 import { ToasterPlacement } from "./components/organisms/ss-toaster/ss-toaster";
@@ -109,6 +110,7 @@ export { SwitchLabelPosition } from "./components/atoms/ss-switch/ss-switch";
 export { SsTableColumn, SsTableSortEvent, TableRow, TableSize, TableSortDirection } from "./components/organisms/ss-table/ss-table";
 export { SsTabsChangeEvent, TabsActivation } from "./components/organisms/ss-tabs/ss-tabs";
 export { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
+export { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
 export { AlertVariant as AlertVariant1 } from "./components/molecules/ss-alert/ss-alert";
 export { SsToastOpenChangeEvent } from "./components/organisms/ss-toast/ss-toast";
 export { ToasterPlacement } from "./components/organisms/ss-toaster/ss-toaster";
@@ -2873,6 +2875,62 @@ export namespace Components {
         "xStyle": InputStyle;
     }
     /**
+     * An activity or history feed: what happened, in order, each event with its
+     * time and a marker.
+     * It only shows, read-only: no current item, no navigation. Order is DOM
+     * order; newest or oldest first is the shell's.
+     */
+    interface SsTimeline {
+        /**
+          * Accessible name of the list. Translate it.
+          * @default 'Activity'
+         */
+        "accessibilityLabel": string;
+        /**
+          * Inline CSS styles applied to the list.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Id applied to the list.
+         */
+        "xId"?: string;
+    }
+    /**
+     * One event of an `ss-timeline`: a marker, a line down to the next event, its
+     * time and whatever describes it.
+     */
+    interface SsTimelineItem {
+        /**
+          * Color of the marker.
+          * @default 'neutral'
+         */
+        "color": TimelineColor;
+        /**
+          * Machine-readable time; renders the time as `<time datetime>`.
+         */
+        "datetime"?: string;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * @default false
+         */
+        "last": boolean;
+        /**
+          * Read with the item, for what the color means when the content does not say it ("Warning").
+         */
+        "statusLabel"?: string;
+        /**
+          * When it happened, as shown ("10:42", "Yesterday").
+         */
+        "time"?: string;
+        /**
+          * Id applied to the root element.
+         */
+        "xId"?: string;
+    }
+    /**
      * A short message that appears, says what happened, and goes away on its own.
      * The message is an `ss-alert`, so it brings the alert's severity, layout and
      * live-region role: a screen reader announces info and success politely and
@@ -4236,6 +4294,28 @@ declare global {
         prototype: HTMLSsTextareaElement;
         new (): HTMLSsTextareaElement;
     };
+    /**
+     * An activity or history feed: what happened, in order, each event with its
+     * time and a marker.
+     * It only shows, read-only: no current item, no navigation. Order is DOM
+     * order; newest or oldest first is the shell's.
+     */
+    interface HTMLSsTimelineElement extends Components.SsTimeline, HTMLStencilElement {
+    }
+    var HTMLSsTimelineElement: {
+        prototype: HTMLSsTimelineElement;
+        new (): HTMLSsTimelineElement;
+    };
+    /**
+     * One event of an `ss-timeline`: a marker, a line down to the next event, its
+     * time and whatever describes it.
+     */
+    interface HTMLSsTimelineItemElement extends Components.SsTimelineItem, HTMLStencilElement {
+    }
+    var HTMLSsTimelineItemElement: {
+        prototype: HTMLSsTimelineItemElement;
+        new (): HTMLSsTimelineItemElement;
+    };
     interface HTMLSsToastElementEventMap {
         "ssOpenChange": SsToastOpenChangeEvent;
     }
@@ -4372,6 +4452,8 @@ declare global {
         "ss-table": HTMLSsTableElement;
         "ss-tabs": HTMLSsTabsElement;
         "ss-textarea": HTMLSsTextareaElement;
+        "ss-timeline": HTMLSsTimelineElement;
+        "ss-timeline-item": HTMLSsTimelineItemElement;
         "ss-toast": HTMLSsToastElement;
         "ss-toaster": HTMLSsToasterElement;
         "ss-tooltip": HTMLSsTooltipElement;
@@ -7408,6 +7490,62 @@ declare namespace LocalJSX {
         "xStyle"?: InputStyle;
     }
     /**
+     * An activity or history feed: what happened, in order, each event with its
+     * time and a marker.
+     * It only shows, read-only: no current item, no navigation. Order is DOM
+     * order; newest or oldest first is the shell's.
+     */
+    interface SsTimeline {
+        /**
+          * Accessible name of the list. Translate it.
+          * @default 'Activity'
+         */
+        "accessibilityLabel"?: string;
+        /**
+          * Inline CSS styles applied to the list.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Id applied to the list.
+         */
+        "xId"?: string;
+    }
+    /**
+     * One event of an `ss-timeline`: a marker, a line down to the next event, its
+     * time and whatever describes it.
+     */
+    interface SsTimelineItem {
+        /**
+          * Color of the marker.
+          * @default 'neutral'
+         */
+        "color"?: TimelineColor;
+        /**
+          * Machine-readable time; renders the time as `<time datetime>`.
+         */
+        "datetime"?: string;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * @default false
+         */
+        "last"?: boolean;
+        /**
+          * Read with the item, for what the color means when the content does not say it ("Warning").
+         */
+        "statusLabel"?: string;
+        /**
+          * When it happened, as shown ("10:42", "Yesterday").
+         */
+        "time"?: string;
+        /**
+          * Id applied to the root element.
+         */
+        "xId"?: string;
+    }
+    /**
      * A short message that appears, says what happened, and goes away on its own.
      * The message is an `ss-alert`, so it brings the alert's severity, layout and
      * live-region role: a screen reader announces info and success politely and
@@ -7658,6 +7796,8 @@ declare namespace LocalJSX {
         "ss-table": SsTable;
         "ss-tabs": SsTabs;
         "ss-textarea": SsTextarea;
+        "ss-timeline": SsTimeline;
+        "ss-timeline-item": SsTimelineItem;
         "ss-toast": SsToast;
         "ss-toaster": SsToaster;
         "ss-tooltip": SsTooltip;
@@ -8070,6 +8210,18 @@ declare module "@stencil/core" {
              */
             "ss-tabs": LocalJSX.SsTabs & JSXBase.HTMLAttributes<HTMLSsTabsElement>;
             "ss-textarea": LocalJSX.SsTextarea & JSXBase.HTMLAttributes<HTMLSsTextareaElement>;
+            /**
+             * An activity or history feed: what happened, in order, each event with its
+             * time and a marker.
+             * It only shows, read-only: no current item, no navigation. Order is DOM
+             * order; newest or oldest first is the shell's.
+             */
+            "ss-timeline": LocalJSX.SsTimeline & JSXBase.HTMLAttributes<HTMLSsTimelineElement>;
+            /**
+             * One event of an `ss-timeline`: a marker, a line down to the next event, its
+             * time and whatever describes it.
+             */
+            "ss-timeline-item": LocalJSX.SsTimelineItem & JSXBase.HTMLAttributes<HTMLSsTimelineItemElement>;
             /**
              * A short message that appears, says what happened, and goes away on its own.
              * The message is an `ss-alert`, so it brings the alert's severity, layout and
