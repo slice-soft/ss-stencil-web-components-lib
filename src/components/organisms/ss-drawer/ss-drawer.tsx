@@ -1,4 +1,5 @@
-import { Component, Element, Event, EventEmitter, h, Prop, Watch } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, forceUpdate, h, Prop, Watch } from '@stencil/core';
+import { observeChildren } from '../../../utils/children';
 import { Size } from '../../../types/size';
 import { onDismiss } from '../../../utils/dismiss';
 import { deepestActive, getTabbable, trapFocus } from '../../../utils/focus';
@@ -79,11 +80,18 @@ export class SsDrawer {
   /** Moved in the page while open: disconnect released it; load does not run again. */
   connectedCallback() {
     if (this.open && this.panelEl) this.activate();
+    // A header slotted after render names the dialog; removing it falls back.
+    this.stopChildren?.();
+    this.stopChildren = observeChildren(this.el, () => forceUpdate(this.el));
   }
 
   disconnectedCallback() {
     this.deactivate();
+    this.stopChildren?.();
+    this.stopChildren = undefined;
   }
+
+  private stopChildren?: () => void;
 
   @Watch('open')
   handleOpenChange(open: boolean) {
@@ -114,10 +122,13 @@ export class SsDrawer {
 
     if (this.modal) {
       this.releaseFocus = trapFocus(this.panelEl);
+      // The props are read when the reader asks, not when the layer opens, so
+      // changing them while open applies at once. A refused dismissal still
+      // stops at this layer: a modal blocks the page beneath it.
       this.releaseDismiss = onDismiss(this.panelEl, {
-        escape: this.closeOnEscape,
-        outside: this.closeOnBackdrop,
-        onDismiss: () => this.close(),
+        onDismiss: reason => {
+          if (reason === 'escape' ? this.closeOnEscape : this.closeOnBackdrop) this.close();
+        },
       });
       this.previousBodyOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
@@ -196,7 +207,9 @@ export class SsDrawer {
           tabindex={-1}
         >
           <div class="ss-drawer__header">
-            <ss-typography xId={this.headerId} class="ss-drawer__heading" as="strong" fontSize="lg">
+            {/* Keyed: a header slotted after render is placed only in a new
+                typography, not moved into the one that drew `heading`. */}
+            <ss-typography key={this.hasHeaderSlot ? 'slot' : 'heading'} xId={this.headerId} class="ss-drawer__heading" as="strong" fontSize="lg">
               {this.hasHeaderSlot ? <slot name="header" /> : this.heading}
             </ss-typography>
 
