@@ -1,6 +1,7 @@
-import { Component, JSX, Prop, h } from '@stencil/core';
+import { Component, JSX, Prop, h, Element, forceUpdate } from '@stencil/core';
 import { Variant } from '../../../types/variant';
 import { Size } from '../../../types/size';
+import { observeChildren } from '../../../utils/children';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 import { FontWeight, LetterSpacing, LineHeight, TextAlign, TextTransform } from '../../../types/typography';
 
@@ -28,6 +29,8 @@ const LEVEL_SIZE: Record<TypographyLevel, TypographySize> = {
   scoped: true,
 })
 export class SsTypography {
+  @Element() el!: HTMLElement;
+
   /** Id applied to the rendered element. */
   @Prop() xId?: string;
   /** HTML tag to render; ignored when level is set. */
@@ -103,6 +106,19 @@ export class SsTypography {
       [`${b}--family-display`]: family === 'display',
       [`${b}--family-mono`]: family === 'mono',
     };
+  }
+
+  private stopChildren?: () => void;
+
+  /** Children a framework adds after render: see utils/children. */
+  connectedCallback() {
+    this.stopChildren?.();
+    this.stopChildren = observeChildren(this.el, () => forceUpdate(this.el));
+  }
+
+  disconnectedCallback() {
+    this.stopChildren?.();
+    this.stopChildren = undefined;
   }
 
   render() {

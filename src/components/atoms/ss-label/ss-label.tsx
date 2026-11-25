@@ -1,5 +1,6 @@
-import { Component, Element, h, Prop } from '@stencil/core';
+import { Component, Element, h, Prop, forceUpdate } from '@stencil/core';
 import { Size } from '../../../types/size';
+import { observeChildren } from '../../../utils/children';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 
 /**
@@ -40,6 +41,19 @@ export class SsLabel {
 
   private get controlId() {
     return this.htmlFor || this.el.getAttribute('for') || undefined;
+  }
+
+  private stopChildren?: () => void;
+
+  /** Children a framework adds after render: see utils/children. */
+  connectedCallback() {
+    this.stopChildren?.();
+    this.stopChildren = observeChildren(this.el, () => forceUpdate(this.el));
+  }
+
+  disconnectedCallback() {
+    this.stopChildren?.();
+    this.stopChildren = undefined;
   }
 
   render() {

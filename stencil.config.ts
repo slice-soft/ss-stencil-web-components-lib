@@ -54,6 +54,9 @@ export const config: Config = {
     //   outDir: '../ss-stencil-web-components-lib-react/src/components',
     // }),
   ],
+  extras: {
+    experimentalSlotFixes: true,
+  },
   testing: {
     browserHeadless: "shell",
     // Runs after Stencil's own setup file, so the timeout it sets wins. See

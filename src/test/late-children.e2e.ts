@@ -17,15 +17,26 @@ async function setup(html: string) {
   return page;
 }
 
+/** Runs an expression in the page. Strings, not functions: --coverage instruments functions passed to evaluate. */
+function js<T>(page: E2EPage, expression: string): Promise<T> {
+  return page.evaluate(expression) as Promise<T>;
+}
+
 function texts(page: E2EPage, selector: string) {
-  return page.evaluate((s: string) => Array.from(document.querySelectorAll(s)).map(el => el.textContent!.trim()), selector);
+  return js<string[]>(page, `Array.from(document.querySelectorAll('${selector}')).map(el => el.textContent.trim())`);
 }
 
 function visible(page: E2EPage, selector: string) {
-  return page.evaluate((s: string) => {
-    const el = document.querySelector(s) as HTMLElement | null;
-    return !!el && el.getBoundingClientRect().height > 0;
-  }, selector);
+  return js<boolean>(page, `(() => { const el = document.querySelector('${selector}'); return !!el && el.getBoundingClientRect().height > 0; })()`);
+}
+
+function has(page: E2EPage, selector: string) {
+  return js<boolean>(page, `!!document.querySelector('${selector}')`);
+}
+
+async function set(page: E2EPage, selector: string, assignment: string) {
+  await js(page, `document.querySelector('${selector}').${assignment}`);
+  await page.waitForChanges();
 }
 
 describe('children added after render', () => {
@@ -36,29 +47,30 @@ describe('children added after render', () => {
       const page = await setup(HTML);
       await addLate(page, 'ss-breadcrumb', '<ss-breadcrumb-item id="n" href="#">Nuevo</ss-breadcrumb-item>');
       expect(await sameSlot(page, '#a', '#n')).toBe(true);
-      expect(await page.evaluate(() => !!document.querySelector('#n [aria-current="page"]'))).toBe(true);
-      expect(await page.evaluate(() => !!document.querySelector('#b [aria-current="page"]'))).toBe(false);
+      expect(await has(page, '#n [aria-current="page"]')).toBe(true);
+      expect(await has(page, '#b [aria-current="page"]')).toBe(false);
       expect(await axNodeNamed(page, 'link', 'Proyectos')).not.toBeNull();
     });
 
     it('keeps DOM order for an item inserted between others', async () => {
       const page = await setup(HTML);
       await addLate(page, 'ss-breadcrumb', '<ss-breadcrumb-item id="n" href="#">Nuevo</ss-breadcrumb-item>', { before: '#b' });
-      const lefts = await page.evaluate(() => ['#a', '#n', '#b'].map(s => document.querySelector(s)!.getBoundingClientRect().left));
+      const lefts = await js<number[]>(page, `['#a', '#n', '#b'].map(s => document.querySelector(s).getBoundingClientRect().left)`);
       expect(lefts[0]).toBeLessThan(lefts[1]);
       expect(lefts[1]).toBeLessThan(lefts[2]);
     });
 
     it('drops an item removed after render', async () => {
       const page = await setup(HTML);
-      await page.evaluate(() => document.querySelector('#b')!.remove());
-      await page.waitForChanges();
-      expect(await page.evaluate(() => !!document.querySelector('#a [aria-current="page"]'))).toBe(true);
+      await set(page, '#b', 'remove()');
+      expect(await has(page, '#a [aria-current="page"]')).toBe(true);
     });
   });
 
   it('ss-breadcrumb-item takes text added after render', async () => {
-    const page = await setup(`<ss-breadcrumb><ss-breadcrumb-item href="#">Inicio</ss-breadcrumb-item><ss-breadcrumb-item id="b" href="#"></ss-breadcrumb-item><ss-breadcrumb-item href="#">Fin</ss-breadcrumb-item></ss-breadcrumb>`);
+    const page = await setup(
+      `<ss-breadcrumb><ss-breadcrumb-item href="#">Inicio</ss-breadcrumb-item><ss-breadcrumb-item id="b" href="#"></ss-breadcrumb-item><ss-breadcrumb-item href="#">Fin</ss-breadcrumb-item></ss-breadcrumb>`,
+    );
     await addLate(page, '#b', 'Proyectos');
     expect(await axNodeNamed(page, 'link', 'Proyectos')).not.toBeNull();
   });
@@ -73,7 +85,7 @@ describe('children added after render', () => {
       expect(await axNodeNamed(page, 'button', 'Nuevo')).not.toBeNull();
       await page.click('#n button');
       await page.waitForChanges();
-      expect(await page.evaluate(() => [(document.querySelector('#a') as any).open, (document.querySelector('#n') as any).open])).toEqual([false, true]);
+      expect(await js(page, `[document.querySelector('#a').open, document.querySelector('#n').open]`)).toEqual([false, true]);
     });
 
     it('ss-accordion-item takes body content added after render', async () => {
@@ -90,8 +102,7 @@ describe('children added after render', () => {
     it('takes an item added after render', async () => {
       const page = await setup(HTML);
       await addLate(page, '#d', '<ss-dropdown-item id="n">Nuevo</ss-dropdown-item>');
-      await page.$eval('#d', (el: any) => (el.open = true));
-      await page.waitForChanges();
+      await set(page, '#d', 'open = true');
       expect(await sameSlot(page, '#a', '#n')).toBe(true);
       expect(await axNodeNamed(page, 'menuitem', 'Nuevo')).not.toBeNull();
     });
@@ -130,7 +141,7 @@ describe('children added after render', () => {
       await page.keyboard.press('ArrowRight');
       await page.keyboard.press('ArrowRight');
       await page.waitForChanges();
-      expect(await page.evaluate(() => document.activeElement!.textContent!.trim())).toBe('Nuevo');
+      expect(await js(page, `document.activeElement.textContent.trim()`)).toBe('Nuevo');
     });
 
     it('keeps DOM order for a tab inserted before the first', async () => {
@@ -141,31 +152,29 @@ describe('children added after render', () => {
 
     it('drops a tab removed after render', async () => {
       const page = await setup(HTML);
-      await page.evaluate(() => document.querySelector('#b')!.remove());
-      await page.waitForChanges();
+      await set(page, '#b', 'remove()');
       expect(await texts(page, '.ss-tabs__tab')).toEqual(['Cuenta']);
     });
   });
 
   it('ss-select takes an option added after render', async () => {
-    const page = await setup(`<ss-select id="s"><ss-option value="a">Uno</ss-option></ss-select>`);
-    await addLate(page, '#s', '<ss-option value="n">Nuevo</ss-option>');
-    await page.$eval('#s', (el: any) => (el.value = 'n'));
-    await page.waitForChanges();
-    expect(await page.$eval('#s select', (el: HTMLSelectElement) => [el.options.length, el.value])).toEqual([2, 'n']);
+    const page = await setup(`<ss-select id="s"><option value="a">Uno</option></ss-select>`);
+    await addLate(page, '#s', '<option value="n">Nuevo</option>');
+    await set(page, '#s', "value = 'n'");
+    expect(await js(page, `(() => { const el = document.querySelector('#s select'); return [el.options.length, el.value]; })()`)).toEqual([2, 'n']);
   });
 
   it('ss-combobox takes an option added after render', async () => {
-    const page = await setup(`<ss-combobox id="c"><ss-option value="Uno"></ss-option></ss-combobox>`);
-    await addLate(page, '#c', '<ss-option value="Nuevo"></ss-option>');
-    expect(await page.$eval('#c datalist', (el: HTMLDataListElement) => Array.from(el.options).map(o => o.value))).toEqual(['Uno', 'Nuevo']);
+    const page = await setup(`<ss-combobox id="c"><option value="Uno"></option></ss-combobox>`);
+    await addLate(page, '#c', '<option value="Nuevo"></option>');
+    expect(await js(page, `Array.from(document.querySelector('#c datalist').options).map(o => o.value)`)).toEqual(['Uno', 'Nuevo']);
   });
 
   it('ss-radio-group takes a radio added after render', async () => {
     const page = await setup(`<ss-radio-group id="g" label="Plan" name="plan"><ss-radio id="a" value="a" label="Uno"></ss-radio></ss-radio-group>`);
     await addLate(page, '#g', '<ss-radio id="n" value="n" label="Nuevo"></ss-radio>');
     expect(await sameSlot(page, '#a', '#n')).toBe(true);
-    expect(await page.evaluate(() => [document.querySelector<HTMLInputElement>('#a input')!.name, document.querySelector<HTMLInputElement>('#n input')!.name])).toEqual(['plan', 'plan']);
+    expect(await js(page, `[document.querySelector('#a input').name, document.querySelector('#n input').name]`)).toEqual(['plan', 'plan']);
   });
 
   it('ss-checkbox-group takes a checkbox added after render', async () => {
@@ -187,7 +196,7 @@ describe('children added after render', () => {
     await page.focus('#a');
     await page.keyboard.press('Tab');
     await page.waitForChanges();
-    expect(await page.evaluate(() => document.activeElement!.id)).toBe('n');
+    expect(await js(page, `document.activeElement.id`)).toBe('n');
   });
 
   it('ss-drawer traps a control added while open', async () => {
@@ -197,7 +206,7 @@ describe('children added after render', () => {
     await page.focus('#a');
     await page.keyboard.press('Tab');
     await page.waitForChanges();
-    expect(await page.evaluate(() => document.activeElement!.id)).toBe('n');
+    expect(await js(page, `document.activeElement.id`)).toBe('n');
   });
 
   it('ss-popover shows content added after render', async () => {
@@ -222,11 +231,8 @@ describe('children added after render', () => {
 
   it('ss-table shows an empty slot added after render', async () => {
     const page = await setup(`<ss-table id="t"></ss-table>`);
-    await page.$eval('#t', (el: any) => {
-      el.columns = [{ key: 'a', header: 'A' }];
-      el.rows = [];
-    });
-    await page.waitForChanges();
+    await set(page, '#t', "columns = [{ key: 'a', header: 'A' }]");
+    await set(page, '#t', 'rows = []');
     await addLate(page, '#t', '<span id="l" slot="empty">Nada aún</span>');
     expect(await visible(page, '#l')).toBe(true);
   });
@@ -247,18 +253,16 @@ describe('children added after render', () => {
     it('ss-label shows text added after render', async () => {
       const page = await setup(`<ss-label id="l"></ss-label>`);
       await addLate(page, '#l', 'Nuevo');
-      expect(await page.$eval('#l label', (el: HTMLElement) => el.textContent!.trim())).toBe('Nuevo');
+      expect(await js(page, `document.querySelector('#l label').textContent.trim()`)).toBe('Nuevo');
     });
 
     it('ss-typography styles text added after render like text present from the start', async () => {
-      const page = await setup(`<ss-typography id="e" variant="heading-1" color="primary">Antes</ss-typography><ss-typography id="l" variant="heading-1" color="primary"></ss-typography>`);
+      const page = await setup(
+        `<ss-typography id="e" variant="heading-1" color="primary">Antes</ss-typography><ss-typography id="l" variant="heading-1" color="primary"></ss-typography>`,
+      );
       await addLate(page, '#l', '<span id="ls">Después</span>');
-      const style = (s: string) => page.$eval(s, (el: Element) => [getComputedStyle(el).color, getComputedStyle(el).fontSize]);
-      const early = await page.$eval('#e', (el: Element) => {
-        const inner = el.firstElementChild!;
-        return [getComputedStyle(inner).color, getComputedStyle(inner).fontSize];
-      });
-      expect(await style('#ls')).toEqual(early);
+      const style = (expression: string) => js(page, `(() => { const s = getComputedStyle(${expression}); return [s.color, s.fontSize]; })()`);
+      expect(await style(`document.querySelector('#ls')`)).toEqual(await style(`document.querySelector('#e').firstElementChild`));
     });
   });
 });

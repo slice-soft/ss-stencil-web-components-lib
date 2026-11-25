@@ -1,4 +1,5 @@
-import { Component, Element, h, Host, Prop } from '@stencil/core';
+import { Component, Element, h, Host, Prop, forceUpdate } from '@stencil/core';
+import { observeChildren } from '../../../utils/children';
 import type { Orientation } from '../../../utils/roving';
 
 /**
@@ -45,6 +46,19 @@ export class SsNavItem {
       [`${b}--current`]: this.current,
       [`${b}--disabled`]: this.disabled,
     };
+  }
+
+  private stopChildren?: () => void;
+
+  /** Children a framework adds after render: see utils/children. */
+  connectedCallback() {
+    this.stopChildren?.();
+    this.stopChildren = observeChildren(this.el, () => forceUpdate(this.el));
+  }
+
+  disconnectedCallback() {
+    this.stopChildren?.();
+    this.stopChildren = undefined;
   }
 
   render() {

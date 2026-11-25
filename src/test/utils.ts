@@ -236,22 +236,21 @@ const NO_TRANSITIONS = `:root { ${[
  * child after mount: parsed in the page and inserted with DOM calls, after the
  * component finished loading. `where` is the end, the start, or before a
  * selector inside `parent`. Text without tags becomes a text node.
+ *
+ * Strings, not functions, go to `evaluate`: see {@link useTokens}.
  */
 export async function addLate(page: E2EPage, parent: string, html: string, where: 'end' | 'start' | { before: string } = 'end'): Promise<void> {
-  await page.$eval(parent, (el: Element) => (el as unknown as { componentOnReady?: () => Promise<unknown> }).componentOnReady?.());
-  await page.$eval(
-    parent,
-    (el: Element, markup: string, at: 'end' | 'start' | { before: string }) => {
-      const template = document.createElement('template');
-      template.innerHTML = markup;
-      const nodes = Array.from(template.content.childNodes);
-      const reference = at === 'end' ? null : at === 'start' ? el.firstChild : el.querySelector(at.before);
-      for (const node of nodes) el.insertBefore(node, reference && reference.parentNode === el ? reference : null);
-      if (reference && reference.parentNode !== el) for (const node of nodes) reference.parentNode!.insertBefore(node, reference);
-    },
-    html,
-    where,
-  );
+  const args = JSON.stringify({ parent, html, where });
+  await page.evaluate(`(async () => {
+    const { parent, html, where } = ${args};
+    const el = document.querySelector(parent);
+    if (el.componentOnReady) await el.componentOnReady();
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const nodes = Array.from(template.content.childNodes);
+    const reference = where === 'end' ? null : where === 'start' ? el.firstChild : el.querySelector(where.before);
+    for (const node of nodes) el.insertBefore(node, reference);
+  })()`);
   await page.waitForChanges();
 }
 
@@ -261,15 +260,13 @@ export async function addLate(page: E2EPage, parent: string, html: string, where
  * slotted nodes into its own markup).
  */
 export async function sameSlot(page: E2EPage, early: string, late: string): Promise<boolean> {
-  return page.evaluate(
-    (a: string, b: string) => {
-      const x = document.querySelector(a);
-      const y = document.querySelector(b);
-      if (!x || !y) return false;
-      if (x.assignedSlot || y.assignedSlot) return x.assignedSlot === y.assignedSlot;
-      return x.parentElement === y.parentElement;
-    },
-    early,
-    late,
-  );
+  const args = JSON.stringify({ early, late });
+  return page.evaluate(`(() => {
+    const { early, late } = ${args};
+    const x = document.querySelector(early);
+    const y = document.querySelector(late);
+    if (!x || !y) return false;
+    if (x.assignedSlot || y.assignedSlot) return x.assignedSlot === y.assignedSlot;
+    return x.parentElement === y.parentElement;
+  })()`) as Promise<boolean>;
 }

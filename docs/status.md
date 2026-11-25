@@ -106,14 +106,11 @@ browser coverage for interactive behavior.
   follow, as a visible change of its own, with a contrast pair in the design
   system's `test/contrast-pairs.json`.
 
-- **Scoped components do not slot children added after they render.** Found
-  on `ss-toaster`, now shadow. Any scoped component that slots content is
-  likely to have the same gap when a framework adds a child after mount — a
-  dropdown item, a tab, an accordion section, a nav item, a breadcrumb step —
-  but they have not been checked one by one. Stencil's
-  `extras.experimentalSlotFixes` in `stencil.config.ts` is meant to fix it for
-  all of them; it changes slot behaviour library-wide and wants a full-suite
-  run before it is turned on.
+- **Children added after render: fixed in phase 4** for every scoped
+  component that slots content (see `docs/conventions.md`, "Children added
+  after render"). Left: `experimentalSlotFixes` is named experimental by
+  Stencil; a Stencil upgrade should rerun `src/test/late-children.e2e.ts`
+  first.
 - **`ss-table` cells are text.** A column's `format` shapes the text; there are
   no rich cells, row selection or column resizing. A cell that renders markup
   needs either a render-function prop, which ties the table to one framework's

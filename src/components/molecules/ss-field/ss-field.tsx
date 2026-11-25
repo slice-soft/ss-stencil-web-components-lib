@@ -1,4 +1,5 @@
-import { Component, Element, h, Prop } from '@stencil/core';
+import { Component, Element, h, Prop, forceUpdate } from '@stencil/core';
+import { observeChildren } from '../../../utils/children';
 import { Size } from '../../../types/size';
 import { composeDescribedBy } from '../../../utils/a11y';
 import { resolveId } from '../../../utils/id';
@@ -243,6 +244,19 @@ export class SsField {
       [`${b}--invalid`]: this.invalid,
       [`${b}--disabled`]: this.disabled,
     };
+  }
+
+  private stopChildren?: () => void;
+
+  /** Children a framework adds after render: see utils/children. */
+  connectedCallback() {
+    this.stopChildren?.();
+    this.stopChildren = observeChildren(this.el, () => forceUpdate(this.el));
+  }
+
+  disconnectedCallback() {
+    this.stopChildren?.();
+    this.stopChildren = undefined;
   }
 
   render() {

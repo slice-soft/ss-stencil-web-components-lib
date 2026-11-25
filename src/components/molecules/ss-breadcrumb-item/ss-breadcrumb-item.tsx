@@ -1,5 +1,6 @@
-import { Component, h, Host, Prop } from '@stencil/core';
+import { Component, h, Host, Prop, Element, forceUpdate } from '@stencil/core';
 import type { LinkSize } from '../../atoms/ss-link/ss-link';
+import { observeChildren } from '../../../utils/children';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 
 /**
@@ -22,6 +23,8 @@ import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
   scoped: true,
 })
 export class SsBreadcrumbItem {
+  @Element() el!: HTMLElement;
+
   /** Id applied to the rendered element. */
   @Prop() xId?: string;
   /** Where this step leads. Omitted, or on the last step, it renders as plain text. */
@@ -44,6 +47,19 @@ export class SsBreadcrumbItem {
       [`${b}--${this.size}`]: true,
       [`${b}--current`]: this.last,
     };
+  }
+
+  private stopChildren?: () => void;
+
+  /** Children a framework adds after render: see utils/children. */
+  connectedCallback() {
+    this.stopChildren?.();
+    this.stopChildren = observeChildren(this.el, () => forceUpdate(this.el));
+  }
+
+  disconnectedCallback() {
+    this.stopChildren?.();
+    this.stopChildren = undefined;
   }
 
   render() {
