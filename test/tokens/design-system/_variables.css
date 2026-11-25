@@ -1023,9 +1023,6 @@
   --ss-file-drop-font-size: var(--ss-type-size-sm);
   --ss-file-drop-transition-duration: var(--ss-motion-duration-base);
   --ss-file-drop-transition-easing: var(--ss-motion-easing-move);
-  --ss-file-drop-focus-ring-width: var(--ss-control-focus-ring-width);
-  --ss-file-drop-focus-ring-offset: var(--ss-control-focus-ring-offset);
-  --ss-file-drop-focus-ring-color: var(--ss-color-ring);
   --ss-file-item-background: var(--ss-color-surface);
   --ss-file-item-border-color: var(--ss-color-border);
   --ss-file-item-border-width: var(--ss-control-border-width);
@@ -2426,9 +2423,6 @@
   --ss-file-drop-font-size: var(--ss-type-size-sm);
   --ss-file-drop-transition-duration: var(--ss-motion-duration-base);
   --ss-file-drop-transition-easing: var(--ss-motion-easing-move);
-  --ss-file-drop-focus-ring-width: var(--ss-control-focus-ring-width);
-  --ss-file-drop-focus-ring-offset: var(--ss-control-focus-ring-offset);
-  --ss-file-drop-focus-ring-color: var(--ss-color-ring);
   --ss-file-item-background: var(--ss-color-surface);
   --ss-file-item-border-color: var(--ss-color-border);
   --ss-file-item-border-width: var(--ss-control-border-width);

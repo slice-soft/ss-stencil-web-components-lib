@@ -22,6 +22,12 @@ const SET = [
   '<ss-drawer data-case="drawer" open modal="false" heading="D"><p>Body</p></ss-drawer>',
   '<ss-stepper value="b"><ss-step data-case="step" value="a" label="A"></ss-step><ss-step value="b" label="B"></ss-step></ss-stepper>',
   '<ss-bento data-case="bento"><ss-bento-item>A</ss-bento-item></ss-bento>',
+  '<ss-empty-state data-case="empty-state" heading="E">Body</ss-empty-state>',
+  '<ss-stat data-case="stat" label="L" value="1" change="+1" trend="up"></ss-stat>',
+  '<ss-sparkline data-case="sparkline" values="[1,3,2]" fill></ss-sparkline>',
+  '<ss-file-drop data-case="file-drop">Drop</ss-file-drop>',
+  '<ss-file-item data-case="file-item" name="a.pdf" status="error" message="M"></ss-file-item>',
+  '<ss-timeline><ss-timeline-item data-case="timeline" color="success">T</ss-timeline-item></ss-timeline>',
   '<ss-dropdown data-case="dropdown" open><ss-button slot="trigger" label="D"></ss-button><ss-dropdown-item value="a">A</ss-dropdown-item></ss-dropdown>',
 ].join('');
 
@@ -36,6 +42,12 @@ const PARTS = {
   drawer: '.ss-drawer__panel',
   step: '.ss-step__marker',
   bento: '.ss-bento',
+  emptyState: '.ss-empty-state',
+  stat: '.ss-stat__change',
+  sparkline: '.ss-sparkline',
+  fileDrop: '.ss-file-drop',
+  fileItem: '.ss-file-item',
+  timeline: '.ss-timeline-item__dot',
 };
 const PROPS = {
   extra: ['border-left-width', 'backdrop-filter'],
@@ -62,6 +74,12 @@ const OWN_PART: Record<string, string> = {
   'drawer': 'drawer',
   'step': 'step',
   'bento': 'bento',
+  'empty-state': 'emptyState',
+  'stat': 'stat',
+  'sparkline': 'sparkline',
+  'file-drop': 'fileDrop',
+  'file-item': 'fileItem',
+  'timeline': 'timeline',
 };
 
 /** Each case's own part, keyed by case (`brutal:card`). */

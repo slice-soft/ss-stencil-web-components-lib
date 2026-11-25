@@ -49,11 +49,15 @@
 
 ### Used by
 
+ - [ss-file-drop](../../molecules/ss-file-drop)
+ - [ss-file-item](../../molecules/ss-file-item)
  - [ss-pagination](../../molecules/ss-pagination)
 
 ### Graph
 ```mermaid
 graph TD;
+  ss-file-drop --> ss-button
+  ss-file-item --> ss-button
   ss-pagination --> ss-button
   style ss-button fill:#000,stroke:#fff,stroke-width:4px
 ```

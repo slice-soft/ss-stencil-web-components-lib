@@ -166,6 +166,30 @@ describe('motion', () => {
     expect(props).toContain('width');
   });
 
+  const dragOver = (page: E2EPage) =>
+    page.evaluate(`(() => {
+      const zone = document.querySelector('ss-file-drop').shadowRoot.querySelector('.ss-file-drop');
+      zone.dispatchEvent(new DragEvent('dragenter', { bubbles: true, composed: true, cancelable: true, dataTransfer: new DataTransfer() }));
+    })()`);
+  const zoneAnimations = (page: E2EPage) =>
+    page.evaluate(
+      `document.querySelector('ss-file-drop').shadowRoot.querySelector('.ss-file-drop').getAnimations().map(a => a.transitionProperty).filter(Boolean).sort()`,
+    ) as Promise<string[]>;
+
+  it('a file drop eases into its drag state', async () => {
+    const page = await motionPage('<ss-file-drop>Drop</ss-file-drop>');
+    await dragOver(page);
+    await page.waitForChanges();
+    expect(await zoneAnimations(page)).toEqual(expect.arrayContaining(['border-top-color', 'background-color']));
+  });
+
+  it('with reduced motion a file drop changes state at once', async () => {
+    const page = await motionPage('<ss-file-drop>Drop</ss-file-drop>', true);
+    await dragOver(page);
+    await page.waitForChanges();
+    expect(await zoneAnimations(page)).toEqual([]);
+  });
+
   describe('the tabs indicator', () => {
     const TABS = (attrs = '') => `<ss-tabs ${attrs}><ss-tab value="a" label="A">a</ss-tab><ss-tab value="b" label="A much longer tab">b</ss-tab></ss-tabs>`;
 

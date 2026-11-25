@@ -22,6 +22,10 @@
   transition:
     border-color c.t(file-drop, transition-duration) c.t(file-drop, transition-easing),
     background-color c.t(file-drop, transition-duration) c.t(file-drop, transition-easing);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .ss-file-drop--dragging {
