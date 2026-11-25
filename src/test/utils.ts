@@ -230,3 +230,46 @@ const NO_TRANSITIONS = `:root { ${[
   .filter(name => name !== '--ss-transitions-durations-spin')
   .map(name => `${name}: 0s;`)
   .join(' ')} }`;
+
+/**
+ * Inserts markup into an already rendered component the way a framework adds a
+ * child after mount: parsed in the page and inserted with DOM calls, after the
+ * component finished loading. `where` is the end, the start, or before a
+ * selector inside `parent`. Text without tags becomes a text node.
+ */
+export async function addLate(page: E2EPage, parent: string, html: string, where: 'end' | 'start' | { before: string } = 'end'): Promise<void> {
+  await page.$eval(parent, (el: Element) => (el as unknown as { componentOnReady?: () => Promise<unknown> }).componentOnReady?.());
+  await page.$eval(
+    parent,
+    (el: Element, markup: string, at: 'end' | 'start' | { before: string }) => {
+      const template = document.createElement('template');
+      template.innerHTML = markup;
+      const nodes = Array.from(template.content.childNodes);
+      const reference = at === 'end' ? null : at === 'start' ? el.firstChild : el.querySelector(at.before);
+      for (const node of nodes) el.insertBefore(node, reference && reference.parentNode === el ? reference : null);
+      if (reference && reference.parentNode !== el) for (const node of nodes) reference.parentNode!.insertBefore(node, reference);
+    },
+    html,
+    where,
+  );
+  await page.waitForChanges();
+}
+
+/**
+ * Whether two slotted nodes ended up in the same place: the same assigned slot
+ * under shadow DOM, the same parent under a scoped component (which relocates
+ * slotted nodes into its own markup).
+ */
+export async function sameSlot(page: E2EPage, early: string, late: string): Promise<boolean> {
+  return page.evaluate(
+    (a: string, b: string) => {
+      const x = document.querySelector(a);
+      const y = document.querySelector(b);
+      if (!x || !y) return false;
+      if (x.assignedSlot || y.assignedSlot) return x.assignedSlot === y.assignedSlot;
+      return x.parentElement === y.parentElement;
+    },
+    early,
+    late,
+  );
+}
