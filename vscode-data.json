@@ -3665,7 +3665,7 @@
         },
         {
           "name": "trend",
-          "description": "Which way it went. Absent with a `change`: neutral.",
+          "description": "Which way it went. Absent with a `change`: neutral color, and no direction read out.",
           "values": [
             {
               "name": "down"
