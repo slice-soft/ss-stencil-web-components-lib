@@ -43,6 +43,8 @@ import { SelectStyle, SsSelectChangeEvent } from "./components/atoms/ss-select/s
 import { SkeletonShape } from "./components/atoms/ss-skeleton/ss-skeleton";
 import { SsSliderValueEvent } from "./components/atoms/ss-slider/ss-slider";
 import { SparklineColor, SparklineSize, SparklineTrend } from "./components/atoms/ss-sparkline/ss-sparkline";
+import { Trend } from "./utils/trend";
+import { StatSize } from "./components/molecules/ss-stat/ss-stat";
 import { StepState, StepStatus } from "./components/molecules/ss-step/ss-step";
 import { SsStepChangeEvent } from "./components/molecules/ss-stepper/ss-stepper";
 import { SwitchLabelPosition } from "./components/atoms/ss-switch/ss-switch";
@@ -93,6 +95,8 @@ export { SelectStyle, SsSelectChangeEvent } from "./components/atoms/ss-select/s
 export { SkeletonShape } from "./components/atoms/ss-skeleton/ss-skeleton";
 export { SsSliderValueEvent } from "./components/atoms/ss-slider/ss-slider";
 export { SparklineColor, SparklineSize, SparklineTrend } from "./components/atoms/ss-sparkline/ss-sparkline";
+export { Trend } from "./utils/trend";
+export { StatSize } from "./components/molecules/ss-stat/ss-stat";
 export { StepState, StepStatus } from "./components/molecules/ss-step/ss-step";
 export { SsStepChangeEvent } from "./components/molecules/ss-stepper/ss-stepper";
 export { SwitchLabelPosition } from "./components/atoms/ss-switch/ss-switch";
@@ -2238,6 +2242,64 @@ export namespace Components {
         "xId"?: string;
     }
     /**
+     * A metric: what is measured, its value, and how it changed. The tile a
+     * dashboard or a bento holds; it has no surface of its own, so it sits in an
+     * `ss-card` or straight on the page.
+     * It only shows. The shell formats the value and the change ("$12.400",
+     * "+12 %") and says which way it went; the stat colors it and says it in words.
+     */
+    interface SsStat {
+        /**
+          * The change, formatted by the shell ("+12 %"). Absent: no change is shown.
+         */
+        "change"?: string;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Going down is good (costs, errors): swaps the colors, not the arrow.
+          * @default false
+         */
+        "invert": boolean;
+        /**
+          * What is measured.
+         */
+        "label"?: string;
+        /**
+          * Size of the value and the gaps.
+          * @default 'md'
+         */
+        "size": StatSize;
+        /**
+          * Which way it went. Absent with a `change`: neutral.
+         */
+        "trend"?: Trend;
+        /**
+          * Read before a downward change. Translate it.
+          * @default 'Decrease'
+         */
+        "trendDownLabel": string;
+        /**
+          * Read before a change that went neither way. Translate it.
+          * @default 'No change'
+         */
+        "trendNeutralLabel": string;
+        /**
+          * Read before an upward change. Translate it.
+          * @default 'Increase'
+         */
+        "trendUpLabel": string;
+        /**
+          * The value, formatted by the shell.
+         */
+        "value"?: string;
+        /**
+          * Id applied to the root element.
+         */
+        "xId"?: string;
+    }
+    /**
      * One step of an `ss-stepper`: its marker, label and description, and the
      * line to the next step.
      * It holds no content of its own: the stepper only says where the reader is,
@@ -3782,6 +3844,19 @@ declare global {
         prototype: HTMLSsSpinnerElement;
         new (): HTMLSsSpinnerElement;
     };
+    /**
+     * A metric: what is measured, its value, and how it changed. The tile a
+     * dashboard or a bento holds; it has no surface of its own, so it sits in an
+     * `ss-card` or straight on the page.
+     * It only shows. The shell formats the value and the change ("$12.400",
+     * "+12 %") and says which way it went; the stat colors it and says it in words.
+     */
+    interface HTMLSsStatElement extends Components.SsStat, HTMLStencilElement {
+    }
+    var HTMLSsStatElement: {
+        prototype: HTMLSsStatElement;
+        new (): HTMLSsStatElement;
+    };
     interface HTMLSsStepElementEventMap {
         "ssStepSelect": { index: number };
         "ssStepUpdate": void;
@@ -4081,6 +4156,7 @@ declare global {
         "ss-slider": HTMLSsSliderElement;
         "ss-sparkline": HTMLSsSparklineElement;
         "ss-spinner": HTMLSsSpinnerElement;
+        "ss-stat": HTMLSsStatElement;
         "ss-step": HTMLSsStepElement;
         "ss-stepper": HTMLSsStepperElement;
         "ss-switch": HTMLSsSwitchElement;
@@ -6435,6 +6511,64 @@ declare namespace LocalJSX {
         "xId"?: string;
     }
     /**
+     * A metric: what is measured, its value, and how it changed. The tile a
+     * dashboard or a bento holds; it has no surface of its own, so it sits in an
+     * `ss-card` or straight on the page.
+     * It only shows. The shell formats the value and the change ("$12.400",
+     * "+12 %") and says which way it went; the stat colors it and says it in words.
+     */
+    interface SsStat {
+        /**
+          * The change, formatted by the shell ("+12 %"). Absent: no change is shown.
+         */
+        "change"?: string;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Going down is good (costs, errors): swaps the colors, not the arrow.
+          * @default false
+         */
+        "invert"?: boolean;
+        /**
+          * What is measured.
+         */
+        "label"?: string;
+        /**
+          * Size of the value and the gaps.
+          * @default 'md'
+         */
+        "size"?: StatSize;
+        /**
+          * Which way it went. Absent with a `change`: neutral.
+         */
+        "trend"?: Trend;
+        /**
+          * Read before a downward change. Translate it.
+          * @default 'Decrease'
+         */
+        "trendDownLabel"?: string;
+        /**
+          * Read before a change that went neither way. Translate it.
+          * @default 'No change'
+         */
+        "trendNeutralLabel"?: string;
+        /**
+          * Read before an upward change. Translate it.
+          * @default 'Increase'
+         */
+        "trendUpLabel"?: string;
+        /**
+          * The value, formatted by the shell.
+         */
+        "value"?: string;
+        /**
+          * Id applied to the root element.
+         */
+        "xId"?: string;
+    }
+    /**
      * One step of an `ss-stepper`: its marker, label and description, and the
      * line to the next step.
      * It holds no content of its own: the stepper only says where the reader is,
@@ -7166,6 +7300,7 @@ declare namespace LocalJSX {
         "ss-slider": SsSlider;
         "ss-sparkline": SsSparkline;
         "ss-spinner": SsSpinner;
+        "ss-stat": SsStat;
         "ss-step": SsStep;
         "ss-stepper": SsStepper;
         "ss-switch": SsSwitch;
@@ -7489,6 +7624,14 @@ declare module "@stencil/core" {
              */
             "ss-sparkline": LocalJSX.SsSparkline & JSXBase.HTMLAttributes<HTMLSsSparklineElement>;
             "ss-spinner": LocalJSX.SsSpinner & JSXBase.HTMLAttributes<HTMLSsSpinnerElement>;
+            /**
+             * A metric: what is measured, its value, and how it changed. The tile a
+             * dashboard or a bento holds; it has no surface of its own, so it sits in an
+             * `ss-card` or straight on the page.
+             * It only shows. The shell formats the value and the change ("$12.400",
+             * "+12 %") and says which way it went; the stat colors it and says it in words.
+             */
+            "ss-stat": LocalJSX.SsStat & JSXBase.HTMLAttributes<HTMLSsStatElement>;
             /**
              * One step of an `ss-stepper`: its marker, label and description, and the
              * line to the next step.

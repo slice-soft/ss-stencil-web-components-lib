@@ -3478,6 +3478,81 @@
       ]
     },
     {
+      "name": "ss-stat",
+      "description": {
+        "kind": "markdown",
+        "value": "A metric: what is measured, its value, and how it changed. The tile a\ndashboard or a bento holds; it has no surface of its own, so it sits in an\n`ss-card` or straight on the page.\n\nIt only shows. The shell formats the value and the change (\"$12.400\",\n\"+12 %\") and says which way it went; the stat colors it and says it in words."
+      },
+      "attributes": [
+        {
+          "name": "change",
+          "description": "The change, formatted by the shell (\"+12 %\"). Absent: no change is shown."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the root element."
+        },
+        {
+          "name": "invert",
+          "description": "Going down is good (costs, errors): swaps the colors, not the arrow."
+        },
+        {
+          "name": "label",
+          "description": "What is measured."
+        },
+        {
+          "name": "size",
+          "description": "Size of the value and the gaps.",
+          "values": [
+            {
+              "name": "lg"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "sm"
+            }
+          ]
+        },
+        {
+          "name": "trend",
+          "description": "Which way it went. Absent with a `change`: neutral.",
+          "values": [
+            {
+              "name": "down"
+            },
+            {
+              "name": "neutral"
+            },
+            {
+              "name": "up"
+            }
+          ]
+        },
+        {
+          "name": "trend-down-label",
+          "description": "Read before a downward change. Translate it."
+        },
+        {
+          "name": "trend-neutral-label",
+          "description": "Read before a change that went neither way. Translate it."
+        },
+        {
+          "name": "trend-up-label",
+          "description": "Read before an upward change. Translate it."
+        },
+        {
+          "name": "value",
+          "description": "The value, formatted by the shell."
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the root element."
+        }
+      ]
+    },
+    {
       "name": "ss-step",
       "description": {
         "kind": "markdown",
