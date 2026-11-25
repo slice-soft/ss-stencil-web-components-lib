@@ -26,6 +26,7 @@ import { DrawerPlacement, SsDrawerOpenChangeEvent } from "./components/organisms
 import { Align, Placement } from "./utils/position";
 import { SsDropdownOpenChangeEvent, SsDropdownSelectEvent } from "./components/organisms/ss-dropdown/ss-dropdown";
 import { DropdownItemVariant } from "./components/organisms/ss-dropdown-item/ss-dropdown-item";
+import { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-state/ss-empty-state";
 import { FieldOrientation } from "./components/molecules/ss-field/ss-field";
 import { IconSize } from "./components/atoms/ss-icon/ss-icon";
 import { SsInputType } from "./components/atoms/ss-input/ss-input";
@@ -78,6 +79,7 @@ export { DrawerPlacement, SsDrawerOpenChangeEvent } from "./components/organisms
 export { Align, Placement } from "./utils/position";
 export { SsDropdownOpenChangeEvent, SsDropdownSelectEvent } from "./components/organisms/ss-dropdown/ss-dropdown";
 export { DropdownItemVariant } from "./components/organisms/ss-dropdown-item/ss-dropdown-item";
+export { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-state/ss-empty-state";
 export { FieldOrientation } from "./components/molecules/ss-field/ss-field";
 export { IconSize } from "./components/atoms/ss-icon/ss-icon";
 export { SsInputType } from "./components/atoms/ss-input/ss-input";
@@ -1068,6 +1070,36 @@ export namespace Components {
           * @default 'default'
          */
         "variant": DropdownItemVariant;
+    }
+    /**
+     * What a list, a table or a page shows when there is nothing in it yet: an
+     * icon or illustration, a title, a line on why, and what to do about it.
+     * It only shows. Whether the list is empty, loading or failed is the shell's
+     * call; the shell puts the empty state there when it is empty.
+     */
+    interface SsEmptyState {
+        /**
+          * The title.
+         */
+        "heading"?: string;
+        /**
+          * The heading level the title renders as, to fit the page's outline.
+          * @default 2
+         */
+        "headingLevel": HeadingLevel;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * `sm` inside a table or a card, `lg` for a whole page.
+          * @default 'md'
+         */
+        "size": EmptyStateSize;
+        /**
+          * Id applied to the root element.
+         */
+        "xId"?: string;
     }
     /**
      * Associates one form control with its label, helper text and error message,
@@ -3437,6 +3469,18 @@ declare global {
         new (): HTMLSsDropdownItemElement;
     };
     /**
+     * What a list, a table or a page shows when there is nothing in it yet: an
+     * icon or illustration, a title, a line on why, and what to do about it.
+     * It only shows. Whether the list is empty, loading or failed is the shell's
+     * call; the shell puts the empty state there when it is empty.
+     */
+    interface HTMLSsEmptyStateElement extends Components.SsEmptyState, HTMLStencilElement {
+    }
+    var HTMLSsEmptyStateElement: {
+        prototype: HTMLSsEmptyStateElement;
+        new (): HTMLSsEmptyStateElement;
+    };
+    /**
      * Associates one form control with its label, helper text and error message,
      * generating the ids and coordinating the state that a consumer would otherwise
      * repeat on both the label and the control.
@@ -4135,6 +4179,7 @@ declare global {
         "ss-drawer": HTMLSsDrawerElement;
         "ss-dropdown": HTMLSsDropdownElement;
         "ss-dropdown-item": HTMLSsDropdownItemElement;
+        "ss-empty-state": HTMLSsEmptyStateElement;
         "ss-field": HTMLSsFieldElement;
         "ss-icon": HTMLSsIconElement;
         "ss-input": HTMLSsInputElement;
@@ -5213,6 +5258,36 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "variant"?: DropdownItemVariant;
+    }
+    /**
+     * What a list, a table or a page shows when there is nothing in it yet: an
+     * icon or illustration, a title, a line on why, and what to do about it.
+     * It only shows. Whether the list is empty, loading or failed is the shell's
+     * call; the shell puts the empty state there when it is empty.
+     */
+    interface SsEmptyState {
+        /**
+          * The title.
+         */
+        "heading"?: string;
+        /**
+          * The heading level the title renders as, to fit the page's outline.
+          * @default 2
+         */
+        "headingLevel"?: HeadingLevel;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * `sm` inside a table or a card, `lg` for a whole page.
+          * @default 'md'
+         */
+        "size"?: EmptyStateSize;
+        /**
+          * Id applied to the root element.
+         */
+        "xId"?: string;
     }
     /**
      * Associates one form control with its label, helper text and error message,
@@ -7279,6 +7354,7 @@ declare namespace LocalJSX {
         "ss-drawer": SsDrawer;
         "ss-dropdown": SsDropdown;
         "ss-dropdown-item": SsDropdownItem;
+        "ss-empty-state": SsEmptyState;
         "ss-field": SsField;
         "ss-icon": SsIcon;
         "ss-input": SsInput;
@@ -7472,6 +7548,13 @@ declare module "@stencil/core" {
              * item's value, so a set of items needs one listener, not one per item.
              */
             "ss-dropdown-item": LocalJSX.SsDropdownItem & JSXBase.HTMLAttributes<HTMLSsDropdownItemElement>;
+            /**
+             * What a list, a table or a page shows when there is nothing in it yet: an
+             * icon or illustration, a title, a line on why, and what to do about it.
+             * It only shows. Whether the list is empty, loading or failed is the shell's
+             * call; the shell puts the empty state there when it is empty.
+             */
+            "ss-empty-state": LocalJSX.SsEmptyState & JSXBase.HTMLAttributes<HTMLSsEmptyStateElement>;
             /**
              * Associates one form control with its label, helper text and error message,
              * generating the ids and coordinating the state that a consumer would otherwise

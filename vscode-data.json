@@ -1516,6 +1516,46 @@
       ]
     },
     {
+      "name": "ss-empty-state",
+      "description": {
+        "kind": "markdown",
+        "value": "What a list, a table or a page shows when there is nothing in it yet: an\nicon or illustration, a title, a line on why, and what to do about it.\n\nIt only shows. Whether the list is empty, loading or failed is the shell's\ncall; the shell puts the empty state there when it is empty."
+      },
+      "attributes": [
+        {
+          "name": "heading",
+          "description": "The title."
+        },
+        {
+          "name": "heading-level",
+          "description": "The heading level the title renders as, to fit the page's outline."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the root element."
+        },
+        {
+          "name": "size",
+          "description": "`sm` inside a table or a card, `lg` for a whole page.",
+          "values": [
+            {
+              "name": "lg"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "sm"
+            }
+          ]
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the root element."
+        }
+      ]
+    },
+    {
       "name": "ss-field",
       "description": {
         "kind": "markdown",

@@ -80,6 +80,7 @@ async function findAxNode(page: E2EPage, match: (candidate: AxSnapshotNode) => b
         valuemax: found.valuemax,
         valuetext: found.valuetext,
         modal: found.modal,
+        level: found.level,
       };
       if (settled(node)) return node;
     }
@@ -104,6 +105,8 @@ export interface AxNode {
   valuetext?: string;
   /** Present on dialogs that take over the page. */
   modal?: boolean;
+  /** A heading's level. */
+  level?: number;
 }
 
 /** The slice of a Puppeteer accessibility snapshot this helper reads. */
@@ -119,6 +122,7 @@ interface AxSnapshotNode {
   valuemax?: number;
   valuetext?: string;
   modal?: boolean;
+  level?: number;
   children?: AxSnapshotNode[];
 }
 
