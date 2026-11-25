@@ -29,6 +29,7 @@ import { DropdownItemVariant } from "./components/organisms/ss-dropdown-item/ss-
 import { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-state/ss-empty-state";
 import { FieldOrientation } from "./components/molecules/ss-field/ss-field";
 import { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-file-drop";
+import { FileStatus, SsFileItemRemoveEvent } from "./components/molecules/ss-file-item/ss-file-item";
 import { IconSize } from "./components/atoms/ss-icon/ss-icon";
 import { SsInputType } from "./components/atoms/ss-input/ss-input";
 import { LinkSize as LinkSize1, LinkTarget, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
@@ -83,6 +84,7 @@ export { DropdownItemVariant } from "./components/organisms/ss-dropdown-item/ss-
 export { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-state/ss-empty-state";
 export { FieldOrientation } from "./components/molecules/ss-field/ss-field";
 export { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-file-drop";
+export { FileStatus, SsFileItemRemoveEvent } from "./components/molecules/ss-file-item/ss-file-item";
 export { IconSize } from "./components/atoms/ss-icon/ss-icon";
 export { SsInputType } from "./components/atoms/ss-input/ss-input";
 export { LinkSize as LinkSize1, LinkTarget, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
@@ -1194,6 +1196,71 @@ export namespace Components {
         "multiple": boolean;
         /**
           * Id applied to the zone.
+         */
+        "xId"?: string;
+    }
+    /**
+     * One file in a list: its name and size, how its upload is going, and a way
+     * to take it out.
+     * It only shows. The shell uploads, sets `status` and `progress` as it goes,
+     * and removes the item when `ssRemove` asks to; it also renders the list
+     * around the items (`<ul>` or `role="list"`).
+     */
+    interface SsFileItem {
+        /**
+          * @default 'Uploaded'
+         */
+        "doneLabel": string;
+        /**
+          * @default 'Failed'
+         */
+        "errorLabel": string;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * A line under the name; the error text when `status` is `error`.
+         */
+        "message"?: string;
+        /**
+          * The file name.
+         */
+        "name"?: string;
+        /**
+          * Upload progress from 0 to 100, while uploading. Absent: indeterminate.
+         */
+        "progress"?: number;
+        /**
+          * Status words, read with the name. Translate them.
+          * @default 'Queued'
+         */
+        "queuedLabel": string;
+        /**
+          * Draws a button that asks to remove the file.
+          * @default false
+         */
+        "removable": boolean;
+        /**
+          * Name of the remove button, followed by the file name. Translate it.
+          * @default 'Remove'
+         */
+        "removeLabel": string;
+        /**
+          * The size in bytes; formatted in the page's language.
+         */
+        "size"?: number;
+        /**
+          * Where the file is: waiting, uploading, uploaded, or failed.
+          * @default 'queued'
+         */
+        "status": FileStatus;
+        /**
+          * @default 'Uploading'
+         */
+        "uploadingLabel": string;
+        /**
+          * Id applied to the root element.
          */
         "xId"?: string;
     }
@@ -3044,6 +3111,10 @@ export interface SsFileDropCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSsFileDropElement;
 }
+export interface SsFileItemCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSsFileItemElement;
+}
 export interface SsInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSsInputElement;
@@ -3562,6 +3633,30 @@ declare global {
     var HTMLSsFileDropElement: {
         prototype: HTMLSsFileDropElement;
         new (): HTMLSsFileDropElement;
+    };
+    interface HTMLSsFileItemElementEventMap {
+        "ssRemove": SsFileItemRemoveEvent;
+    }
+    /**
+     * One file in a list: its name and size, how its upload is going, and a way
+     * to take it out.
+     * It only shows. The shell uploads, sets `status` and `progress` as it goes,
+     * and removes the item when `ssRemove` asks to; it also renders the list
+     * around the items (`<ul>` or `role="list"`).
+     */
+    interface HTMLSsFileItemElement extends Components.SsFileItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSsFileItemElementEventMap>(type: K, listener: (this: HTMLSsFileItemElement, ev: SsFileItemCustomEvent<HTMLSsFileItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSsFileItemElementEventMap>(type: K, listener: (this: HTMLSsFileItemElement, ev: SsFileItemCustomEvent<HTMLSsFileItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSsFileItemElement: {
+        prototype: HTMLSsFileItemElement;
+        new (): HTMLSsFileItemElement;
     };
     interface HTMLSsIconElement extends Components.SsIcon, HTMLStencilElement {
     }
@@ -4248,6 +4343,7 @@ declare global {
         "ss-empty-state": HTMLSsEmptyStateElement;
         "ss-field": HTMLSsFieldElement;
         "ss-file-drop": HTMLSsFileDropElement;
+        "ss-file-item": HTMLSsFileItemElement;
         "ss-icon": HTMLSsIconElement;
         "ss-input": HTMLSsInputElement;
         "ss-input-group": HTMLSsInputGroupElement;
@@ -5451,6 +5547,75 @@ declare namespace LocalJSX {
         "onSsFilesSelected"?: (event: SsFileDropCustomEvent<SsFilesSelectedEvent>) => void;
         /**
           * Id applied to the zone.
+         */
+        "xId"?: string;
+    }
+    /**
+     * One file in a list: its name and size, how its upload is going, and a way
+     * to take it out.
+     * It only shows. The shell uploads, sets `status` and `progress` as it goes,
+     * and removes the item when `ssRemove` asks to; it also renders the list
+     * around the items (`<ul>` or `role="list"`).
+     */
+    interface SsFileItem {
+        /**
+          * @default 'Uploaded'
+         */
+        "doneLabel"?: string;
+        /**
+          * @default 'Failed'
+         */
+        "errorLabel"?: string;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * A line under the name; the error text when `status` is `error`.
+         */
+        "message"?: string;
+        /**
+          * The file name.
+         */
+        "name"?: string;
+        /**
+          * Emitted when the remove button is pressed. The item stays until the shell removes it.
+         */
+        "onSsRemove"?: (event: SsFileItemCustomEvent<SsFileItemRemoveEvent>) => void;
+        /**
+          * Upload progress from 0 to 100, while uploading. Absent: indeterminate.
+         */
+        "progress"?: number;
+        /**
+          * Status words, read with the name. Translate them.
+          * @default 'Queued'
+         */
+        "queuedLabel"?: string;
+        /**
+          * Draws a button that asks to remove the file.
+          * @default false
+         */
+        "removable"?: boolean;
+        /**
+          * Name of the remove button, followed by the file name. Translate it.
+          * @default 'Remove'
+         */
+        "removeLabel"?: string;
+        /**
+          * The size in bytes; formatted in the page's language.
+         */
+        "size"?: number;
+        /**
+          * Where the file is: waiting, uploading, uploaded, or failed.
+          * @default 'queued'
+         */
+        "status"?: FileStatus;
+        /**
+          * @default 'Uploading'
+         */
+        "uploadingLabel"?: string;
+        /**
+          * Id applied to the root element.
          */
         "xId"?: string;
     }
@@ -7464,6 +7629,7 @@ declare namespace LocalJSX {
         "ss-empty-state": SsEmptyState;
         "ss-field": SsField;
         "ss-file-drop": SsFileDrop;
+        "ss-file-item": SsFileItem;
         "ss-icon": SsIcon;
         "ss-input": SsInput;
         "ss-input-group": SsInputGroup;
@@ -7683,6 +7849,14 @@ declare module "@stencil/core" {
              * are the shell's.
              */
             "ss-file-drop": LocalJSX.SsFileDrop & JSXBase.HTMLAttributes<HTMLSsFileDropElement>;
+            /**
+             * One file in a list: its name and size, how its upload is going, and a way
+             * to take it out.
+             * It only shows. The shell uploads, sets `status` and `progress` as it goes,
+             * and removes the item when `ssRemove` asks to; it also renders the list
+             * around the items (`<ul>` or `role="list"`).
+             */
+            "ss-file-item": LocalJSX.SsFileItem & JSXBase.HTMLAttributes<HTMLSsFileItemElement>;
             "ss-icon": LocalJSX.SsIcon & JSXBase.HTMLAttributes<HTMLSsIconElement>;
             "ss-input": LocalJSX.SsInput & JSXBase.HTMLAttributes<HTMLSsInputElement>;
             /**
