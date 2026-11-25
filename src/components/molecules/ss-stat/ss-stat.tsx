@@ -37,7 +37,7 @@ export class SsStat {
   @Prop() value?: string;
   /** The change, formatted by the shell ("+12 %"). Absent: no change is shown. */
   @Prop() change?: string;
-  /** Which way it went. Absent with a `change`: neutral. */
+  /** Which way it went. Absent with a `change`: neutral color, and no direction read out. */
   @Prop() trend?: Trend;
   /** Going down is good (costs, errors): swaps the colors, not the arrow. */
   @Prop() invert: boolean = false;
@@ -67,7 +67,9 @@ export class SsStat {
   @Watch('invert')
   syncCharts() {
     const tone = toneOf(this.trend, this.invert);
-    this.el.querySelectorAll<HTMLElement & { trendColor?: string }>(':scope > ss-sparkline[slot="chart"]').forEach(chart => (chart.trendColor = tone));
+    (Array.from(this.el.children) as (HTMLElement & { trendColor?: string })[])
+      .filter(child => child.tagName === 'SS-SPARKLINE' && child.getAttribute('slot') === 'chart')
+      .forEach(chart => (chart.trendColor = tone));
   }
 
   private trackSlot(name: string) {
@@ -101,7 +103,8 @@ export class SsStat {
                 <span class={`ss-stat__arrow ss-stat__arrow--${this.direction}`} aria-hidden="true">
                   {ARROWS[this.direction]}
                 </span>
-                <span class="ss-stat__trend">{this.trendLabel}</span>
+                {/* No trend given: no direction to say, rather than a "No change" beside "+12 %". */}
+                {this.trend && <span class="ss-stat__trend">{this.trendLabel}</span>}
                 <span>{this.change}</span>
               </span>
             )}

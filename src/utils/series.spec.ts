@@ -17,6 +17,11 @@ describe('parseSeries', () => {
     [undefined, []],
     [null, []],
     ['', []],
+    ['[1,null,3]', [1, 3]],
+    [
+      [1, null, true, 3],
+      [1, 3],
+    ],
   ])('%p → %p', (input, expected) => {
     expect(parseSeries(input as never)).toEqual(expected);
   });

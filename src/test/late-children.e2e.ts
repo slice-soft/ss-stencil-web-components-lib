@@ -265,4 +265,20 @@ describe('children added after render', () => {
       expect(await style(`document.querySelector('#ls')`)).toEqual(await style(`document.querySelector('#e').firstElementChild`));
     });
   });
+
+  it('a page that adds nothing late re-renders nothing on load', async () => {
+    const page = await newTestPage();
+    await page.evaluateOnNewDocument(`(() => {
+      window.settled = 0;
+      const queue = window.queueMicrotask.bind(window);
+      window.queueMicrotask = fn => { if (fn.name === 'settleChildren') window.settled++; return queue(fn); };
+    })()`);
+    await page.setContent(
+      '<meta charset="utf-8"><ss-checkbox label="a"></ss-checkbox><ss-checkbox>b</ss-checkbox><ss-typography>c</ss-typography>' +
+        '<ss-radio-group label="G" name="g"><ss-radio value="a" label="A"></ss-radio></ss-radio-group><ss-field label="F"><ss-input></ss-input></ss-field>',
+    );
+    await page.waitForChanges();
+    await new Promise(resolve => setTimeout(resolve, 200));
+    expect(await js(page, 'window.settled')).toBe(0);
+  });
 });

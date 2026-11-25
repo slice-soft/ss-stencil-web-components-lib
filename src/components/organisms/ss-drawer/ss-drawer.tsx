@@ -70,6 +70,8 @@ export class SsDrawer {
 
   componentDidLoad() {
     if (this.open) this.activate();
+    this.loaded = true;
+    this.watchChildren();
   }
 
   /** Activates after the render that shows the panel, as `ss-modal` does. */
@@ -80,7 +82,11 @@ export class SsDrawer {
   /** Moved in the page while open: disconnect released it; load does not run again. */
   connectedCallback() {
     if (this.open && this.panelEl) this.activate();
-    // A header slotted after render names the dialog; removing it falls back.
+    if (this.loaded) this.watchChildren();
+  }
+
+  /** A header slotted after render names the dialog; removing it falls back. See utils/children. */
+  private watchChildren() {
     this.stopChildren?.();
     this.stopChildren = observeChildren(this.el, () => forceUpdate(this.el));
   }
@@ -92,6 +98,7 @@ export class SsDrawer {
   }
 
   private stopChildren?: () => void;
+  private loaded = false;
 
   @Watch('open')
   handleOpenChange(open: boolean) {
@@ -109,7 +116,8 @@ export class SsDrawer {
   }
 
   private get hasHeaderSlot() {
-    return !!this.el.querySelector('[slot="header"]');
+    // Its own child only: a card in the body has a header slot too.
+    return Array.from(this.el.children).some(child => child.getAttribute('slot') === 'header');
   }
 
   private get hasHeading() {

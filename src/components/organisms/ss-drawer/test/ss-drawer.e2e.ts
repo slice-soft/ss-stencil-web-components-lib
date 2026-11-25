@@ -136,6 +136,11 @@ describe('ss-drawer, modal', () => {
     expect((await axNodeByRole(page, 'dialog', node => node.name === 'Filtros')).name).toBe('Filtros');
   });
 
+  it("a card with a header slot in the body does not take the drawer's name", async () => {
+    const page = await setup(DRAWER('open', '<ss-card><span slot="header">Tarjeta</span>Cuerpo</ss-card>'));
+    expect((await axNodeByRole(page, 'dialog', node => node.name === 'Filtros')).name).toBe('Filtros');
+  });
+
   it('Escape in a dropdown inside the drawer closes only the dropdown', async () => {
     const page = await setup(DRAWER('open', `<ss-dropdown><ss-button slot="trigger" label="Más"></ss-button><ss-dropdown-item value="a">A</ss-dropdown-item></ss-dropdown>`));
     await (await page.find('ss-dropdown ss-button[slot="trigger"] >>> button')).click();

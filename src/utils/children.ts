@@ -35,7 +35,8 @@ export function observeChildren(host: HTMLElement, onChange: () => void): () => 
   const observer = new MutationObserver(records => {
     if (scheduled || !records.some(counts)) return;
     scheduled = true;
-    queueMicrotask(() => {
+    // Named so a test can count the re-renders it schedules.
+    queueMicrotask(function settleChildren() {
       scheduled = false;
       if (!stopped) onChange();
     });

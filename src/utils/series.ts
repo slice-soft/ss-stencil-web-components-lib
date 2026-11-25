@@ -21,7 +21,9 @@ export function parseSeries(input: number[] | string | null | undefined): number
       raw = text.split(',');
     }
   }
-  return raw.map(entry => (typeof entry === 'string' && entry.trim() === '' ? NaN : Number(entry))).filter(Number.isFinite);
+  // Only numbers and numeric text: `Number(null)` is 0 and `Number(true)` is 1,
+  // and a missing day sent as `null` must leave a gap, not plot a drop to 0.
+  return raw.map(entry => (typeof entry === 'number' ? entry : typeof entry === 'string' && entry.trim() !== '' ? Number(entry) : NaN)).filter(Number.isFinite);
 }
 
 /**

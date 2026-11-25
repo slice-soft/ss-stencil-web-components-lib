@@ -49,10 +49,15 @@ describe('ss-stat', () => {
     expect(await js(page, `getComputedStyle(${inStat('.ss-stat__change')}).color`)).toBe(await tokenColor(page, '--ss-stat-positive-color'));
   });
 
-  it('without a trend the change is neutral', async () => {
-    const page = await setup(`<ss-stat label="Ventas" value="1" change="0"></ss-stat>`);
-    expect(await readOut(page)).toContain('No change');
+  it('without a trend the change is neutral in color and says no direction', async () => {
+    const page = await setup(`<ss-stat label="Ventas" value="1" change="+12 %"></ss-stat>`);
+    expect(await readOut(page)).toEqual(['Ventas', '1', '+12 %']);
     expect(await js(page, `getComputedStyle(${inStat('.ss-stat__change')}).color`)).toBe(await tokenColor(page, '--ss-stat-neutral-color'));
+  });
+
+  it('a neutral trend says so in words', async () => {
+    const page = await setup(`<ss-stat label="Ventas" value="1" change="0" trend="neutral"></ss-stat>`);
+    expect(await readOut(page)).toEqual(['Ventas', '1', 'No change', '0']);
   });
 
   it('a slotted sparkline takes the trend color unless it has its own', async () => {

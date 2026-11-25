@@ -2411,7 +2411,7 @@ export namespace Components {
          */
         "size": StatSize;
         /**
-          * Which way it went. Absent with a `change`: neutral.
+          * Which way it went. Absent with a `change`: neutral color, and no direction read out.
          */
         "trend"?: Trend;
         /**
@@ -6970,7 +6970,7 @@ declare namespace LocalJSX {
          */
         "size"?: StatSize;
         /**
-          * Which way it went. Absent with a `change`: neutral.
+          * Which way it went. Absent with a `change`: neutral color, and no direction read out.
          */
         "trend"?: Trend;
         /**

@@ -107,6 +107,8 @@ export class SsField {
   }
 
   componentDidLoad() {
+    this.loaded = true;
+    this.watchChildren();
     this.wireControl();
   }
 
@@ -247,11 +249,20 @@ export class SsField {
   }
 
   private stopChildren?: () => void;
+  private loaded = false;
 
-  /** Children a framework adds after render: see utils/children. */
-  connectedCallback() {
+  /**
+   * Children a framework adds after render: see utils/children. Watched from
+   * the first load on — the first render moves the caller's nodes itself —
+   * and again when the element is moved in the page.
+   */
+  private watchChildren() {
     this.stopChildren?.();
     this.stopChildren = observeChildren(this.el, () => forceUpdate(this.el));
+  }
+
+  connectedCallback() {
+    if (this.loaded) this.watchChildren();
   }
 
   disconnectedCallback() {
