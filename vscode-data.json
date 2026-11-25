@@ -3285,6 +3285,103 @@
       ]
     },
     {
+      "name": "ss-sparkline",
+      "description": {
+        "kind": "markdown",
+        "value": "A small line chart of a series: the shape of a trend, without axes or\nvalues. It works alone (a table cell, a card) and inside an `ss-stat`.\n\nIt only shows. With a `label` it is an image named by it — the summary the\nreader needs, written by the shell (\"Sales, last 7 days: up from 120 to\n180\"); without one it is decoration, hidden from assistive technology."
+      },
+      "attributes": [
+        {
+          "name": "color",
+          "description": "Color of the line. Absent: primary, or the trend color inside an `ss-stat`.",
+          "values": [
+            {
+              "name": "brand"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "destructive"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "foreground"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "muted"
+            },
+            {
+              "name": "primary"
+            },
+            {
+              "name": "quaternary"
+            },
+            {
+              "name": "secondary"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "tertiary"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
+          "name": "fill",
+          "description": "Draws a soft area under the line."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the svg element."
+        },
+        {
+          "name": "label",
+          "description": "Accessible summary. Absent: decorative and hidden from assistive technology."
+        },
+        {
+          "name": "max",
+          "description": "Top of the scale. Absent: the series' highest value."
+        },
+        {
+          "name": "min",
+          "description": "Bottom of the scale, to compare several sparklines on one scale. Absent: the series' lowest value."
+        },
+        {
+          "name": "size",
+          "description": "Height. The width is the container's.",
+          "values": [
+            {
+              "name": "lg"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "sm"
+            }
+          ]
+        },
+        {
+          "name": "values",
+          "description": "The series, in order: an array, or as an attribute a JSON array or comma-separated numbers. Entries that are not numbers are skipped."
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the svg element."
+        }
+      ]
+    },
+    {
       "name": "ss-spinner",
       "description": {
         "kind": "markdown",

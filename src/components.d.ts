@@ -42,6 +42,7 @@ import { SearchSelectFilter, SsSearchSelectChangeEvent, SsSearchSelectOpenChange
 import { SelectStyle, SsSelectChangeEvent } from "./components/atoms/ss-select/ss-select";
 import { SkeletonShape } from "./components/atoms/ss-skeleton/ss-skeleton";
 import { SsSliderValueEvent } from "./components/atoms/ss-slider/ss-slider";
+import { SparklineColor, SparklineSize, SparklineTrend } from "./components/atoms/ss-sparkline/ss-sparkline";
 import { StepState, StepStatus } from "./components/molecules/ss-step/ss-step";
 import { SsStepChangeEvent } from "./components/molecules/ss-stepper/ss-stepper";
 import { SwitchLabelPosition } from "./components/atoms/ss-switch/ss-switch";
@@ -91,6 +92,7 @@ export { SearchSelectFilter, SsSearchSelectChangeEvent, SsSearchSelectOpenChange
 export { SelectStyle, SsSelectChangeEvent } from "./components/atoms/ss-select/ss-select";
 export { SkeletonShape } from "./components/atoms/ss-skeleton/ss-skeleton";
 export { SsSliderValueEvent } from "./components/atoms/ss-slider/ss-slider";
+export { SparklineColor, SparklineSize, SparklineTrend } from "./components/atoms/ss-sparkline/ss-sparkline";
 export { StepState, StepStatus } from "./components/molecules/ss-step/ss-step";
 export { SsStepChangeEvent } from "./components/molecules/ss-stepper/ss-stepper";
 export { SwitchLabelPosition } from "./components/atoms/ss-switch/ss-switch";
@@ -2162,6 +2164,54 @@ export namespace Components {
          */
         "xId"?: string;
     }
+    /**
+     * A small line chart of a series: the shape of a trend, without axes or
+     * values. It works alone (a table cell, a card) and inside an `ss-stat`.
+     * It only shows. With a `label` it is an image named by it — the summary the
+     * reader needs, written by the shell ("Sales, last 7 days: up from 120 to
+     * 180"); without one it is decoration, hidden from assistive technology.
+     */
+    interface SsSparkline {
+        /**
+          * Color of the line. Absent: primary, or the trend color inside an `ss-stat`.
+         */
+        "color"?: SparklineColor;
+        /**
+          * Draws a soft area under the line.
+          * @default false
+         */
+        "fill": boolean;
+        /**
+          * Inline CSS styles applied to the svg element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Accessible summary. Absent: decorative and hidden from assistive technology.
+         */
+        "label"?: string;
+        /**
+          * Top of the scale. Absent: the series' highest value.
+         */
+        "max"?: number;
+        /**
+          * Bottom of the scale, to compare several sparklines on one scale. Absent: the series' lowest value.
+         */
+        "min"?: number;
+        /**
+          * Height. The width is the container's.
+          * @default 'md'
+         */
+        "size": SparklineSize;
+        "trendColor"?: SparklineTrend;
+        /**
+          * The series, in order: an array, or as an attribute a JSON array or comma-separated numbers. Entries that are not numbers are skipped.
+         */
+        "values"?: number[] | string;
+        /**
+          * Id applied to the svg element.
+         */
+        "xId"?: string;
+    }
     interface SsSpinner {
         /**
           * Color variant of the spinner; current uses the current text color.
@@ -3713,6 +3763,19 @@ declare global {
         prototype: HTMLSsSliderElement;
         new (): HTMLSsSliderElement;
     };
+    /**
+     * A small line chart of a series: the shape of a trend, without axes or
+     * values. It works alone (a table cell, a card) and inside an `ss-stat`.
+     * It only shows. With a `label` it is an image named by it — the summary the
+     * reader needs, written by the shell ("Sales, last 7 days: up from 120 to
+     * 180"); without one it is decoration, hidden from assistive technology.
+     */
+    interface HTMLSsSparklineElement extends Components.SsSparkline, HTMLStencilElement {
+    }
+    var HTMLSsSparklineElement: {
+        prototype: HTMLSsSparklineElement;
+        new (): HTMLSsSparklineElement;
+    };
     interface HTMLSsSpinnerElement extends Components.SsSpinner, HTMLStencilElement {
     }
     var HTMLSsSpinnerElement: {
@@ -4016,6 +4079,7 @@ declare global {
         "ss-select": HTMLSsSelectElement;
         "ss-skeleton": HTMLSsSkeletonElement;
         "ss-slider": HTMLSsSliderElement;
+        "ss-sparkline": HTMLSsSparklineElement;
         "ss-spinner": HTMLSsSpinnerElement;
         "ss-step": HTMLSsStepElement;
         "ss-stepper": HTMLSsStepperElement;
@@ -6297,6 +6361,54 @@ declare namespace LocalJSX {
          */
         "xId"?: string;
     }
+    /**
+     * A small line chart of a series: the shape of a trend, without axes or
+     * values. It works alone (a table cell, a card) and inside an `ss-stat`.
+     * It only shows. With a `label` it is an image named by it — the summary the
+     * reader needs, written by the shell ("Sales, last 7 days: up from 120 to
+     * 180"); without one it is decoration, hidden from assistive technology.
+     */
+    interface SsSparkline {
+        /**
+          * Color of the line. Absent: primary, or the trend color inside an `ss-stat`.
+         */
+        "color"?: SparklineColor;
+        /**
+          * Draws a soft area under the line.
+          * @default false
+         */
+        "fill"?: boolean;
+        /**
+          * Inline CSS styles applied to the svg element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Accessible summary. Absent: decorative and hidden from assistive technology.
+         */
+        "label"?: string;
+        /**
+          * Top of the scale. Absent: the series' highest value.
+         */
+        "max"?: number;
+        /**
+          * Bottom of the scale, to compare several sparklines on one scale. Absent: the series' lowest value.
+         */
+        "min"?: number;
+        /**
+          * Height. The width is the container's.
+          * @default 'md'
+         */
+        "size"?: SparklineSize;
+        "trendColor"?: SparklineTrend;
+        /**
+          * The series, in order: an array, or as an attribute a JSON array or comma-separated numbers. Entries that are not numbers are skipped.
+         */
+        "values"?: number[] | string;
+        /**
+          * Id applied to the svg element.
+         */
+        "xId"?: string;
+    }
     interface SsSpinner {
         /**
           * Color variant of the spinner; current uses the current text color.
@@ -7052,6 +7164,7 @@ declare namespace LocalJSX {
         "ss-select": SsSelect;
         "ss-skeleton": SsSkeleton;
         "ss-slider": SsSlider;
+        "ss-sparkline": SsSparkline;
         "ss-spinner": SsSpinner;
         "ss-step": SsStep;
         "ss-stepper": SsStepper;
@@ -7367,6 +7480,14 @@ declare module "@stencil/core" {
              */
             "ss-skeleton": LocalJSX.SsSkeleton & JSXBase.HTMLAttributes<HTMLSsSkeletonElement>;
             "ss-slider": LocalJSX.SsSlider & JSXBase.HTMLAttributes<HTMLSsSliderElement>;
+            /**
+             * A small line chart of a series: the shape of a trend, without axes or
+             * values. It works alone (a table cell, a card) and inside an `ss-stat`.
+             * It only shows. With a `label` it is an image named by it — the summary the
+             * reader needs, written by the shell ("Sales, last 7 days: up from 120 to
+             * 180"); without one it is decoration, hidden from assistive technology.
+             */
+            "ss-sparkline": LocalJSX.SsSparkline & JSXBase.HTMLAttributes<HTMLSsSparklineElement>;
             "ss-spinner": LocalJSX.SsSpinner & JSXBase.HTMLAttributes<HTMLSsSpinnerElement>;
             /**
              * One step of an `ss-stepper`: its marker, label and description, and the
