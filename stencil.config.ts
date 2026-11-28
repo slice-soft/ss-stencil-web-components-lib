@@ -78,6 +78,12 @@ export const config: Config = {
   testing: {
     browserHeadless: "shell",
     browserExecutablePath: TEST_BROWSER,
+    // Ubuntu 23.10+ (GitHub's ubuntu-26.04 runner) blocks the user namespaces
+    // Chrome's sandbox needs for any binary without its own AppArmor profile,
+    // which the system Chrome has and the pinned one does not: it exits with
+    // "No usable sandbox!". The tests load only this repo's pages, so CI runs
+    // without the sandbox; locally it stays on.
+    browserArgs: process.env.CI ? ['--no-sandbox'] : [],
     // Runs after Stencil's own setup file, so the timeout it sets wins. See
     // src/test/jest-setup.ts.
     setupFilesAfterEnv: ['<rootDir>/src/test/jest-setup.ts'],
