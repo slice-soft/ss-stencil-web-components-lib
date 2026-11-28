@@ -1,0 +1,90 @@
+@use '../../../global/styles/control' as c;
+
+// `reset.css` sets `:defined { display: revert }` on the document, which
+// outranks `:host`.
+:host {
+  display: block !important;
+}
+
+// Read by a slotted `ss-sparkline` without its own color (see ss-sparkline).
+:host(.ss-stat-host--positive) { --_ss-stat-trend-color: #{c.t(stat, chart-positive-color)}; }
+:host(.ss-stat-host--negative) { --_ss-stat-trend-color: #{c.t(stat, chart-negative-color)}; }
+:host(.ss-stat-host--neutral)  { --_ss-stat-trend-color: #{c.t(stat, chart-neutral-color)}; }
+
+.ss-stat {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+@each $size in sm, md, lg {
+  .ss-stat--#{$size} {
+    gap: c.t(stat, size-#{$size}-gap);
+
+    .ss-stat__value { font-size: c.t(stat, size-#{$size}-value-font-size); }
+  }
+}
+
+.ss-stat__label {
+  display: flex;
+  align-items: center;
+  gap: c.t(stat, size-sm-gap);
+  color: c.t(stat, label-color);
+  font-size: c.t(stat, label-font-size);
+}
+
+.ss-stat__icon {
+  display: inline-flex;
+  color: c.t(stat, icon-color);
+}
+
+.ss-stat__icon--empty,
+.ss-stat__region--empty {
+  display: none;
+}
+
+.ss-stat__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: c.t(stat, size-md-gap);
+}
+
+.ss-stat__value {
+  color: c.t(stat, value-color);
+  font-weight: c.t(stat, value-font-weight);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.ss-stat__change {
+  display: inline-flex;
+  align-items: baseline;
+  gap: c.t(stat, size-sm-gap);
+  font-size: c.t(stat, change-font-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-stat__change--positive { color: c.t(stat, positive-color); }
+.ss-stat__change--negative { color: c.t(stat, negative-color); }
+.ss-stat__change--neutral  { color: c.t(stat, neutral-color); }
+
+.ss-stat__arrow {
+  font-size: c.t(stat, arrow-size);
+  line-height: 1;
+}
+
+/* Read, not seen: the arrow and the color show it. */
+.ss-stat__trend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ss-stat__caption {
+  color: c.t(stat, caption-color);
+  font-size: c.t(stat, caption-font-size);
+}

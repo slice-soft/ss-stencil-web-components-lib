@@ -1,0 +1,59 @@
+@use '../../../global/styles/control' as c;
+
+// `reset.css` sets `:defined { display: revert }` on the document, which
+// outranks `:host`.
+:host {
+  display: block !important;
+}
+
+.ss-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: c.t(empty-state, foreground);
+}
+
+@each $size in sm, md, lg {
+  .ss-empty-state--#{$size} {
+    gap: c.t(empty-state, size-#{$size}-gap);
+    padding: c.t(empty-state, size-#{$size}-padding);
+
+    .ss-empty-state__icon {
+      inline-size: c.t(empty-state, size-#{$size}-icon-size);
+      block-size: c.t(empty-state, size-#{$size}-icon-size);
+      font-size: c.t(empty-state, size-#{$size}-icon-size);
+    }
+
+    .ss-empty-state__heading { font-size: c.t(empty-state, size-#{$size}-heading-font-size); }
+    .ss-empty-state__description { font-size: c.t(empty-state, size-#{$size}-description-font-size); }
+  }
+}
+
+.ss-empty-state__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: c.t(empty-state, icon-color);
+}
+
+.ss-empty-state__heading {
+  margin: 0;
+  font-weight: c.t(empty-state, heading-font-weight);
+}
+
+.ss-empty-state__description {
+  max-inline-size: c.t(empty-state, description-max-width);
+  color: c.t(empty-state, description-color);
+}
+
+.ss-empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: c.t(empty-state, actions-gap);
+}
+
+.ss-empty-state__part--empty {
+  display: none;
+}

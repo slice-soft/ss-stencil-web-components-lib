@@ -80,6 +80,7 @@ async function findAxNode(page: E2EPage, match: (candidate: AxSnapshotNode) => b
         valuemax: found.valuemax,
         valuetext: found.valuetext,
         modal: found.modal,
+        level: found.level,
       };
       if (settled(node)) return node;
     }
@@ -104,6 +105,8 @@ export interface AxNode {
   valuetext?: string;
   /** Present on dialogs that take over the page. */
   modal?: boolean;
+  /** A heading's level. */
+  level?: number;
 }
 
 /** The slice of a Puppeteer accessibility snapshot this helper reads. */
@@ -119,6 +122,7 @@ interface AxSnapshotNode {
   valuemax?: number;
   valuetext?: string;
   modal?: boolean;
+  level?: number;
   children?: AxSnapshotNode[];
 }
 
@@ -230,3 +234,43 @@ const NO_TRANSITIONS = `:root { ${[
   .filter(name => name !== '--ss-transitions-durations-spin')
   .map(name => `${name}: 0s;`)
   .join(' ')} }`;
+
+/**
+ * Inserts markup into an already rendered component the way a framework adds a
+ * child after mount: parsed in the page and inserted with DOM calls, after the
+ * component finished loading. `where` is the end, the start, or before a
+ * selector inside `parent`. Text without tags becomes a text node.
+ *
+ * Strings, not functions, go to `evaluate`: see {@link useTokens}.
+ */
+export async function addLate(page: E2EPage, parent: string, html: string, where: 'end' | 'start' | { before: string } = 'end'): Promise<void> {
+  const args = JSON.stringify({ parent, html, where });
+  await page.evaluate(`(async () => {
+    const { parent, html, where } = ${args};
+    const el = document.querySelector(parent);
+    if (el.componentOnReady) await el.componentOnReady();
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const nodes = Array.from(template.content.childNodes);
+    const reference = where === 'end' ? null : where === 'start' ? el.firstChild : el.querySelector(where.before);
+    for (const node of nodes) el.insertBefore(node, reference);
+  })()`);
+  await page.waitForChanges();
+}
+
+/**
+ * Whether two slotted nodes ended up in the same place: the same assigned slot
+ * under shadow DOM, the same parent under a scoped component (which relocates
+ * slotted nodes into its own markup).
+ */
+export async function sameSlot(page: E2EPage, early: string, late: string): Promise<boolean> {
+  const args = JSON.stringify({ early, late });
+  return page.evaluate(`(() => {
+    const { early, late } = ${args};
+    const x = document.querySelector(early);
+    const y = document.querySelector(late);
+    if (!x || !y) return false;
+    if (x.assignedSlot || y.assignedSlot) return x.assignedSlot === y.assignedSlot;
+    return x.parentElement === y.parentElement;
+  })()`) as Promise<boolean>;
+}

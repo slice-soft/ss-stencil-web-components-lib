@@ -7,19 +7,20 @@ Last updated: 2026-11-24 · 87 test suites, 709 tests.
 
 ## What exists
 
-**Atoms (21)** — avatar, badge, button, checkbox, combobox, divider, icon, input,
-label, link, option, progress, radio, select, skeleton, slider, spinner, switch,
-textarea, tooltip, typography.
+**Atoms (22)** — avatar, badge, button, checkbox, combobox, divider, icon, input,
+label, link, option, progress, radio, select, skeleton, slider, sparkline,
+spinner, switch, textarea, tooltip, typography.
 
-**Molecules (15)** — alert, avatar-group, bento, bento-item, breadcrumb,
-breadcrumb-item, button-group, card, checkbox-group, field, input-group,
-pagination, radio-group, step, stepper.
+**Molecules (21)** — alert, avatar-group, bento, bento-item, breadcrumb,
+breadcrumb-item, button-group, card, checkbox-group, empty-state, field,
+file-drop, file-item, input-group, pagination, radio-group, stat, step,
+stepper, timeline, timeline-item.
 
 **Organisms (15)** — accordion, accordion-item, drawer, dropdown, dropdown-item,
 modal, nav, nav-item, popover, search-select, tab, table, tabs, toast, toaster.
 
-**Shared helpers** — `utils/`: a11y, dismiss, focus, grid, id, options, popup,
-position, range, roving, slot, style. `types/`: control-events, join, popup, size, typography,
+**Shared helpers** — `utils/`: a11y, bytes, children, dismiss, files, focus,
+grid, id, options, popup, position, range, roving, series, slot, style, trend. `types/`: control-events, join, popup, size, typography,
 variant.
 
 ## Done, in the order it was built
@@ -63,6 +64,9 @@ variant.
 | 15 | Search select | Phase 2, wave 2. `ss-search-select` (+ `ss-option`, data only): a WAI-ARIA combobox over a listbox it draws itself from `ss-option` children or the `options` property (which wins), so `aria-activedescendant` resolves in its own tree. It only shows: `ssSearch` on every change the person makes to the text, never debounced; `filter="contains"` (default, case- and accent-insensitive, `utils/options`) or `"none"` (show `options` as given); `loading`, `loading-label`, `empty-label`, announced in a live region. `multiple` draws chips (Backspace removes the last; each chip's remove is a `span role=button`, because `delegatesFocus` would send focus to any focusable element before the input); starting selection in HTML is `selected` on `ss-option`. Every selected label is remembered, so new search results never turn a chip into a bare value. Escape closes, a second Escape clears the text; Home/End move within an open list (otherwise the caret); typing over a shown label starts a new search (`beforeinput`, bound by hand: Stencil does not bind `onBeforeInput`); leaving the field restores the label, or clears a single selection when the text was emptied. `ss-field` names and describes it (`labelled-by`); `remove-label` translates the chips' remove names. Selection is shown by a check mark, not color alone. Form-associated (one entry per value). Snapshot: `search-select.styles.e2e.ts`. ss-design-system 2.16.0. Not yet: option groups, rich options, creating options from text |
 | 16 | Progress, drawer | Phase 3, wave 1 (spec `docs/superpowers/specs/2026-11-25-new-components-design.md`, plan `docs/superpowers/plans/2026-11-25-new-components.md`). `ss-progress` (atom, shadow): `value`/`max` (a non-number value is indeterminate; the value is clamped, a non-positive `max` is 100), `shape` bar/circle, `size`, the spinner's colors, `label` or `labelled-by`, `value-text`, `show-value`. One `role="progressbar"`; indeterminate travels (bar) or turns (circle) and holds still with reduced motion. Chrome's accessibility tree reports `valuetext` as "" even for a plain div, so that one test reads the attribute. `ss-drawer` (organism, scoped like the modal): `placement` start/end/top/bottom (start/end follow the writing direction), `size`, `modal`; modal is `ss-modal`'s behaviour on an edge; `modal="false"` is a side panel — no backdrop, trap or scroll lock, focus goes in and comes back only if it was still inside, and Escape closes it only when pressed inside: `onDismiss` takes `escape: 'focus-within'`, which passes Escape typed elsewhere to the layer beneath. It slides with `translate` and has none left once open (fixed dropdowns inside are still placed against the viewport). `AxNode` (`src/test/utils.ts`) now carries `value`, `valuemin`, `valuemax`, `valuetext`, `modal`. ss-design-system 2.17.0 |
 | 17 | Stepper, bento | Phase 3, wave 2. `ss-stepper` + `ss-step` (molecules, shadow): an `<ol>` of steps, the current one `aria-current="step"`; a step is complete, current or upcoming by position, and `status="complete"`/`"error"` set by the page wins (error never hides current). Completed/error are words (`complete-label`, `error-label`), not only color. `interactive` makes the other enabled steps buttons; a press emits a cancelable `ssStepChange` and the page that must validate prevents it. Steps hold no content: the page shows the current step's. A horizontal stepper narrower than `--ss-stepper-compact-max-width` shows only the current step and `summary-label` ("Step 2 of 3"), interactive too (the page's own previous/next move it). `ss-bento` + `ss-bento-item`: a grid whose columns follow its own width (up to `columns`, at least `min-item-width` each); a tile never spans more columns than are in use, and at one column every tile is one cell; `dense` packs. An `ss-card` in a tile fills it (`.ss-card` now has `min-block-size: 100%`). Both measure through `onResize` plus an invisible probe as wide as the token, since a container query cannot read a custom property. Two traps, both from `reset.css`'s `:defined { display: revert }`: it outranks `:host` and `::slotted` display rules (hence `!important` on `ss-step[data-collapsed]` and `ss-bento-item`, as in avatar-group), and it makes hosts inline, which a ResizeObserver never reports — observe an inner box. ss-design-system 2.17.0 |
+| 18 | Late children | Phase 4, wave 1 (spec `docs/superpowers/specs/2026-11-25-phase-4-design.md`, plan `docs/superpowers/plans/2026-11-25-phase-4.md`). Scoped components now take children a framework adds or removes after render: `extras.experimentalSlotFixes` places them, and `utils/children` (`observeChildren` + `forceUpdate`) re-renders the ones whose slot was empty or showing its fallback, which also re-registers a parent's children. `src/test/late-children.e2e.ts` covers every scoped component that slots content; details in `docs/conventions.md`. Drawer: `close-on-*` changed while open apply at once; a header slotted after render names it. Measuring probes clip their overflow |
+| 19 | Empty state, stat, sparkline | Phase 4, wave 2. `ss-empty-state` (molecule): icon, title (`heading`, `heading-level`), description, actions; `size` sm/md/lg; parts left out leave no gap. `ss-sparkline` (atom): a line of `values` (array, JSON or comma-separated; non-numbers skipped), optional fixed `min`/`max`, `fill`, `size` for the height, width from the container; with `label` it is an image named by it, without one it is decoration. `ss-stat` (molecule): `label`, `value`, `change` as formatted by the page, `trend` up/down/neutral with an arrow and the trend in words (`trend-*-label`), `invert` for measures where down is good (swaps colors, not the arrow); a slotted sparkline without its own `color` takes the trend color through `--_ss-stat-trend-color`. `AxNode` carries `level`. ss-design-system 2.18.0 |
+| 20 | File drop, file item, timeline | Phase 4, wave 3. `ss-file-drop` (molecule): a zone with a picker button (`ss-button`), `accept`, `multiple`, `disabled`; each drop or pick emits `ssFilesSelected` `{ files, rejected: [{ file, reason: 'type' \| 'count' }] }` — a drop bypasses the browser's filter, so `utils/files` checks `accept` (extensions ignore case); nothing is dropped silently; it keeps no list and clears its input after each pick. `ss-file-item` (molecule): name (cut with the full name in `title`), size formatted in the page's language (`utils/bytes`, decimal units), `status` queued/uploading/done/error in words, an `ss-progress` named by the file while uploading, `message`, a remove button that only emits `ssRemove`; done and error are announced once in a polite live region. `ss-timeline` + `ss-timeline-item`: a named list, each item a marker (dot in a `color`, or a slotted marker), a connector to the next (none on the last, kept right as items come and go), `time`/`datetime`, `status-label` for what the color means. Snapshot: `phase-4.styles.e2e.ts`. ss-design-system 2.18.0 |
 
 ## Playground and release readiness
 
@@ -85,15 +89,15 @@ browser coverage for interactive behavior.
 
 ## Open, and worth deciding before it is needed
 
-- **Phase 4 candidates, ranked by how often an app needs them and how much
-  they reuse what exists.** (1) Empty state — every list and table needs one;
-  a layout of icon, heading, text and actions, no behaviour. (2) Stat / metric
-  — the dashboard tile a bento holds: value, label, change and trend, no data
-  logic. (3) File upload — a drop zone and a list of files with
-  `ss-progress`; the upload itself is the shell's. (4) Timeline — an ordered
-  list close to the vertical stepper, for activity feeds. (5) Date picker —
-  the largest (calendar grid, keyboard, locales); worth its own phase.
-
+- **Phase 5 candidates, ranked by how often an app needs them.** (1) Date
+  picker — the largest left (calendar grid, keyboard, locales, ranges); its
+  own phase. (2) A `toast()` helper (see "No imperative toast API" below),
+  now that apps show upload results. (3) Rich table cells (see "`ss-table`
+  cells are text"), worth designing against a real consumer. (4) A chart
+  component with axes and tooltips, if the sparkline proves too small — it is
+  a different thing, not an option on it. (5) Image previews in
+  `ss-file-item` (a thumbnail slot exists in spirit as `icon`; generating the
+  preview is the shell's).
 - **Native per-style outputs.** Native apps get no per-style token outputs
   yet; glass's surface is a CSS `color-mix()` with no native equivalent (see the design
   system's `docs/superpowers/specs/2026-11-24-visual-styles-design.md`).
@@ -106,14 +110,11 @@ browser coverage for interactive behavior.
   follow, as a visible change of its own, with a contrast pair in the design
   system's `test/contrast-pairs.json`.
 
-- **Scoped components do not slot children added after they render.** Found
-  on `ss-toaster`, now shadow. Any scoped component that slots content is
-  likely to have the same gap when a framework adds a child after mount — a
-  dropdown item, a tab, an accordion section, a nav item, a breadcrumb step —
-  but they have not been checked one by one. Stencil's
-  `extras.experimentalSlotFixes` in `stencil.config.ts` is meant to fix it for
-  all of them; it changes slot behaviour library-wide and wants a full-suite
-  run before it is turned on.
+- **Children added after render: fixed in phase 4** for every scoped
+  component that slots content (see `docs/conventions.md`, "Children added
+  after render"). Left: `experimentalSlotFixes` is named experimental by
+  Stencil; a Stencil upgrade should rerun `src/test/late-children.e2e.ts`
+  first.
 - **`ss-table` cells are text.** A column's `format` shapes the text; there are
   no rich cells, row selection or column resizing. A cell that renders markup
   needs either a render-function prop, which ties the table to one framework's

@@ -1,0 +1,44 @@
+@use 'sass:list';
+@use '../../../global/styles/control' as c;
+
+// `reset.css` sets `:defined { display: revert }` on the document, which
+// outranks `:host`; the chart must be a block to take its container's width.
+:host {
+  display: block !important;
+  inline-size: 100%;
+}
+
+.ss-sparkline {
+  display: block;
+  inline-size: 100%;
+  overflow: visible;
+  color: c.t(sparkline, primary-color);
+}
+
+@each $size in sm, md, lg {
+  .ss-sparkline--#{$size} { block-size: c.t(sparkline, size-#{$size}-height); }
+}
+
+@each $color in list.join((foreground, muted), c.$variants) {
+  .ss-sparkline--#{$color} { color: c.t(sparkline, #{$color}-color); }
+}
+
+// Set by `ss-stat` on itself and inherited through the slot.
+.ss-sparkline--trend {
+  color: var(--_ss-stat-trend-color, #{c.t(sparkline, primary-color)});
+}
+
+.ss-sparkline__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: c.t(sparkline, stroke-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ss-sparkline__area {
+  fill: currentColor;
+  fill-opacity: c.t(sparkline, fill-opacity);
+  stroke: none;
+}

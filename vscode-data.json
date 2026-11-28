@@ -1516,6 +1516,46 @@
       ]
     },
     {
+      "name": "ss-empty-state",
+      "description": {
+        "kind": "markdown",
+        "value": "What a list, a table or a page shows when there is nothing in it yet: an\nicon or illustration, a title, a line on why, and what to do about it.\n\nIt only shows. Whether the list is empty, loading or failed is the shell's\ncall; the shell puts the empty state there when it is empty."
+      },
+      "attributes": [
+        {
+          "name": "heading",
+          "description": "The title."
+        },
+        {
+          "name": "heading-level",
+          "description": "The heading level the title renders as, to fit the page's outline."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the root element."
+        },
+        {
+          "name": "size",
+          "description": "`sm` inside a table or a card, `lg` for a whole page.",
+          "values": [
+            {
+              "name": "lg"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "sm"
+            }
+          ]
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the root element."
+        }
+      ]
+    },
+    {
       "name": "ss-field",
       "description": {
         "kind": "markdown",
@@ -1592,6 +1632,114 @@
         {
           "name": "x-id",
           "description": "Id of the container; also the seed for the generated control and message ids."
+        }
+      ]
+    },
+    {
+      "name": "ss-file-drop",
+      "description": {
+        "kind": "markdown",
+        "value": "A zone to drop files on, or to pick them from the device.\n\nIt only reports. It keeps no list: each drop or pick emits\n`ssFilesSelected` with the files to take and the ones refused, and the zone\nis empty again. Size limits, uploads and the list of files (`ss-file-item`)\nare the shell's."
+      },
+      "attributes": [
+        {
+          "name": "accept",
+          "description": "The files to take, as on `<input accept>`: extensions, MIME types, wildcards. Absent: any file."
+        },
+        {
+          "name": "button-label",
+          "description": "Text of the button that opens the picker. Translate it."
+        },
+        {
+          "name": "disabled",
+          "description": "Takes no files."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the zone."
+        },
+        {
+          "name": "multiple",
+          "description": "Takes several files. Otherwise the first accepted file is taken and the rest refused."
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the zone."
+        }
+      ]
+    },
+    {
+      "name": "ss-file-item",
+      "description": {
+        "kind": "markdown",
+        "value": "One file in a list: its name and size, how its upload is going, and a way\nto take it out.\n\nIt only shows. The shell uploads, sets `status` and `progress` as it goes,\nand removes the item when `ssRemove` asks to; it also renders the list\naround the items (`<ul>` or `role=\"list\"`)."
+      },
+      "attributes": [
+        {
+          "name": "done-label",
+          "description": ""
+        },
+        {
+          "name": "error-label",
+          "description": ""
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the root element."
+        },
+        {
+          "name": "message",
+          "description": "A line under the name; the error text when `status` is `error`."
+        },
+        {
+          "name": "name",
+          "description": "The file name."
+        },
+        {
+          "name": "progress",
+          "description": "Upload progress from 0 to 100, while uploading. Absent: indeterminate."
+        },
+        {
+          "name": "queued-label",
+          "description": "Status words, read with the name. Translate them."
+        },
+        {
+          "name": "removable",
+          "description": "Draws a button that asks to remove the file."
+        },
+        {
+          "name": "remove-label",
+          "description": "Name of the remove button, followed by the file name. Translate it."
+        },
+        {
+          "name": "size",
+          "description": "The size in bytes; formatted in the page's language."
+        },
+        {
+          "name": "status",
+          "description": "Where the file is: waiting, uploading, uploaded, or failed.",
+          "values": [
+            {
+              "name": "done"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "queued"
+            },
+            {
+              "name": "uploading"
+            }
+          ]
+        },
+        {
+          "name": "uploading-label",
+          "description": ""
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the root element."
         }
       ]
     },
@@ -3285,6 +3433,103 @@
       ]
     },
     {
+      "name": "ss-sparkline",
+      "description": {
+        "kind": "markdown",
+        "value": "A small line chart of a series: the shape of a trend, without axes or\nvalues. It works alone (a table cell, a card) and inside an `ss-stat`.\n\nIt only shows. With a `label` it is an image named by it — the summary the\nreader needs, written by the shell (\"Sales, last 7 days: up from 120 to\n180\"); without one it is decoration, hidden from assistive technology."
+      },
+      "attributes": [
+        {
+          "name": "color",
+          "description": "Color of the line. Absent: primary, or the trend color inside an `ss-stat`.",
+          "values": [
+            {
+              "name": "brand"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "destructive"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "foreground"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "muted"
+            },
+            {
+              "name": "primary"
+            },
+            {
+              "name": "quaternary"
+            },
+            {
+              "name": "secondary"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "tertiary"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
+          "name": "fill",
+          "description": "Draws a soft area under the line."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the svg element."
+        },
+        {
+          "name": "label",
+          "description": "Accessible summary. Absent: decorative and hidden from assistive technology."
+        },
+        {
+          "name": "max",
+          "description": "Top of the scale. Absent: the series' highest value."
+        },
+        {
+          "name": "min",
+          "description": "Bottom of the scale, to compare several sparklines on one scale. Absent: the series' lowest value."
+        },
+        {
+          "name": "size",
+          "description": "Height. The width is the container's.",
+          "values": [
+            {
+              "name": "lg"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "sm"
+            }
+          ]
+        },
+        {
+          "name": "values",
+          "description": "The series, in order: an array, or as an attribute a JSON array or comma-separated numbers. Entries that are not numbers are skipped."
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the svg element."
+        }
+      ]
+    },
+    {
       "name": "ss-spinner",
       "description": {
         "kind": "markdown",
@@ -3373,6 +3618,81 @@
               "name": "xs"
             }
           ]
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the root element."
+        }
+      ]
+    },
+    {
+      "name": "ss-stat",
+      "description": {
+        "kind": "markdown",
+        "value": "A metric: what is measured, its value, and how it changed. The tile a\ndashboard or a bento holds; it has no surface of its own, so it sits in an\n`ss-card` or straight on the page.\n\nIt only shows. The shell formats the value and the change (\"$12.400\",\n\"+12 %\") and says which way it went; the stat colors it and says it in words."
+      },
+      "attributes": [
+        {
+          "name": "change",
+          "description": "The change, formatted by the shell (\"+12 %\"). Absent: no change is shown."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the root element."
+        },
+        {
+          "name": "invert",
+          "description": "Going down is good (costs, errors): swaps the colors, not the arrow."
+        },
+        {
+          "name": "label",
+          "description": "What is measured."
+        },
+        {
+          "name": "size",
+          "description": "Size of the value and the gaps.",
+          "values": [
+            {
+              "name": "lg"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "sm"
+            }
+          ]
+        },
+        {
+          "name": "trend",
+          "description": "Which way it went. Absent with a `change`: neutral color, and no direction read out.",
+          "values": [
+            {
+              "name": "down"
+            },
+            {
+              "name": "neutral"
+            },
+            {
+              "name": "up"
+            }
+          ]
+        },
+        {
+          "name": "trend-down-label",
+          "description": "Read before a downward change. Translate it."
+        },
+        {
+          "name": "trend-neutral-label",
+          "description": "Read before a change that went neither way. Translate it."
+        },
+        {
+          "name": "trend-up-label",
+          "description": "Read before an upward change. Translate it."
+        },
+        {
+          "name": "value",
+          "description": "The value, formatted by the shell."
         },
         {
           "name": "x-id",
@@ -3897,6 +4217,80 @@
               "name": "underline"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "ss-timeline",
+      "description": {
+        "kind": "markdown",
+        "value": "An activity or history feed: what happened, in order, each event with its\ntime and a marker.\n\nIt only shows, read-only: no current item, no navigation. Order is DOM\norder; newest or oldest first is the shell's."
+      },
+      "attributes": [
+        {
+          "name": "accessibility-label",
+          "description": "Accessible name of the list. Translate it."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the list."
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the list."
+        }
+      ]
+    },
+    {
+      "name": "ss-timeline-item",
+      "description": {
+        "kind": "markdown",
+        "value": "One event of an `ss-timeline`: a marker, a line down to the next event, its\ntime and whatever describes it."
+      },
+      "attributes": [
+        {
+          "name": "color",
+          "description": "Color of the marker.",
+          "values": [
+            {
+              "name": "error"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "neutral"
+            },
+            {
+              "name": "primary"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
+          "name": "datetime",
+          "description": "Machine-readable time; renders the time as `<time datetime>`."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the root element."
+        },
+        {
+          "name": "status-label",
+          "description": "Read with the item, for what the color means when the content does not say it (\"Warning\")."
+        },
+        {
+          "name": "time",
+          "description": "When it happened, as shown (\"10:42\", \"Yesterday\")."
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the root element."
         }
       ]
     },

@@ -26,7 +26,10 @@ import { DrawerPlacement, SsDrawerOpenChangeEvent } from "./components/organisms
 import { Align, Placement } from "./utils/position";
 import { SsDropdownOpenChangeEvent, SsDropdownSelectEvent } from "./components/organisms/ss-dropdown/ss-dropdown";
 import { DropdownItemVariant } from "./components/organisms/ss-dropdown-item/ss-dropdown-item";
+import { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-state/ss-empty-state";
 import { FieldOrientation } from "./components/molecules/ss-field/ss-field";
+import { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-file-drop";
+import { FileStatus, SsFileItemRemoveEvent } from "./components/molecules/ss-file-item/ss-file-item";
 import { IconSize } from "./components/atoms/ss-icon/ss-icon";
 import { SsInputType } from "./components/atoms/ss-input/ss-input";
 import { LinkSize as LinkSize1, LinkTarget, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
@@ -42,12 +45,16 @@ import { SearchSelectFilter, SsSearchSelectChangeEvent, SsSearchSelectOpenChange
 import { SelectStyle, SsSelectChangeEvent } from "./components/atoms/ss-select/ss-select";
 import { SkeletonShape } from "./components/atoms/ss-skeleton/ss-skeleton";
 import { SsSliderValueEvent } from "./components/atoms/ss-slider/ss-slider";
+import { SparklineColor, SparklineSize, SparklineTrend } from "./components/atoms/ss-sparkline/ss-sparkline";
+import { Trend } from "./utils/trend";
+import { StatSize } from "./components/molecules/ss-stat/ss-stat";
 import { StepState, StepStatus } from "./components/molecules/ss-step/ss-step";
 import { SsStepChangeEvent } from "./components/molecules/ss-stepper/ss-stepper";
 import { SwitchLabelPosition } from "./components/atoms/ss-switch/ss-switch";
 import { SsTableColumn, SsTableSortEvent, TableRow, TableSize, TableSortDirection } from "./components/organisms/ss-table/ss-table";
 import { SsTabsChangeEvent, TabsActivation } from "./components/organisms/ss-tabs/ss-tabs";
 import { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
+import { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
 import { AlertVariant as AlertVariant1 } from "./components/molecules/ss-alert/ss-alert";
 import { SsToastOpenChangeEvent } from "./components/organisms/ss-toast/ss-toast";
 import { ToasterPlacement } from "./components/organisms/ss-toaster/ss-toaster";
@@ -75,7 +82,10 @@ export { DrawerPlacement, SsDrawerOpenChangeEvent } from "./components/organisms
 export { Align, Placement } from "./utils/position";
 export { SsDropdownOpenChangeEvent, SsDropdownSelectEvent } from "./components/organisms/ss-dropdown/ss-dropdown";
 export { DropdownItemVariant } from "./components/organisms/ss-dropdown-item/ss-dropdown-item";
+export { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-state/ss-empty-state";
 export { FieldOrientation } from "./components/molecules/ss-field/ss-field";
+export { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-file-drop";
+export { FileStatus, SsFileItemRemoveEvent } from "./components/molecules/ss-file-item/ss-file-item";
 export { IconSize } from "./components/atoms/ss-icon/ss-icon";
 export { SsInputType } from "./components/atoms/ss-input/ss-input";
 export { LinkSize as LinkSize1, LinkTarget, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
@@ -91,12 +101,16 @@ export { SearchSelectFilter, SsSearchSelectChangeEvent, SsSearchSelectOpenChange
 export { SelectStyle, SsSelectChangeEvent } from "./components/atoms/ss-select/ss-select";
 export { SkeletonShape } from "./components/atoms/ss-skeleton/ss-skeleton";
 export { SsSliderValueEvent } from "./components/atoms/ss-slider/ss-slider";
+export { SparklineColor, SparklineSize, SparklineTrend } from "./components/atoms/ss-sparkline/ss-sparkline";
+export { Trend } from "./utils/trend";
+export { StatSize } from "./components/molecules/ss-stat/ss-stat";
 export { StepState, StepStatus } from "./components/molecules/ss-step/ss-step";
 export { SsStepChangeEvent } from "./components/molecules/ss-stepper/ss-stepper";
 export { SwitchLabelPosition } from "./components/atoms/ss-switch/ss-switch";
 export { SsTableColumn, SsTableSortEvent, TableRow, TableSize, TableSortDirection } from "./components/organisms/ss-table/ss-table";
 export { SsTabsChangeEvent, TabsActivation } from "./components/organisms/ss-tabs/ss-tabs";
 export { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
+export { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
 export { AlertVariant as AlertVariant1 } from "./components/molecules/ss-alert/ss-alert";
 export { SsToastOpenChangeEvent } from "./components/organisms/ss-toast/ss-toast";
 export { ToasterPlacement } from "./components/organisms/ss-toaster/ss-toaster";
@@ -1064,6 +1078,36 @@ export namespace Components {
         "variant": DropdownItemVariant;
     }
     /**
+     * What a list, a table or a page shows when there is nothing in it yet: an
+     * icon or illustration, a title, a line on why, and what to do about it.
+     * It only shows. Whether the list is empty, loading or failed is the shell's
+     * call; the shell puts the empty state there when it is empty.
+     */
+    interface SsEmptyState {
+        /**
+          * The title.
+         */
+        "heading"?: string;
+        /**
+          * The heading level the title renders as, to fit the page's outline.
+          * @default 2
+         */
+        "headingLevel": HeadingLevel;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * `sm` inside a table or a card, `lg` for a whole page.
+          * @default 'md'
+         */
+        "size": EmptyStateSize;
+        /**
+          * Id applied to the root element.
+         */
+        "xId"?: string;
+    }
+    /**
      * Associates one form control with its label, helper text and error message,
      * generating the ids and coordinating the state that a consumer would otherwise
      * repeat on both the label and the control.
@@ -1118,6 +1162,107 @@ export namespace Components {
         "size": Size;
         /**
           * Id of the container; also the seed for the generated control and message ids.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A zone to drop files on, or to pick them from the device.
+     * It only reports. It keeps no list: each drop or pick emits
+     * `ssFilesSelected` with the files to take and the ones refused, and the zone
+     * is empty again. Size limits, uploads and the list of files (`ss-file-item`)
+     * are the shell's.
+     */
+    interface SsFileDrop {
+        /**
+          * The files to take, as on `<input accept>`: extensions, MIME types, wildcards. Absent: any file.
+         */
+        "accept"?: string;
+        /**
+          * Text of the button that opens the picker. Translate it.
+          * @default 'Choose files'
+         */
+        "buttonLabel": string;
+        /**
+          * Takes no files.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Inline CSS styles applied to the zone.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Takes several files. Otherwise the first accepted file is taken and the rest refused.
+          * @default false
+         */
+        "multiple": boolean;
+        /**
+          * Id applied to the zone.
+         */
+        "xId"?: string;
+    }
+    /**
+     * One file in a list: its name and size, how its upload is going, and a way
+     * to take it out.
+     * It only shows. The shell uploads, sets `status` and `progress` as it goes,
+     * and removes the item when `ssRemove` asks to; it also renders the list
+     * around the items (`<ul>` or `role="list"`).
+     */
+    interface SsFileItem {
+        /**
+          * @default 'Uploaded'
+         */
+        "doneLabel": string;
+        /**
+          * @default 'Failed'
+         */
+        "errorLabel": string;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * A line under the name; the error text when `status` is `error`.
+         */
+        "message"?: string;
+        /**
+          * The file name.
+         */
+        "name"?: string;
+        /**
+          * Upload progress from 0 to 100, while uploading. Absent: indeterminate.
+         */
+        "progress"?: number;
+        /**
+          * Status words, read with the name. Translate them.
+          * @default 'Queued'
+         */
+        "queuedLabel": string;
+        /**
+          * Draws a button that asks to remove the file.
+          * @default false
+         */
+        "removable": boolean;
+        /**
+          * Name of the remove button, followed by the file name. Translate it.
+          * @default 'Remove'
+         */
+        "removeLabel": string;
+        /**
+          * The size in bytes; formatted in the page's language.
+         */
+        "size"?: number;
+        /**
+          * Where the file is: waiting, uploading, uploaded, or failed.
+          * @default 'queued'
+         */
+        "status": FileStatus;
+        /**
+          * @default 'Uploading'
+         */
+        "uploadingLabel": string;
+        /**
+          * Id applied to the root element.
          */
         "xId"?: string;
     }
@@ -2162,6 +2307,54 @@ export namespace Components {
          */
         "xId"?: string;
     }
+    /**
+     * A small line chart of a series: the shape of a trend, without axes or
+     * values. It works alone (a table cell, a card) and inside an `ss-stat`.
+     * It only shows. With a `label` it is an image named by it — the summary the
+     * reader needs, written by the shell ("Sales, last 7 days: up from 120 to
+     * 180"); without one it is decoration, hidden from assistive technology.
+     */
+    interface SsSparkline {
+        /**
+          * Color of the line. Absent: primary, or the trend color inside an `ss-stat`.
+         */
+        "color"?: SparklineColor;
+        /**
+          * Draws a soft area under the line.
+          * @default false
+         */
+        "fill": boolean;
+        /**
+          * Inline CSS styles applied to the svg element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Accessible summary. Absent: decorative and hidden from assistive technology.
+         */
+        "label"?: string;
+        /**
+          * Top of the scale. Absent: the series' highest value.
+         */
+        "max"?: number;
+        /**
+          * Bottom of the scale, to compare several sparklines on one scale. Absent: the series' lowest value.
+         */
+        "min"?: number;
+        /**
+          * Height. The width is the container's.
+          * @default 'md'
+         */
+        "size": SparklineSize;
+        "trendColor"?: SparklineTrend;
+        /**
+          * The series, in order: an array, or as an attribute a JSON array or comma-separated numbers. Entries that are not numbers are skipped.
+         */
+        "values"?: number[] | string;
+        /**
+          * Id applied to the svg element.
+         */
+        "xId"?: string;
+    }
     interface SsSpinner {
         /**
           * Color variant of the spinner; current uses the current text color.
@@ -2182,6 +2375,64 @@ export namespace Components {
           * @default 'md'
          */
         "size": Size;
+        /**
+          * Id applied to the root element.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A metric: what is measured, its value, and how it changed. The tile a
+     * dashboard or a bento holds; it has no surface of its own, so it sits in an
+     * `ss-card` or straight on the page.
+     * It only shows. The shell formats the value and the change ("$12.400",
+     * "+12 %") and says which way it went; the stat colors it and says it in words.
+     */
+    interface SsStat {
+        /**
+          * The change, formatted by the shell ("+12 %"). Absent: no change is shown.
+         */
+        "change"?: string;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Going down is good (costs, errors): swaps the colors, not the arrow.
+          * @default false
+         */
+        "invert": boolean;
+        /**
+          * What is measured.
+         */
+        "label"?: string;
+        /**
+          * Size of the value and the gaps.
+          * @default 'md'
+         */
+        "size": StatSize;
+        /**
+          * Which way it went. Absent with a `change`: neutral color, and no direction read out.
+         */
+        "trend"?: Trend;
+        /**
+          * Read before a downward change. Translate it.
+          * @default 'Decrease'
+         */
+        "trendDownLabel": string;
+        /**
+          * Read before a change that went neither way. Translate it.
+          * @default 'No change'
+         */
+        "trendNeutralLabel": string;
+        /**
+          * Read before an upward change. Translate it.
+          * @default 'Increase'
+         */
+        "trendUpLabel": string;
+        /**
+          * The value, formatted by the shell.
+         */
+        "value"?: string;
         /**
           * Id applied to the root element.
          */
@@ -2624,6 +2875,62 @@ export namespace Components {
         "xStyle": InputStyle;
     }
     /**
+     * An activity or history feed: what happened, in order, each event with its
+     * time and a marker.
+     * It only shows, read-only: no current item, no navigation. Order is DOM
+     * order; newest or oldest first is the shell's.
+     */
+    interface SsTimeline {
+        /**
+          * Accessible name of the list. Translate it.
+          * @default 'Activity'
+         */
+        "accessibilityLabel": string;
+        /**
+          * Inline CSS styles applied to the list.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Id applied to the list.
+         */
+        "xId"?: string;
+    }
+    /**
+     * One event of an `ss-timeline`: a marker, a line down to the next event, its
+     * time and whatever describes it.
+     */
+    interface SsTimelineItem {
+        /**
+          * Color of the marker.
+          * @default 'neutral'
+         */
+        "color": TimelineColor;
+        /**
+          * Machine-readable time; renders the time as `<time datetime>`.
+         */
+        "datetime"?: string;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * @default false
+         */
+        "last": boolean;
+        /**
+          * Read with the item, for what the color means when the content does not say it ("Warning").
+         */
+        "statusLabel"?: string;
+        /**
+          * When it happened, as shown ("10:42", "Yesterday").
+         */
+        "time"?: string;
+        /**
+          * Id applied to the root element.
+         */
+        "xId"?: string;
+    }
+    /**
      * A short message that appears, says what happened, and goes away on its own.
      * The message is an `ss-alert`, so it brings the alert's severity, layout and
      * live-region role: a screen reader announces info and success politely and
@@ -2857,6 +3164,14 @@ export interface SsDrawerCustomEvent<T> extends CustomEvent<T> {
 export interface SsDropdownCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSsDropdownElement;
+}
+export interface SsFileDropCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSsFileDropElement;
+}
+export interface SsFileItemCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSsFileItemElement;
 }
 export interface SsInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -3325,6 +3640,18 @@ declare global {
         new (): HTMLSsDropdownItemElement;
     };
     /**
+     * What a list, a table or a page shows when there is nothing in it yet: an
+     * icon or illustration, a title, a line on why, and what to do about it.
+     * It only shows. Whether the list is empty, loading or failed is the shell's
+     * call; the shell puts the empty state there when it is empty.
+     */
+    interface HTMLSsEmptyStateElement extends Components.SsEmptyState, HTMLStencilElement {
+    }
+    var HTMLSsEmptyStateElement: {
+        prototype: HTMLSsEmptyStateElement;
+        new (): HTMLSsEmptyStateElement;
+    };
+    /**
      * Associates one form control with its label, helper text and error message,
      * generating the ids and coordinating the state that a consumer would otherwise
      * repeat on both the label and the control.
@@ -3340,6 +3667,54 @@ declare global {
     var HTMLSsFieldElement: {
         prototype: HTMLSsFieldElement;
         new (): HTMLSsFieldElement;
+    };
+    interface HTMLSsFileDropElementEventMap {
+        "ssFilesSelected": SsFilesSelectedEvent;
+    }
+    /**
+     * A zone to drop files on, or to pick them from the device.
+     * It only reports. It keeps no list: each drop or pick emits
+     * `ssFilesSelected` with the files to take and the ones refused, and the zone
+     * is empty again. Size limits, uploads and the list of files (`ss-file-item`)
+     * are the shell's.
+     */
+    interface HTMLSsFileDropElement extends Components.SsFileDrop, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSsFileDropElementEventMap>(type: K, listener: (this: HTMLSsFileDropElement, ev: SsFileDropCustomEvent<HTMLSsFileDropElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSsFileDropElementEventMap>(type: K, listener: (this: HTMLSsFileDropElement, ev: SsFileDropCustomEvent<HTMLSsFileDropElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSsFileDropElement: {
+        prototype: HTMLSsFileDropElement;
+        new (): HTMLSsFileDropElement;
+    };
+    interface HTMLSsFileItemElementEventMap {
+        "ssRemove": SsFileItemRemoveEvent;
+    }
+    /**
+     * One file in a list: its name and size, how its upload is going, and a way
+     * to take it out.
+     * It only shows. The shell uploads, sets `status` and `progress` as it goes,
+     * and removes the item when `ssRemove` asks to; it also renders the list
+     * around the items (`<ul>` or `role="list"`).
+     */
+    interface HTMLSsFileItemElement extends Components.SsFileItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSsFileItemElementEventMap>(type: K, listener: (this: HTMLSsFileItemElement, ev: SsFileItemCustomEvent<HTMLSsFileItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSsFileItemElementEventMap>(type: K, listener: (this: HTMLSsFileItemElement, ev: SsFileItemCustomEvent<HTMLSsFileItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSsFileItemElement: {
+        prototype: HTMLSsFileItemElement;
+        new (): HTMLSsFileItemElement;
     };
     interface HTMLSsIconElement extends Components.SsIcon, HTMLStencilElement {
     }
@@ -3713,11 +4088,37 @@ declare global {
         prototype: HTMLSsSliderElement;
         new (): HTMLSsSliderElement;
     };
+    /**
+     * A small line chart of a series: the shape of a trend, without axes or
+     * values. It works alone (a table cell, a card) and inside an `ss-stat`.
+     * It only shows. With a `label` it is an image named by it — the summary the
+     * reader needs, written by the shell ("Sales, last 7 days: up from 120 to
+     * 180"); without one it is decoration, hidden from assistive technology.
+     */
+    interface HTMLSsSparklineElement extends Components.SsSparkline, HTMLStencilElement {
+    }
+    var HTMLSsSparklineElement: {
+        prototype: HTMLSsSparklineElement;
+        new (): HTMLSsSparklineElement;
+    };
     interface HTMLSsSpinnerElement extends Components.SsSpinner, HTMLStencilElement {
     }
     var HTMLSsSpinnerElement: {
         prototype: HTMLSsSpinnerElement;
         new (): HTMLSsSpinnerElement;
+    };
+    /**
+     * A metric: what is measured, its value, and how it changed. The tile a
+     * dashboard or a bento holds; it has no surface of its own, so it sits in an
+     * `ss-card` or straight on the page.
+     * It only shows. The shell formats the value and the change ("$12.400",
+     * "+12 %") and says which way it went; the stat colors it and says it in words.
+     */
+    interface HTMLSsStatElement extends Components.SsStat, HTMLStencilElement {
+    }
+    var HTMLSsStatElement: {
+        prototype: HTMLSsStatElement;
+        new (): HTMLSsStatElement;
     };
     interface HTMLSsStepElementEventMap {
         "ssStepSelect": { index: number };
@@ -3893,6 +4294,28 @@ declare global {
         prototype: HTMLSsTextareaElement;
         new (): HTMLSsTextareaElement;
     };
+    /**
+     * An activity or history feed: what happened, in order, each event with its
+     * time and a marker.
+     * It only shows, read-only: no current item, no navigation. Order is DOM
+     * order; newest or oldest first is the shell's.
+     */
+    interface HTMLSsTimelineElement extends Components.SsTimeline, HTMLStencilElement {
+    }
+    var HTMLSsTimelineElement: {
+        prototype: HTMLSsTimelineElement;
+        new (): HTMLSsTimelineElement;
+    };
+    /**
+     * One event of an `ss-timeline`: a marker, a line down to the next event, its
+     * time and whatever describes it.
+     */
+    interface HTMLSsTimelineItemElement extends Components.SsTimelineItem, HTMLStencilElement {
+    }
+    var HTMLSsTimelineItemElement: {
+        prototype: HTMLSsTimelineItemElement;
+        new (): HTMLSsTimelineItemElement;
+    };
     interface HTMLSsToastElementEventMap {
         "ssOpenChange": SsToastOpenChangeEvent;
     }
@@ -3997,7 +4420,10 @@ declare global {
         "ss-drawer": HTMLSsDrawerElement;
         "ss-dropdown": HTMLSsDropdownElement;
         "ss-dropdown-item": HTMLSsDropdownItemElement;
+        "ss-empty-state": HTMLSsEmptyStateElement;
         "ss-field": HTMLSsFieldElement;
+        "ss-file-drop": HTMLSsFileDropElement;
+        "ss-file-item": HTMLSsFileItemElement;
         "ss-icon": HTMLSsIconElement;
         "ss-input": HTMLSsInputElement;
         "ss-input-group": HTMLSsInputGroupElement;
@@ -4016,7 +4442,9 @@ declare global {
         "ss-select": HTMLSsSelectElement;
         "ss-skeleton": HTMLSsSkeletonElement;
         "ss-slider": HTMLSsSliderElement;
+        "ss-sparkline": HTMLSsSparklineElement;
         "ss-spinner": HTMLSsSpinnerElement;
+        "ss-stat": HTMLSsStatElement;
         "ss-step": HTMLSsStepElement;
         "ss-stepper": HTMLSsStepperElement;
         "ss-switch": HTMLSsSwitchElement;
@@ -4024,6 +4452,8 @@ declare global {
         "ss-table": HTMLSsTableElement;
         "ss-tabs": HTMLSsTabsElement;
         "ss-textarea": HTMLSsTextareaElement;
+        "ss-timeline": HTMLSsTimelineElement;
+        "ss-timeline-item": HTMLSsTimelineItemElement;
         "ss-toast": HTMLSsToastElement;
         "ss-toaster": HTMLSsToasterElement;
         "ss-tooltip": HTMLSsTooltipElement;
@@ -5075,6 +5505,36 @@ declare namespace LocalJSX {
         "variant"?: DropdownItemVariant;
     }
     /**
+     * What a list, a table or a page shows when there is nothing in it yet: an
+     * icon or illustration, a title, a line on why, and what to do about it.
+     * It only shows. Whether the list is empty, loading or failed is the shell's
+     * call; the shell puts the empty state there when it is empty.
+     */
+    interface SsEmptyState {
+        /**
+          * The title.
+         */
+        "heading"?: string;
+        /**
+          * The heading level the title renders as, to fit the page's outline.
+          * @default 2
+         */
+        "headingLevel"?: HeadingLevel;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * `sm` inside a table or a card, `lg` for a whole page.
+          * @default 'md'
+         */
+        "size"?: EmptyStateSize;
+        /**
+          * Id applied to the root element.
+         */
+        "xId"?: string;
+    }
+    /**
      * Associates one form control with its label, helper text and error message,
      * generating the ids and coordinating the state that a consumer would otherwise
      * repeat on both the label and the control.
@@ -5129,6 +5589,115 @@ declare namespace LocalJSX {
         "size"?: Size;
         /**
           * Id of the container; also the seed for the generated control and message ids.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A zone to drop files on, or to pick them from the device.
+     * It only reports. It keeps no list: each drop or pick emits
+     * `ssFilesSelected` with the files to take and the ones refused, and the zone
+     * is empty again. Size limits, uploads and the list of files (`ss-file-item`)
+     * are the shell's.
+     */
+    interface SsFileDrop {
+        /**
+          * The files to take, as on `<input accept>`: extensions, MIME types, wildcards. Absent: any file.
+         */
+        "accept"?: string;
+        /**
+          * Text of the button that opens the picker. Translate it.
+          * @default 'Choose files'
+         */
+        "buttonLabel"?: string;
+        /**
+          * Takes no files.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Inline CSS styles applied to the zone.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Takes several files. Otherwise the first accepted file is taken and the rest refused.
+          * @default false
+         */
+        "multiple"?: boolean;
+        /**
+          * Emitted once per drop or pick that brought any file; detail holds the files taken and the files refused, with why.
+         */
+        "onSsFilesSelected"?: (event: SsFileDropCustomEvent<SsFilesSelectedEvent>) => void;
+        /**
+          * Id applied to the zone.
+         */
+        "xId"?: string;
+    }
+    /**
+     * One file in a list: its name and size, how its upload is going, and a way
+     * to take it out.
+     * It only shows. The shell uploads, sets `status` and `progress` as it goes,
+     * and removes the item when `ssRemove` asks to; it also renders the list
+     * around the items (`<ul>` or `role="list"`).
+     */
+    interface SsFileItem {
+        /**
+          * @default 'Uploaded'
+         */
+        "doneLabel"?: string;
+        /**
+          * @default 'Failed'
+         */
+        "errorLabel"?: string;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * A line under the name; the error text when `status` is `error`.
+         */
+        "message"?: string;
+        /**
+          * The file name.
+         */
+        "name"?: string;
+        /**
+          * Emitted when the remove button is pressed. The item stays until the shell removes it.
+         */
+        "onSsRemove"?: (event: SsFileItemCustomEvent<SsFileItemRemoveEvent>) => void;
+        /**
+          * Upload progress from 0 to 100, while uploading. Absent: indeterminate.
+         */
+        "progress"?: number;
+        /**
+          * Status words, read with the name. Translate them.
+          * @default 'Queued'
+         */
+        "queuedLabel"?: string;
+        /**
+          * Draws a button that asks to remove the file.
+          * @default false
+         */
+        "removable"?: boolean;
+        /**
+          * Name of the remove button, followed by the file name. Translate it.
+          * @default 'Remove'
+         */
+        "removeLabel"?: string;
+        /**
+          * The size in bytes; formatted in the page's language.
+         */
+        "size"?: number;
+        /**
+          * Where the file is: waiting, uploading, uploaded, or failed.
+          * @default 'queued'
+         */
+        "status"?: FileStatus;
+        /**
+          * @default 'Uploading'
+         */
+        "uploadingLabel"?: string;
+        /**
+          * Id applied to the root element.
          */
         "xId"?: string;
     }
@@ -6297,6 +6866,54 @@ declare namespace LocalJSX {
          */
         "xId"?: string;
     }
+    /**
+     * A small line chart of a series: the shape of a trend, without axes or
+     * values. It works alone (a table cell, a card) and inside an `ss-stat`.
+     * It only shows. With a `label` it is an image named by it — the summary the
+     * reader needs, written by the shell ("Sales, last 7 days: up from 120 to
+     * 180"); without one it is decoration, hidden from assistive technology.
+     */
+    interface SsSparkline {
+        /**
+          * Color of the line. Absent: primary, or the trend color inside an `ss-stat`.
+         */
+        "color"?: SparklineColor;
+        /**
+          * Draws a soft area under the line.
+          * @default false
+         */
+        "fill"?: boolean;
+        /**
+          * Inline CSS styles applied to the svg element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Accessible summary. Absent: decorative and hidden from assistive technology.
+         */
+        "label"?: string;
+        /**
+          * Top of the scale. Absent: the series' highest value.
+         */
+        "max"?: number;
+        /**
+          * Bottom of the scale, to compare several sparklines on one scale. Absent: the series' lowest value.
+         */
+        "min"?: number;
+        /**
+          * Height. The width is the container's.
+          * @default 'md'
+         */
+        "size"?: SparklineSize;
+        "trendColor"?: SparklineTrend;
+        /**
+          * The series, in order: an array, or as an attribute a JSON array or comma-separated numbers. Entries that are not numbers are skipped.
+         */
+        "values"?: number[] | string;
+        /**
+          * Id applied to the svg element.
+         */
+        "xId"?: string;
+    }
     interface SsSpinner {
         /**
           * Color variant of the spinner; current uses the current text color.
@@ -6317,6 +6934,64 @@ declare namespace LocalJSX {
           * @default 'md'
          */
         "size"?: Size;
+        /**
+          * Id applied to the root element.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A metric: what is measured, its value, and how it changed. The tile a
+     * dashboard or a bento holds; it has no surface of its own, so it sits in an
+     * `ss-card` or straight on the page.
+     * It only shows. The shell formats the value and the change ("$12.400",
+     * "+12 %") and says which way it went; the stat colors it and says it in words.
+     */
+    interface SsStat {
+        /**
+          * The change, formatted by the shell ("+12 %"). Absent: no change is shown.
+         */
+        "change"?: string;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Going down is good (costs, errors): swaps the colors, not the arrow.
+          * @default false
+         */
+        "invert"?: boolean;
+        /**
+          * What is measured.
+         */
+        "label"?: string;
+        /**
+          * Size of the value and the gaps.
+          * @default 'md'
+         */
+        "size"?: StatSize;
+        /**
+          * Which way it went. Absent with a `change`: neutral color, and no direction read out.
+         */
+        "trend"?: Trend;
+        /**
+          * Read before a downward change. Translate it.
+          * @default 'Decrease'
+         */
+        "trendDownLabel"?: string;
+        /**
+          * Read before a change that went neither way. Translate it.
+          * @default 'No change'
+         */
+        "trendNeutralLabel"?: string;
+        /**
+          * Read before an upward change. Translate it.
+          * @default 'Increase'
+         */
+        "trendUpLabel"?: string;
+        /**
+          * The value, formatted by the shell.
+         */
+        "value"?: string;
         /**
           * Id applied to the root element.
          */
@@ -6815,6 +7490,62 @@ declare namespace LocalJSX {
         "xStyle"?: InputStyle;
     }
     /**
+     * An activity or history feed: what happened, in order, each event with its
+     * time and a marker.
+     * It only shows, read-only: no current item, no navigation. Order is DOM
+     * order; newest or oldest first is the shell's.
+     */
+    interface SsTimeline {
+        /**
+          * Accessible name of the list. Translate it.
+          * @default 'Activity'
+         */
+        "accessibilityLabel"?: string;
+        /**
+          * Inline CSS styles applied to the list.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Id applied to the list.
+         */
+        "xId"?: string;
+    }
+    /**
+     * One event of an `ss-timeline`: a marker, a line down to the next event, its
+     * time and whatever describes it.
+     */
+    interface SsTimelineItem {
+        /**
+          * Color of the marker.
+          * @default 'neutral'
+         */
+        "color"?: TimelineColor;
+        /**
+          * Machine-readable time; renders the time as `<time datetime>`.
+         */
+        "datetime"?: string;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * @default false
+         */
+        "last"?: boolean;
+        /**
+          * Read with the item, for what the color means when the content does not say it ("Warning").
+         */
+        "statusLabel"?: string;
+        /**
+          * When it happened, as shown ("10:42", "Yesterday").
+         */
+        "time"?: string;
+        /**
+          * Id applied to the root element.
+         */
+        "xId"?: string;
+    }
+    /**
      * A short message that appears, says what happened, and goes away on its own.
      * The message is an `ss-alert`, so it brings the alert's severity, layout and
      * live-region role: a screen reader announces info and success politely and
@@ -7033,7 +7764,10 @@ declare namespace LocalJSX {
         "ss-drawer": SsDrawer;
         "ss-dropdown": SsDropdown;
         "ss-dropdown-item": SsDropdownItem;
+        "ss-empty-state": SsEmptyState;
         "ss-field": SsField;
+        "ss-file-drop": SsFileDrop;
+        "ss-file-item": SsFileItem;
         "ss-icon": SsIcon;
         "ss-input": SsInput;
         "ss-input-group": SsInputGroup;
@@ -7052,7 +7786,9 @@ declare namespace LocalJSX {
         "ss-select": SsSelect;
         "ss-skeleton": SsSkeleton;
         "ss-slider": SsSlider;
+        "ss-sparkline": SsSparkline;
         "ss-spinner": SsSpinner;
+        "ss-stat": SsStat;
         "ss-step": SsStep;
         "ss-stepper": SsStepper;
         "ss-switch": SsSwitch;
@@ -7060,6 +7796,8 @@ declare namespace LocalJSX {
         "ss-table": SsTable;
         "ss-tabs": SsTabs;
         "ss-textarea": SsTextarea;
+        "ss-timeline": SsTimeline;
+        "ss-timeline-item": SsTimelineItem;
         "ss-toast": SsToast;
         "ss-toaster": SsToaster;
         "ss-tooltip": SsTooltip;
@@ -7225,6 +7963,13 @@ declare module "@stencil/core" {
              */
             "ss-dropdown-item": LocalJSX.SsDropdownItem & JSXBase.HTMLAttributes<HTMLSsDropdownItemElement>;
             /**
+             * What a list, a table or a page shows when there is nothing in it yet: an
+             * icon or illustration, a title, a line on why, and what to do about it.
+             * It only shows. Whether the list is empty, loading or failed is the shell's
+             * call; the shell puts the empty state there when it is empty.
+             */
+            "ss-empty-state": LocalJSX.SsEmptyState & JSXBase.HTMLAttributes<HTMLSsEmptyStateElement>;
+            /**
              * Associates one form control with its label, helper text and error message,
              * generating the ids and coordinating the state that a consumer would otherwise
              * repeat on both the label and the control.
@@ -7236,6 +7981,22 @@ declare module "@stencil/core" {
              * control; the field only clears what it applied itself.
              */
             "ss-field": LocalJSX.SsField & JSXBase.HTMLAttributes<HTMLSsFieldElement>;
+            /**
+             * A zone to drop files on, or to pick them from the device.
+             * It only reports. It keeps no list: each drop or pick emits
+             * `ssFilesSelected` with the files to take and the ones refused, and the zone
+             * is empty again. Size limits, uploads and the list of files (`ss-file-item`)
+             * are the shell's.
+             */
+            "ss-file-drop": LocalJSX.SsFileDrop & JSXBase.HTMLAttributes<HTMLSsFileDropElement>;
+            /**
+             * One file in a list: its name and size, how its upload is going, and a way
+             * to take it out.
+             * It only shows. The shell uploads, sets `status` and `progress` as it goes,
+             * and removes the item when `ssRemove` asks to; it also renders the list
+             * around the items (`<ul>` or `role="list"`).
+             */
+            "ss-file-item": LocalJSX.SsFileItem & JSXBase.HTMLAttributes<HTMLSsFileItemElement>;
             "ss-icon": LocalJSX.SsIcon & JSXBase.HTMLAttributes<HTMLSsIconElement>;
             "ss-input": LocalJSX.SsInput & JSXBase.HTMLAttributes<HTMLSsInputElement>;
             /**
@@ -7367,7 +8128,23 @@ declare module "@stencil/core" {
              */
             "ss-skeleton": LocalJSX.SsSkeleton & JSXBase.HTMLAttributes<HTMLSsSkeletonElement>;
             "ss-slider": LocalJSX.SsSlider & JSXBase.HTMLAttributes<HTMLSsSliderElement>;
+            /**
+             * A small line chart of a series: the shape of a trend, without axes or
+             * values. It works alone (a table cell, a card) and inside an `ss-stat`.
+             * It only shows. With a `label` it is an image named by it — the summary the
+             * reader needs, written by the shell ("Sales, last 7 days: up from 120 to
+             * 180"); without one it is decoration, hidden from assistive technology.
+             */
+            "ss-sparkline": LocalJSX.SsSparkline & JSXBase.HTMLAttributes<HTMLSsSparklineElement>;
             "ss-spinner": LocalJSX.SsSpinner & JSXBase.HTMLAttributes<HTMLSsSpinnerElement>;
+            /**
+             * A metric: what is measured, its value, and how it changed. The tile a
+             * dashboard or a bento holds; it has no surface of its own, so it sits in an
+             * `ss-card` or straight on the page.
+             * It only shows. The shell formats the value and the change ("$12.400",
+             * "+12 %") and says which way it went; the stat colors it and says it in words.
+             */
+            "ss-stat": LocalJSX.SsStat & JSXBase.HTMLAttributes<HTMLSsStatElement>;
             /**
              * One step of an `ss-stepper`: its marker, label and description, and the
              * line to the next step.
@@ -7433,6 +8210,18 @@ declare module "@stencil/core" {
              */
             "ss-tabs": LocalJSX.SsTabs & JSXBase.HTMLAttributes<HTMLSsTabsElement>;
             "ss-textarea": LocalJSX.SsTextarea & JSXBase.HTMLAttributes<HTMLSsTextareaElement>;
+            /**
+             * An activity or history feed: what happened, in order, each event with its
+             * time and a marker.
+             * It only shows, read-only: no current item, no navigation. Order is DOM
+             * order; newest or oldest first is the shell's.
+             */
+            "ss-timeline": LocalJSX.SsTimeline & JSXBase.HTMLAttributes<HTMLSsTimelineElement>;
+            /**
+             * One event of an `ss-timeline`: a marker, a line down to the next event, its
+             * time and whatever describes it.
+             */
+            "ss-timeline-item": LocalJSX.SsTimelineItem & JSXBase.HTMLAttributes<HTMLSsTimelineItemElement>;
             /**
              * A short message that appears, says what happened, and goes away on its own.
              * The message is an `ss-alert`, so it brings the alert's severity, layout and

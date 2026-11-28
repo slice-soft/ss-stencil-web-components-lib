@@ -1,5 +1,5 @@
 import type { E2EPage } from '@stencil/core/testing';
-import { axNodeByRole, emulateFocus, newTestPage, useTokens } from '../../../../test/utils';
+import { addLate, axNodeByRole, emulateFocus, newTestPage, useTokens } from '../../../../test/utils';
 
 const DRAWER = (attrs = '', body = '<button id="inside">Inside</button>') => `
   <meta charset="utf-8">
@@ -93,6 +93,52 @@ describe('ss-drawer, modal', () => {
     await locked.mouse.click(5, 5);
     await locked.waitForChanges();
     expect(await isOpen(locked)).toBe(true);
+  });
+
+  it('close-on-escape changed while open applies at once', async () => {
+    const page = await setup(DRAWER('open'));
+    await page.focus('#inside');
+    await page.evaluate(`document.querySelector('ss-drawer').closeOnEscape = false`);
+    await page.waitForChanges();
+    await page.keyboard.press('Escape');
+    await page.waitForChanges();
+    expect(await isOpen(page)).toBe(true);
+
+    await page.evaluate(`document.querySelector('ss-drawer').closeOnEscape = true`);
+    await page.waitForChanges();
+    await page.keyboard.press('Escape');
+    await page.waitForChanges();
+    expect(await isOpen(page)).toBe(false);
+  });
+
+  it('close-on-backdrop changed while open applies at once', async () => {
+    const page = await setup(DRAWER('open placement="end" size="sm"'));
+    await page.evaluate(`document.querySelector('ss-drawer').closeOnBackdrop = false`);
+    await page.waitForChanges();
+    await page.mouse.click(5, 5);
+    await page.waitForChanges();
+    expect(await isOpen(page)).toBe(true);
+
+    await page.evaluate(`document.querySelector('ss-drawer').closeOnBackdrop = true`);
+    await page.waitForChanges();
+    await page.mouse.click(5, 5);
+    await page.waitForChanges();
+    expect(await isOpen(page)).toBe(false);
+  });
+
+  it('a header slot added while open names the dialog, and removing it falls back to heading', async () => {
+    const page = await setup(DRAWER('open'));
+    await addLate(page, 'ss-drawer', '<span id="late-header" slot="header">Ajustes</span>');
+    expect((await axNodeByRole(page, 'dialog', node => node.name === 'Ajustes')).name).toBe('Ajustes');
+
+    await page.evaluate(`document.querySelector('#late-header').remove()`);
+    await page.waitForChanges();
+    expect((await axNodeByRole(page, 'dialog', node => node.name === 'Filtros')).name).toBe('Filtros');
+  });
+
+  it("a card with a header slot in the body does not take the drawer's name", async () => {
+    const page = await setup(DRAWER('open', '<ss-card><span slot="header">Tarjeta</span>Cuerpo</ss-card>'));
+    expect((await axNodeByRole(page, 'dialog', node => node.name === 'Filtros')).name).toBe('Filtros');
   });
 
   it('Escape in a dropdown inside the drawer closes only the dropdown', async () => {

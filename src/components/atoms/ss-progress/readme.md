@@ -29,6 +29,19 @@ It only shows. Whoever hosts it owns the number and when it changes.
 | `xId`          | `x-id`          | Id applied to the progressbar element.                                                | `string`                                                                                                                                                                    | `undefined`  |
 
 
+## Dependencies
+
+### Used by
+
+ - [ss-file-item](../../molecules/ss-file-item)
+
+### Graph
+```mermaid
+graph TD;
+  ss-file-item --> ss-progress
+  style ss-progress fill:#000,stroke:#fff,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with love ❤️ by [Slice Soft](https://slicesoft.dev/) Team*

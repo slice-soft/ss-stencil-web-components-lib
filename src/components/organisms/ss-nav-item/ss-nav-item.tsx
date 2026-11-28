@@ -1,4 +1,5 @@
-import { Component, Element, h, Host, Prop } from '@stencil/core';
+import { Component, Element, h, Host, Prop, forceUpdate } from '@stencil/core';
+import { observeChildren } from '../../../utils/children';
 import type { Orientation } from '../../../utils/roving';
 
 /**
@@ -45,6 +46,33 @@ export class SsNavItem {
       [`${b}--current`]: this.current,
       [`${b}--disabled`]: this.disabled,
     };
+  }
+
+  private stopChildren?: () => void;
+  private loaded = false;
+
+  componentDidLoad() {
+    this.loaded = true;
+    this.watchChildren();
+  }
+
+  /**
+   * Children a framework adds after render: see utils/children. Watched from
+   * the first load on — the first render moves the caller's nodes itself —
+   * and again when the element is moved in the page.
+   */
+  private watchChildren() {
+    this.stopChildren?.();
+    this.stopChildren = observeChildren(this.el, () => forceUpdate(this.el));
+  }
+
+  connectedCallback() {
+    if (this.loaded) this.watchChildren();
+  }
+
+  disconnectedCallback() {
+    this.stopChildren?.();
+    this.stopChildren = undefined;
   }
 
   render() {

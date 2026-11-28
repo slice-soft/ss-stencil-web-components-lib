@@ -1,0 +1,103 @@
+@use '../../../global/styles/control' as c;
+
+// `reset.css` sets `:defined { display: revert }` on the document, which
+// outranks `:host`.
+:host {
+  display: block !important;
+}
+
+.ss-file-item {
+  display: flex;
+  align-items: center;
+  gap: c.t(file-item, gap);
+  padding: c.t(file-item, padding);
+  border: c.t(file-item, border-width) solid c.t(file-item, border-color);
+  border-radius: c.t(file-item, radius);
+  background: c.t(file-item, background);
+  min-inline-size: 0;
+}
+
+.ss-file-item__icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: c.t(file-item, icon-size);
+  block-size: c.t(file-item, icon-size);
+  color: c.t(file-item, icon-color);
+}
+
+.ss-file-item__file,
+.ss-file-item__glyph {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ss-file-item__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: c.t(file-item, gap);
+  min-inline-size: 0;
+}
+
+.ss-file-item__line {
+  display: flex;
+  align-items: baseline;
+  gap: c.t(file-item, gap);
+  min-inline-size: 0;
+}
+
+.ss-file-item__name {
+  overflow: hidden;
+  color: c.t(file-item, name-color);
+  font-size: c.t(file-item, name-font-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ss-file-item__size {
+  flex: none;
+  color: c.t(file-item, meta-color);
+  font-size: c.t(file-item, meta-font-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-file-item__message {
+  color: c.t(file-item, meta-color);
+  font-size: c.t(file-item, meta-font-size);
+}
+
+.ss-file-item--error .ss-file-item__message {
+  color: c.t(file-item, error-color);
+}
+
+.ss-file-item__state {
+  display: inline-flex;
+  flex: none;
+  inline-size: c.t(file-item, icon-size);
+  block-size: c.t(file-item, icon-size);
+}
+
+.ss-file-item--queued .ss-file-item__state    { color: c.t(file-item, queued-color); }
+.ss-file-item--uploading .ss-file-item__state { color: c.t(file-item, uploading-color); }
+.ss-file-item--done .ss-file-item__state      { color: c.t(file-item, done-color); }
+.ss-file-item--error .ss-file-item__state     { color: c.t(file-item, error-color); }
+
+/* Read, not seen: the icon and the color show it; the live region speaks changes. */
+.ss-file-item__status,
+.ss-file-item__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ss-file-item__remove {
+  flex: none;
+}

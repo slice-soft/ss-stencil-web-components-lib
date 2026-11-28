@@ -29,7 +29,7 @@
 $colors: (
   foreground: foreground, muted: muted, default: secondary, brand: primary, primary: primary,
   secondary: secondary, tertiary: tertiary, quaternary: quaternary, success: success,
-  warning: warning, error: error, destructive: destructive, info: info, black: black, white: white,
+  warning: warning, error: error, destructive: destructive, info: info, "black": black, "white": white,
 );
 
 @each $class, $token in $colors {

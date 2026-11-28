@@ -11,6 +11,7 @@
   visibility: hidden;
   width: c.t(stepper, compact-max-width);
   height: 0;
+  overflow: clip;
   pointer-events: none;
 }
 

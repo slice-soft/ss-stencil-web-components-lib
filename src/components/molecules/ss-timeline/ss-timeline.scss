@@ -1,0 +1,17 @@
+@use '../../../global/styles/control' as c;
+
+// `reset.css` sets `:defined { display: revert }` on the document, which
+// outranks `:host`.
+:host {
+  display: block !important;
+}
+
+.ss-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+// The gap is padding on each item, so the connector runs through it.
+::slotted(ss-timeline-item) {
+  --_ss-timeline-gap: #{c.t(timeline, gap)};
+}

@@ -24,6 +24,43 @@ needed. Three consequences are not obvious:
   tree. Only an important declaration inverts that order. Other properties —
   margin, box-shadow — apply normally.
 
+## Children added after render
+
+A framework adds and removes children after a component mounted (a list that
+grows, a tab behind a condition). Measured on every scoped component that
+slots content (`src/test/late-children.e2e.ts`): 22 of 29 cases failed before
+the fix. Two separate gaps, two fixes:
+
+- **Relocation.** A scoped component has no real `<slot>`; Stencil moves the
+  caller's nodes into its markup when it renders. A node added later stayed
+  where it was put — outside the label, outside the styled tag, outside the
+  focus trap. `extras.experimentalSlotFixes` in `stencil.config.ts` patches the
+  host's DOM methods so a node added through them goes where the slot is. It
+  fixed placement for the parents with existing children (accordion, dropdown,
+  nav, modal, drawer, popover, tooltip, toast, checkbox group); the full suite
+  and every snapshot stayed green with it on.
+- **An empty slot, or one showing its fallback.** When nothing was slotted at
+  first render (`<ss-checkbox label="x">` then a text child; an empty
+  `ss-typography` filled later), the patches do not relocate the late node. A
+  render does. `utils/children` `observeChildren` watches the host and the
+  element holding the slot (Stencil marks it `sc-<tag>-s`) and calls
+  `forceUpdate(this.el)`; that same render runs `componentDidUpdate`, where the
+  parents (breadcrumb, radio group, field) register their children — so a late
+  breadcrumb step becomes the current page, a late radio joins the group's
+  `name`, a late control takes the field's label. It filters out the
+  component's own rendering (`slot-fb` wrappers, comment markers), so it does
+  not loop. Wired into `ss-checkbox`, `ss-radio`, `ss-switch`, `ss-label`,
+  `ss-typography`, `ss-breadcrumb`, `ss-breadcrumb-item`, `ss-nav-item`,
+  `ss-radio-group`, `ss-field`.
+
+No component moved to shadow: each kept its reason to be scoped, and the two
+fixes were enough. A new scoped component that slots content gets a row in
+the late-children test, and `observeChildren` if the row fails.
+
+Removal in the test is `child.remove()` on the relocated node, which the host
+never hears through its own methods — the harder case; the observer sees it
+because it watches the slot holder.
+
 ## Coordinate children through props
 
 No component exposes `::part`, so nothing outside a component can reach a border
@@ -184,6 +221,21 @@ instead — the `has` trap is not instrumented.
 
 ## Tests and tooling
 
+- **e2e runs on puppeteer's pinned chrome-headless-shell, not the machine's
+  Chrome.** Stencil's default `browserChannel` is the installed Google Chrome,
+  so local and CI ran whatever each had — and Chrome 158 (GitHub's runner image
+  of 2026-11-22) writes a computed `flex-end` as `flow-end`, same layout,
+  which broke the modal snapshot on every branch. `stencil.config.ts` sets
+  `testing.browserExecutablePath` to that binary, which `npm test`'s `pretest`
+  installs into `node_modules/.cache/puppeteer` (`.puppeteerrc.cjs`). It has to
+  be inside node_modules: CI's test job restores node_modules from a cache and
+  never runs `npm ci`, so a binary in `~/.cache/puppeteer` is not there. A new
+  Chrome comes with a puppeteer update, and its snapshot changes are reviewed
+  then.
+- **Pass strings to `page.evaluate`, not functions.** `--coverage` instruments
+  every function it sees, including the ones a test sends to the browser,
+  where the counter (`cov_…`) does not exist: the test passes alone and fails
+  under `npm test` with `ReferenceError: cov_… is not defined`.
 - **`npx tsc --noEmit` catches what eslint and the build do not.** A required
   `@Prop` breaks `ss-typography`'s dynamic tag, which resolves against every
   generated custom-element type; a private method named `valueOf` breaks the

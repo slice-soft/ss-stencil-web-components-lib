@@ -1,5 +1,6 @@
-import { Component, Event, EventEmitter, h, Prop } from '@stencil/core';
+import { Component, Event, EventEmitter, h, Prop, Element, forceUpdate } from '@stencil/core';
 import { Size } from '../../../types/size';
+import { observeChildren } from '../../../utils/children';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 import { SsCheckedChangeEvent } from '../../../types/control-events';
 
@@ -14,6 +15,8 @@ export type SwitchLabelPosition = 'start' | 'end';
   scoped: true,
 })
 export class SsSwitch {
+  @Element() el!: HTMLElement;
+
   private input?: HTMLInputElement;
 
   /** Id applied to the native input; also included in event details. */
@@ -78,6 +81,33 @@ export class SsSwitch {
     this.checked = (event.target as HTMLInputElement).checked;
     this.ssChange.emit(this.emitValue());
   };
+
+  private stopChildren?: () => void;
+  private loaded = false;
+
+  componentDidLoad() {
+    this.loaded = true;
+    this.watchChildren();
+  }
+
+  /**
+   * Children a framework adds after render: see utils/children. Watched from
+   * the first load on — the first render moves the caller's nodes itself —
+   * and again when the element is moved in the page.
+   */
+  private watchChildren() {
+    this.stopChildren?.();
+    this.stopChildren = observeChildren(this.el, () => forceUpdate(this.el));
+  }
+
+  connectedCallback() {
+    if (this.loaded) this.watchChildren();
+  }
+
+  disconnectedCallback() {
+    this.stopChildren?.();
+    this.stopChildren = undefined;
+  }
 
   render() {
     const text = (
