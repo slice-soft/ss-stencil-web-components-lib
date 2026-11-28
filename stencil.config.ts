@@ -1,5 +1,4 @@
 import { existsSync } from 'fs';
-import { homedir } from 'os';
 import { join } from 'path';
 import { Browser, computeExecutablePath } from '@puppeteer/browsers';
 import { PUPPETEER_REVISIONS } from 'puppeteer-core/internal/revisions.js';
@@ -16,8 +15,10 @@ import { sass } from '@stencil/sass';
 // the dev server serves it as the index; otherwise the bare src/index.html.
 const PLAYGROUND = 'src/playground.html';
 
-// e2e runs on the chrome-headless-shell that puppeteer pins and downloads on
-// `npm install`, not on whatever Google Chrome the machine has (Stencil's
+// e2e runs on the chrome-headless-shell that puppeteer pins (installed by
+// `npm test`'s pretest into node_modules/.cache/puppeteer, where
+// .puppeteerrc.cjs keeps it so CI's node_modules cache carries it), not on
+// whatever Google Chrome the machine has (Stencil's
 // default channel). Computed styles are recorded in snapshots, and Chrome
 // changes how it writes some of them: Chrome 158, on the GitHub runner image
 // of 2026-11-22, writes `flex-end` as `flow-end` (same layout) and broke the
@@ -26,7 +27,7 @@ const PLAYGROUND = 'src/playground.html';
 const TEST_BROWSER = computeExecutablePath({
   browser: Browser.CHROMEHEADLESSSHELL,
   buildId: PUPPETEER_REVISIONS['chrome-headless-shell'],
-  cacheDir: process.env.PUPPETEER_CACHE_DIR ?? join(homedir(), '.cache', 'puppeteer'),
+  cacheDir: process.env.PUPPETEER_CACHE_DIR ?? join(__dirname, 'node_modules', '.cache', 'puppeteer'),
 });
 
 export const config: Config = {
