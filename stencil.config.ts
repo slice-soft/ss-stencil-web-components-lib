@@ -1,4 +1,8 @@
 import { existsSync } from 'fs';
+import { homedir } from 'os';
+import { join } from 'path';
+import { Browser, computeExecutablePath } from '@puppeteer/browsers';
+import { PUPPETEER_REVISIONS } from 'puppeteer-core/internal/revisions.js';
 import { Config } from '@stencil/core';
 import { sass } from '@stencil/sass';
 // Framework wrappers (React, Angular, Vue) will be generated as separate published packages
@@ -11,6 +15,19 @@ import { sass } from '@stencil/sass';
 // The playground is local only (git-ignored). When src/playground.html exists,
 // the dev server serves it as the index; otherwise the bare src/index.html.
 const PLAYGROUND = 'src/playground.html';
+
+// e2e runs on the chrome-headless-shell that puppeteer pins and downloads on
+// `npm install`, not on whatever Google Chrome the machine has (Stencil's
+// default channel). Computed styles are recorded in snapshots, and Chrome
+// changes how it writes some of them: Chrome 158, on the GitHub runner image
+// of 2026-11-22, writes `flex-end` as `flow-end` (same layout) and broke the
+// modal's snapshot on every branch. With the pinned binary, local and CI run
+// the same browser, and a new Chrome arrives only with a puppeteer update.
+const TEST_BROWSER = computeExecutablePath({
+  browser: Browser.CHROMEHEADLESSSHELL,
+  buildId: PUPPETEER_REVISIONS['chrome-headless-shell'],
+  cacheDir: process.env.PUPPETEER_CACHE_DIR ?? join(homedir(), '.cache', 'puppeteer'),
+});
 
 export const config: Config = {
   namespace: 'ss-stencil-web-components-lib',
@@ -59,6 +76,7 @@ export const config: Config = {
   },
   testing: {
     browserHeadless: "shell",
+    browserExecutablePath: TEST_BROWSER,
     // Runs after Stencil's own setup file, so the timeout it sets wins. See
     // src/test/jest-setup.ts.
     setupFilesAfterEnv: ['<rootDir>/src/test/jest-setup.ts'],

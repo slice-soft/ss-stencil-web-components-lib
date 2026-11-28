@@ -221,6 +221,14 @@ instead — the `has` trap is not instrumented.
 
 ## Tests and tooling
 
+- **e2e runs on puppeteer's pinned chrome-headless-shell, not the machine's
+  Chrome.** Stencil's default `browserChannel` is the installed Google Chrome,
+  so local and CI ran whatever each had — and Chrome 158 (GitHub's runner image
+  of 2026-11-22) writes a computed `flex-end` as `flow-end`, same layout,
+  which broke the modal snapshot on every branch. `stencil.config.ts` sets
+  `testing.browserExecutablePath` to the binary puppeteer downloads on install;
+  a new Chrome comes with a puppeteer update, and its snapshot changes are
+  reviewed then.
 - **Pass strings to `page.evaluate`, not functions.** `--coverage` instruments
   every function it sees, including the ones a test sends to the browser,
   where the counter (`cov_…`) does not exist: the test passes alone and fails
