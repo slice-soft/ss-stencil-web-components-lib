@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.6](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.7.5...ss-stencil-web-components-lib-v0.7.6) (2026-11-28)
+
+
+### Features
+
+* late children, empty state, stat, sparkline, file drop, file item and timeline ([#74](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/74)) ([ceca992](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/ceca992cb9a7c4e18b1c0ab664f1dcba296c435b))
+
 ## [0.7.5](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.7.4...ss-stencil-web-components-lib-v0.7.5) (2026-11-25)
 
 
