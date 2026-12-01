@@ -2,7 +2,7 @@ import { Component, Element, Event, EventEmitter, h, Prop, State } from '@stenci
 import { slotHasContent } from '../../../utils/slot';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 
-export type CardStyle = 'elevated' | 'outlined' | 'filled';
+export type CardAppearance = 'elevated' | 'outlined' | 'filled';
 export type CardPadding = 'none' | 'sm' | 'md' | 'lg';
 
 /** Emitted on a plain press of a card that is a link. */
@@ -46,8 +46,8 @@ export class SsCard {
 
   /** Id applied to the rendered container. */
   @Prop() xId?: string;
-  /** Visual style: raised off the page, outlined, or filled with a surface tone. */
-  @Prop() xStyle: CardStyle = 'elevated';
+  /** Appearance: raised off the page, outlined, or filled with a surface tone. */
+  @Prop() appearance: CardAppearance = 'elevated';
   /** Inner spacing applied to the header, content and footer regions. */
   @Prop() padding: CardPadding = 'md';
   /** Expands the card to the full width of its container. */
@@ -129,7 +129,7 @@ export class SsCard {
     const b = 'ss-card';
     return {
       [b]: true,
-      [`${b}--${this.xStyle}`]: true,
+      [`${b}--${this.appearance}`]: true,
       [`${b}--padding-${this.padding}`]: true,
       [`${b}--full-width`]: this.fullWidth,
       [`${b}--has-media`]: this.filled.media,

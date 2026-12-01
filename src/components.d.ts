@@ -12,14 +12,14 @@ import { Size } from "./types/size";
 import { AvatarShape, AvatarSize, SsAvatarImageEvent } from "./components/atoms/ss-avatar/ss-avatar";
 import { AvatarShape as AvatarShape1, AvatarSize as AvatarSize1 } from "./components/atoms/ss-avatar/ss-avatar";
 import { Variant } from "./types/variant";
-import { BadgeStyle, SsBadgeDismissEvent } from "./components/atoms/ss-badge/ss-badge";
+import { BadgeAppearance, SsBadgeDismissEvent } from "./components/atoms/ss-badge/ss-badge";
 import { LinkSize } from "./components/atoms/ss-link/ss-link";
 import { JoinSide } from "./types/join";
 import { PopupKind } from "./types/popup";
-import { ButtonShape, ButtonStatus, ButtonStyle, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
+import { ButtonAppearance, ButtonShape, ButtonStatus, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
 import { ButtonGroupOrientation } from "./components/molecules/ss-button-group/ss-button-group";
-import { CardPadding, CardStyle, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
-import { InputStyle, SsCheckedChangeEvent, SsInputValueEvent } from "./types/control-events";
+import { CardAppearance, CardPadding, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
+import { InputAppearance, SsCheckedChangeEvent, SsInputValueEvent } from "./types/control-events";
 import { CheckboxGroupOrientation, SsCheckboxGroupChangeEvent } from "./components/molecules/ss-checkbox-group/ss-checkbox-group";
 import { DividerOrientation, DividerSpacing } from "./components/atoms/ss-divider/ss-divider";
 import { DrawerPlacement, SsDrawerOpenChangeEvent } from "./components/organisms/ss-drawer/ss-drawer";
@@ -42,7 +42,7 @@ import { ProgressShape } from "./components/atoms/ss-progress/ss-progress";
 import { RadioGroupOrientation, SsRadioGroupChangeEvent, SsRadioGroupInvalidEvent } from "./components/molecules/ss-radio-group/ss-radio-group";
 import { SelectOption } from "./utils/options";
 import { SearchSelectFilter, SsSearchSelectChangeEvent, SsSearchSelectOpenChangeEvent, SsSearchSelectSearchEvent } from "./components/organisms/ss-search-select/ss-search-select";
-import { SelectStyle, SsSelectChangeEvent } from "./components/atoms/ss-select/ss-select";
+import { SelectAppearance, SsSelectChangeEvent } from "./components/atoms/ss-select/ss-select";
 import { SkeletonShape } from "./components/atoms/ss-skeleton/ss-skeleton";
 import { SsSliderValueEvent } from "./components/atoms/ss-slider/ss-slider";
 import { SparklineColor, SparklineSize, SparklineTrend } from "./components/atoms/ss-sparkline/ss-sparkline";
@@ -68,14 +68,14 @@ export { Size } from "./types/size";
 export { AvatarShape, AvatarSize, SsAvatarImageEvent } from "./components/atoms/ss-avatar/ss-avatar";
 export { AvatarShape as AvatarShape1, AvatarSize as AvatarSize1 } from "./components/atoms/ss-avatar/ss-avatar";
 export { Variant } from "./types/variant";
-export { BadgeStyle, SsBadgeDismissEvent } from "./components/atoms/ss-badge/ss-badge";
+export { BadgeAppearance, SsBadgeDismissEvent } from "./components/atoms/ss-badge/ss-badge";
 export { LinkSize } from "./components/atoms/ss-link/ss-link";
 export { JoinSide } from "./types/join";
 export { PopupKind } from "./types/popup";
-export { ButtonShape, ButtonStatus, ButtonStyle, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
+export { ButtonAppearance, ButtonShape, ButtonStatus, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
 export { ButtonGroupOrientation } from "./components/molecules/ss-button-group/ss-button-group";
-export { CardPadding, CardStyle, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
-export { InputStyle, SsCheckedChangeEvent, SsInputValueEvent } from "./types/control-events";
+export { CardAppearance, CardPadding, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
+export { InputAppearance, SsCheckedChangeEvent, SsInputValueEvent } from "./types/control-events";
 export { CheckboxGroupOrientation, SsCheckboxGroupChangeEvent } from "./components/molecules/ss-checkbox-group/ss-checkbox-group";
 export { DividerOrientation, DividerSpacing } from "./components/atoms/ss-divider/ss-divider";
 export { DrawerPlacement, SsDrawerOpenChangeEvent } from "./components/organisms/ss-drawer/ss-drawer";
@@ -98,7 +98,7 @@ export { ProgressShape } from "./components/atoms/ss-progress/ss-progress";
 export { RadioGroupOrientation, SsRadioGroupChangeEvent, SsRadioGroupInvalidEvent } from "./components/molecules/ss-radio-group/ss-radio-group";
 export { SelectOption } from "./utils/options";
 export { SearchSelectFilter, SsSearchSelectChangeEvent, SsSearchSelectOpenChangeEvent, SsSearchSelectSearchEvent } from "./components/organisms/ss-search-select/ss-search-select";
-export { SelectStyle, SsSelectChangeEvent } from "./components/atoms/ss-select/ss-select";
+export { SelectAppearance, SsSelectChangeEvent } from "./components/atoms/ss-select/ss-select";
 export { SkeletonShape } from "./components/atoms/ss-skeleton/ss-skeleton";
 export { SsSliderValueEvent } from "./components/atoms/ss-slider/ss-slider";
 export { SparklineColor, SparklineSize, SparklineTrend } from "./components/atoms/ss-sparkline/ss-sparkline";
@@ -312,6 +312,11 @@ export namespace Components {
     }
     interface SsBadge {
         /**
+          * Appearance: a solid fill, a subtle tint, or an outline.
+          * @default 'subtle'
+         */
+        "appearance": BadgeAppearance;
+        /**
           * Semantic colour of the badge.
           * @default 'primary'
          */
@@ -353,11 +358,6 @@ export namespace Components {
           * Id applied to the rendered element.
          */
         "xId"?: string;
-        /**
-          * Visual style: a solid fill, a subtle tint, or an outline.
-          * @default 'subtle'
-         */
-        "xStyle": BadgeStyle;
     }
     /**
      * A grid of tiles of different sizes (`ss-bento-item`), for a landing page or
@@ -495,6 +495,11 @@ export namespace Components {
          */
         "accessibilityLabel"?: string;
         /**
+          * Appearance: solid, outline or ghost.
+          * @default 'solid'
+         */
+        "appearance": ButtonAppearance;
+        /**
           * Color of the button.
           * @default 'primary'
          */
@@ -577,11 +582,6 @@ export namespace Components {
           * Id applied to the button element; emitted as the ssClick detail.
          */
         "xId"?: string;
-        /**
-          * Visual style: solid, outline or ghost.
-          * @default 'solid'
-         */
-        "xStyle": ButtonStyle;
     }
     /**
      * Presents a set of related actions as one group: shared sizing and styling in
@@ -657,6 +657,11 @@ export namespace Components {
          */
         "accessibilityLabel"?: string;
         /**
+          * Appearance: raised off the page, outlined, or filled with a surface tone.
+          * @default 'elevated'
+         */
+        "appearance": CardAppearance;
+        /**
           * Expands the card to the full width of its container.
           * @default false
          */
@@ -686,11 +691,6 @@ export namespace Components {
           * Id applied to the rendered container.
          */
         "xId"?: string;
-        /**
-          * Visual style: raised off the page, outlined, or filled with a surface tone.
-          * @default 'elevated'
-         */
-        "xStyle": CardStyle;
     }
     interface SsCheckbox {
         /**
@@ -826,6 +826,11 @@ export namespace Components {
          */
         "accessibilityLabel"?: string;
         /**
+          * Appearance of the input field.
+          * @default 'solid'
+         */
+        "appearance": InputAppearance;
+        /**
           * Native autocomplete attribute of the input.
          */
         "autocomplete"?: string;
@@ -900,11 +905,6 @@ export namespace Components {
           * Id applied to the native input; also included in event details and used to derive the datalist id.
          */
         "xId"?: string;
-        /**
-          * Visual style of the input field.
-          * @default 'solid'
-         */
-        "xStyle": InputStyle;
     }
     interface SsDivider {
         /**
@@ -1301,6 +1301,11 @@ export namespace Components {
          */
         "accessibilityLabel"?: string;
         /**
+          * Appearance of the input.
+          * @default 'solid'
+         */
+        "appearance": InputAppearance;
+        /**
           * Native autocomplete attribute of the input.
          */
         "autocomplete"?: string;
@@ -1406,11 +1411,6 @@ export namespace Components {
           * Id applied to the native input; also included in event details.
          */
         "xId"?: string;
-        /**
-          * Visual style of the input.
-          * @default 'solid'
-         */
-        "xStyle": InputStyle;
     }
     /**
      * Joins a control to the addons beside it — a currency symbol, a unit, a button
@@ -2015,6 +2015,11 @@ export namespace Components {
          */
         "accessibilityLabel"?: string;
         /**
+          * Appearance of the field.
+          * @default 'solid'
+         */
+        "appearance": InputAppearance;
+        /**
           * Accessible name of the clear button.
           * @default 'Clear'
          */
@@ -2116,17 +2121,17 @@ export namespace Components {
           * Id applied to the field's input; also included in event details.
          */
         "xId"?: string;
-        /**
-          * Visual style of the field.
-          * @default 'solid'
-         */
-        "xStyle": InputStyle;
     }
     interface SsSelect {
         /**
           * Accessible label for screen readers.
          */
         "accessibilityLabel"?: string;
+        /**
+          * Appearance: solid, outline or underline.
+          * @default 'solid'
+         */
+        "appearance": SelectAppearance;
         /**
           * Color of the select.
           * @default 'primary'
@@ -2186,11 +2191,6 @@ export namespace Components {
           * Id applied to the native select; also included in event details.
          */
         "xId"?: string;
-        /**
-          * Visual style: solid, outline or underline.
-          * @default 'solid'
-         */
-        "xStyle": SelectStyle;
     }
     /**
      * A placeholder that holds the place of content still loading, in roughly its
@@ -2784,6 +2784,11 @@ export namespace Components {
          */
         "accessibilityLabel"?: string;
         /**
+          * Appearance of the textarea.
+          * @default 'solid'
+         */
+        "appearance": InputAppearance;
+        /**
           * Color of the textarea.
           * @default 'primary'
          */
@@ -2868,11 +2873,6 @@ export namespace Components {
           * Id applied to the native textarea; also included in event details.
          */
         "xId"?: string;
-        /**
-          * Visual style of the textarea.
-          * @default 'solid'
-         */
-        "xStyle": InputStyle;
     }
     /**
      * An activity or history feed: what happened, in order, each event with its
@@ -4671,6 +4671,11 @@ declare namespace LocalJSX {
     }
     interface SsBadge {
         /**
+          * Appearance: a solid fill, a subtle tint, or an outline.
+          * @default 'subtle'
+         */
+        "appearance"?: BadgeAppearance;
+        /**
           * Semantic colour of the badge.
           * @default 'primary'
          */
@@ -4716,11 +4721,6 @@ declare namespace LocalJSX {
           * Id applied to the rendered element.
          */
         "xId"?: string;
-        /**
-          * Visual style: a solid fill, a subtle tint, or an outline.
-          * @default 'subtle'
-         */
-        "xStyle"?: BadgeStyle;
     }
     /**
      * A grid of tiles of different sizes (`ss-bento-item`), for a landing page or
@@ -4858,6 +4858,11 @@ declare namespace LocalJSX {
          */
         "accessibilityLabel"?: string;
         /**
+          * Appearance: solid, outline or ghost.
+          * @default 'solid'
+         */
+        "appearance"?: ButtonAppearance;
+        /**
           * Color of the button.
           * @default 'primary'
          */
@@ -4944,11 +4949,6 @@ declare namespace LocalJSX {
           * Id applied to the button element; emitted as the ssClick detail.
          */
         "xId"?: string;
-        /**
-          * Visual style: solid, outline or ghost.
-          * @default 'solid'
-         */
-        "xStyle"?: ButtonStyle;
     }
     /**
      * Presents a set of related actions as one group: shared sizing and styling in
@@ -5024,6 +5024,11 @@ declare namespace LocalJSX {
          */
         "accessibilityLabel"?: string;
         /**
+          * Appearance: raised off the page, outlined, or filled with a surface tone.
+          * @default 'elevated'
+         */
+        "appearance"?: CardAppearance;
+        /**
           * Expands the card to the full width of its container.
           * @default false
          */
@@ -5057,11 +5062,6 @@ declare namespace LocalJSX {
           * Id applied to the rendered container.
          */
         "xId"?: string;
-        /**
-          * Visual style: raised off the page, outlined, or filled with a surface tone.
-          * @default 'elevated'
-         */
-        "xStyle"?: CardStyle;
     }
     interface SsCheckbox {
         /**
@@ -5221,6 +5221,11 @@ declare namespace LocalJSX {
          */
         "accessibilityLabel"?: string;
         /**
+          * Appearance of the input field.
+          * @default 'solid'
+         */
+        "appearance"?: InputAppearance;
+        /**
           * Native autocomplete attribute of the input.
          */
         "autocomplete"?: string;
@@ -5315,11 +5320,6 @@ declare namespace LocalJSX {
           * Id applied to the native input; also included in event details and used to derive the datalist id.
          */
         "xId"?: string;
-        /**
-          * Visual style of the input field.
-          * @default 'solid'
-         */
-        "xStyle"?: InputStyle;
     }
     interface SsDivider {
         /**
@@ -5736,6 +5736,11 @@ declare namespace LocalJSX {
          */
         "accessibilityLabel"?: string;
         /**
+          * Appearance of the input.
+          * @default 'solid'
+         */
+        "appearance"?: InputAppearance;
+        /**
           * Native autocomplete attribute of the input.
          */
         "autocomplete"?: string;
@@ -5861,11 +5866,6 @@ declare namespace LocalJSX {
           * Id applied to the native input; also included in event details.
          */
         "xId"?: string;
-        /**
-          * Visual style of the input.
-          * @default 'solid'
-         */
-        "xStyle"?: InputStyle;
     }
     /**
      * Joins a control to the addons beside it — a currency symbol, a unit, a button
@@ -6518,6 +6518,11 @@ declare namespace LocalJSX {
          */
         "accessibilityLabel"?: string;
         /**
+          * Appearance of the field.
+          * @default 'solid'
+         */
+        "appearance"?: InputAppearance;
+        /**
           * Accessible name of the clear button.
           * @default 'Clear'
          */
@@ -6639,17 +6644,17 @@ declare namespace LocalJSX {
           * Id applied to the field's input; also included in event details.
          */
         "xId"?: string;
-        /**
-          * Visual style of the field.
-          * @default 'solid'
-         */
-        "xStyle"?: InputStyle;
     }
     interface SsSelect {
         /**
           * Accessible label for screen readers.
          */
         "accessibilityLabel"?: string;
+        /**
+          * Appearance: solid, outline or underline.
+          * @default 'solid'
+         */
+        "appearance"?: SelectAppearance;
         /**
           * Color of the select.
           * @default 'primary'
@@ -6725,11 +6730,6 @@ declare namespace LocalJSX {
           * Id applied to the native select; also included in event details.
          */
         "xId"?: string;
-        /**
-          * Visual style: solid, outline or underline.
-          * @default 'solid'
-         */
-        "xStyle"?: SelectStyle;
     }
     /**
      * A placeholder that holds the place of content still loading, in roughly its
@@ -7379,6 +7379,11 @@ declare namespace LocalJSX {
          */
         "accessibilityLabel"?: string;
         /**
+          * Appearance of the textarea.
+          * @default 'solid'
+         */
+        "appearance"?: InputAppearance;
+        /**
           * Color of the textarea.
           * @default 'primary'
          */
@@ -7483,11 +7488,6 @@ declare namespace LocalJSX {
           * Id applied to the native textarea; also included in event details.
          */
         "xId"?: string;
-        /**
-          * Visual style of the textarea.
-          * @default 'solid'
-         */
-        "xStyle"?: InputStyle;
     }
     /**
      * An activity or history feed: what happened, in order, each event with its

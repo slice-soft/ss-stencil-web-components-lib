@@ -128,7 +128,7 @@ export class SsFileItem {
             accessibilityLabel={`${this.removeLabel} ${this.name ?? ''}`.trim()}
             size="sm"
             color="secondary"
-            xStyle="ghost"
+            appearance="ghost"
             shape="circle"
             oneClick={false}
             onClick={() => this.ssRemove.emit({ xId: this.xId })}

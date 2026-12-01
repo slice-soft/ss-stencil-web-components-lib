@@ -6,7 +6,7 @@ import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 import { JoinSide } from '../../../types/join';
 import { Size } from '../../../types/size';
 import { Variant } from '../../../types/variant';
-import { InputStyle, SsInputValueEvent } from '../../../types/control-events';
+import { InputAppearance, SsInputValueEvent } from '../../../types/control-events';
 
 export type SsInputType = 'text' | 'password' | 'email' | 'number' | 'url' | 'tel' | 'search' | 'date' | 'time' | 'datetime-local' | 'month' | 'week' | 'file' | 'hidden';
 
@@ -100,8 +100,8 @@ export class SsInput {
    * than reaching into the shadow root, which nothing outside it can style.
    */
   @Prop() join?: JoinSide;
-  /** Visual style of the input. */
-  @Prop() xStyle: InputStyle = 'solid';
+  /** Appearance of the input. */
+  @Prop() appearance: InputAppearance = 'solid';
   /** Shows a button that empties the field while it has a value. It is a pointer affordance, out of the tab order; Escape does not clear. */
   @Prop() clearable: boolean = false;
   /** Accessible name of the clear button. */
@@ -207,7 +207,7 @@ export class SsInput {
     return {
       [b]: true,
       [`${b}--${this.color}`]: true,
-      [`${b}--${this.xStyle}`]: true,
+      [`${b}--${this.appearance}`]: true,
       [`${b}--join-${this.join}`]: !!this.join,
       [`${b}--${this.size}`]: true,
       [`${b}--full-width`]: this.fullWidth,

@@ -136,7 +136,7 @@ describe('ss-button', () => {
   it('applies color, size, style, shape', async () => {
     const page = await newSpecPage({
       components: [SsButton],
-      html: `<ss-button color="success" size="lg" x-style="outline" shape="pill"></ss-button>`,
+      html: `<ss-button color="success" size="lg" appearance="outline" shape="pill"></ss-button>`,
     });
     const root = getRoot(page);
     const shadow = getShadowRoot(root);

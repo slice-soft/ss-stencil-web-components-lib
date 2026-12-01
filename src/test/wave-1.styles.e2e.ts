@@ -51,7 +51,7 @@ function cases(component: Component): Record<string, string> {
   const out: Record<string, string> = {};
   for (const size of SIZES) out[`size-${size}`] = `size="${size}"`;
   for (const variant of VARIANTS) {
-    for (const style of component.styles) out[`${variant}-${style}`] = `${variantAttr}="${variant}" x-style="${style}"`;
+    for (const style of component.styles) out[`${variant}-${style}`] = `${variantAttr}="${variant}" appearance="${style}"`;
   }
   out['disabled'] = 'disabled';
   Object.assign(out, component.extra);

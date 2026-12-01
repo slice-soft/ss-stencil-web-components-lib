@@ -34,7 +34,7 @@ const COMPONENTS: Component[] = [
     parts: { root: '.ss-badge', dismiss: '.ss-badge__dismiss' },
     cases: {
       ...each('size', 'size', SIZES),
-      ...Object.fromEntries(VARIANTS.flatMap(v => ['solid', 'subtle', 'outline'].map(st => [`${v}-${st}`, `color="${v}" x-style="${st}"`]))),
+      ...Object.fromEntries(VARIANTS.flatMap(v => ['solid', 'subtle', 'outline'].map(st => [`${v}-${st}`, `color="${v}" appearance="${st}"`]))),
       pill: 'pill',
       disabled: 'disabled',
       dismissible: 'dismissible',

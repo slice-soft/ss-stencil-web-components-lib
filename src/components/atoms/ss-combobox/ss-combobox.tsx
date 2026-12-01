@@ -1,7 +1,7 @@
 import { Component, Event, EventEmitter, h, Prop } from '@stencil/core';
 import { Size } from '../../../types/size';
 import { Variant } from '../../../types/variant';
-import { InputStyle, SsInputValueEvent } from '../../../types/control-events';
+import { InputAppearance, SsInputValueEvent } from '../../../types/control-events';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 
 let comboboxId = 0;
@@ -27,8 +27,8 @@ export class SsCombobox {
   @Prop() placeholder?: string;
   /** Color of the combobox. */
   @Prop() color: Variant = 'primary';
-  /** Visual style of the input field. */
-  @Prop() xStyle: InputStyle = 'solid';
+  /** Appearance of the input field. */
+  @Prop() appearance: InputAppearance = 'solid';
   /** Size of the combobox. */
   @Prop() size: Size = 'md';
   /** Disables the input. */
@@ -76,7 +76,7 @@ export class SsCombobox {
     return {
       [b]: true,
       [`${b}--${this.color}`]: true,
-      [`${b}--${this.xStyle}`]: true,
+      [`${b}--${this.appearance}`]: true,
       [`${b}--${this.size}`]: true,
       [`${b}--full-width`]: this.fullWidth,
       [`${b}--disabled`]: this.disabled,

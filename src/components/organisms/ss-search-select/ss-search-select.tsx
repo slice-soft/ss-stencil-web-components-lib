@@ -6,7 +6,7 @@ import { matches, readOptions, type SelectOption } from '../../../utils/options'
 import { anchorTo, onResize } from '../../../utils/position';
 import { rovingIndex } from '../../../utils/roving';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
-import { InputStyle } from '../../../types/control-events';
+import { InputAppearance } from '../../../types/control-events';
 import { Size } from '../../../types/size';
 import { Variant } from '../../../types/variant';
 
@@ -84,8 +84,8 @@ export class SsSearchSelect {
   @Prop() placeholder?: string;
   /** Size of the field. */
   @Prop() size: Size = 'md';
-  /** Visual style of the field. */
-  @Prop() xStyle: InputStyle = 'solid';
+  /** Appearance of the field. */
+  @Prop() appearance: InputAppearance = 'solid';
   /** Color of the field. */
   @Prop() color: Variant = 'primary';
   /** Disables the field. */
@@ -483,7 +483,7 @@ export class SsSearchSelect {
       [b]: true,
       [`${b}--${this.size}`]: true,
       [`${b}--${this.color}`]: true,
-      [`${b}--${this.xStyle}`]: true,
+      [`${b}--${this.appearance}`]: true,
       [`${b}--open`]: this.open,
       [`${b}--disabled`]: this.isDisabled,
       [`${b}--invalid`]: this.invalid,

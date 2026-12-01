@@ -3,7 +3,7 @@ import { Size } from '../../../types/size';
 import { Variant } from '../../../types/variant';
 import { applyDescribedBy, applyLabelledBy } from '../../../utils/a11y';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
-import { InputStyle, SsInputValueEvent } from '../../../types/control-events';
+import { InputAppearance, SsInputValueEvent } from '../../../types/control-events';
 
 export type TextareaResize = 'none' | 'vertical' | 'horizontal' | 'both';
 
@@ -38,8 +38,8 @@ export class SsTextarea {
   @Prop() placeholder?: string;
   /** Color of the textarea. */
   @Prop() color: Variant = 'primary';
-  /** Visual style of the textarea. */
-  @Prop() xStyle: InputStyle = 'solid';
+  /** Appearance of the textarea. */
+  @Prop() appearance: InputAppearance = 'solid';
   /** Size of the textarea. */
   @Prop() size: Size = 'md';
   /** Number of visible text rows. */
@@ -129,7 +129,7 @@ export class SsTextarea {
     return {
       [b]: true,
       [`${b}--${this.color}`]: true,
-      [`${b}--${this.xStyle}`]: true,
+      [`${b}--${this.appearance}`]: true,
       [`${b}--${this.size}`]: true,
       [`${b}--resize-${this.resize}`]: true,
       [`${b}--full-width`]: this.fullWidth,

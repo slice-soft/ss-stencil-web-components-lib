@@ -7,7 +7,7 @@ import type { PopupKind } from '../../../types/popup';
 import { Size } from '../../../types/size';
 
 export type SsButtonClickEvent = { xId?: string };
-export type ButtonStyle = 'solid' | 'outline' | 'ghost';
+export type ButtonAppearance = 'solid' | 'outline' | 'ghost';
 export type ButtonShape = 'rounded' | 'pill' | 'circle' | 'square';
 export type ButtonStatus = 'active' | 'disabled' | 'loading';
 export type ButtonType = 'button' | 'submit' | 'reset';
@@ -64,8 +64,8 @@ export class SsButton {
   @Prop() size: Size = 'md';
   /** Color of the button. */
   @Prop() color: Variant = 'primary';
-  /** Visual style: solid, outline or ghost. */
-  @Prop() xStyle: ButtonStyle = 'solid';
+  /** Appearance: solid, outline or ghost. */
+  @Prop() appearance: ButtonAppearance = 'solid';
   /** Inline CSS styles applied to the button element. */
   @Prop() inlineStyles?: InlineStyles;
   /** Shape of the button: rounded, pill, circle or square. */
@@ -166,7 +166,7 @@ export class SsButton {
     return {
       [b]: true,
       [`${b}--${this.color}`]: true,
-      [`${b}--${this.xStyle}`]: true,
+      [`${b}--${this.appearance}`]: true,
       [`${b}--${this.size}`]: true,
       [`${b}--${this.shape}`]: true,
       [`${b}--join-${this.join}`]: !!this.join,

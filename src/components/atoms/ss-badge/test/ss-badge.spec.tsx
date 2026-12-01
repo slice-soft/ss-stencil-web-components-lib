@@ -6,7 +6,7 @@ describe('ss-badge', () => {
   it('renders label, color, style, size, and pill classes', async () => {
     const page = await newSpecPage({
       components: [SsBadge],
-      html: `<ss-badge label="New" color="success" x-style="solid" size="md" pill></ss-badge>`,
+      html: `<ss-badge label="New" color="success" appearance="solid" size="md" pill></ss-badge>`,
     });
     const root = getRoot(page);
     const shadow = getShadowRoot(root);

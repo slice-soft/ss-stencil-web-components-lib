@@ -30,12 +30,12 @@ describe('outline and ghost buttons are legible on the page in every test brand'
     for (const theme of ['light', 'dark'] as const) {
       it(`${brand} / ${theme}`, async () => {
         const page = await newTestPage();
-        await page.setContent(VARIANTS.flatMap(v => ['outline', 'ghost'].map(s => `<ss-button color="${v}" x-style="${s}" label="${v}"></ss-button>`)).join(''));
+        await page.setContent(VARIANTS.flatMap(v => ['outline', 'ghost'].map(s => `<ss-button color="${v}" appearance="${s}" label="${v}"></ss-button>`)).join(''));
         await useTokens(page, theme, brand);
         const measured = (await page.evaluate(`(() => {
           const page = getComputedStyle(document.documentElement).getPropertyValue('--ss-color-background').trim();
           return [...document.querySelectorAll('ss-button')].map(host => ({
-            name: host.getAttribute('color') + ' ' + host.getAttribute('x-style'),
+            name: host.getAttribute('color') + ' ' + host.getAttribute('appearance'),
             fg: getComputedStyle(host.shadowRoot.querySelector('button')).color,
             bg: page,
           }));

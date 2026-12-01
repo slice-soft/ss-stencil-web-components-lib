@@ -20,7 +20,7 @@ describe('ss-card presentation', () => {
   });
 
   it.each(['elevated', 'outlined', 'filled'])('applies the %s style', async style => {
-    const root = await card(`<ss-card x-style="${style}">Body</ss-card>`);
+    const root = await card(`<ss-card appearance="${style}">Body</ss-card>`);
     expect(root.querySelector('.ss-card')?.className).toContain(`ss-card--${style}`);
   });
 

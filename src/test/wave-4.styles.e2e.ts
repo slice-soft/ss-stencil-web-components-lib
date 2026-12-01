@@ -74,7 +74,7 @@ const COMPONENTS: Component[] = [
     tag: 'ss-card',
     parts: { root: '.ss-card', header: '.ss-card__header', content: '.ss-card__content', footer: '.ss-card__footer' },
     cases: {
-      ...Object.fromEntries(['elevated', 'outlined', 'filled'].flatMap(st => ['none', 'sm', 'md', 'lg'].map(p => [`${st}-${p}`, `x-style="${st}" padding="${p}"`]))),
+      ...Object.fromEntries(['elevated', 'outlined', 'filled'].flatMap(st => ['none', 'sm', 'md', 'lg'].map(p => [`${st}-${p}`, `appearance="${st}" padding="${p}"`]))),
       'full-width': 'full-width',
     },
     render: attrs => `<ss-card ${attrs}><span slot="header">H</span>Body<span slot="footer">F</span></ss-card>`,
