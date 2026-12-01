@@ -6,6 +6,7 @@ import { JoinSide } from '../../../types/join';
 import type { PopupKind } from '../../../types/popup';
 import { Size } from '../../../types/size';
 
+export type SsButtonClickEvent = { xId?: string };
 export type ButtonStyle = 'solid' | 'outline' | 'ghost';
 export type ButtonShape = 'rounded' | 'pill' | 'circle' | 'square';
 export type ButtonStatus = 'active' | 'disabled' | 'loading';
@@ -82,8 +83,8 @@ export class SsButton {
   private disableTimeout?: ReturnType<typeof setTimeout>;
   private statusTimeout?: ReturnType<typeof setTimeout>;
 
-  /** Emitted when the button is clicked while enabled; detail is the xId. */
-  @Event() ssClick: EventEmitter<string | undefined>;
+  /** Emitted when the button is clicked while enabled; detail is `{ xId }`. */
+  @Event() ssClick: EventEmitter<SsButtonClickEvent>;
 
   componentDidLoad() {
     applyDescribedBy(this.el, this.button, this.describedBy);
@@ -151,7 +152,7 @@ export class SsButton {
       event.stopPropagation();
       return;
     }
-    this.ssClick.emit(this.xId);
+    this.ssClick.emit({ xId: this.xId });
     if (this.isToggle) return;
     if (this.oneClick) {
       this.scheduleTemporaryDisable();

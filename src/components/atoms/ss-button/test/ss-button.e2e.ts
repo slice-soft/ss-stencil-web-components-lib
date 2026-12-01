@@ -15,7 +15,7 @@ describe('ss-button', () => {
     await page.evaluate(() => {
       document.querySelector('ss-button')?.shadowRoot?.querySelector('button')?.click();
     });
-    expect(spy).toHaveReceivedEventDetail('btn1');
+    expect(spy).toHaveReceivedEventDetail({ xId: 'btn1' });
   });
 
   it('does not emit ssClick if disabled', async () => {

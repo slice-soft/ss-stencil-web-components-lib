@@ -16,7 +16,7 @@ import { BadgeStyle, SsBadgeDismissEvent } from "./components/atoms/ss-badge/ss-
 import { LinkSize } from "./components/atoms/ss-link/ss-link";
 import { JoinSide } from "./types/join";
 import { PopupKind } from "./types/popup";
-import { ButtonShape, ButtonStatus, ButtonStyle, ButtonType, IconPosition } from "./components/atoms/ss-button/ss-button";
+import { ButtonShape, ButtonStatus, ButtonStyle, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
 import { ButtonGroupOrientation } from "./components/molecules/ss-button-group/ss-button-group";
 import { CardPadding, CardStyle, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
 import { InputStyle, SsCheckedChangeEvent, SsInputValueEvent } from "./types/control-events";
@@ -72,7 +72,7 @@ export { BadgeStyle, SsBadgeDismissEvent } from "./components/atoms/ss-badge/ss-
 export { LinkSize } from "./components/atoms/ss-link/ss-link";
 export { JoinSide } from "./types/join";
 export { PopupKind } from "./types/popup";
-export { ButtonShape, ButtonStatus, ButtonStyle, ButtonType, IconPosition } from "./components/atoms/ss-button/ss-button";
+export { ButtonShape, ButtonStatus, ButtonStyle, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
 export { ButtonGroupOrientation } from "./components/molecules/ss-button-group/ss-button-group";
 export { CardPadding, CardStyle, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
 export { InputStyle, SsCheckedChangeEvent, SsInputValueEvent } from "./types/control-events";
@@ -3431,7 +3431,7 @@ declare global {
         new (): HTMLSsBreadcrumbItemElement;
     };
     interface HTMLSsButtonElementEventMap {
-        "ssClick": string | undefined;
+        "ssClick": SsButtonClickEvent;
     }
     interface HTMLSsButtonElement extends Components.SsButton, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSsButtonElementEventMap>(type: K, listener: (this: HTMLSsButtonElement, ev: SsButtonCustomEvent<HTMLSsButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -4903,9 +4903,9 @@ declare namespace LocalJSX {
          */
         "loading"?: boolean;
         /**
-          * Emitted when the button is clicked while enabled; detail is the xId.
+          * Emitted when the button is clicked while enabled; detail is `{ xId }`.
          */
-        "onSsClick"?: (event: SsButtonCustomEvent<string | undefined>) => void;
+        "onSsClick"?: (event: SsButtonCustomEvent<SsButtonClickEvent>) => void;
         /**
           * After ssClick fires, button is disabled for disableDuration ms
           * @default true

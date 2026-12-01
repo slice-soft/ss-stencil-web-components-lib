@@ -116,7 +116,7 @@ describe('ss-button', () => {
     root.addEventListener('ssClick', spy);
     getElement<HTMLButtonElement>(shadow, 'button').click();
     await page.waitForChanges();
-    expect(spy).toHaveBeenCalled();
+    expect(spy.mock.calls[0][0].detail).toEqual({ xId: 'btn1' });
   });
 
   it('does not emit ssClick if disabled', async () => {
