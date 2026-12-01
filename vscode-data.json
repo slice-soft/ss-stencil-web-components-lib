@@ -872,6 +872,75 @@
       ]
     },
     {
+      "name": "ss-calendar",
+      "description": {
+        "kind": "markdown",
+        "value": "A month grid to choose a date from: the WAI-ARIA date picker grid.\n\nIt only shows. A choice updates `value` at once, the way a native control\ndoes, and is reported in `ssChange`; a shell that must refuse it sets\n`value` back. Which days can be chosen is the shell's to say, through `min`,\n`max` and `isDateDisabled`, and `ssMonthChange` tells it which month to load.\n\nDates are ISO 8601 strings and never pass through local time, so no time\nzone moves a day."
+      },
+      "attributes": [
+        {
+          "name": "first-day-of-week",
+          "description": "First day of the week, 0 = Sunday. The locale decides when unset."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Custom inline styles for the root element."
+        },
+        {
+          "name": "is-date-disabled",
+          "description": "Days the shell rules out, asked once per day shown."
+        },
+        {
+          "name": "locale",
+          "description": "Language for names and the week; else the nearest `lang`."
+        },
+        {
+          "name": "max",
+          "description": "The latest day that can be chosen, `YYYY-MM-DD`."
+        },
+        {
+          "name": "min",
+          "description": "The earliest day that can be chosen, `YYYY-MM-DD`."
+        },
+        {
+          "name": "mode",
+          "description": "One date, or a range written `start/end`.",
+          "values": [
+            {
+              "name": "range"
+            },
+            {
+              "name": "single"
+            }
+          ]
+        },
+        {
+          "name": "month",
+          "description": "The month shown, `YYYY-MM`. Defaults to the value's month, else today's."
+        },
+        {
+          "name": "next-month-label",
+          "description": "Accessible name of the next-month button."
+        },
+        {
+          "name": "previous-month-label",
+          "description": "Accessible name of the previous-month button."
+        },
+        {
+          "name": "today",
+          "description": "Today, `YYYY-MM-DD`; the local clock when unset."
+        },
+        {
+          "name": "value",
+          "description": "The chosen date, `YYYY-MM-DD`."
+        },
+        {
+          "name": "x-id",
+          "description": "Id included in every event's detail."
+        }
+      ]
+    },
+    {
       "name": "ss-card",
       "description": {
         "kind": "markdown",
@@ -1268,6 +1337,212 @@
         {
           "name": "x-id",
           "description": "Id applied to the native input; also included in event details and used to derive the datalist id."
+        }
+      ]
+    },
+    {
+      "name": "ss-date-picker",
+      "description": {
+        "kind": "markdown",
+        "value": "A date field: type the date in the page's own order, or choose it from a\ncalendar. One date, or a range in two inputs.\n\nForm-associated: a single date submits `YYYY-MM-DD`, like\n`<input type=\"date\">`; a range submits two entries under `name`, start then\nend. Validity is reported through the form as a native field's would be."
+      },
+      "attributes": [
+        {
+          "name": "appearance",
+          "description": "Appearance: solid, outline or underline.",
+          "values": [
+            {
+              "name": "outline"
+            },
+            {
+              "name": "solid"
+            },
+            {
+              "name": "underline"
+            }
+          ]
+        },
+        {
+          "name": "bad-input-message",
+          "description": "Message for text that is not a date."
+        },
+        {
+          "name": "color",
+          "description": "",
+          "values": [
+            {
+              "name": "brand"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "destructive"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "primary"
+            },
+            {
+              "name": "quaternary"
+            },
+            {
+              "name": "secondary"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "tertiary"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
+          "name": "described-by",
+          "description": "Ids of elements describing the field."
+        },
+        {
+          "name": "disabled",
+          "description": ""
+        },
+        {
+          "name": "end-label",
+          "description": "Accessible name of the second input in range mode."
+        },
+        {
+          "name": "first-day-of-week",
+          "description": "First day of the week in the calendar, 0 = Sunday."
+        },
+        {
+          "name": "full-width",
+          "description": ""
+        },
+        {
+          "name": "incomplete-range-message",
+          "description": "Message for a range missing an end, or ending before it starts."
+        },
+        {
+          "name": "inline-styles",
+          "description": ""
+        },
+        {
+          "name": "invalid",
+          "description": "Marks the field invalid regardless of its own checks."
+        },
+        {
+          "name": "is-date-disabled",
+          "description": "Dates the shell rules out."
+        },
+        {
+          "name": "labelled-by",
+          "description": "Id of the element naming the field, such as an `ss-field` label."
+        },
+        {
+          "name": "locale",
+          "description": "Language for the typed order and the calendar; else the nearest `lang`."
+        },
+        {
+          "name": "max",
+          "description": "The latest date allowed, `YYYY-MM-DD`."
+        },
+        {
+          "name": "min",
+          "description": "The earliest date allowed, `YYYY-MM-DD`."
+        },
+        {
+          "name": "mode",
+          "description": "One date, or a range.",
+          "values": [
+            {
+              "name": "range"
+            },
+            {
+              "name": "single"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "description": "Name submitted with the surrounding form."
+        },
+        {
+          "name": "next-month-label",
+          "description": ""
+        },
+        {
+          "name": "open-label",
+          "description": "Accessible name of the calendar button."
+        },
+        {
+          "name": "placeholder",
+          "description": "Placeholder; by default the shape of a date in the locale (DD/MM/YYYY)."
+        },
+        {
+          "name": "previous-month-label",
+          "description": ""
+        },
+        {
+          "name": "readonly",
+          "description": ""
+        },
+        {
+          "name": "required",
+          "description": "A value is required to submit."
+        },
+        {
+          "name": "size",
+          "description": "",
+          "values": [
+            {
+              "name": "2xl"
+            },
+            {
+              "name": "3xl"
+            },
+            {
+              "name": "lg"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "sm"
+            },
+            {
+              "name": "xl"
+            },
+            {
+              "name": "xs"
+            }
+          ]
+        },
+        {
+          "name": "start-label",
+          "description": "Accessible name of the first input in range mode."
+        },
+        {
+          "name": "today",
+          "description": "Today, `YYYY-MM-DD`; the local clock when unset."
+        },
+        {
+          "name": "unavailable-message",
+          "description": "Message for a date the shell ruled out."
+        },
+        {
+          "name": "value",
+          "description": "The date, `YYYY-MM-DD`; in range mode `start/end`."
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the (first) input; also included in event details."
         }
       ]
     },
