@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.0...ss-stencil-web-components-lib-v0.8.1) (2026-12-01)
+
+
+### Features
+
+* calendar and date picker ([#81](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/81)) ([332e4c8](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/332e4c8b98aa2546871c75e51c389d61bcc4a5ff))
+
 ## [0.8.0](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.7.7...ss-stencil-web-components-lib-v0.8.0) (2026-12-01)
 
 
