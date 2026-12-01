@@ -1,6 +1,8 @@
-import { Component, Element, Event, EventEmitter, h, Prop, State } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, h, Method, Prop, State } from '@stencil/core';
 import {
   addDays,
+  addMonths,
+  clamp,
   compare,
   daysInMonth,
   firstDayOfWeek,
@@ -14,6 +16,7 @@ import {
   todayLocal,
   toIso,
   toIsoMonth,
+  weekday,
 } from '../../../utils/date';
 import { nextId } from '../../../utils/id';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
@@ -95,6 +98,19 @@ export class SsCalendar {
   @Event() ssMonthChange: EventEmitter<SsCalendarMonthEvent>;
 
   private headingId = nextId('ss-calendar-heading');
+  private focusPending = false;
+
+  /** Moves the tab stop to a day, shows its month and focuses it: the given day, else the selected one, else today. */
+  @Method()
+  async focusDate(iso?: string): Promise<void> {
+    this.moveTo(parseIso(iso) ?? this.selected ?? this.todayDate);
+  }
+
+  componentDidRender() {
+    if (!this.focusPending) return;
+    this.focusPending = false;
+    this.el.shadowRoot?.querySelector<HTMLElement>('[tabindex="0"][data-date]')?.focus();
+  }
 
   private get localeName() {
     return resolveLocale(this.el, this.locale);
@@ -146,6 +162,38 @@ export class SsCalendar {
     const index = year * 12 + month - 1 + months;
     this.showMonth({ year: Math.floor(index / 12), month: (index % 12) + 1 });
   }
+
+  private moveTo(date: PlainDate) {
+    const target = clamp(date, parseIso(this.min), parseIso(this.max));
+    this.active = target;
+    this.focusPending = true;
+    this.showMonth(target);
+  }
+
+  private onKeyDown = (event: KeyboardEvent) => {
+    const current = this.tabStop(this.shown);
+    const back = (weekday(current) - this.weekStart + 7) % 7;
+    const years = event.shiftKey ? 12 : 1;
+    const moves: Record<string, () => PlainDate> = {
+      ArrowRight: () => addDays(current, 1),
+      ArrowLeft: () => addDays(current, -1),
+      ArrowDown: () => addDays(current, 7),
+      ArrowUp: () => addDays(current, -7),
+      Home: () => addDays(current, -back),
+      End: () => addDays(current, 6 - back),
+      PageUp: () => addMonths(current, -years),
+      PageDown: () => addMonths(current, years),
+    };
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.choose(current);
+      return;
+    }
+    const move = moves[event.key];
+    if (!move) return;
+    event.preventDefault();
+    this.moveTo(move());
+  };
 
   private choose(date: PlainDate) {
     if (this.disabled(date)) return;
@@ -234,7 +282,7 @@ export class SsCalendar {
             </svg>
           </button>
         </div>
-        <table class="ss-calendar__grid" role="grid" aria-labelledby={this.headingId}>
+        <table class="ss-calendar__grid" role="grid" aria-labelledby={this.headingId} onKeyDown={this.onKeyDown}>
           <thead>
             <tr>{this.renderWeekdays(locale)}</tr>
           </thead>
