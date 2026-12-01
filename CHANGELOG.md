@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.2](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.1...ss-stencil-web-components-lib-v0.8.2) (2026-12-01)
+
+
+### Features
+
+* **toaster:** show() creates, limits and cleans up toasts ([#83](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/83)) ([6053697](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/605369752fe80fc868874ee78638ff7eb20ee54f))
+
+
+### Bug Fixes
+
+* upgrade Stencil to 4.45.6 so textContent on scoped hosts stays text ([#84](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/84)) ([834e694](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/834e6947d0e9df8dcd4e07f87f14797cdd54b4f4))
+
 ## [0.8.1](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.0...ss-stencil-web-components-lib-v0.8.1) (2026-12-01)
 
 
