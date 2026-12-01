@@ -1,5 +1,7 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, h, Method, Prop, State, Watch } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, EventEmitter, h, Listen, Method, Prop, State, Watch } from '@stencil/core';
 import { applyDescribedBy, applyLabelledBy } from '../../../utils/a11y';
+import { onDismiss } from '../../../utils/dismiss';
+import { anchorTo, onResize } from '../../../utils/position';
 import { compare, formatNumeric, parseIso, parseRange, parseTyped, placeholderFor, type PlainDate, resolveLocale, toIso } from '../../../utils/date';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 import { InputAppearance } from '../../../types/control-events';
@@ -8,6 +10,9 @@ import { Variant } from '../../../types/variant';
 import type { CalendarMode, SsCalendarChangeEvent } from '../../molecules/ss-calendar/ss-calendar';
 
 type End = 'start' | 'end';
+
+const OFFSET = 4;
+const EDGE_PADDING = 8;
 
 /**
  * A date field: type the date in the page's own order, or choose it from a
@@ -93,6 +98,13 @@ export class SsDatePicker {
 
   private initialValue?: string;
   private inputs: Partial<Record<End, HTMLInputElement>> = {};
+  private fieldEl?: HTMLElement;
+  private popupEl?: HTMLElement;
+  private toggleEl?: HTMLButtonElement;
+  private calendarEl?: HTMLSsCalendarElement;
+  private focusOnOpen = false;
+  private releaseDismiss?: () => void;
+  private releaseResize?: () => void;
 
   /** The validity the form sees, as a native field's `validity`. */
   @Method()
@@ -115,6 +127,32 @@ export class SsDatePicker {
     this.applyReferences();
   }
 
+  componentDidRender() {
+    if (!this.open) return;
+    this.activate();
+    this.reposition();
+    if (this.focusOnOpen) {
+      this.focusOnOpen = false;
+      const calendar = this.calendarEl;
+      calendar?.componentOnReady().then(() => calendar.focusDate());
+    }
+  }
+
+  disconnectedCallback() {
+    this.deactivate();
+  }
+
+  @Watch('disabled')
+  disabledChanged(disabled: boolean) {
+    if (disabled) this.setOpen(false);
+  }
+
+  @Listen('scroll', { target: 'window', capture: true })
+  @Listen('resize', { target: 'window' })
+  handleViewportChange() {
+    if (this.open) this.reposition();
+  }
+
   @Watch('value')
   @Watch('locale')
   @Watch('mode')
@@ -125,6 +163,7 @@ export class SsDatePicker {
   formResetCallback() {
     this.value = this.initialValue;
     this.showValue();
+    this.setOpen(false);
   }
 
   formDisabledCallback(disabled: boolean) {
@@ -247,6 +286,57 @@ export class SsDatePicker {
     else this.internals.setValidity({});
   }
 
+  private setOpen(open: boolean, focus?: 'input' | 'toggle') {
+    if (open && (this.isDisabled || this.readonly)) return;
+    if (this.open !== open) {
+      this.open = open;
+      this.focusOnOpen = open;
+      if (!open) this.deactivate();
+    }
+    if (focus === 'input') this.inputs.start?.focus();
+    if (focus === 'toggle') this.toggleEl?.focus();
+  }
+
+  private activate() {
+    if (this.releaseDismiss || !this.fieldEl || !this.popupEl) return;
+    this.releaseResize = onResize([this.fieldEl, this.popupEl], () => this.reposition());
+    this.releaseDismiss = onDismiss(this.el, { onDismiss: reason => this.setOpen(false, reason === 'escape' ? 'toggle' : undefined) });
+  }
+
+  private deactivate() {
+    this.releaseDismiss?.();
+    this.releaseDismiss = undefined;
+    this.releaseResize?.();
+    this.releaseResize = undefined;
+  }
+
+  private reposition() {
+    if (!this.open || !this.fieldEl || !this.popupEl) return;
+    anchorTo(this.fieldEl, this.popupEl, { placement: 'bottom', align: 'start', offset: OFFSET, padding: EDGE_PADDING });
+  }
+
+  /** The calendar's choice becomes the field's: its own event stops here, and the picker reports the change. */
+  private handlePick = (event: CustomEvent<SsCalendarChangeEvent>) => {
+    event.stopPropagation();
+    this.setValue(event.detail.value);
+    this.showValue();
+    this.setOpen(false, 'input');
+  };
+
+  private handleFocusOut = (event: FocusEvent) => {
+    const to = event.relatedTarget as Node | null;
+    if (to && (this.el.contains(to) || this.el.shadowRoot?.contains(to))) return;
+    this.setOpen(false);
+  };
+
+  private handleInputKeyDown(event: KeyboardEvent, end: End) {
+    if (event.key === 'Enter') this.commit(end);
+    if (event.key === 'ArrowDown' && event.altKey) {
+      event.preventDefault();
+      this.setOpen(true);
+    }
+  }
+
   private get showsInvalid() {
     const problem = this.problem;
     return this.invalid || (!!problem && problem.flag !== 'valueMissing');
@@ -285,15 +375,15 @@ export class SsDatePicker {
         readOnly={this.readonly}
         onInput={event => (this.text = { ...this.text, [end]: (event.target as HTMLInputElement).value })}
         onChange={() => this.commit(end)}
-        onKeyDown={event => event.key === 'Enter' && this.commit(end)}
+        onKeyDown={event => this.handleInputKeyDown(event, end)}
       />
     );
   }
 
   render() {
     return (
-      <div class={this.getClasses()}>
-        <div class="ss-date-picker__field" role={this.isRange ? 'group' : undefined} style={resolveInlineStyles(this.inlineStyles)}>
+      <div class={this.getClasses()} onFocusout={this.handleFocusOut}>
+        <div class="ss-date-picker__field" ref={el => (this.fieldEl = el)} role={this.isRange ? 'group' : undefined} style={resolveInlineStyles(this.inlineStyles)}>
           {this.renderInput('start')}
           {this.isRange && (
             <span class="ss-date-picker__separator" aria-hidden="true">
@@ -303,17 +393,38 @@ export class SsDatePicker {
           {this.isRange && this.renderInput('end')}
           <button
             type="button"
+            ref={el => (this.toggleEl = el)}
             class="ss-date-picker__toggle"
             aria-label={this.openLabel}
             aria-haspopup="dialog"
             aria-expanded={this.open ? 'true' : 'false'}
             disabled={this.isDisabled || this.readonly}
+            onClick={() => this.setOpen(!this.open)}
           >
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
               <rect x="2" y="3" width="12" height="11" rx="1.5" />
               <path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" />
             </svg>
           </button>
+        </div>
+        <div class="ss-date-picker__popup" ref={el => (this.popupEl = el)} role="dialog" aria-label={this.openLabel} hidden={!this.open}>
+          {/* Rendered only while open, so an unfinished range never outlives the popup. */}
+          {this.open && (
+            <ss-calendar
+              ref={el => (this.calendarEl = el)}
+              value={this.value}
+              mode={this.mode}
+              min={this.min}
+              max={this.max}
+              isDateDisabled={this.isDateDisabled}
+              firstDayOfWeek={this.firstDayOfWeek}
+              locale={this.localeName}
+              today={this.today}
+              previousMonthLabel={this.previousMonthLabel}
+              nextMonthLabel={this.nextMonthLabel}
+              onSsChange={this.handlePick}
+            />
+          )}
         </div>
       </div>
     );

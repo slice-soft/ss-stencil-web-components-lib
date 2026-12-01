@@ -1,9 +1,10 @@
 import { E2EPage } from '@stencil/core/testing';
-import { newTestPage } from '../../../../test/utils';
+import { axNodeByRole, newTestPage, useTokens } from '../../../../test/utils';
 
 async function picker(attrs: string, wrap = (html: string) => html) {
   const page = await newTestPage();
   await page.setContent(`<meta charset="utf-8">${wrap(`<ss-date-picker today="2026-12-01" ${attrs}></ss-date-picker>`)}`);
+  await useTokens(page);
   await page.waitForChanges();
   return page;
 }
@@ -94,5 +95,116 @@ describe('ss-date-picker form', () => {
     await page.waitForChanges();
     expect(await text(page)).toBe('03/04/2026');
     expect(await formData(page)).toEqual([['d', '2026-04-03']]);
+  });
+});
+
+const shadowEval = (page: E2EPage, expression: string) => page.evaluate(`(() => { const root = document.querySelector('ss-date-picker').shadowRoot; return ${expression}; })()`);
+const isOpen = (page: E2EPage) => shadowEval(page, `!root.querySelector('.ss-date-picker__popup').hidden`);
+const focusedDay = (page: E2EPage) => shadowEval(page, `root.querySelector('ss-calendar')?.shadowRoot.activeElement?.getAttribute('data-date') ?? null`);
+const focusedPart = (page: E2EPage) => shadowEval(page, `root.activeElement?.className ?? null`);
+
+async function openCalendar(page: E2EPage) {
+  await (await page.find('ss-date-picker >>> .ss-date-picker__toggle')).click();
+  await page.waitForChanges();
+  await new Promise(resolve => setTimeout(resolve, 50));
+}
+
+async function pick(page: E2EPage, iso: string) {
+  await (await page.find(`ss-date-picker >>> ss-calendar >>> [data-date="${iso}"]`)).click();
+  await page.waitForChanges();
+}
+
+describe('ss-date-picker calendar popup', () => {
+  it('opens a dialog with the calendar and focuses the selected day', async () => {
+    const page = await picker('locale="es-CO" value="2026-12-10"');
+    await openCalendar(page);
+    expect(await isOpen(page)).toBe(true);
+    expect(await shadowEval(page, `root.querySelector('.ss-date-picker__toggle').getAttribute('aria-expanded')`)).toBe('true');
+    expect((await axNodeByRole(page, 'dialog')).name).toBe('Choose date');
+    expect(await focusedDay(page)).toBe('2026-12-10');
+  });
+
+  it('focuses today when nothing is chosen', async () => {
+    const page = await picker('locale="es-CO"');
+    await openCalendar(page);
+    expect(await focusedDay(page)).toBe('2026-12-01');
+  });
+
+  it('closes on a choice, shows it and gives focus back to the input', async () => {
+    const page = await picker('locale="es-CO"');
+    const changes = await page.spyOnEvent('ssChange');
+    await openCalendar(page);
+    await pick(page, '2026-12-12');
+    expect(await isOpen(page)).toBe(false);
+    expect(await text(page)).toBe('12/12/2026');
+    expect(changes).toHaveReceivedEventTimes(1);
+    expect(changes).toHaveReceivedEventDetail({ value: '2026-12-12' });
+    expect(await focusedPart(page)).toContain('ss-date-picker__input');
+  });
+
+  it('closes on Escape and gives focus back to the button', async () => {
+    const page = await picker('locale="es-CO"');
+    await openCalendar(page);
+    await page.keyboard.press('Escape');
+    await page.waitForChanges();
+    expect(await isOpen(page)).toBe(false);
+    expect(await focusedPart(page)).toContain('ss-date-picker__toggle');
+  });
+
+  it('stays open for the end of a range and fills both inputs', async () => {
+    const page = await picker('locale="es-CO" mode="range"');
+    const changes = await page.spyOnEvent('ssChange');
+    await openCalendar(page);
+    await pick(page, '2026-12-03');
+    expect(await isOpen(page)).toBe(true);
+    await pick(page, '2026-12-07');
+    expect(await isOpen(page)).toBe(false);
+    expect([await text(page, 0), await text(page, 1)]).toEqual(['03/12/2026', '07/12/2026']);
+    expect(changes).toHaveReceivedEventTimes(1);
+    expect(changes).toHaveReceivedEventDetail({ value: '2026-12-03/2026-12-07', start: '2026-12-03', end: '2026-12-07' });
+  });
+
+  it('drops an unfinished range when the person clicks away', async () => {
+    const page = await picker('locale="es-CO" mode="range" value="2026-12-03/2026-12-07"', html => `${html}<p id="away">away</p>`);
+    await openCalendar(page);
+    await pick(page, '2026-12-20');
+    await (await page.find('#away')).click();
+    await page.waitForChanges();
+    expect(await isOpen(page)).toBe(false);
+    expect(await page.evaluate(`document.querySelector('ss-date-picker').value`)).toBe('2026-12-03/2026-12-07');
+    await openCalendar(page);
+    expect(await shadowEval(page, `[...root.querySelector('ss-calendar').shadowRoot.querySelectorAll('[aria-selected="true"]')].length`)).toBe(5);
+  });
+
+  it('closes when focus leaves it by Tab', async () => {
+    const page = await picker('locale="es-CO"', html => `${html}<button id="next">next</button>`);
+    await openCalendar(page);
+    // Focus starts on a day, the last stop inside the calendar.
+    await page.keyboard.press('Tab');
+    await page.waitForChanges();
+    expect(await page.evaluate(`document.activeElement.id`)).toBe('next');
+    expect(await isOpen(page)).toBe(false);
+  });
+
+  it('opens from the input with Alt+ArrowDown', async () => {
+    const page = await picker('locale="es-CO"');
+    await (await page.find('ss-date-picker >>> .ss-date-picker__input')).focus();
+    await page.keyboard.down('Alt');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.up('Alt');
+    await page.waitForChanges();
+    await new Promise(resolve => setTimeout(resolve, 50));
+    expect(await isOpen(page)).toBe(true);
+    expect(await focusedDay(page)).toBe('2026-12-01');
+  });
+
+  it('opens above the field when there is no room below', async () => {
+    const page = await picker('locale="es-CO"', html => `<div style="height: calc(100vh - 60px)"></div>${html}`);
+    await openCalendar(page);
+    const [popup, field] = (await shadowEval(
+      page,
+      `[root.querySelector('.ss-date-picker__popup').getBoundingClientRect().bottom, root.querySelector('.ss-date-picker__field').getBoundingClientRect().top]`,
+    )) as number[];
+    expect(popup).toBeLessThanOrEqual(field);
   });
 });
