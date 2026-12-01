@@ -9,7 +9,7 @@ const MENU = `
     <ss-dropdown-item value="duplicate">Duplicate</ss-dropdown-item>
     <ss-dropdown-item value="archive" disabled>Archive</ss-dropdown-item>
     <ss-divider></ss-divider>
-    <ss-dropdown-item value="delete" variant="destructive">Delete</ss-dropdown-item>
+    <ss-dropdown-item value="delete" color="destructive">Delete</ss-dropdown-item>
   </ss-dropdown>
   <button id="after">After</button>
 `;

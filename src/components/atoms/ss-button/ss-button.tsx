@@ -6,7 +6,8 @@ import { JoinSide } from '../../../types/join';
 import type { PopupKind } from '../../../types/popup';
 import { Size } from '../../../types/size';
 
-export type ButtonStyle = 'solid' | 'outline' | 'ghost';
+export type SsButtonClickEvent = { xId?: string };
+export type ButtonAppearance = 'solid' | 'outline' | 'ghost';
 export type ButtonShape = 'rounded' | 'pill' | 'circle' | 'square';
 export type ButtonStatus = 'active' | 'disabled' | 'loading';
 export type ButtonType = 'button' | 'submit' | 'reset';
@@ -25,7 +26,7 @@ export class SsButton {
 
   private button?: HTMLButtonElement;
 
-  /** Id applied to the button element; emitted as the ssClick detail. */
+  /** Id applied to the button element; included in the ssClick detail. */
   @Prop() xId?: string;
   /** Text rendered inside the button when no slot content is provided; also the aria-label fallback. */
   @Prop() label?: string;
@@ -61,10 +62,10 @@ export class SsButton {
   @Prop() disableDuration: number = 1000;
   /** Size of the button. */
   @Prop() size: Size = 'md';
-  /** Color variant of the button. */
-  @Prop() variant: Variant = 'primary';
-  /** Visual style: solid, outline or ghost. */
-  @Prop() xStyle: ButtonStyle = 'solid';
+  /** Color of the button. */
+  @Prop() color: Variant = 'primary';
+  /** Appearance: solid, outline or ghost. */
+  @Prop() appearance: ButtonAppearance = 'solid';
   /** Inline CSS styles applied to the button element. */
   @Prop() inlineStyles?: InlineStyles;
   /** Shape of the button: rounded, pill, circle or square. */
@@ -82,8 +83,8 @@ export class SsButton {
   private disableTimeout?: ReturnType<typeof setTimeout>;
   private statusTimeout?: ReturnType<typeof setTimeout>;
 
-  /** Emitted when the button is clicked while enabled; detail is the xId. */
-  @Event() ssClick: EventEmitter<string | undefined>;
+  /** Emitted when the button is clicked while enabled; detail is `{ xId }`. */
+  @Event() ssClick: EventEmitter<SsButtonClickEvent>;
 
   componentDidLoad() {
     applyDescribedBy(this.el, this.button, this.describedBy);
@@ -151,7 +152,7 @@ export class SsButton {
       event.stopPropagation();
       return;
     }
-    this.ssClick.emit(this.xId);
+    this.ssClick.emit({ xId: this.xId });
     if (this.isToggle) return;
     if (this.oneClick) {
       this.scheduleTemporaryDisable();
@@ -164,8 +165,8 @@ export class SsButton {
     const b = 'ss-button';
     return {
       [b]: true,
-      [`${b}--${this.variant}`]: true,
-      [`${b}--${this.xStyle}`]: true,
+      [`${b}--${this.color}`]: true,
+      [`${b}--${this.appearance}`]: true,
       [`${b}--${this.size}`]: true,
       [`${b}--${this.shape}`]: true,
       [`${b}--join-${this.join}`]: !!this.join,

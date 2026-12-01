@@ -66,6 +66,12 @@ describe('ss-pagination range', () => {
 });
 
 describe('ss-pagination state', () => {
+  it('the current page button is solid and the others ghost', async () => {
+    const page = await pagination(`<ss-pagination page="2" total="3"></ss-pagination>`);
+    expect((pageButton(page, '2') as unknown as { appearance: string }).appearance).toBe('solid');
+    expect((pageButton(page, '1') as unknown as { appearance: string }).appearance).toBe('ghost');
+  });
+
   it('marks the current page for assistive technology', async () => {
     const page = await pagination(`<ss-pagination page="3" total="5"></ss-pagination>`);
     expect(pageButton(page, '3')?.getAttribute('aria-current')).toBe('page');

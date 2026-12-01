@@ -7,4 +7,4 @@ export type SsCheckedChangeEvent = {
 
 export type SsInputValueEvent = { xId?: string; value: string };
 
-export type InputStyle = 'solid' | 'outline' | 'underline';
+export type InputAppearance = 'solid' | 'outline' | 'underline';

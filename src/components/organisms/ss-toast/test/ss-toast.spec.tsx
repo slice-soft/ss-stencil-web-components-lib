@@ -19,10 +19,10 @@ const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 describe('ss-toast rendering', () => {
   it('hands its message to an alert', async () => {
-    const { root } = await toast(`<ss-toast open variant="error" heading="Upload failed" dismiss-label="Close">Try again.</ss-toast>`);
-    const alert = root.querySelector('ss-alert') as HTMLElement & { variant: string; heading: string; dismissible: boolean; dismissLabel: string };
+    const { root } = await toast(`<ss-toast open color="error" heading="Upload failed" dismiss-label="Close">Try again.</ss-toast>`);
+    const alert = root.querySelector('ss-alert') as HTMLElement & { color: string; heading: string; dismissible: boolean; dismissLabel: string };
 
-    expect(alert.variant).toBe('error');
+    expect(alert.color).toBe('error');
     expect(alert.heading).toBe('Upload failed');
     expect(alert.dismissible).toBe(true);
     expect(alert.dismissLabel).toBe('Close');
@@ -30,8 +30,8 @@ describe('ss-toast rendering', () => {
   });
 
   it('is announced politely for good news and assertively for bad', async () => {
-    const roleOf = async (variant: string) => {
-      const { root } = await toast(`<ss-toast open variant="${variant}">Message</ss-toast>`);
+    const roleOf = async (color: string) => {
+      const { root } = await toast(`<ss-toast open color="${color}">Message</ss-toast>`);
       return getShadowRoot(root.querySelector('ss-alert')!).querySelector('.ss-alert')?.getAttribute('role');
     };
 

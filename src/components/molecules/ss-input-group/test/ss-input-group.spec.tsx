@@ -55,12 +55,12 @@ describe('ss-input-group coordination', () => {
   });
 
   it('leaves the control alone for anything the group was not given', async () => {
-    const page = await group(`<ss-input-group size="lg"><ss-input placeholder="Amount" x-style="outline"></ss-input></ss-input-group>`);
+    const page = await group(`<ss-input-group size="lg"><ss-input placeholder="Amount" appearance="outline"></ss-input></ss-input-group>`);
 
     // The group owns the seam and the sizing; the field's own configuration is
     // still the caller's.
     expect(control(page).placeholder).toBe('Amount');
-    expect(control(page).xStyle).toBe('outline');
+    expect(control(page).appearance).toBe('outline');
   });
 
   it('ignores a control belonging to a nested group', async () => {

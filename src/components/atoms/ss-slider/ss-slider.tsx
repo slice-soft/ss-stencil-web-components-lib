@@ -41,7 +41,7 @@ export class SsSlider {
   @Prop() max: number = 100;
   /** Step granularity of the value. */
   @Prop() step: number = 1;
-  /** Color variant of the slider. */
+  /** Color of the slider. */
   @Prop() color: Variant = 'primary';
   /** Size of the slider. */
   @Prop() size: Size = 'md';

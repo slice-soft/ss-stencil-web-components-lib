@@ -1,5 +1,5 @@
 import { Component, Element, Event, EventEmitter, h, Host, Listen, Prop, Watch } from '@stencil/core';
-import type { AlertVariant } from '../../molecules/ss-alert/ss-alert';
+import type { AlertColor } from '../../molecules/ss-alert/ss-alert';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 
 /** Why a toast closed: its time ran out, or the reader dismissed it. */
@@ -51,7 +51,7 @@ export class SsToast {
   /** Whether the toast is showing. Set to show it; updated when it closes, and reflected. */
   @Prop({ mutable: true, reflect: true }) open: boolean = false;
   /** Severity, which sets the colour and how insistently the message is announced. */
-  @Prop() variant: AlertVariant = 'info';
+  @Prop() color: AlertColor = 'info';
   /** Title text, used when no title slot content is provided. */
   @Prop() heading?: string;
   /** Milliseconds before the toast closes itself. 0 keeps it until dismissed — use that for anything the reader must act on. */
@@ -154,7 +154,7 @@ export class SsToast {
       <Host>
         <div
           id={this.xId}
-          class={{ 'ss-toast': true, [`ss-toast--${this.variant}`]: true }}
+          class={{ 'ss-toast': true, [`ss-toast--${this.color}`]: true }}
           style={resolveInlineStyles(this.inlineStyles)}
           onMouseEnter={() => this.setPaused('hover', true)}
           onMouseLeave={() => this.setPaused('hover', false)}
@@ -163,7 +163,7 @@ export class SsToast {
         >
           <ss-alert
             class="ss-toast__alert"
-            variant={this.variant}
+            color={this.color}
             heading={this.heading}
             dismissible={this.dismissible}
             dismissLabel={this.dismissLabel}

@@ -13,7 +13,7 @@ export class SsSpinner {
   @Prop() xId?: string;
   /** Size of the spinner. */
   @Prop() size: Size = 'md';
-  /** Color variant of the spinner; current uses the current text color. */
+  /** Color of the spinner; current uses the current text color. */
   @Prop() color: Variant | 'foreground' | 'muted' | 'current' = 'primary';
   /** Accessible label announced to screen readers. */
   @Prop() label: string = 'Loading';

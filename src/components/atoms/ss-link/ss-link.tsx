@@ -28,8 +28,8 @@ export class SsLink {
   @Prop() rel?: string;
   /** Native download attribute; prompts a download instead of navigating. */
   @Prop() download?: string;
-  /** Color variant of the link. */
-  @Prop() variant: Variant = 'primary';
+  /** Color of the link. */
+  @Prop() color: Variant = 'primary';
   /** Size of the link: sm, md or lg. */
   @Prop() size: LinkSize = 'md';
   /** Underline behavior: none, hover or always. */
@@ -55,7 +55,7 @@ export class SsLink {
     const b = 'ss-link';
     return {
       [b]: true,
-      [`${b}--${this.variant}`]: true,
+      [`${b}--${this.color}`]: true,
       [`${b}--${this.size}`]: true,
       [`${b}--underline-${this.underline}`]: true,
       [`${b}--disabled`]: this.disabled,

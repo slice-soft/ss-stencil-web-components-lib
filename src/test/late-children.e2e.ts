@@ -257,9 +257,7 @@ describe('children added after render', () => {
     });
 
     it('ss-typography styles text added after render like text present from the start', async () => {
-      const page = await setup(
-        `<ss-typography id="e" variant="heading-1" color="primary">Antes</ss-typography><ss-typography id="l" variant="heading-1" color="primary"></ss-typography>`,
-      );
+      const page = await setup(`<ss-typography id="e" level="1" color="primary">Antes</ss-typography><ss-typography id="l" level="1" color="primary"></ss-typography>`);
       await addLate(page, '#l', '<span id="ls">Después</span>');
       const style = (expression: string) => js(page, `(() => { const s = getComputedStyle(${expression}); return [s.color, s.fontSize]; })()`);
       expect(await style(`document.querySelector('#ls')`)).toEqual(await style(`document.querySelector('#e').firstElementChild`));

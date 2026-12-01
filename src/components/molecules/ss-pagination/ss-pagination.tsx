@@ -118,7 +118,7 @@ export class SsPagination {
             <ss-button
               class="ss-pagination__previous"
               size={this.size}
-              xStyle="ghost"
+              appearance="ghost"
               accessibilityLabel={this.previousLabel}
               label="‹"
               disabled={this.disabled || current === 1}
@@ -138,7 +138,7 @@ export class SsPagination {
                 <ss-button
                   class="ss-pagination__page"
                   size={this.size}
-                  xStyle={slot === current ? 'solid' : 'ghost'}
+                  appearance={slot === current ? 'solid' : 'ghost'}
                   label={String(slot)}
                   accessibilityLabel={`Page ${slot}`}
                   disabled={this.disabled}
@@ -153,7 +153,7 @@ export class SsPagination {
             <ss-button
               class="ss-pagination__next"
               size={this.size}
-              xStyle="ghost"
+              appearance="ghost"
               accessibilityLabel={this.nextLabel}
               label="›"
               disabled={this.disabled || current === count}

@@ -67,6 +67,24 @@
       },
       "attributes": [
         {
+          "name": "color",
+          "description": "Severity, which sets both the colour and how insistently it is announced.",
+          "values": [
+            {
+              "name": "error"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
           "name": "dismiss-label",
           "description": "Accessible label for the dismiss button."
         },
@@ -110,24 +128,6 @@
             },
             {
               "name": "xs"
-            }
-          ]
-        },
-        {
-          "name": "variant",
-          "description": "Severity, which sets both the colour and how insistently it is announced.",
-          "values": [
-            {
-              "name": "error"
-            },
-            {
-              "name": "info"
-            },
-            {
-              "name": "success"
-            },
-            {
-              "name": "warning"
             }
           ]
         },
@@ -289,6 +289,60 @@
       },
       "attributes": [
         {
+          "name": "appearance",
+          "description": "Appearance: a solid fill, a subtle tint, or an outline.",
+          "values": [
+            {
+              "name": "outline"
+            },
+            {
+              "name": "solid"
+            },
+            {
+              "name": "subtle"
+            }
+          ]
+        },
+        {
+          "name": "color",
+          "description": "Semantic colour of the badge.",
+          "values": [
+            {
+              "name": "brand"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "destructive"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "primary"
+            },
+            {
+              "name": "quaternary"
+            },
+            {
+              "name": "secondary"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "tertiary"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
           "name": "disabled",
           "description": "Applies the disabled styling and disables the dismiss button."
         },
@@ -340,62 +394,8 @@
           ]
         },
         {
-          "name": "variant",
-          "description": "Semantic colour of the badge.",
-          "values": [
-            {
-              "name": "brand"
-            },
-            {
-              "name": "default"
-            },
-            {
-              "name": "destructive"
-            },
-            {
-              "name": "error"
-            },
-            {
-              "name": "info"
-            },
-            {
-              "name": "primary"
-            },
-            {
-              "name": "quaternary"
-            },
-            {
-              "name": "secondary"
-            },
-            {
-              "name": "success"
-            },
-            {
-              "name": "tertiary"
-            },
-            {
-              "name": "warning"
-            }
-          ]
-        },
-        {
           "name": "x-id",
           "description": "Id applied to the rendered element."
-        },
-        {
-          "name": "x-style",
-          "description": "Visual style: a solid fill, a subtle tint, or an outline.",
-          "values": [
-            {
-              "name": "outline"
-            },
-            {
-              "name": "solid"
-            },
-            {
-              "name": "subtle"
-            }
-          ]
         }
       ]
     },
@@ -543,6 +543,60 @@
         {
           "name": "accessibility-label",
           "description": "Accessible label for screen readers; falls back to label."
+        },
+        {
+          "name": "appearance",
+          "description": "Appearance: solid, outline or ghost.",
+          "values": [
+            {
+              "name": "ghost"
+            },
+            {
+              "name": "outline"
+            },
+            {
+              "name": "solid"
+            }
+          ]
+        },
+        {
+          "name": "color",
+          "description": "Color of the button.",
+          "values": [
+            {
+              "name": "brand"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "destructive"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "primary"
+            },
+            {
+              "name": "quaternary"
+            },
+            {
+              "name": "secondary"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "tertiary"
+            },
+            {
+              "name": "warning"
+            }
+          ]
         },
         {
           "name": "described-by",
@@ -701,8 +755,29 @@
           ]
         },
         {
-          "name": "variant",
-          "description": "Color variant of the button.",
+          "name": "x-id",
+          "description": "Id applied to the button element; included in the ssClick detail."
+        }
+      ]
+    },
+    {
+      "name": "ss-button-group",
+      "description": {
+        "kind": "markdown",
+        "value": "Presents a set of related actions as one group: shared sizing and styling in\none place, and an accessible name for the set.\n\nWith `attached`, the buttons become one segmented control. The seam is made\nby telling each button which of its corners meet a neighbour, through `join`,\nbecause `ss-button` renders into its own shadow root and no wrapper can reach\na border radius in there. Attaching applies to a horizontal row: a vertical\ngroup would need to flatten block corners, which `join` does not describe."
+      },
+      "attributes": [
+        {
+          "name": "accessibility-label",
+          "description": "Accessible name for the set of actions."
+        },
+        {
+          "name": "attached",
+          "description": "Joins the buttons into one segmented control. Horizontal groups only."
+        },
+        {
+          "name": "color",
+          "description": "Color shared by every button.",
           "values": [
             {
               "name": "brand"
@@ -738,42 +813,6 @@
               "name": "warning"
             }
           ]
-        },
-        {
-          "name": "x-id",
-          "description": "Id applied to the button element; emitted as the ssClick detail."
-        },
-        {
-          "name": "x-style",
-          "description": "Visual style: solid, outline or ghost.",
-          "values": [
-            {
-              "name": "ghost"
-            },
-            {
-              "name": "outline"
-            },
-            {
-              "name": "solid"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "ss-button-group",
-      "description": {
-        "kind": "markdown",
-        "value": "Presents a set of related actions as one group: shared sizing and styling in\none place, and an accessible name for the set.\n\nWith `attached`, the buttons become one segmented control. The seam is made\nby telling each button which of its corners meet a neighbour, through `join`,\nbecause `ss-button` renders into its own shadow root and no wrapper can reach\na border radius in there. Attaching applies to a horizontal row: a vertical\ngroup would need to flatten block corners, which `join` does not describe."
-      },
-      "attributes": [
-        {
-          "name": "accessibility-label",
-          "description": "Accessible name for the set of actions."
-        },
-        {
-          "name": "attached",
-          "description": "Joins the buttons into one segmented control. Horizontal groups only."
         },
         {
           "name": "disabled",
@@ -827,45 +866,6 @@
           ]
         },
         {
-          "name": "variant",
-          "description": "Colour variant shared by every button.",
-          "values": [
-            {
-              "name": "brand"
-            },
-            {
-              "name": "default"
-            },
-            {
-              "name": "destructive"
-            },
-            {
-              "name": "error"
-            },
-            {
-              "name": "info"
-            },
-            {
-              "name": "primary"
-            },
-            {
-              "name": "quaternary"
-            },
-            {
-              "name": "secondary"
-            },
-            {
-              "name": "success"
-            },
-            {
-              "name": "tertiary"
-            },
-            {
-              "name": "warning"
-            }
-          ]
-        },
-        {
           "name": "x-id",
           "description": "Id applied to the rendered container."
         }
@@ -881,6 +881,21 @@
         {
           "name": "accessibility-label",
           "description": "Accessible name of the link; by default the header names it, or else the content."
+        },
+        {
+          "name": "appearance",
+          "description": "Appearance: raised off the page, outlined, or filled with a surface tone.",
+          "values": [
+            {
+              "name": "elevated"
+            },
+            {
+              "name": "filled"
+            },
+            {
+              "name": "outlined"
+            }
+          ]
         },
         {
           "name": "full-width",
@@ -923,21 +938,6 @@
         {
           "name": "x-id",
           "description": "Id applied to the rendered container."
-        },
-        {
-          "name": "x-style",
-          "description": "Visual style: raised off the page, outlined, or filled with a surface tone.",
-          "values": [
-            {
-              "name": "elevated"
-            },
-            {
-              "name": "filled"
-            },
-            {
-              "name": "outlined"
-            }
-          ]
         }
       ]
     },
@@ -1129,12 +1129,27 @@
           "description": "Accessible label for screen readers."
         },
         {
+          "name": "appearance",
+          "description": "Appearance of the input field.",
+          "values": [
+            {
+              "name": "outline"
+            },
+            {
+              "name": "solid"
+            },
+            {
+              "name": "underline"
+            }
+          ]
+        },
+        {
           "name": "autocomplete",
           "description": "Native autocomplete attribute of the input."
         },
         {
           "name": "color",
-          "description": "Color variant of the combobox.",
+          "description": "Color of the combobox.",
           "values": [
             {
               "name": "brand"
@@ -1253,21 +1268,6 @@
         {
           "name": "x-id",
           "description": "Id applied to the native input; also included in event details and used to derive the datalist id."
-        },
-        {
-          "name": "x-style",
-          "description": "Visual style of the input field.",
-          "values": [
-            {
-              "name": "outline"
-            },
-            {
-              "name": "solid"
-            },
-            {
-              "name": "underline"
-            }
-          ]
         }
       ]
     },
@@ -1490,6 +1490,18 @@
       },
       "attributes": [
         {
+          "name": "color",
+          "description": "Visual treatment. `destructive` marks an action that removes something.",
+          "values": [
+            {
+              "name": "default"
+            },
+            {
+              "name": "destructive"
+            }
+          ]
+        },
+        {
           "name": "disabled",
           "description": "Disables the item; it is skipped by the arrow keys and cannot be picked."
         },
@@ -1500,18 +1512,6 @@
         {
           "name": "value",
           "description": "Value reported by the menu when this item is picked. Defaults to the label, then the text."
-        },
-        {
-          "name": "variant",
-          "description": "Visual treatment. `destructive` marks an action that removes something.",
-          "values": [
-            {
-              "name": "default"
-            },
-            {
-              "name": "destructive"
-            }
-          ]
         }
       ]
     },
@@ -1858,6 +1858,21 @@
           "description": "Accessible label for screen readers."
         },
         {
+          "name": "appearance",
+          "description": "Appearance of the input.",
+          "values": [
+            {
+              "name": "outline"
+            },
+            {
+              "name": "solid"
+            },
+            {
+              "name": "underline"
+            }
+          ]
+        },
+        {
           "name": "autocomplete",
           "description": "Native autocomplete attribute of the input."
         },
@@ -1871,7 +1886,7 @@
         },
         {
           "name": "color",
-          "description": "Color variant of the input.",
+          "description": "Color of the input.",
           "values": [
             {
               "name": "brand"
@@ -2065,21 +2080,6 @@
         {
           "name": "x-id",
           "description": "Id applied to the native input; also included in event details."
-        },
-        {
-          "name": "x-style",
-          "description": "Visual style of the input.",
-          "values": [
-            {
-              "name": "outline"
-            },
-            {
-              "name": "solid"
-            },
-            {
-              "name": "underline"
-            }
-          ]
         }
       ]
     },
@@ -2207,6 +2207,45 @@
           "description": "Accessible label for screen readers; falls back to label."
         },
         {
+          "name": "color",
+          "description": "Color of the link.",
+          "values": [
+            {
+              "name": "brand"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "destructive"
+            },
+            {
+              "name": "error"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "primary"
+            },
+            {
+              "name": "quaternary"
+            },
+            {
+              "name": "secondary"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "tertiary"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
           "name": "current",
           "description": "Value for aria-current, for example page."
         },
@@ -2279,45 +2318,6 @@
             },
             {
               "name": "none"
-            }
-          ]
-        },
-        {
-          "name": "variant",
-          "description": "Color variant of the link.",
-          "values": [
-            {
-              "name": "brand"
-            },
-            {
-              "name": "default"
-            },
-            {
-              "name": "destructive"
-            },
-            {
-              "name": "error"
-            },
-            {
-              "name": "info"
-            },
-            {
-              "name": "primary"
-            },
-            {
-              "name": "quaternary"
-            },
-            {
-              "name": "secondary"
-            },
-            {
-              "name": "success"
-            },
-            {
-              "name": "tertiary"
-            },
-            {
-              "name": "warning"
             }
           ]
         },
@@ -2949,6 +2949,21 @@
           "description": "Accessible name of the field and its list."
         },
         {
+          "name": "appearance",
+          "description": "Appearance of the field.",
+          "values": [
+            {
+              "name": "outline"
+            },
+            {
+              "name": "solid"
+            },
+            {
+              "name": "underline"
+            }
+          ]
+        },
+        {
           "name": "clear-label",
           "description": "Accessible name of the clear button."
         },
@@ -2958,7 +2973,7 @@
         },
         {
           "name": "color",
-          "description": "Color variant of the field.",
+          "description": "Color of the field.",
           "values": [
             {
               "name": "brand"
@@ -3101,21 +3116,6 @@
         {
           "name": "x-id",
           "description": "Id applied to the field's input; also included in event details."
-        },
-        {
-          "name": "x-style",
-          "description": "Visual style of the field.",
-          "values": [
-            {
-              "name": "outline"
-            },
-            {
-              "name": "solid"
-            },
-            {
-              "name": "underline"
-            }
-          ]
         }
       ]
     },
@@ -3131,8 +3131,23 @@
           "description": "Accessible label for screen readers."
         },
         {
+          "name": "appearance",
+          "description": "Appearance: solid, outline or underline.",
+          "values": [
+            {
+              "name": "outline"
+            },
+            {
+              "name": "solid"
+            },
+            {
+              "name": "underline"
+            }
+          ]
+        },
+        {
           "name": "color",
-          "description": "Color variant of the select.",
+          "description": "Color of the select.",
           "values": [
             {
               "name": "brand"
@@ -3239,21 +3254,6 @@
         {
           "name": "x-id",
           "description": "Id applied to the native select; also included in event details."
-        },
-        {
-          "name": "x-style",
-          "description": "Visual style: solid, outline or underline.",
-          "values": [
-            {
-              "name": "outline"
-            },
-            {
-              "name": "solid"
-            },
-            {
-              "name": "underline"
-            }
-          ]
         }
       ]
     },
@@ -3306,7 +3306,7 @@
         },
         {
           "name": "color",
-          "description": "Color variant of the slider.",
+          "description": "Color of the slider.",
           "values": [
             {
               "name": "brand"
@@ -3538,7 +3538,7 @@
       "attributes": [
         {
           "name": "color",
-          "description": "Color variant of the spinner; current uses the current text color.",
+          "description": "Color of the spinner; current uses the current text color.",
           "values": [
             {
               "name": "brand"
@@ -4056,8 +4056,23 @@
           "description": "Accessible label for screen readers."
         },
         {
+          "name": "appearance",
+          "description": "Appearance of the textarea.",
+          "values": [
+            {
+              "name": "outline"
+            },
+            {
+              "name": "solid"
+            },
+            {
+              "name": "underline"
+            }
+          ]
+        },
+        {
           "name": "color",
-          "description": "Color variant of the textarea.",
+          "description": "Color of the textarea.",
           "values": [
             {
               "name": "brand"
@@ -4202,21 +4217,6 @@
         {
           "name": "x-id",
           "description": "Id applied to the native textarea; also included in event details."
-        },
-        {
-          "name": "x-style",
-          "description": "Visual style of the textarea.",
-          "values": [
-            {
-              "name": "outline"
-            },
-            {
-              "name": "solid"
-            },
-            {
-              "name": "underline"
-            }
-          ]
         }
       ]
     },
@@ -4302,6 +4302,24 @@
       },
       "attributes": [
         {
+          "name": "color",
+          "description": "Severity, which sets the colour and how insistently the message is announced.",
+          "values": [
+            {
+              "name": "error"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
           "name": "dismiss-label",
           "description": "Accessible label for the dismiss button."
         },
@@ -4324,24 +4342,6 @@
         {
           "name": "open",
           "description": "Whether the toast is showing. Set to show it; updated when it closes, and reflected."
-        },
-        {
-          "name": "variant",
-          "description": "Severity, which sets the colour and how insistently the message is announced.",
-          "values": [
-            {
-              "name": "error"
-            },
-            {
-              "name": "info"
-            },
-            {
-              "name": "success"
-            },
-            {
-              "name": "warning"
-            }
-          ]
         },
         {
           "name": "x-id",

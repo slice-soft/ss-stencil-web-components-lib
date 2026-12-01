@@ -3,7 +3,7 @@ import { newTestPage, useTokens } from '../../../../test/utils';
 describe('ss-alert announcement', () => {
   it('exposes a problem as an assertive alert', async () => {
     const page = await newTestPage();
-    await page.setContent(`<ss-alert variant="error">Upload failed</ss-alert>`);
+    await page.setContent(`<ss-alert color="error">Upload failed</ss-alert>`);
     await page.waitForChanges();
 
     const role = await page.evaluate(() => (document.querySelector('ss-alert') as HTMLElement).shadowRoot!.querySelector('.ss-alert')!.getAttribute('role'));
@@ -25,7 +25,7 @@ describe('ss-alert announcement', () => {
 
   it('exposes a confirmation as a polite status', async () => {
     const page = await newTestPage();
-    await page.setContent(`<ss-alert variant="success">Saved</ss-alert>`);
+    await page.setContent(`<ss-alert color="success">Saved</ss-alert>`);
     await page.waitForChanges();
 
     const role = await page.evaluate(() => (document.querySelector('ss-alert') as HTMLElement).shadowRoot!.querySelector('.ss-alert')!.getAttribute('role'));

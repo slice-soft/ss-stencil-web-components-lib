@@ -11,11 +11,11 @@ const STYLES = ['brutal', 'clay', 'glass', 'maximal', 'minimal'] as const;
 
 const SET = [
   '<ss-button data-case="button" label="Save"></ss-button>',
-  '<ss-button data-case="outline" x-style="outline" label="Save"></ss-button>',
-  '<ss-button data-case="ghost" x-style="ghost" label="Save"></ss-button>',
+  '<ss-button data-case="outline" appearance="outline" label="Save"></ss-button>',
+  '<ss-button data-case="ghost" appearance="ghost" label="Save"></ss-button>',
   '<ss-input data-case="input" accessibility-label="Name"></ss-input>',
   '<ss-card data-case="card">Body</ss-card>',
-  '<ss-card data-case="outlined" x-style="outlined">Body</ss-card>',
+  '<ss-card data-case="outlined" appearance="outlined">Body</ss-card>',
   '<ss-popover data-case="popover" open heading="P"><ss-button slot="trigger" label="P"></ss-button><p>Body</p></ss-popover>',
   '<ss-search-select data-case="search-select" accessibility-label="Pick"><ss-option value="a">A</ss-option></ss-search-select>',
   '<ss-progress data-case="progress" value="40"></ss-progress>',

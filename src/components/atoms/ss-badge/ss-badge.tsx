@@ -3,7 +3,7 @@ import { Size } from '../../../types/size';
 import { Variant } from '../../../types/variant';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 
-export type BadgeStyle = 'solid' | 'subtle' | 'outline';
+export type BadgeAppearance = 'solid' | 'subtle' | 'outline';
 export type SsBadgeDismissEvent = { xId?: string };
 
 /**
@@ -23,9 +23,9 @@ export class SsBadge {
   /** Badge text rendered when no slot content is provided. */
   @Prop() label?: string;
   /** Semantic colour of the badge. */
-  @Prop() variant: Variant = 'primary';
-  /** Visual style: a solid fill, a subtle tint, or an outline. */
-  @Prop() xStyle: BadgeStyle = 'subtle';
+  @Prop() color: Variant = 'primary';
+  /** Appearance: a solid fill, a subtle tint, or an outline. */
+  @Prop() appearance: BadgeAppearance = 'subtle';
   /** Size of the badge. */
   @Prop() size: Size = 'sm';
   /** Rounds the badge into a pill. */
@@ -46,8 +46,8 @@ export class SsBadge {
     const b = 'ss-badge';
     return {
       [b]: true,
-      [`${b}--${this.variant}`]: true,
-      [`${b}--${this.xStyle}`]: true,
+      [`${b}--${this.color}`]: true,
+      [`${b}--${this.appearance}`]: true,
       [`${b}--${this.size}`]: true,
       [`${b}--pill`]: this.pill,
       [`${b}--disabled`]: this.disabled,

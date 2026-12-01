@@ -3,7 +3,7 @@ import { Size } from '../../../types/size';
 import { Variant } from '../../../types/variant';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 
-export type SelectStyle = 'solid' | 'outline' | 'underline';
+export type SelectAppearance = 'solid' | 'outline' | 'underline';
 export type SsSelectChangeEvent = { xId?: string; name?: string; value: string | string[] };
 
 /**
@@ -25,10 +25,10 @@ export class SsSelect {
   @Prop() value?: string | string[];
   /** Text of a disabled empty option rendered first; only in single-selection mode. */
   @Prop() placeholder?: string;
-  /** Color variant of the select. */
+  /** Color of the select. */
   @Prop() color: Variant = 'primary';
-  /** Visual style: solid, outline or underline. */
-  @Prop() xStyle: SelectStyle = 'solid';
+  /** Appearance: solid, outline or underline. */
+  @Prop() appearance: SelectAppearance = 'solid';
   /** Size of the select. */
   @Prop() size: Size = 'md';
   /** Disables the select. */
@@ -70,7 +70,7 @@ export class SsSelect {
     return {
       [b]: true,
       [`${b}--${this.color}`]: true,
-      [`${b}--${this.xStyle}`]: true,
+      [`${b}--${this.appearance}`]: true,
       [`${b}--${this.size}`]: true,
       [`${b}--full-width`]: this.fullWidth,
       [`${b}--disabled`]: this.disabled,

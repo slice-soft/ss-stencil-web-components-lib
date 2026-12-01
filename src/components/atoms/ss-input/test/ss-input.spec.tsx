@@ -30,12 +30,12 @@ describe('ss-input', () => {
         value="initial"
         disabled
         full-width
-        x-style="underline"
+        appearance="underline"
         inline-styles="background-color: red;"
       ></ss-input>`,
     });
     expect(getRoot(page)).toEqualHtml(`
-      <ss-input type="email" placeholder="test placeholder" value="initial" disabled full-width x-style="underline" inline-styles="background-color: red;">
+      <ss-input type="email" placeholder="test placeholder" value="initial" disabled full-width appearance="underline" inline-styles="background-color: red;">
         <mock:shadow-root>
           <div class="ss-input__field ss-input__field--md ss-input__field--full-width">
             <span class="ss-input__start"><slot name="start"></slot></span>
@@ -57,10 +57,10 @@ describe('ss-input', () => {
   it('renders with custom color, size, style and xId', async () => {
     const page = await newSpecPage({
       components: [SsInput],
-      html: `<ss-input x-id=\"my-id\" color=\"secondary\" size=\"lg\" x-style=\"outline\"></ss-input>`,
+      html: `<ss-input x-id=\"my-id\" color=\"secondary\" size=\"lg\" appearance=\"outline\"></ss-input>`,
     });
     expect(getRoot(page)).toEqualHtml(`
-      <ss-input x-id="my-id" color="secondary" size="lg" x-style="outline">
+      <ss-input x-id="my-id" color="secondary" size="lg" appearance="outline">
         <mock:shadow-root>
           <div class="ss-input__field ss-input__field--lg">
             <span class="ss-input__start"><slot name="start"></slot></span>
