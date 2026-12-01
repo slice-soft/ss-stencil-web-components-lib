@@ -996,6 +996,7 @@
   --ss-date-picker-popup-z-index: var(--ss-layout-layer-dropdown);
   --ss-date-picker-popup-max-width-offset: var(--ss-space-4);
   --ss-date-picker-separator-color: var(--ss-color-muted-foreground);
+  --ss-date-picker-toggle-foreground: var(--ss-color-muted-foreground);
   --ss-date-picker-gap: var(--ss-space-1);
   --ss-date-picker-size-xs-padding-y: var(--ss-field-size-xs-padding-y);
   --ss-date-picker-size-xs-padding-x: var(--ss-field-size-xs-padding-x);
@@ -2500,6 +2501,7 @@
   --ss-date-picker-popup-z-index: var(--ss-layout-layer-dropdown);
   --ss-date-picker-popup-max-width-offset: var(--ss-space-4);
   --ss-date-picker-separator-color: var(--ss-color-muted-foreground);
+  --ss-date-picker-toggle-foreground: var(--ss-color-muted-foreground);
   --ss-date-picker-gap: var(--ss-space-1);
   --ss-date-picker-size-xs-padding-y: var(--ss-field-size-xs-padding-y);
   --ss-date-picker-size-xs-padding-x: var(--ss-field-size-xs-padding-x);

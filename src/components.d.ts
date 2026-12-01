@@ -22,6 +22,7 @@ import { CalendarMode, SsCalendarChangeEvent, SsCalendarMonthEvent } from "./com
 import { CardAppearance, CardPadding, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
 import { InputAppearance, SsCheckedChangeEvent, SsInputValueEvent } from "./types/control-events";
 import { CheckboxGroupOrientation, SsCheckboxGroupChangeEvent } from "./components/molecules/ss-checkbox-group/ss-checkbox-group";
+import { CalendarMode as CalendarMode1, SsCalendarChangeEvent as SsCalendarChangeEvent1 } from "./components/molecules/ss-calendar/ss-calendar";
 import { DividerOrientation, DividerSpacing } from "./components/atoms/ss-divider/ss-divider";
 import { DrawerPlacement, SsDrawerOpenChangeEvent } from "./components/organisms/ss-drawer/ss-drawer";
 import { Align, Placement } from "./utils/position";
@@ -79,6 +80,7 @@ export { CalendarMode, SsCalendarChangeEvent, SsCalendarMonthEvent } from "./com
 export { CardAppearance, CardPadding, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
 export { InputAppearance, SsCheckedChangeEvent, SsInputValueEvent } from "./types/control-events";
 export { CheckboxGroupOrientation, SsCheckboxGroupChangeEvent } from "./components/molecules/ss-checkbox-group/ss-checkbox-group";
+export { CalendarMode as CalendarMode1, SsCalendarChangeEvent as SsCalendarChangeEvent1 } from "./components/molecules/ss-calendar/ss-calendar";
 export { DividerOrientation, DividerSpacing } from "./components/atoms/ss-divider/ss-divider";
 export { DrawerPlacement, SsDrawerOpenChangeEvent } from "./components/organisms/ss-drawer/ss-drawer";
 export { Align, Placement } from "./utils/position";
@@ -975,6 +977,146 @@ export namespace Components {
         "value"?: string;
         /**
           * Id applied to the native input; also included in event details and used to derive the datalist id.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A date field: type the date in the page's own order, or choose it from a
+     * calendar. One date, or a range in two inputs.
+     * Form-associated: a single date submits `YYYY-MM-DD`, like
+     * `<input type="date">`; a range submits two entries under `name`, start then
+     * end. Validity is reported through the form as a native field's would be.
+     */
+    interface SsDatePicker {
+        /**
+          * Appearance: solid, outline or underline.
+          * @default 'solid'
+         */
+        "appearance": InputAppearance;
+        /**
+          * Message for text that is not a date.
+          * @default 'Enter a valid date.'
+         */
+        "badInputMessage": string;
+        /**
+          * @default 'primary'
+         */
+        "color": Variant;
+        /**
+          * Ids of elements describing the field.
+         */
+        "describedBy"?: string;
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Accessible name of the second input in range mode.
+          * @default 'End date'
+         */
+        "endLabel": string;
+        /**
+          * First day of the week in the calendar, 0 = Sunday.
+         */
+        "firstDayOfWeek"?: number;
+        /**
+          * @default false
+         */
+        "fullWidth": boolean;
+        /**
+          * The validity the form sees, as a native field's `validity`.
+         */
+        "getValidity": () => Promise<ValidityState>;
+        /**
+          * Message for a range missing an end, or ending before it starts.
+          * @default 'Enter a start and an end, the start first.'
+         */
+        "incompleteRangeMessage": string;
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Marks the field invalid regardless of its own checks.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Dates the shell rules out.
+         */
+        "isDateDisabled"?: (iso: string) => boolean;
+        /**
+          * Id of the element naming the field, such as an `ss-field` label.
+         */
+        "labelledBy"?: string;
+        /**
+          * Language for the typed order and the calendar; else the nearest `lang`.
+         */
+        "locale"?: string;
+        /**
+          * The latest date allowed, `YYYY-MM-DD`.
+         */
+        "max"?: string;
+        /**
+          * The earliest date allowed, `YYYY-MM-DD`.
+         */
+        "min"?: string;
+        /**
+          * One date, or a range.
+          * @default 'single'
+         */
+        "mode": CalendarMode1;
+        /**
+          * Name submitted with the surrounding form.
+         */
+        "name"?: string;
+        /**
+          * @default 'Next month'
+         */
+        "nextMonthLabel": string;
+        /**
+          * Accessible name of the calendar button.
+          * @default 'Choose date'
+         */
+        "openLabel": string;
+        /**
+          * Placeholder; by default the shape of a date in the locale (DD/MM/YYYY).
+         */
+        "placeholder"?: string;
+        /**
+          * @default 'Previous month'
+         */
+        "previousMonthLabel": string;
+        /**
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * A value is required to submit.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * Accessible name of the first input in range mode.
+          * @default 'Start date'
+         */
+        "startLabel": string;
+        /**
+          * Today, `YYYY-MM-DD`; the local clock when unset.
+         */
+        "today"?: string;
+        /**
+          * Message for a date the shell ruled out.
+          * @default 'This date is not available.'
+         */
+        "unavailableMessage": string;
+        /**
+          * The date, `YYYY-MM-DD`; in range mode `start/end`.
+         */
+        "value"?: string;
+        /**
+          * Id applied to the (first) input; also included in event details.
          */
         "xId"?: string;
     }
@@ -3233,6 +3375,10 @@ export interface SsComboboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSsComboboxElement;
 }
+export interface SsDatePickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSsDatePickerElement;
+}
 export interface SsDrawerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSsDrawerElement;
@@ -3664,6 +3810,30 @@ declare global {
     var HTMLSsComboboxElement: {
         prototype: HTMLSsComboboxElement;
         new (): HTMLSsComboboxElement;
+    };
+    interface HTMLSsDatePickerElementEventMap {
+        "ssChange": SsCalendarChangeEvent1;
+    }
+    /**
+     * A date field: type the date in the page's own order, or choose it from a
+     * calendar. One date, or a range in two inputs.
+     * Form-associated: a single date submits `YYYY-MM-DD`, like
+     * `<input type="date">`; a range submits two entries under `name`, start then
+     * end. Validity is reported through the form as a native field's would be.
+     */
+    interface HTMLSsDatePickerElement extends Components.SsDatePicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSsDatePickerElementEventMap>(type: K, listener: (this: HTMLSsDatePickerElement, ev: SsDatePickerCustomEvent<HTMLSsDatePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSsDatePickerElementEventMap>(type: K, listener: (this: HTMLSsDatePickerElement, ev: SsDatePickerCustomEvent<HTMLSsDatePickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSsDatePickerElement: {
+        prototype: HTMLSsDatePickerElement;
+        new (): HTMLSsDatePickerElement;
     };
     interface HTMLSsDividerElement extends Components.SsDivider, HTMLStencilElement {
     }
@@ -4520,6 +4690,7 @@ declare global {
         "ss-checkbox": HTMLSsCheckboxElement;
         "ss-checkbox-group": HTMLSsCheckboxGroupElement;
         "ss-combobox": HTMLSsComboboxElement;
+        "ss-date-picker": HTMLSsDatePickerElement;
         "ss-divider": HTMLSsDividerElement;
         "ss-drawer": HTMLSsDrawerElement;
         "ss-dropdown": HTMLSsDropdownElement;
@@ -5496,6 +5667,146 @@ declare namespace LocalJSX {
         "value"?: string;
         /**
           * Id applied to the native input; also included in event details and used to derive the datalist id.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A date field: type the date in the page's own order, or choose it from a
+     * calendar. One date, or a range in two inputs.
+     * Form-associated: a single date submits `YYYY-MM-DD`, like
+     * `<input type="date">`; a range submits two entries under `name`, start then
+     * end. Validity is reported through the form as a native field's would be.
+     */
+    interface SsDatePicker {
+        /**
+          * Appearance: solid, outline or underline.
+          * @default 'solid'
+         */
+        "appearance"?: InputAppearance;
+        /**
+          * Message for text that is not a date.
+          * @default 'Enter a valid date.'
+         */
+        "badInputMessage"?: string;
+        /**
+          * @default 'primary'
+         */
+        "color"?: Variant;
+        /**
+          * Ids of elements describing the field.
+         */
+        "describedBy"?: string;
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Accessible name of the second input in range mode.
+          * @default 'End date'
+         */
+        "endLabel"?: string;
+        /**
+          * First day of the week in the calendar, 0 = Sunday.
+         */
+        "firstDayOfWeek"?: number;
+        /**
+          * @default false
+         */
+        "fullWidth"?: boolean;
+        /**
+          * Message for a range missing an end, or ending before it starts.
+          * @default 'Enter a start and an end, the start first.'
+         */
+        "incompleteRangeMessage"?: string;
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Marks the field invalid regardless of its own checks.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Dates the shell rules out.
+         */
+        "isDateDisabled"?: (iso: string) => boolean;
+        /**
+          * Id of the element naming the field, such as an `ss-field` label.
+         */
+        "labelledBy"?: string;
+        /**
+          * Language for the typed order and the calendar; else the nearest `lang`.
+         */
+        "locale"?: string;
+        /**
+          * The latest date allowed, `YYYY-MM-DD`.
+         */
+        "max"?: string;
+        /**
+          * The earliest date allowed, `YYYY-MM-DD`.
+         */
+        "min"?: string;
+        /**
+          * One date, or a range.
+          * @default 'single'
+         */
+        "mode"?: CalendarMode1;
+        /**
+          * Name submitted with the surrounding form.
+         */
+        "name"?: string;
+        /**
+          * @default 'Next month'
+         */
+        "nextMonthLabel"?: string;
+        /**
+          * Emitted when the value changes by typing or choosing.
+         */
+        "onSsChange"?: (event: SsDatePickerCustomEvent<SsCalendarChangeEvent1>) => void;
+        /**
+          * Accessible name of the calendar button.
+          * @default 'Choose date'
+         */
+        "openLabel"?: string;
+        /**
+          * Placeholder; by default the shape of a date in the locale (DD/MM/YYYY).
+         */
+        "placeholder"?: string;
+        /**
+          * @default 'Previous month'
+         */
+        "previousMonthLabel"?: string;
+        /**
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * A value is required to submit.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * Accessible name of the first input in range mode.
+          * @default 'Start date'
+         */
+        "startLabel"?: string;
+        /**
+          * Today, `YYYY-MM-DD`; the local clock when unset.
+         */
+        "today"?: string;
+        /**
+          * Message for a date the shell ruled out.
+          * @default 'This date is not available.'
+         */
+        "unavailableMessage"?: string;
+        /**
+          * The date, `YYYY-MM-DD`; in range mode `start/end`.
+         */
+        "value"?: string;
+        /**
+          * Id applied to the (first) input; also included in event details.
          */
         "xId"?: string;
     }
@@ -7939,6 +8250,7 @@ declare namespace LocalJSX {
         "ss-checkbox": SsCheckbox;
         "ss-checkbox-group": SsCheckboxGroup;
         "ss-combobox": SsCombobox;
+        "ss-date-picker": SsDatePicker;
         "ss-divider": SsDivider;
         "ss-drawer": SsDrawer;
         "ss-dropdown": SsDropdown;
@@ -8117,6 +8429,14 @@ declare module "@stencil/core" {
              */
             "ss-checkbox-group": LocalJSX.SsCheckboxGroup & JSXBase.HTMLAttributes<HTMLSsCheckboxGroupElement>;
             "ss-combobox": LocalJSX.SsCombobox & JSXBase.HTMLAttributes<HTMLSsComboboxElement>;
+            /**
+             * A date field: type the date in the page's own order, or choose it from a
+             * calendar. One date, or a range in two inputs.
+             * Form-associated: a single date submits `YYYY-MM-DD`, like
+             * `<input type="date">`; a range submits two entries under `name`, start then
+             * end. Validity is reported through the form as a native field's would be.
+             */
+            "ss-date-picker": LocalJSX.SsDatePicker & JSXBase.HTMLAttributes<HTMLSsDatePickerElement>;
             "ss-divider": LocalJSX.SsDivider & JSXBase.HTMLAttributes<HTMLSsDividerElement>;
             /**
              * A panel that enters from an edge of the viewport.

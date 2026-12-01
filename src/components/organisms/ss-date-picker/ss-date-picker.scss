@@ -1,0 +1,149 @@
+@use '../../../global/styles/control' as c;
+
+:host {
+  display: inline-block;
+  max-width: 100%;
+}
+
+:host([full-width]) {
+  display: block;
+}
+
+.ss-date-picker {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.ss-date-picker--full-width,
+.ss-date-picker--full-width .ss-date-picker__field {
+  width: 100%;
+}
+
+/* The field draws the control; the inputs inside it are bare, so a range's
+   two dates and the calendar button sit inside one border. */
+.ss-date-picker__field {
+  @include c.control-base(date-picker);
+  display: inline-flex;
+  align-items: center;
+  gap: c.t(date-picker, gap);
+  max-width: 100%;
+
+  &:focus-within {
+    border-color: c.t(date-picker, focus-border-color);
+    box-shadow: c.ring(date-picker, c.t(date-picker, focus-ring-color));
+  }
+}
+
+@include c.accent-variants('ss-date-picker', date-picker);
+@include c.control-sizes('ss-date-picker', date-picker, ' .ss-date-picker__field', $gap: false);
+
+.ss-date-picker--outline .ss-date-picker__field {
+  background: transparent;
+}
+
+.ss-date-picker--underline .ss-date-picker__field {
+  background: transparent;
+  border-width: 0 0 c.t(date-picker, border-width);
+  border-radius: 0;
+}
+
+.ss-date-picker--success,
+.ss-date-picker--warning,
+.ss-date-picker--error,
+.ss-date-picker--destructive,
+.ss-date-picker--info {
+  .ss-date-picker__field {
+    border-color: var(--atom-accent);
+  }
+}
+
+.ss-date-picker--invalid .ss-date-picker__field {
+  border-color: c.t(date-picker, invalid-border-color);
+}
+
+.ss-date-picker--disabled .ss-date-picker__field {
+  background: c.t(date-picker, disabled-background);
+  color: c.t(date-picker, disabled-foreground);
+  cursor: not-allowed;
+}
+
+/* Wide enough for the longest numeric date, YYYY-MM-DD in any order. */
+.ss-date-picker__input {
+  flex: 1 1 auto;
+  width: 11ch;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.ss-date-picker__separator {
+  color: c.t(date-picker, separator-color);
+}
+
+.ss-date-picker__toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: c.t(date-picker, toggle-foreground);
+  cursor: pointer;
+
+  svg {
+    width: c.t(date-picker, indicator-size);
+    height: c.t(date-picker, indicator-size);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover:not(:disabled) {
+    color: c.t(date-picker, foreground);
+  }
+
+  &:focus-visible {
+    outline: c.t(date-picker, focus-ring-width) solid c.t(date-picker, focus-ring-color);
+    border-radius: c.t(date-picker, radius);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Fixed, with coordinates written by the component (see `anchorTo` in
+   utils/position), like ss-search-select's list. */
+.ss-date-picker__popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: c.t(date-picker, popup-z-index);
+  box-sizing: border-box;
+  max-width: calc(100% - #{c.t(date-picker, popup-max-width-offset)});
+  padding: c.t(date-picker, popup-padding);
+  border: c.t(date-picker, popup-border-width) solid c.t(date-picker, popup-border-color);
+  border-radius: c.t(date-picker, popup-radius);
+  background: c.t(date-picker, popup-background);
+  color: c.t(date-picker, popup-foreground);
+  box-shadow: c.t(date-picker, popup-shadow);
+  backdrop-filter: c.t(date-picker, popup-backdrop-filter);
+  transform-origin: top center;
+  @include c.enter-scale(date-picker);
+
+  &[hidden] {
+    display: none;
+  }
+}

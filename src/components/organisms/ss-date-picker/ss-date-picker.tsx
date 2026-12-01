@@ -1,0 +1,321 @@
+import { AttachInternals, Component, Element, Event, EventEmitter, h, Method, Prop, State, Watch } from '@stencil/core';
+import { applyDescribedBy, applyLabelledBy } from '../../../utils/a11y';
+import { compare, formatNumeric, parseIso, parseRange, parseTyped, placeholderFor, type PlainDate, resolveLocale, toIso } from '../../../utils/date';
+import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
+import { InputAppearance } from '../../../types/control-events';
+import { Size } from '../../../types/size';
+import { Variant } from '../../../types/variant';
+import type { CalendarMode, SsCalendarChangeEvent } from '../../molecules/ss-calendar/ss-calendar';
+
+type End = 'start' | 'end';
+
+/**
+ * A date field: type the date in the page's own order, or choose it from a
+ * calendar. One date, or a range in two inputs.
+ *
+ * Form-associated: a single date submits `YYYY-MM-DD`, like
+ * `<input type="date">`; a range submits two entries under `name`, start then
+ * end. Validity is reported through the form as a native field's would be.
+ */
+@Component({
+  tag: 'ss-date-picker',
+  styleUrl: 'ss-date-picker.scss',
+  shadow: { delegatesFocus: true },
+  formAssociated: true,
+})
+export class SsDatePicker {
+  @Element() el!: HTMLElement;
+
+  @AttachInternals() internals: ElementInternals;
+
+  /** Id applied to the (first) input; also included in event details. */
+  @Prop() xId?: string;
+  /** Name submitted with the surrounding form. */
+  @Prop() name?: string;
+  /** The date, `YYYY-MM-DD`; in range mode `start/end`. */
+  @Prop({ mutable: true, reflect: true }) value?: string;
+  /** One date, or a range. */
+  @Prop() mode: CalendarMode = 'single';
+  /** The earliest date allowed, `YYYY-MM-DD`. */
+  @Prop() min?: string;
+  /** The latest date allowed, `YYYY-MM-DD`. */
+  @Prop() max?: string;
+  /** Dates the shell rules out. */
+  @Prop() isDateDisabled?: (iso: string) => boolean;
+  /** First day of the week in the calendar, 0 = Sunday. */
+  @Prop() firstDayOfWeek?: number;
+  /** Language for the typed order and the calendar; else the nearest `lang`. */
+  @Prop() locale?: string;
+  /** Today, `YYYY-MM-DD`; the local clock when unset. */
+  @Prop() today?: string;
+  /** A value is required to submit. */
+  @Prop() required: boolean = false;
+  @Prop() disabled: boolean = false;
+  @Prop() readonly: boolean = false;
+  /** Marks the field invalid regardless of its own checks. */
+  @Prop() invalid: boolean = false;
+  /** Placeholder; by default the shape of a date in the locale (DD/MM/YYYY). */
+  @Prop() placeholder?: string;
+  @Prop() size: Size = 'md';
+  @Prop() color: Variant = 'primary';
+  /** Appearance: solid, outline or underline. */
+  @Prop() appearance: InputAppearance = 'solid';
+  @Prop() fullWidth: boolean = false;
+  /** Id of the element naming the field, such as an `ss-field` label. */
+  @Prop() labelledBy?: string;
+  /** Ids of elements describing the field. */
+  @Prop() describedBy?: string;
+  /** Accessible name of the calendar button. */
+  @Prop() openLabel: string = 'Choose date';
+  /** Accessible name of the first input in range mode. */
+  @Prop() startLabel: string = 'Start date';
+  /** Accessible name of the second input in range mode. */
+  @Prop() endLabel: string = 'End date';
+  /** Message for text that is not a date. */
+  @Prop() badInputMessage: string = 'Enter a valid date.';
+  /** Message for a range missing an end, or ending before it starts. */
+  @Prop() incompleteRangeMessage: string = 'Enter a start and an end, the start first.';
+  /** Message for a date the shell ruled out. */
+  @Prop() unavailableMessage: string = 'This date is not available.';
+  @Prop() previousMonthLabel: string = 'Previous month';
+  @Prop() nextMonthLabel: string = 'Next month';
+  @Prop() inlineStyles?: InlineStyles;
+
+  /** What each input shows; typed text stays until it is committed. */
+  @State() text: Record<End, string> = { start: '', end: '' };
+  /** Typed text that is not a date, per input. */
+  @State() bad: Record<End, boolean> = { start: false, end: false };
+  @State() open = false;
+  @State() ancestorDisabled = false;
+
+  /** Emitted when the value changes by typing or choosing. */
+  @Event() ssChange: EventEmitter<SsCalendarChangeEvent>;
+
+  private initialValue?: string;
+  private inputs: Partial<Record<End, HTMLInputElement>> = {};
+
+  /** The validity the form sees, as a native field's `validity`. */
+  @Method()
+  async getValidity(): Promise<ValidityState> {
+    return this.internals.validity;
+  }
+
+  componentWillLoad() {
+    this.initialValue = this.value;
+    this.showValue();
+  }
+
+  componentDidLoad() {
+    this.syncFormState();
+    this.applyReferences();
+  }
+
+  componentDidUpdate() {
+    this.syncFormState();
+    this.applyReferences();
+  }
+
+  @Watch('value')
+  @Watch('locale')
+  @Watch('mode')
+  valueChanged() {
+    this.showValue();
+  }
+
+  formResetCallback() {
+    this.value = this.initialValue;
+    this.showValue();
+  }
+
+  formDisabledCallback(disabled: boolean) {
+    this.ancestorDisabled = disabled;
+  }
+
+  private get isDisabled() {
+    return this.disabled || this.ancestorDisabled;
+  }
+
+  private get isRange() {
+    return this.mode === 'range';
+  }
+
+  private get localeName() {
+    return resolveLocale(this.el, this.locale);
+  }
+
+  private get ends(): Record<End, PlainDate | null> {
+    if (this.isRange) return parseRange(this.value);
+    return { start: parseIso(this.value), end: null };
+  }
+
+  private applyReferences() {
+    const named = this.isRange ? this.el.shadowRoot?.querySelector('.ss-date-picker__field') : this.inputs.start;
+    applyLabelledBy(this.el, named, this.labelledBy);
+    applyDescribedBy(this.el, this.inputs.start, this.describedBy);
+  }
+
+  /** Shows the value in the locale's numeric form and forgets any unfinished typing. */
+  private showValue() {
+    const { start, end } = this.ends;
+    const locale = this.localeName;
+    this.text = { start: start ? formatNumeric(start, locale) : '', end: end ? formatNumeric(end, locale) : '' };
+    this.bad = { start: false, end: false };
+  }
+
+  private setValue(next: string | undefined) {
+    if ((next ?? '') === (this.value ?? '')) return;
+    this.value = next;
+    const { start, end } = parseRange(next);
+    if (!this.isRange) this.ssChange.emit({ xId: this.xId, value: next ?? '' });
+    else if (!next) this.ssChange.emit({ xId: this.xId, value: '' });
+    else if (start && end && compare(start, end) <= 0) this.ssChange.emit({ xId: this.xId, value: next, start: toIso(start), end: toIso(end) });
+  }
+
+  /** Reads one input's text: empty clears that end, a date sets it, anything else is kept and marked. */
+  private commit(end: End) {
+    const typed = this.text[end].trim();
+    const date = typed ? parseTyped(typed, this.localeName) : null;
+    if (typed && !date) {
+      this.bad = { ...this.bad, [end]: true };
+      return;
+    }
+    this.bad = { ...this.bad, [end]: false };
+    const ends = { ...this.ends, [end]: date };
+    if (this.isRange) {
+      const both = ends.start || ends.end ? `${ends.start ? toIso(ends.start) : ''}/${ends.end ? toIso(ends.end) : ''}` : undefined;
+      this.setValue(both);
+    } else {
+      this.setValue(date ? toIso(date) : undefined);
+    }
+    if (date) this.text = { ...this.text, [end]: formatNumeric(date, this.localeName) };
+  }
+
+  private outOfBounds(date: PlainDate | null): 'rangeUnderflow' | 'rangeOverflow' | null {
+    if (!date) return null;
+    const min = parseIso(this.min);
+    const max = parseIso(this.max);
+    if (min && compare(date, min) < 0) return 'rangeUnderflow';
+    if (max && compare(date, max) > 0) return 'rangeOverflow';
+    return null;
+  }
+
+  /** The first thing wrong with the field, in the order a native date input reports it. */
+  private get problem(): { flag: keyof ValidityStateFlags; message: string } | null {
+    const { start, end } = this.ends;
+    if (this.bad.start || this.bad.end) return { flag: 'badInput', message: this.badInputMessage };
+    if (!start && !end) {
+      if (!this.required) return null;
+      const probe = document.createElement('input');
+      probe.required = true;
+      return { flag: 'valueMissing', message: probe.validationMessage };
+    }
+    for (const date of [start, end]) {
+      const flag = this.outOfBounds(date);
+      if (flag) return { flag, message: this.boundsMessage(flag) };
+    }
+    if (this.isRange && (!start || !end || compare(start, end) > 0)) return { flag: 'customError', message: this.incompleteRangeMessage };
+    if ([start, end].some(date => date && this.isDateDisabled?.(toIso(date)))) return { flag: 'customError', message: this.unavailableMessage };
+    return null;
+  }
+
+  /** The browser's own words for a date outside min or max, from a detached date input. */
+  private boundsMessage(flag: 'rangeUnderflow' | 'rangeOverflow'): string {
+    const probe = document.createElement('input');
+    probe.type = 'date';
+    if (flag === 'rangeUnderflow') {
+      probe.min = this.min!;
+      probe.value = '0001-01-01';
+    } else {
+      probe.max = this.max!;
+      probe.value = '9999-12-31';
+    }
+    return probe.validationMessage;
+  }
+
+  private syncFormState() {
+    if (!('setFormValue' in this.internals)) return;
+    const { start, end } = this.ends;
+    if (this.isRange) {
+      const data = new FormData();
+      if (this.name) [start, end].forEach(date => date && data.append(this.name!, toIso(date)));
+      this.internals.setFormValue(start || end ? data : null);
+    } else {
+      this.internals.setFormValue(start ? toIso(start) : '');
+    }
+    const problem = this.problem;
+    if (problem) this.internals.setValidity({ [problem.flag]: true }, problem.message, this.inputs.start);
+    else this.internals.setValidity({});
+  }
+
+  private get showsInvalid() {
+    const problem = this.problem;
+    return this.invalid || (!!problem && problem.flag !== 'valueMissing');
+  }
+
+  private getClasses() {
+    const b = 'ss-date-picker';
+    return {
+      [b]: true,
+      [`${b}--${this.size}`]: true,
+      [`${b}--${this.color}`]: true,
+      [`${b}--${this.appearance}`]: true,
+      [`${b}--range`]: this.isRange,
+      [`${b}--open`]: this.open,
+      [`${b}--disabled`]: this.isDisabled,
+      [`${b}--invalid`]: this.showsInvalid,
+      [`${b}--full-width`]: this.fullWidth,
+    };
+  }
+
+  private renderInput(end: End) {
+    return (
+      <input
+        ref={el => (this.inputs[end] = el)}
+        id={end === 'start' ? this.xId : undefined}
+        class={{ 'ss-date-picker__input': true, [`ss-date-picker__input--${end}`]: this.isRange }}
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        value={this.text[end]}
+        placeholder={this.placeholder ?? placeholderFor(this.localeName)}
+        aria-label={this.isRange ? (end === 'start' ? this.startLabel : this.endLabel) : undefined}
+        aria-invalid={this.bad[end] || this.showsInvalid ? 'true' : undefined}
+        aria-required={this.required ? 'true' : undefined}
+        disabled={this.isDisabled}
+        readOnly={this.readonly}
+        onInput={event => (this.text = { ...this.text, [end]: (event.target as HTMLInputElement).value })}
+        onChange={() => this.commit(end)}
+        onKeyDown={event => event.key === 'Enter' && this.commit(end)}
+      />
+    );
+  }
+
+  render() {
+    return (
+      <div class={this.getClasses()}>
+        <div class="ss-date-picker__field" role={this.isRange ? 'group' : undefined} style={resolveInlineStyles(this.inlineStyles)}>
+          {this.renderInput('start')}
+          {this.isRange && (
+            <span class="ss-date-picker__separator" aria-hidden="true">
+              –
+            </span>
+          )}
+          {this.isRange && this.renderInput('end')}
+          <button
+            type="button"
+            class="ss-date-picker__toggle"
+            aria-label={this.openLabel}
+            aria-haspopup="dialog"
+            aria-expanded={this.open ? 'true' : 'false'}
+            disabled={this.isDisabled || this.readonly}
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <rect x="2" y="3" width="12" height="11" rx="1.5" />
+              <path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    );
+  }
+}
