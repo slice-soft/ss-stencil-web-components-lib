@@ -67,6 +67,7 @@ variant.
 | 18 | Late children | Phase 4, wave 1 (spec `docs/superpowers/specs/2026-11-25-phase-4-design.md`, plan `docs/superpowers/plans/2026-11-25-phase-4.md`). Scoped components now take children a framework adds or removes after render: `extras.experimentalSlotFixes` places them, and `utils/children` (`observeChildren` + `forceUpdate`) re-renders the ones whose slot was empty or showing its fallback, which also re-registers a parent's children. `src/test/late-children.e2e.ts` covers every scoped component that slots content; details in `docs/conventions.md`. Drawer: `close-on-*` changed while open apply at once; a header slotted after render names it. Measuring probes clip their overflow |
 | 19 | Empty state, stat, sparkline | Phase 4, wave 2. `ss-empty-state` (molecule): icon, title (`heading`, `heading-level`), description, actions; `size` sm/md/lg; parts left out leave no gap. `ss-sparkline` (atom): a line of `values` (array, JSON or comma-separated; non-numbers skipped), optional fixed `min`/`max`, `fill`, `size` for the height, width from the container; with `label` it is an image named by it, without one it is decoration. `ss-stat` (molecule): `label`, `value`, `change` as formatted by the page, `trend` up/down/neutral with an arrow and the trend in words (`trend-*-label`), `invert` for measures where down is good (swaps colors, not the arrow); a slotted sparkline without its own `color` takes the trend color through `--_ss-stat-trend-color`. `AxNode` carries `level`. ss-design-system 2.18.0 |
 | 20 | File drop, file item, timeline | Phase 4, wave 3. `ss-file-drop` (molecule): a zone with a picker button (`ss-button`), `accept`, `multiple`, `disabled`; each drop or pick emits `ssFilesSelected` `{ files, rejected: [{ file, reason: 'type' \| 'count' }] }` — a drop bypasses the browser's filter, so `utils/files` checks `accept` (extensions ignore case); nothing is dropped silently; it keeps no list and clears its input after each pick. `ss-file-item` (molecule): name (cut with the full name in `title`), size formatted in the page's language (`utils/bytes`, decimal units), `status` queued/uploading/done/error in words, an `ss-progress` named by the file while uploading, `message`, a remove button that only emits `ssRemove`; done and error are announced once in a polite live region. `ss-timeline` + `ss-timeline-item`: a named list, each item a marker (dot in a `color`, or a slotted marker), a connector to the next (none on the last, kept right as items come and go), `time`/`datetime`, `status-label` for what the color means. Snapshot: `phase-4.styles.e2e.ts`. ss-design-system 2.18.0 |
+| 21 | Text roles for tab and destructive item | The selected tab's text and indicator (`tabs.selected-foreground`, `tabs.indicator-color`) and a destructive dropdown item (`dropdown-item.destructive-foreground`) read `color.primary-text` / `color.destructive-text` instead of the fill roles, as buttons have since wave 1; in dark the fill roles measured 3.7:1 on the page. The design system's contrast pairs cover all three (the indicator at 3:1). Snapshot: only the dark tab and dropdown colors change. ss-design-system 2.18.1 |
 
 ## Playground and release readiness
 
@@ -101,14 +102,6 @@ browser coverage for interactive behavior.
 - **Native per-style outputs.** Native apps get no per-style token outputs
   yet; glass's surface is a CSS `color-mix()` with no native equivalent (see the design
   system's `docs/superpowers/specs/2026-11-24-visual-styles-design.md`).
-
-- **Text in the primary or destructive color uses the fill role.** The
-  selected tab (`tabs.selected-foreground`, `indicator-color`) and a
-  destructive dropdown item (`dropdown-item.destructive-foreground`) point at
-  `color.primary` / `color.destructive`, as they did before wave 5. Buttons
-  moved their text to `color.*-text` in wave 1 for contrast; these two could
-  follow, as a visible change of its own, with a contrast pair in the design
-  system's `test/contrast-pairs.json`.
 
 - **Children added after render: fixed in phase 4** for every scoped
   component that slots content (see `docs/conventions.md`, "Children added

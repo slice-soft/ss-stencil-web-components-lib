@@ -973,7 +973,7 @@
   --ss-dropdown-item-focus-background: var(--ss-color-muted);
   --ss-dropdown-item-focus-ring-width: var(--ss-control-focus-ring-width);
   --ss-dropdown-item-focus-ring-color: var(--ss-color-ring);
-  --ss-dropdown-item-destructive-foreground: var(--ss-color-destructive);
+  --ss-dropdown-item-destructive-foreground: var(--ss-color-destructive-text);
   --ss-dropdown-item-disabled-foreground: var(--ss-color-muted-foreground);
   --ss-dropdown-item-disabled-opacity: var(--ss-control-disabled-opacity);
   --ss-dropdown-z-index: var(--ss-layout-layer-dropdown);
@@ -1671,8 +1671,8 @@
   --ss-tabs-tab-font-size: var(--ss-type-size-sm);
   --ss-tabs-tab-font-weight: var(--ss-type-weight-medium);
   --ss-tabs-tab-hover-foreground: var(--ss-color-foreground);
-  --ss-tabs-selected-foreground: var(--ss-color-primary);
-  --ss-tabs-indicator-color: var(--ss-color-primary);
+  --ss-tabs-selected-foreground: var(--ss-color-primary-text);
+  --ss-tabs-indicator-color: var(--ss-color-primary-text);
   --ss-tabs-focus-ring-width: var(--ss-control-focus-ring-width);
   --ss-tabs-focus-ring-offset: var(--ss-control-focus-ring-offset);
   --ss-tabs-focus-ring-color: var(--ss-color-ring);
@@ -2373,7 +2373,7 @@
   --ss-dropdown-item-focus-background: var(--ss-color-muted);
   --ss-dropdown-item-focus-ring-width: var(--ss-control-focus-ring-width);
   --ss-dropdown-item-focus-ring-color: var(--ss-color-ring);
-  --ss-dropdown-item-destructive-foreground: var(--ss-color-destructive);
+  --ss-dropdown-item-destructive-foreground: var(--ss-color-destructive-text);
   --ss-dropdown-item-disabled-foreground: var(--ss-color-muted-foreground);
   --ss-dropdown-item-disabled-opacity: var(--ss-control-disabled-opacity);
   --ss-dropdown-z-index: var(--ss-layout-layer-dropdown);
@@ -3071,8 +3071,8 @@
   --ss-tabs-tab-font-size: var(--ss-type-size-sm);
   --ss-tabs-tab-font-weight: var(--ss-type-weight-medium);
   --ss-tabs-tab-hover-foreground: var(--ss-color-foreground);
-  --ss-tabs-selected-foreground: var(--ss-color-primary);
-  --ss-tabs-indicator-color: var(--ss-color-primary);
+  --ss-tabs-selected-foreground: var(--ss-color-primary-text);
+  --ss-tabs-indicator-color: var(--ss-color-primary-text);
   --ss-tabs-focus-ring-width: var(--ss-control-focus-ring-width);
   --ss-tabs-focus-ring-offset: var(--ss-control-focus-ring-offset);
   --ss-tabs-focus-ring-color: var(--ss-color-ring);
