@@ -12,6 +12,7 @@ import {
   type PlainMonth,
   parseIso,
   parseIsoMonth,
+  parseRange,
   resolveLocale,
   todayLocal,
   toIso,
@@ -91,6 +92,12 @@ export class SsCalendar {
   /** The day that holds the tab stop, when the person has moved it. */
   @State() active?: PlainDate;
 
+  /** In range mode, the start chosen while the end is still to come. */
+  @State() pending?: PlainDate;
+
+  /** The day under the pointer, which previews a pending range. */
+  @State() hovered?: PlainDate;
+
   /** Emitted when a day is chosen. */
   @Event() ssChange: EventEmitter<SsCalendarChangeEvent>;
 
@@ -120,8 +127,20 @@ export class SsCalendar {
     return parseIso(this.today) ?? todayLocal();
   }
 
+  /** The chosen range, ordered; a pending start stands alone until its end comes. */
+  private get range(): { start: PlainDate; end: PlainDate } | null {
+    if (this.mode !== 'range') {
+      const date = parseIso(this.value);
+      return date ? { start: date, end: date } : null;
+    }
+    if (this.pending) return { start: this.pending, end: this.pending };
+    const { start, end } = parseRange(this.value);
+    return start && end && compare(start, end) <= 0 ? { start, end } : null;
+  }
+
+  /** The single date, or where the range starts. */
   private get selected(): PlainDate | null {
-    return parseIso(this.value);
+    return this.range?.start ?? null;
   }
 
   private get shown(): PlainMonth {
@@ -171,6 +190,12 @@ export class SsCalendar {
   }
 
   private onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && this.pending) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.pending = undefined;
+      return;
+    }
     const current = this.tabStop(this.shown);
     const back = (weekday(current) - this.weekStart + 7) % 7;
     const years = event.shiftKey ? 12 : 1;
@@ -198,8 +223,27 @@ export class SsCalendar {
   private choose(date: PlainDate) {
     if (this.disabled(date)) return;
     this.active = date;
-    this.value = toIso(date);
-    this.ssChange.emit({ xId: this.xId, value: this.value });
+    if (this.mode !== 'range') {
+      this.value = toIso(date);
+      this.ssChange.emit({ xId: this.xId, value: this.value });
+      return;
+    }
+    if (!this.pending || compare(date, this.pending) < 0) {
+      this.pending = date;
+      return;
+    }
+    const start = toIso(this.pending);
+    const end = toIso(date);
+    this.pending = undefined;
+    this.value = `${start}/${end}`;
+    this.ssChange.emit({ xId: this.xId, value: this.value, start, end });
+  }
+
+  /** Whether a day falls after a pending start and up to the day being pointed at or focused. */
+  private previewed(date: PlainDate): boolean {
+    const target = this.hovered ?? this.active;
+    if (!this.pending || !target) return false;
+    return compare(date, this.pending) > 0 && compare(date, target) <= 0;
   }
 
   private renderWeekdays(locale: string | undefined) {
@@ -216,7 +260,11 @@ export class SsCalendar {
   private renderDay(date: PlainDate | null, stop: PlainDate, locale: string | undefined) {
     if (!date) return <td class="ss-calendar__cell" role="gridcell"></td>;
     const iso = toIso(date);
-    const selected = !!this.selected && compare(date, this.selected) === 0;
+    const range = this.range;
+    const selected = !!range && compare(date, range.start) >= 0 && compare(date, range.end) <= 0;
+    const ranged = this.mode === 'range' && !!range && !this.pending;
+    const start = ranged && compare(date, range.start) === 0;
+    const end = ranged && compare(date, range.end) === 0;
     const today = compare(date, this.todayDate) === 0;
     const disabled = this.disabled(date);
     return (
@@ -225,6 +273,10 @@ export class SsCalendar {
           'ss-calendar__cell': true,
           'ss-calendar__day': true,
           'ss-calendar__day--selected': selected,
+          'ss-calendar__day--range-start': start,
+          'ss-calendar__day--range-end': end,
+          'ss-calendar__day--in-range': ranged && selected && !start && !end,
+          'ss-calendar__day--preview': this.previewed(date),
           'ss-calendar__day--today': today,
           'ss-calendar__day--disabled': disabled,
         }}
@@ -236,6 +288,7 @@ export class SsCalendar {
         aria-current={today ? 'date' : undefined}
         aria-disabled={disabled ? 'true' : undefined}
         onClick={() => this.choose(date)}
+        onMouseEnter={() => (this.hovered = date)}
       >
         <span class="ss-calendar__number" aria-hidden="true">
           {date.day}
@@ -282,7 +335,7 @@ export class SsCalendar {
             </svg>
           </button>
         </div>
-        <table class="ss-calendar__grid" role="grid" aria-labelledby={this.headingId} onKeyDown={this.onKeyDown}>
+        <table class="ss-calendar__grid" role="grid" aria-labelledby={this.headingId} onKeyDown={this.onKeyDown} onMouseLeave={() => (this.hovered = undefined)}>
           <thead>
             <tr>{this.renderWeekdays(locale)}</tr>
           </thead>

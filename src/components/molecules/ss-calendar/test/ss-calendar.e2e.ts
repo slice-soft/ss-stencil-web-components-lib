@@ -119,3 +119,35 @@ describe('ss-calendar keyboard', () => {
     ]);
   });
 });
+
+describe('ss-calendar range by hand', () => {
+  const RANGE = 'mode="range"';
+
+  it('previews the days between the start and the day under the pointer', async () => {
+    const page = await calendar(RANGE);
+    await (await page.find('ss-calendar >>> [data-date="2026-12-03"]')).click();
+    await (await page.find('ss-calendar >>> [data-date="2026-12-06"]')).hover();
+    await page.waitForChanges();
+    expect(
+      await page.evaluate(`[...document.querySelector('ss-calendar').shadowRoot.querySelectorAll('.ss-calendar__day--preview')].map(c => c.getAttribute('data-date'))`),
+    ).toEqual(['2026-12-04', '2026-12-05', '2026-12-06']);
+  });
+
+  it('previews up to the focused day from the keyboard', async () => {
+    const page = await from('2026-12-03', RANGE);
+    await press(page, 'Enter', 'ArrowRight', 'ArrowRight');
+    expect(
+      await page.evaluate(`[...document.querySelector('ss-calendar').shadowRoot.querySelectorAll('.ss-calendar__day--preview')].map(c => c.getAttribute('data-date'))`),
+    ).toEqual(['2026-12-04', '2026-12-05']);
+  });
+
+  it('cancels a pending start with Escape and keeps the Escape to itself', async () => {
+    const page = await from('2026-12-03', RANGE);
+    await page.evaluate(`window.escapes = 0; document.addEventListener('keydown', e => { if (e.key === 'Escape') window.escapes++; })`);
+    await press(page, 'Enter', 'Escape');
+    expect(await page.evaluate(`window.escapes`)).toBe(0);
+    expect(await page.evaluate(`document.querySelector('ss-calendar').shadowRoot.querySelectorAll('[aria-selected="true"]').length`)).toBe(0);
+    await press(page, 'Escape');
+    expect(await page.evaluate(`window.escapes`)).toBe(1);
+  });
+});

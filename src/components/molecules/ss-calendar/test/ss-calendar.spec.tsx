@@ -142,3 +142,70 @@ describe('ss-calendar months', () => {
     expect(shadow.getElementById(grid.getAttribute('aria-labelledby')!)!.textContent).toBe('diciembre de 2026');
   });
 });
+
+describe('ss-calendar range', () => {
+  const RANGE = `${BASE} mode="range"`;
+
+  it('completes a range with the second choice and reports both ends', async () => {
+    const { root, cell, page } = await calendar(RANGE);
+    const spy = jest.fn();
+    root.addEventListener('ssChange', spy);
+    cell('2026-12-03').click();
+    await page.waitForChanges();
+    expect(spy).not.toHaveBeenCalled();
+    cell('2026-12-07').click();
+    await page.waitForChanges();
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy.mock.calls[0][0].detail).toEqual({ xId: undefined, value: '2026-12-03/2026-12-07', start: '2026-12-03', end: '2026-12-07' });
+    expect(root.value).toBe('2026-12-03/2026-12-07');
+  });
+
+  it('takes an earlier second choice as a new start', async () => {
+    const { root, cell, page } = await calendar(RANGE);
+    const spy = jest.fn();
+    root.addEventListener('ssChange', spy);
+    cell('2026-12-07').click();
+    await page.waitForChanges();
+    cell('2026-12-03').click();
+    await page.waitForChanges();
+    expect(spy).not.toHaveBeenCalled();
+    cell('2026-12-04').click();
+    await page.waitForChanges();
+    expect(spy.mock.calls[0][0].detail.value).toBe('2026-12-03/2026-12-04');
+  });
+
+  it('makes a one-day range from the same day twice', async () => {
+    const { root, cell, page } = await calendar(RANGE);
+    cell('2026-12-05').click();
+    await page.waitForChanges();
+    cell('2026-12-05').click();
+    await page.waitForChanges();
+    expect(root.value).toBe('2026-12-05/2026-12-05');
+  });
+
+  it('selects every day of the range and marks its ends', async () => {
+    const { shadow, cell } = await calendar(`${RANGE} value="2026-12-03/2026-12-07"`);
+    expect(Array.from(shadow.querySelectorAll('[aria-selected="true"]')).map(c => c.getAttribute('data-date'))).toEqual([
+      '2026-12-03',
+      '2026-12-04',
+      '2026-12-05',
+      '2026-12-06',
+      '2026-12-07',
+    ]);
+    expect(cell('2026-12-03').classList.contains('ss-calendar__day--range-start')).toBe(true);
+    expect(cell('2026-12-07').classList.contains('ss-calendar__day--range-end')).toBe(true);
+    expect(cell('2026-12-05').classList.contains('ss-calendar__day--in-range')).toBe(true);
+  });
+
+  it('shows the month where the range starts', async () => {
+    const { shadow } = await calendar(`${RANGE} value="2027-02-27/2027-03-02"`);
+    expect(shadow.querySelector('.ss-calendar__heading')!.textContent).toBe('febrero de 2027');
+  });
+
+  it('shows the pending start alone while the end is chosen', async () => {
+    const { shadow, cell, page } = await calendar(`${RANGE} value="2026-12-03/2026-12-07"`);
+    cell('2026-12-10').click();
+    await page.waitForChanges();
+    expect(Array.from(shadow.querySelectorAll('[aria-selected="true"]')).map(c => c.getAttribute('data-date'))).toEqual(['2026-12-10']);
+  });
+});

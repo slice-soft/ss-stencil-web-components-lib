@@ -119,3 +119,11 @@
   opacity: c.t(calendar, disabled-opacity);
   cursor: default;
 }
+
+// Inside a range the ends keep the selected fill and the days between take
+// the quieter range tint, so the span reads as one band between two marks.
+.ss-calendar__day--in-range,
+.ss-calendar__day--preview {
+  background: c.t(calendar, range-background);
+  color: c.t(calendar, range-foreground);
+}
