@@ -23,7 +23,7 @@ export class SsBadge {
   /** Badge text rendered when no slot content is provided. */
   @Prop() label?: string;
   /** Semantic colour of the badge. */
-  @Prop() variant: Variant = 'primary';
+  @Prop() color: Variant = 'primary';
   /** Visual style: a solid fill, a subtle tint, or an outline. */
   @Prop() xStyle: BadgeStyle = 'subtle';
   /** Size of the badge. */
@@ -46,7 +46,7 @@ export class SsBadge {
     const b = 'ss-badge';
     return {
       [b]: true,
-      [`${b}--${this.variant}`]: true,
+      [`${b}--${this.color}`]: true,
       [`${b}--${this.xStyle}`]: true,
       [`${b}--${this.size}`]: true,
       [`${b}--pill`]: this.pill,

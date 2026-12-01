@@ -49,7 +49,7 @@ describe('wave 1 component tokens', () => {
     // Pointing tertiary text at primary-text matched only where tertiary equals primary; in
     // neon-purple it turned the pink outline's text purple.
     const p = await newTestPage();
-    await p.setContent('<ss-button data-case="t" variant="tertiary" x-style="outline" label="T"></ss-button>');
+    await p.setContent('<ss-button data-case="t" color="tertiary" x-style="outline" label="T"></ss-button>');
     await useTokens(p, 'light', 'neon-purple');
     expect((await computedStyles(p)).t.color).toBe('rgb(219, 39, 119)');
   });

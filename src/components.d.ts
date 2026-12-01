@@ -312,6 +312,11 @@ export namespace Components {
     }
     interface SsBadge {
         /**
+          * Semantic colour of the badge.
+          * @default 'primary'
+         */
+        "color": Variant;
+        /**
           * Applies the disabled styling and disables the dismiss button.
           * @default false
          */
@@ -344,11 +349,6 @@ export namespace Components {
           * @default 'sm'
          */
         "size": Size;
-        /**
-          * Semantic colour of the badge.
-          * @default 'primary'
-         */
-        "variant": Variant;
         /**
           * Id applied to the rendered element.
          */
@@ -495,6 +495,11 @@ export namespace Components {
          */
         "accessibilityLabel"?: string;
         /**
+          * Color of the button.
+          * @default 'primary'
+         */
+        "color": Variant;
+        /**
           * Id of the element that describes the button, set as aria-describedby.
          */
         "describedBy"?: string;
@@ -569,11 +574,6 @@ export namespace Components {
          */
         "type": ButtonType;
         /**
-          * Color variant of the button.
-          * @default 'primary'
-         */
-        "variant": Variant;
-        /**
           * Id applied to the button element; emitted as the ssClick detail.
          */
         "xId"?: string;
@@ -603,6 +603,10 @@ export namespace Components {
          */
         "attached": boolean;
         /**
+          * Color shared by every button.
+         */
+        "color"?: Variant;
+        /**
           * Disables every button in the group.
           * @default false
          */
@@ -625,10 +629,6 @@ export namespace Components {
           * Size shared by every button.
          */
         "size"?: Size;
-        /**
-          * Colour variant shared by every button.
-         */
-        "variant"?: Variant;
         /**
           * Id applied to the rendered container.
          */
@@ -1484,6 +1484,11 @@ export namespace Components {
          */
         "accessibilityLabel"?: string;
         /**
+          * Color of the link.
+          * @default 'primary'
+         */
+        "color": Variant;
+        /**
           * Value for aria-current, for example page.
          */
         "current"?: string;
@@ -1526,11 +1531,6 @@ export namespace Components {
           * @default 'hover'
          */
         "underline": LinkUnderline;
-        /**
-          * Color variant of the link.
-          * @default 'primary'
-         */
-        "variant": Variant;
         /**
           * Id applied to the anchor element; also included in the ssClick detail.
          */
@@ -4671,6 +4671,11 @@ declare namespace LocalJSX {
     }
     interface SsBadge {
         /**
+          * Semantic colour of the badge.
+          * @default 'primary'
+         */
+        "color"?: Variant;
+        /**
           * Applies the disabled styling and disables the dismiss button.
           * @default false
          */
@@ -4707,11 +4712,6 @@ declare namespace LocalJSX {
           * @default 'sm'
          */
         "size"?: Size;
-        /**
-          * Semantic colour of the badge.
-          * @default 'primary'
-         */
-        "variant"?: Variant;
         /**
           * Id applied to the rendered element.
          */
@@ -4858,6 +4858,11 @@ declare namespace LocalJSX {
          */
         "accessibilityLabel"?: string;
         /**
+          * Color of the button.
+          * @default 'primary'
+         */
+        "color"?: Variant;
+        /**
           * Id of the element that describes the button, set as aria-describedby.
          */
         "describedBy"?: string;
@@ -4936,11 +4941,6 @@ declare namespace LocalJSX {
          */
         "type"?: ButtonType;
         /**
-          * Color variant of the button.
-          * @default 'primary'
-         */
-        "variant"?: Variant;
-        /**
           * Id applied to the button element; emitted as the ssClick detail.
          */
         "xId"?: string;
@@ -4970,6 +4970,10 @@ declare namespace LocalJSX {
          */
         "attached"?: boolean;
         /**
+          * Color shared by every button.
+         */
+        "color"?: Variant;
+        /**
           * Disables every button in the group.
           * @default false
          */
@@ -4992,10 +4996,6 @@ declare namespace LocalJSX {
           * Size shared by every button.
          */
         "size"?: Size;
-        /**
-          * Colour variant shared by every button.
-         */
-        "variant"?: Variant;
         /**
           * Id applied to the rendered container.
          */
@@ -5939,6 +5939,11 @@ declare namespace LocalJSX {
          */
         "accessibilityLabel"?: string;
         /**
+          * Color of the link.
+          * @default 'primary'
+         */
+        "color"?: Variant;
+        /**
           * Value for aria-current, for example page.
          */
         "current"?: string;
@@ -5985,11 +5990,6 @@ declare namespace LocalJSX {
           * @default 'hover'
          */
         "underline"?: LinkUnderline;
-        /**
-          * Color variant of the link.
-          * @default 'primary'
-         */
-        "variant"?: Variant;
         /**
           * Id applied to the anchor element; also included in the ssClick detail.
          */

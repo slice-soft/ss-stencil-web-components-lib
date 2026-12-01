@@ -48,9 +48,9 @@ describe('ss-button-group coordination', () => {
     expect(hosts(page).map(button => button.size)).toEqual(['lg', 'lg', 'lg']);
   });
 
-  it('shares its variant with every button', async () => {
-    const page = await group(`<ss-button-group variant="secondary">${THREE}</ss-button-group>`);
-    expect(hosts(page).map(button => button.variant)).toEqual(['secondary', 'secondary', 'secondary']);
+  it('shares its color with every button', async () => {
+    const page = await group(`<ss-button-group color="secondary">${THREE}</ss-button-group>`);
+    expect(hosts(page).map(button => button.color)).toEqual(['secondary', 'secondary', 'secondary']);
   });
 
   it('disables every button', async () => {
@@ -59,13 +59,13 @@ describe('ss-button-group coordination', () => {
   });
 
   it('leaves a button alone for anything the group was not given', async () => {
-    const page = await group(`<ss-button-group size="lg"><ss-button label="Delete" variant="destructive"></ss-button></ss-button-group>`);
+    const page = await group(`<ss-button-group size="lg"><ss-button label="Delete" color="destructive"></ss-button></ss-button-group>`);
     const button = hosts(page)[0];
 
-    // The group set the size it was given; the button keeps the variant that
+    // The group set the size it was given; the button keeps the color that
     // makes it stand out from its neighbours.
     expect(button.size).toBe('lg');
-    expect(button.variant).toBe('destructive');
+    expect(button.color).toBe('destructive');
   });
 
   it('ignores buttons belonging to a nested group', async () => {

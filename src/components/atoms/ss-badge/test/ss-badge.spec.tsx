@@ -3,10 +3,10 @@ import { SsBadge } from '../ss-badge';
 import { getRoot, getElement, getShadowRoot } from '../../../../test/utils';
 
 describe('ss-badge', () => {
-  it('renders label, variant, style, size, and pill classes', async () => {
+  it('renders label, color, style, size, and pill classes', async () => {
     const page = await newSpecPage({
       components: [SsBadge],
-      html: `<ss-badge label="New" variant="success" x-style="solid" size="md" pill></ss-badge>`,
+      html: `<ss-badge label="New" color="success" x-style="solid" size="md" pill></ss-badge>`,
     });
     const root = getRoot(page);
     const shadow = getShadowRoot(root);

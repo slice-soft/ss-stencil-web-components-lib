@@ -34,8 +34,8 @@ export class SsButtonGroup {
   @Prop() orientation: ButtonGroupOrientation = 'horizontal';
   /** Size shared by every button. */
   @Prop() size?: Size;
-  /** Colour variant shared by every button. */
-  @Prop() variant?: Variant;
+  /** Color shared by every button. */
+  @Prop() color?: Variant;
   /** Joins the buttons into one segmented control. Horizontal groups only. */
   @Prop() attached: boolean = false;
   /** Disables every button in the group. */
@@ -59,7 +59,7 @@ export class SsButtonGroup {
 
   /**
    * Only what the group was actually given is forwarded, so a button that sets
-   * its own variant to stand out from its neighbours keeps it.
+   * its own color to stand out from its neighbours keeps it.
    */
   private syncButtons() {
     const buttons = this.buttons;
@@ -67,7 +67,7 @@ export class SsButtonGroup {
     buttons.forEach((button, index) => {
       const props = button as unknown as Record<string, unknown>;
       if (this.size !== undefined) props.size = this.size;
-      if (this.variant !== undefined) props.variant = this.variant;
+      if (this.color !== undefined) props.color = this.color;
       if (this.disabled) props.disabled = true;
       if (this.fullWidth) props.fullWidth = true;
       props.join = this.joinFor(index, buttons.length);

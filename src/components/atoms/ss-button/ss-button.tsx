@@ -62,8 +62,8 @@ export class SsButton {
   @Prop() disableDuration: number = 1000;
   /** Size of the button. */
   @Prop() size: Size = 'md';
-  /** Color variant of the button. */
-  @Prop() variant: Variant = 'primary';
+  /** Color of the button. */
+  @Prop() color: Variant = 'primary';
   /** Visual style: solid, outline or ghost. */
   @Prop() xStyle: ButtonStyle = 'solid';
   /** Inline CSS styles applied to the button element. */
@@ -165,7 +165,7 @@ export class SsButton {
     const b = 'ss-button';
     return {
       [b]: true,
-      [`${b}--${this.variant}`]: true,
+      [`${b}--${this.color}`]: true,
       [`${b}--${this.xStyle}`]: true,
       [`${b}--${this.size}`]: true,
       [`${b}--${this.shape}`]: true,

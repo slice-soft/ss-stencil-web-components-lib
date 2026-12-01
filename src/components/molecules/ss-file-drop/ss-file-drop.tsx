@@ -116,7 +116,7 @@ export class SsFileDrop {
         <span class="ss-file-drop__text">
           <slot />
         </span>
-        <ss-button label={this.buttonLabel} size="sm" variant="secondary" xStyle="outline" oneClick={false} disabled={this.disabled} onClick={this.openPicker} />
+        <ss-button label={this.buttonLabel} size="sm" color="secondary" xStyle="outline" oneClick={false} disabled={this.disabled} onClick={this.openPicker} />
         <input
           ref={el => (this.input = el)}
           class="ss-file-drop__input"

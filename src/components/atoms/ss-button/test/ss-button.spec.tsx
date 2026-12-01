@@ -133,10 +133,10 @@ describe('ss-button', () => {
     expect(spy).not.toHaveBeenCalled();
   });
 
-  it('applies variant, size, style, shape', async () => {
+  it('applies color, size, style, shape', async () => {
     const page = await newSpecPage({
       components: [SsButton],
-      html: `<ss-button variant="success" size="lg" x-style="outline" shape="pill"></ss-button>`,
+      html: `<ss-button color="success" size="lg" x-style="outline" shape="pill"></ss-button>`,
     });
     const root = getRoot(page);
     const shadow = getShadowRoot(root);

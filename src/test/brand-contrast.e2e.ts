@@ -9,12 +9,12 @@ describe('solid buttons are legible in every test brand', () => {
     for (const theme of ['light', 'dark'] as const) {
       it(`${brand} / ${theme}`, async () => {
         const page = await newTestPage();
-        await page.setContent(VARIANTS.map(v => `<ss-button variant="${v}" label="${v}"></ss-button>`).join(''));
+        await page.setContent(VARIANTS.map(v => `<ss-button color="${v}" label="${v}"></ss-button>`).join(''));
         await useTokens(page, theme, brand);
         const colors = (await page.evaluate(`
           [...document.querySelectorAll('ss-button')].map(host => {
             const style = getComputedStyle(host.shadowRoot.querySelector('button'));
-            return { variant: host.getAttribute('variant'), fg: style.color, bg: style.backgroundColor };
+            return { variant: host.getAttribute('color'), fg: style.color, bg: style.backgroundColor };
           })
         `)) as { variant: string; fg: string; bg: string }[];
         expect(colors.map(c => c.variant)).toEqual(VARIANTS);
@@ -30,12 +30,12 @@ describe('outline and ghost buttons are legible on the page in every test brand'
     for (const theme of ['light', 'dark'] as const) {
       it(`${brand} / ${theme}`, async () => {
         const page = await newTestPage();
-        await page.setContent(VARIANTS.flatMap(v => ['outline', 'ghost'].map(s => `<ss-button variant="${v}" x-style="${s}" label="${v}"></ss-button>`)).join(''));
+        await page.setContent(VARIANTS.flatMap(v => ['outline', 'ghost'].map(s => `<ss-button color="${v}" x-style="${s}" label="${v}"></ss-button>`)).join(''));
         await useTokens(page, theme, brand);
         const measured = (await page.evaluate(`(() => {
           const page = getComputedStyle(document.documentElement).getPropertyValue('--ss-color-background').trim();
           return [...document.querySelectorAll('ss-button')].map(host => ({
-            name: host.getAttribute('variant') + ' ' + host.getAttribute('x-style'),
+            name: host.getAttribute('color') + ' ' + host.getAttribute('x-style'),
             fg: getComputedStyle(host.shadowRoot.querySelector('button')).color,
             bg: page,
           }));

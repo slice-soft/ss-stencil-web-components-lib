@@ -85,7 +85,7 @@ export class SsBreadcrumbItem {
       <Host role="listitem">
         <span id={this.xId} class={this.getClasses()} style={resolveInlineStyles(this.inlineStyles)}>
           {isLink ? (
-            <ss-link class="ss-breadcrumb-item__link" href={this.href} size={this.size} variant="primary">
+            <ss-link class="ss-breadcrumb-item__link" href={this.href} size={this.size} color="primary">
               <slot>{this.label}</slot>
             </ss-link>
           ) : (

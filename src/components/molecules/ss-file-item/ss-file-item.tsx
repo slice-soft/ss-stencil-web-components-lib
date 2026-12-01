@@ -127,7 +127,7 @@ export class SsFileItem {
             label="×"
             accessibilityLabel={`${this.removeLabel} ${this.name ?? ''}`.trim()}
             size="sm"
-            variant="secondary"
+            color="secondary"
             xStyle="ghost"
             shape="circle"
             oneClick={false}

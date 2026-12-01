@@ -5,7 +5,7 @@ const MODAL = `
   <ss-modal heading="Delete file" open>
     <p>This cannot be undone.</p>
     <ss-button slot="footer" label="Cancel" x-style="ghost"></ss-button>
-    <ss-button slot="footer" label="Delete" variant="destructive"></ss-button>
+    <ss-button slot="footer" label="Delete" color="destructive"></ss-button>
   </ss-modal>
   <button id="after">After</button>
 `;

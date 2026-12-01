@@ -47,7 +47,7 @@ const COMPONENTS: Component[] = [
 ];
 
 function cases(component: Component): Record<string, string> {
-  const variantAttr = component.tag === 'ss-button' ? 'variant' : 'color';
+  const variantAttr = 'color';
   const out: Record<string, string> = {};
   for (const size of SIZES) out[`size-${size}`] = `size="${size}"`;
   for (const variant of VARIANTS) {
