@@ -25,7 +25,7 @@ export class SsSelect {
   @Prop() value?: string | string[];
   /** Text of a disabled empty option rendered first; only in single-selection mode. */
   @Prop() placeholder?: string;
-  /** Color variant of the select. */
+  /** Color of the select. */
   @Prop() color: Variant = 'primary';
   /** Visual style: solid, outline or underline. */
   @Prop() xStyle: SelectStyle = 'solid';

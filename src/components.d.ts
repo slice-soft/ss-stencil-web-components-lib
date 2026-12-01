@@ -7,7 +7,7 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { InlineStyles } from "./utils/style";
 import { SsAccordionItemOpenChangeEvent } from "./components/organisms/ss-accordion-item/ss-accordion-item";
-import { AlertVariant, SsAlertDismissEvent } from "./components/molecules/ss-alert/ss-alert";
+import { AlertColor, SsAlertDismissEvent } from "./components/molecules/ss-alert/ss-alert";
 import { Size } from "./types/size";
 import { AvatarShape, AvatarSize, SsAvatarImageEvent } from "./components/atoms/ss-avatar/ss-avatar";
 import { AvatarShape as AvatarShape1, AvatarSize as AvatarSize1 } from "./components/atoms/ss-avatar/ss-avatar";
@@ -25,7 +25,7 @@ import { DividerOrientation, DividerSpacing } from "./components/atoms/ss-divide
 import { DrawerPlacement, SsDrawerOpenChangeEvent } from "./components/organisms/ss-drawer/ss-drawer";
 import { Align, Placement } from "./utils/position";
 import { SsDropdownOpenChangeEvent, SsDropdownSelectEvent } from "./components/organisms/ss-dropdown/ss-dropdown";
-import { DropdownItemVariant } from "./components/organisms/ss-dropdown-item/ss-dropdown-item";
+import { DropdownItemColor } from "./components/organisms/ss-dropdown-item/ss-dropdown-item";
 import { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-state/ss-empty-state";
 import { FieldOrientation } from "./components/molecules/ss-field/ss-field";
 import { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-file-drop";
@@ -55,7 +55,7 @@ import { SsTableColumn, SsTableSortEvent, TableRow, TableSize, TableSortDirectio
 import { SsTabsChangeEvent, TabsActivation } from "./components/organisms/ss-tabs/ss-tabs";
 import { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
 import { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
-import { AlertVariant as AlertVariant1 } from "./components/molecules/ss-alert/ss-alert";
+import { AlertColor as AlertColor1 } from "./components/molecules/ss-alert/ss-alert";
 import { SsToastOpenChangeEvent } from "./components/organisms/ss-toast/ss-toast";
 import { ToasterPlacement } from "./components/organisms/ss-toaster/ss-toaster";
 import { SsTooltipOpenChangeEvent, TooltipPlacement, TooltipTrigger } from "./components/atoms/ss-tooltip/ss-tooltip";
@@ -63,7 +63,7 @@ import { TypographyColor, TypographyFamily, TypographyLevel, TypographySize, Typ
 import { FontWeight, LetterSpacing, LineHeight, TextAlign, TextTransform } from "./types/typography";
 export { InlineStyles } from "./utils/style";
 export { SsAccordionItemOpenChangeEvent } from "./components/organisms/ss-accordion-item/ss-accordion-item";
-export { AlertVariant, SsAlertDismissEvent } from "./components/molecules/ss-alert/ss-alert";
+export { AlertColor, SsAlertDismissEvent } from "./components/molecules/ss-alert/ss-alert";
 export { Size } from "./types/size";
 export { AvatarShape, AvatarSize, SsAvatarImageEvent } from "./components/atoms/ss-avatar/ss-avatar";
 export { AvatarShape as AvatarShape1, AvatarSize as AvatarSize1 } from "./components/atoms/ss-avatar/ss-avatar";
@@ -81,7 +81,7 @@ export { DividerOrientation, DividerSpacing } from "./components/atoms/ss-divide
 export { DrawerPlacement, SsDrawerOpenChangeEvent } from "./components/organisms/ss-drawer/ss-drawer";
 export { Align, Placement } from "./utils/position";
 export { SsDropdownOpenChangeEvent, SsDropdownSelectEvent } from "./components/organisms/ss-dropdown/ss-dropdown";
-export { DropdownItemVariant } from "./components/organisms/ss-dropdown-item/ss-dropdown-item";
+export { DropdownItemColor } from "./components/organisms/ss-dropdown-item/ss-dropdown-item";
 export { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-state/ss-empty-state";
 export { FieldOrientation } from "./components/molecules/ss-field/ss-field";
 export { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-file-drop";
@@ -111,7 +111,7 @@ export { SsTableColumn, SsTableSortEvent, TableRow, TableSize, TableSortDirectio
 export { SsTabsChangeEvent, TabsActivation } from "./components/organisms/ss-tabs/ss-tabs";
 export { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
 export { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
-export { AlertVariant as AlertVariant1 } from "./components/molecules/ss-alert/ss-alert";
+export { AlertColor as AlertColor1 } from "./components/molecules/ss-alert/ss-alert";
 export { SsToastOpenChangeEvent } from "./components/organisms/ss-toast/ss-toast";
 export { ToasterPlacement } from "./components/organisms/ss-toaster/ss-toaster";
 export { SsTooltipOpenChangeEvent, TooltipPlacement, TooltipTrigger } from "./components/atoms/ss-tooltip/ss-tooltip";
@@ -196,6 +196,11 @@ export namespace Components {
      */
     interface SsAlert {
         /**
+          * Severity, which sets both the colour and how insistently it is announced.
+          * @default 'info'
+         */
+        "color": AlertColor;
+        /**
           * Accessible label for the dismiss button.
           * @default 'Dismiss'
          */
@@ -223,11 +228,6 @@ export namespace Components {
           * @default 'md'
          */
         "size": Size;
-        /**
-          * Severity, which sets both the colour and how insistently it is announced.
-          * @default 'info'
-         */
-        "variant": AlertVariant;
         /**
           * Id applied to the rendered container.
          */
@@ -830,7 +830,7 @@ export namespace Components {
          */
         "autocomplete"?: string;
         /**
-          * Color variant of the combobox.
+          * Color of the combobox.
           * @default 'primary'
          */
         "color": Variant;
@@ -1059,6 +1059,11 @@ export namespace Components {
      */
     interface SsDropdownItem {
         /**
+          * Visual treatment. `destructive` marks an action that removes something.
+          * @default 'default'
+         */
+        "color": DropdownItemColor;
+        /**
           * Disables the item; it is skipped by the arrow keys and cannot be picked.
           * @default false
          */
@@ -1071,11 +1076,6 @@ export namespace Components {
           * Value reported by the menu when this item is picked. Defaults to the label, then the text.
          */
         "value"?: string;
-        /**
-          * Visual treatment. `destructive` marks an action that removes something.
-          * @default 'default'
-         */
-        "variant": DropdownItemVariant;
     }
     /**
      * What a list, a table or a page shows when there is nothing in it yet: an
@@ -1315,7 +1315,7 @@ export namespace Components {
          */
         "clearable": boolean;
         /**
-          * Color variant of the input.
+          * Color of the input.
           * @default 'primary'
          */
         "color": Variant;
@@ -2025,7 +2025,7 @@ export namespace Components {
          */
         "clearable": boolean;
         /**
-          * Color variant of the field.
+          * Color of the field.
           * @default 'primary'
          */
         "color": Variant;
@@ -2128,7 +2128,7 @@ export namespace Components {
          */
         "accessibilityLabel"?: string;
         /**
-          * Color variant of the select.
+          * Color of the select.
           * @default 'primary'
          */
         "color": Variant;
@@ -2228,7 +2228,7 @@ export namespace Components {
          */
         "accessibilityLabel"?: string;
         /**
-          * Color variant of the slider.
+          * Color of the slider.
           * @default 'primary'
          */
         "color": Variant;
@@ -2357,7 +2357,7 @@ export namespace Components {
     }
     interface SsSpinner {
         /**
-          * Color variant of the spinner; current uses the current text color.
+          * Color of the spinner; current uses the current text color.
           * @default 'primary'
          */
         "color": Variant | 'foreground' | 'muted' | 'current';
@@ -2784,7 +2784,7 @@ export namespace Components {
          */
         "accessibilityLabel"?: string;
         /**
-          * Color variant of the textarea.
+          * Color of the textarea.
           * @default 'primary'
          */
         "color": Variant;
@@ -2947,6 +2947,11 @@ export namespace Components {
      */
     interface SsToast {
         /**
+          * Severity, which sets the colour and how insistently the message is announced.
+          * @default 'info'
+         */
+        "color": AlertColor1;
+        /**
           * Accessible label for the dismiss button.
           * @default 'Dismiss'
          */
@@ -2974,11 +2979,6 @@ export namespace Components {
           * @default false
          */
         "open": boolean;
-        /**
-          * Severity, which sets the colour and how insistently the message is announced.
-          * @default 'info'
-         */
-        "variant": AlertVariant1;
         /**
           * Id applied to the toast's container.
          */
@@ -4543,6 +4543,11 @@ declare namespace LocalJSX {
      */
     interface SsAlert {
         /**
+          * Severity, which sets both the colour and how insistently it is announced.
+          * @default 'info'
+         */
+        "color"?: AlertColor;
+        /**
           * Accessible label for the dismiss button.
           * @default 'Dismiss'
          */
@@ -4574,11 +4579,6 @@ declare namespace LocalJSX {
           * @default 'md'
          */
         "size"?: Size;
-        /**
-          * Severity, which sets both the colour and how insistently it is announced.
-          * @default 'info'
-         */
-        "variant"?: AlertVariant;
         /**
           * Id applied to the rendered container.
          */
@@ -5225,7 +5225,7 @@ declare namespace LocalJSX {
          */
         "autocomplete"?: string;
         /**
-          * Color variant of the combobox.
+          * Color of the combobox.
           * @default 'primary'
          */
         "color"?: Variant;
@@ -5486,6 +5486,11 @@ declare namespace LocalJSX {
      */
     interface SsDropdownItem {
         /**
+          * Visual treatment. `destructive` marks an action that removes something.
+          * @default 'default'
+         */
+        "color"?: DropdownItemColor;
+        /**
           * Disables the item; it is skipped by the arrow keys and cannot be picked.
           * @default false
          */
@@ -5498,11 +5503,6 @@ declare namespace LocalJSX {
           * Value reported by the menu when this item is picked. Defaults to the label, then the text.
          */
         "value"?: string;
-        /**
-          * Visual treatment. `destructive` marks an action that removes something.
-          * @default 'default'
-         */
-        "variant"?: DropdownItemVariant;
     }
     /**
      * What a list, a table or a page shows when there is nothing in it yet: an
@@ -5750,7 +5750,7 @@ declare namespace LocalJSX {
          */
         "clearable"?: boolean;
         /**
-          * Color variant of the input.
+          * Color of the input.
           * @default 'primary'
          */
         "color"?: Variant;
@@ -6528,7 +6528,7 @@ declare namespace LocalJSX {
          */
         "clearable"?: boolean;
         /**
-          * Color variant of the field.
+          * Color of the field.
           * @default 'primary'
          */
         "color"?: Variant;
@@ -6651,7 +6651,7 @@ declare namespace LocalJSX {
          */
         "accessibilityLabel"?: string;
         /**
-          * Color variant of the select.
+          * Color of the select.
           * @default 'primary'
          */
         "color"?: Variant;
@@ -6767,7 +6767,7 @@ declare namespace LocalJSX {
          */
         "accessibilityLabel"?: string;
         /**
-          * Color variant of the slider.
+          * Color of the slider.
           * @default 'primary'
          */
         "color"?: Variant;
@@ -6916,7 +6916,7 @@ declare namespace LocalJSX {
     }
     interface SsSpinner {
         /**
-          * Color variant of the spinner; current uses the current text color.
+          * Color of the spinner; current uses the current text color.
           * @default 'primary'
          */
         "color"?: Variant | 'foreground' | 'muted' | 'current';
@@ -7379,7 +7379,7 @@ declare namespace LocalJSX {
          */
         "accessibilityLabel"?: string;
         /**
-          * Color variant of the textarea.
+          * Color of the textarea.
           * @default 'primary'
          */
         "color"?: Variant;
@@ -7562,6 +7562,11 @@ declare namespace LocalJSX {
      */
     interface SsToast {
         /**
+          * Severity, which sets the colour and how insistently the message is announced.
+          * @default 'info'
+         */
+        "color"?: AlertColor1;
+        /**
           * Accessible label for the dismiss button.
           * @default 'Dismiss'
          */
@@ -7593,11 +7598,6 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
-        /**
-          * Severity, which sets the colour and how insistently the message is announced.
-          * @default 'info'
-         */
-        "variant"?: AlertVariant1;
         /**
           * Id applied to the toast's container.
          */

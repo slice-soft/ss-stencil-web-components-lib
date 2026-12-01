@@ -36,7 +36,7 @@ export class SsTextarea {
   @Prop() value?: string;
   /** Placeholder text shown when the textarea is empty. */
   @Prop() placeholder?: string;
-  /** Color variant of the textarea. */
+  /** Color of the textarea. */
   @Prop() color: Variant = 'primary';
   /** Visual style of the textarea. */
   @Prop() xStyle: InputStyle = 'solid';

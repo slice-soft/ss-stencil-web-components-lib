@@ -25,7 +25,7 @@ export class SsCombobox {
   @Prop() value?: string;
   /** Placeholder text shown when the input is empty. */
   @Prop() placeholder?: string;
-  /** Color variant of the combobox. */
+  /** Color of the combobox. */
   @Prop() color: Variant = 'primary';
   /** Visual style of the input field. */
   @Prop() xStyle: InputStyle = 'solid';

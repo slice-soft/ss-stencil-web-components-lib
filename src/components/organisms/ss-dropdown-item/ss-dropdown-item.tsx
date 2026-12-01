@@ -1,6 +1,6 @@
 import { Component, Element, h, Host, Prop } from '@stencil/core';
 
-export type DropdownItemVariant = 'default' | 'destructive';
+export type DropdownItemColor = 'default' | 'destructive';
 
 /**
  * One action in an `ss-dropdown` menu.
@@ -31,13 +31,13 @@ export class SsDropdownItem {
   /** Disables the item; it is skipped by the arrow keys and cannot be picked. */
   @Prop() disabled: boolean = false;
   /** Visual treatment. `destructive` marks an action that removes something. */
-  @Prop() variant: DropdownItemVariant = 'default';
+  @Prop() color: DropdownItemColor = 'default';
 
   private getClasses() {
     const b = 'ss-dropdown-item';
     return {
       [b]: true,
-      [`${b}--${this.variant}`]: true,
+      [`${b}--${this.color}`]: true,
       [`${b}--disabled`]: this.disabled,
     };
   }

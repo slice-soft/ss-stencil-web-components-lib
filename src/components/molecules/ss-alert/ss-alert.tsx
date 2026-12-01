@@ -3,7 +3,7 @@ import { Size } from '../../../types/size';
 import { slotHasContent } from '../../../utils/slot';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 
-export type AlertVariant = 'info' | 'success' | 'warning' | 'error';
+export type AlertColor = 'info' | 'success' | 'warning' | 'error';
 
 /** Emitted when the alert is dismissed. */
 export interface SsAlertDismissEvent {
@@ -15,7 +15,7 @@ export interface SsAlertDismissEvent {
  * to mention anything else, so severity decides the role rather than a prop:
  * `alert` is assertive, `status` is polite.
  */
-const ROLE: Record<AlertVariant, 'alert' | 'status'> = {
+const ROLE: Record<AlertColor, 'alert' | 'status'> = {
   info: 'status',
   success: 'status',
   warning: 'alert',
@@ -57,7 +57,7 @@ export class SsAlert {
   /** Id applied to the rendered container. */
   @Prop() xId?: string;
   /** Severity, which sets both the colour and how insistently it is announced. */
-  @Prop() variant: AlertVariant = 'info';
+  @Prop() color: AlertColor = 'info';
   /**
    * Title text, used when no title slot content is provided. Named `heading`
    * because `title` is a global attribute and would render a browser tooltip.
@@ -99,7 +99,7 @@ export class SsAlert {
     const b = 'ss-alert';
     return {
       [b]: true,
-      [`${b}--${this.variant}`]: true,
+      [`${b}--${this.color}`]: true,
       [`${b}--${this.size}`]: true,
       [`${b}--full-width`]: this.fullWidth,
       [`${b}--dismissible`]: this.dismissible,
@@ -112,7 +112,7 @@ export class SsAlert {
     const hasTitle = this.hasSlotted('title') || !!this.heading;
 
     return (
-      <div id={this.xId} class={this.getClasses()} style={resolveInlineStyles(this.inlineStyles)} role={ROLE[this.variant]}>
+      <div id={this.xId} class={this.getClasses()} style={resolveInlineStyles(this.inlineStyles)} role={ROLE[this.color]}>
         <span class="ss-alert__icon" aria-hidden="true">
           <slot name="icon" onSlotchange={this.trackSlot('icon')} />
         </span>

@@ -38,7 +38,7 @@ const COMPONENTS: Component[] = [
   {
     tag: 'ss-alert',
     parts: { root: '.ss-alert', body: '.ss-alert__body', message: '.ss-alert__message', actions: '.ss-alert__actions', dismiss: '.ss-alert__dismiss', icon: '.ss-alert__icon' },
-    cases: { ...each('variant', 'variant', ['info', 'success', 'warning', 'error']), 'dismissible': 'dismissible', 'full-width': 'full-width' },
+    cases: { ...each('variant', 'color', ['info', 'success', 'warning', 'error']), 'dismissible': 'dismissible', 'full-width': 'full-width' },
     render: attrs => `<ss-alert ${attrs} heading="Heads up"><span slot="icon">!</span>Message<ss-button slot="actions" label="Ok"></ss-button></ss-alert>`,
     focus: ['dismissible'],
   },

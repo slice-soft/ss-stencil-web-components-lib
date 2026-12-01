@@ -107,7 +107,7 @@ const COMPONENTS: Component[] = [
       `<ss-dropdown ${attrs}><ss-button slot="trigger" label="Actions"></ss-button>` +
       '<ss-dropdown-item value="edit"><span slot="icon">*</span>Edit</ss-dropdown-item>' +
       '<ss-dropdown-item value="archive" disabled>Archive</ss-dropdown-item>' +
-      '<ss-dropdown-item value="delete" variant="destructive">Delete</ss-dropdown-item></ss-dropdown>',
+      '<ss-dropdown-item value="delete" color="destructive">Delete</ss-dropdown-item></ss-dropdown>',
     options: { extra: [...OVERLAY, 'white-space'] },
     focus: [{ case: 'open', target: 'ss-dropdown-item[value="delete"]' }],
   },

@@ -17,8 +17,8 @@ describe('ss-alert severity', () => {
     ['success', 'status'],
     ['warning', 'alert'],
     ['error', 'alert'],
-  ])('announces %s politely or assertively as %s', async (variant, role) => {
-    const root = await alert(`<ss-alert variant="${variant}">Message</ss-alert>`);
+  ])('announces %s politely or assertively as %s', async (color, role) => {
+    const root = await alert(`<ss-alert color="${color}">Message</ss-alert>`);
     expect(root.querySelector(`[role="${role}"]`)).not.toBeNull();
   });
 
@@ -28,7 +28,7 @@ describe('ss-alert severity', () => {
   });
 
   it('applies the severity modifier', async () => {
-    const root = await alert(`<ss-alert variant="error">Message</ss-alert>`);
+    const root = await alert(`<ss-alert color="error">Message</ss-alert>`);
     expect(root.querySelector('.ss-alert')?.className).toContain('ss-alert--error');
   });
 });

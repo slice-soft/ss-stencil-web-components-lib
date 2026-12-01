@@ -86,7 +86,7 @@ export class SsSearchSelect {
   @Prop() size: Size = 'md';
   /** Visual style of the field. */
   @Prop() xStyle: InputStyle = 'solid';
-  /** Color variant of the field. */
+  /** Color of the field. */
   @Prop() color: Variant = 'primary';
   /** Disables the field. */
   @Prop() disabled: boolean = false;

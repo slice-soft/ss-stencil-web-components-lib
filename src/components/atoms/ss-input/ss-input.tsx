@@ -56,7 +56,7 @@ export class SsInput {
   @Prop() name?: string;
   /** Native input type. */
   @Prop() type: SsInputType = 'text';
-  /** Color variant of the input. */
+  /** Color of the input. */
   @Prop() color: Variant = 'primary';
   /** Current value of the input; also the value restored on form reset. */
   @Prop() value?: string;
