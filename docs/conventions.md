@@ -82,6 +82,12 @@ caller disabled.
   picker calls `stopPropagation()` on the calendar's `ssChange` and emits its
   own; `ssMonthChange`, which means the same thing at both levels, passes.
 
+- **Text a component builds goes in as a text node.** `ss-toaster.show()`
+  appends `document.createTextNode(message)` rather than setting
+  `textContent`: until Stencil 4.45 a scoped host's patched setter parsed
+  markup (see "Stencil 4.32 → 4.45.6" under Tests and tooling), and a text node
+  is text under any version.
+
 ## Accessibility
 
 - **Assert against the accessibility tree, not attributes.** An `aria-*`

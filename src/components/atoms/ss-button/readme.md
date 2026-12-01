@@ -53,6 +53,7 @@
  - [ss-file-drop](../../molecules/ss-file-drop)
  - [ss-file-item](../../molecules/ss-file-item)
  - [ss-pagination](../../molecules/ss-pagination)
+ - [ss-toaster](../../organisms/ss-toaster)
 
 ### Graph
 ```mermaid
@@ -60,6 +61,7 @@ graph TD;
   ss-file-drop --> ss-button
   ss-file-item --> ss-button
   ss-pagination --> ss-button
+  ss-toaster --> ss-button
   style ss-button fill:#000,stroke:#fff,stroke-width:4px
 ```
 

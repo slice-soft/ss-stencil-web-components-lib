@@ -59,7 +59,8 @@ import { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
 import { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
 import { AlertColor as AlertColor1 } from "./components/molecules/ss-alert/ss-alert";
 import { SsToastOpenChangeEvent } from "./components/organisms/ss-toast/ss-toast";
-import { ToasterPlacement } from "./components/organisms/ss-toaster/ss-toaster";
+import { ToasterPlacement, ToastHandle, ToastOptions, ToastShowCloseReason } from "./components/organisms/ss-toaster/ss-toaster";
+import { SsToastOpenChangeEvent as SsToastOpenChangeEvent1 } from "./components/organisms/ss-toast/ss-toast";
 import { SsTooltipOpenChangeEvent, TooltipPlacement, TooltipTrigger } from "./components/atoms/ss-tooltip/ss-tooltip";
 import { TypographyColor, TypographyFamily, TypographyLevel, TypographySize, TypographyTag } from "./components/atoms/ss-typography/ss-typography";
 import { FontWeight, LetterSpacing, LineHeight, TextAlign, TextTransform } from "./types/typography";
@@ -117,7 +118,8 @@ export { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
 export { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
 export { AlertColor as AlertColor1 } from "./components/molecules/ss-alert/ss-alert";
 export { SsToastOpenChangeEvent } from "./components/organisms/ss-toast/ss-toast";
-export { ToasterPlacement } from "./components/organisms/ss-toaster/ss-toaster";
+export { ToasterPlacement, ToastHandle, ToastOptions, ToastShowCloseReason } from "./components/organisms/ss-toaster/ss-toaster";
+export { SsToastOpenChangeEvent as SsToastOpenChangeEvent1 } from "./components/organisms/ss-toast/ss-toast";
 export { SsTooltipOpenChangeEvent, TooltipPlacement, TooltipTrigger } from "./components/atoms/ss-tooltip/ss-tooltip";
 export { TypographyColor, TypographyFamily, TypographyLevel, TypographySize, TypographyTag } from "./components/atoms/ss-typography/ss-typography";
 export { FontWeight, LetterSpacing, LineHeight, TextAlign, TextTransform } from "./types/typography";
@@ -3212,6 +3214,9 @@ export namespace Components {
      * children into the slot when it renders, so a toast appended later stayed a
      * direct child of the host, in the page flow, instead of in the fixed corner.
      * A shadow root slots a child the moment it is added.
+     * Toasts can also come from code: `show()` builds one, keeps at most `max`
+     * of its own open, and removes each from the DOM once it has closed and played
+     * its exit. Toasts written in HTML are left as they are.
      */
     interface SsToaster {
         /**
@@ -3224,10 +3229,19 @@ export namespace Components {
          */
         "inlineStyles"?: InlineStyles;
         /**
+          * Most toasts from `show()` open at once; the oldest closes with `overflow`. Below 1, no limit.
+          * @default 5
+         */
+        "max": number;
+        /**
           * Corner of the viewport the toasts are pinned to.
           * @default 'bottom-end'
          */
         "placement": ToasterPlacement;
+        /**
+          * Shows a toast built from `options` and returns a handle to it.
+         */
+        "show": (options?: ToastOptions) => Promise<ToastHandle>;
         /**
           * Id applied to the region.
          */
@@ -4635,6 +4649,9 @@ declare global {
      * children into the slot when it renders, so a toast appended later stayed a
      * direct child of the host, in the page flow, instead of in the fixed corner.
      * A shadow root slots a child the moment it is added.
+     * Toasts can also come from code: `show()` builds one, keeps at most `max`
+     * of its own open, and removes each from the DOM once it has closed and played
+     * its exit. Toasts written in HTML are left as they are.
      */
     interface HTMLSsToasterElement extends Components.SsToaster, HTMLStencilElement {
     }
@@ -8126,6 +8143,9 @@ declare namespace LocalJSX {
      * children into the slot when it renders, so a toast appended later stayed a
      * direct child of the host, in the page flow, instead of in the fixed corner.
      * A shadow root slots a child the moment it is added.
+     * Toasts can also come from code: `show()` builds one, keeps at most `max`
+     * of its own open, and removes each from the DOM once it has closed and played
+     * its exit. Toasts written in HTML are left as they are.
      */
     interface SsToaster {
         /**
@@ -8137,6 +8157,11 @@ declare namespace LocalJSX {
           * Inline CSS styles applied to the region.
          */
         "inlineStyles"?: InlineStyles;
+        /**
+          * Most toasts from `show()` open at once; the oldest closes with `overflow`. Below 1, no limit.
+          * @default 5
+         */
+        "max"?: number;
         /**
           * Corner of the viewport the toasts are pinned to.
           * @default 'bottom-end'
@@ -8938,6 +8963,7 @@ declare namespace LocalJSX {
         "placement": ToasterPlacement;
         "accessibilityLabel": string;
         "inlineStyles": InlineStyles;
+        "max": number;
     }
     interface SsTooltipAttributes {
         "xId": string;
@@ -9493,6 +9519,9 @@ declare module "@stencil/core" {
              * children into the slot when it renders, so a toast appended later stayed a
              * direct child of the host, in the page flow, instead of in the fixed corner.
              * A shadow root slots a child the moment it is added.
+             * Toasts can also come from code: `show()` builds one, keeps at most `max`
+             * of its own open, and removes each from the DOM once it has closed and played
+             * its exit. Toasts written in HTML are left as they are.
              */
             "ss-toaster": LocalJSX.IntrinsicElements["ss-toaster"] & JSXBase.HTMLAttributes<HTMLSsToasterElement>;
             /**
