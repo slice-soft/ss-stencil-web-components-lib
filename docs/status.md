@@ -70,6 +70,7 @@ variant.
 | 21 | Text roles for tab and destructive item | The selected tab's text and indicator (`tabs.selected-foreground`, `tabs.indicator-color`) and a destructive dropdown item (`dropdown-item.destructive-foreground`) read `color.primary-text` / `color.destructive-text` instead of the fill roles, as buttons have since wave 1; in dark the fill roles measured 3.7:1 on the page. The design system's contrast pairs cover all three (the indicator at 3:1). Snapshot: only the dark tab and dropdown colors change. ss-design-system 2.18.1 |
 | 22 | API consistency (0.8) | `color` everywhere a component takes a palette or intent color: button, badge, link, button-group, alert, toast and dropdown-item moved from `variant` (types `AlertColor`, `DropdownItemColor`). `appearance` replaces `xStyle` / `x-style` on button, badge, input, textarea, select, combobox, search-select and card (types `*Appearance`; `InputAppearance` is the exported one). `ss-button`'s `ssClick` detail is `{ xId }` (`SsButtonClickEvent`), like `ss-link`'s. No aliases. Style snapshots unchanged, value for value. `ss-typography`'s text scale is `level`, not a variant |
 | 23 | Calendar, date picker | Phase 5 (spec `docs/superpowers/specs/2026-12-01-date-picker-design.md`, plan `docs/superpowers/plans/2026-12-01-date-picker.md`). `utils/date`: plain dates (`{ year, month, day }`, ISO strings); no `Date` ever carries local time — formatting goes through `Date.UTC` + `timeZone: 'UTC'`, so no time zone moves a day (the spec runs under Tokyo and Bogotá too). Month arithmetic clamps the day; the first day of the week comes from `Intl.Locale#getWeekInfo`; typed dates are read in the locale's numeric order (`formatToParts`). `ss-calendar` (molecule, shadow): the APG date-picker grid — six weeks always, `gridcell`s named by the full date, one roving tab stop, `aria-selected`, `aria-current="date"`, disabled days focusable but not choosable; arrows, Home/End (week), PageUp/PageDown (month, Shift: year), Enter/Space; `min`/`max` clamp focus and disable the month buttons; `isDateDisabled`; `mode="range"` (`start/end`, pending start, hover/focus preview, Escape cancels a pending start and keeps the Escape); `ssChange` (a range only when complete), `ssMonthChange` for the shell to load availability; `focusDate()`. `ss-date-picker` (organism, shadow + `delegatesFocus` + form-associated, after search-select): typed input(s) in the locale order with a `DD/MM/YYYY`-style placeholder, two inputs for a range, a calendar button opening a non-modal dialog with an `ss-calendar` (rendered only while open, so an unfinished range never outlives it); a choice closes it and returns focus to the input, Escape to the button, Alt+ArrowDown opens it from the input. Form: one ISO entry, or two under `name` for a range; validity `badInput`, `valueMissing`, `rangeUnderflow`/`rangeOverflow` (the browser's own words, from a detached date input), `customError` (incomplete range, a date the shell disabled); `getValidity()`. The calendar's own `ssChange` stops at the picker, which reports its own; `ssMonthChange` passes through. Snapshot: `phase-5.styles.e2e.ts`. Not yet: month/year grid, two months side by side, times. ss-design-system 2.19.0 |
+| 24 | Toaster `show()` | Spec `docs/superpowers/specs/2026-12-01-toaster-show-design.md`. A method, not an exported function: the package's `import` entry is the loader bundle and CDN pages import nothing. `show({ message, heading, color, duration, dismissible, dismissLabel, action, xId })` builds an `ss-toast` (the message as a text node — never markup), returns `{ id, closed, dismiss() }`; `closed` resolves once with `timeout`, `dismiss`, `action` (the `action` label becomes an outline `ss-button` in `slot="actions"`) or `overflow` (`max`, default 5, below 1 no limit, counts only `show()` toasts). Each one leaves the DOM after its exit animations; one the shell removes itself settles as `dismiss` (MutationObserver). Toasts written in HTML are never counted or removed |
 
 ## Playground and release readiness
 
@@ -93,11 +94,10 @@ browser coverage for interactive behavior.
 ## Open, and worth deciding before it is needed
 
 - **Next candidates, ranked by how often an app needs them.** The date
-  picker shipped in phase 5 (row 23). (1) A `toast()` helper (see "No imperative toast API" below),
-  now that apps show upload results. (3) Rich table cells (see "`ss-table`
-  cells are text"), worth designing against a real consumer. (3) A chart
+  picker shipped in phase 5 (row 23). (1) Rich table cells (see "`ss-table`
+  cells are text"), worth designing against a real consumer. (2) A chart
   component with axes and tooltips, if the sparkline proves too small — it is
-  a different thing, not an option on it. (4) Image previews in
+  a different thing, not an option on it. (3) Image previews in
   `ss-file-item` (a thumbnail slot exists in spirit as `icon`; generating the
   preview is the shell's).
 - **Native per-style outputs.** Native apps get no per-style token outputs
@@ -115,11 +115,6 @@ browser coverage for interactive behavior.
   needs either a render-function prop, which ties the table to one framework's
   idea of a render function, or a slot per cell, which a scoped component
   cannot style. Worth designing against a real consumer.
-- **No imperative toast API.** A toast is markup: showing one from code means
-  creating an `ss-toast`, and a closed one stays in the DOM until removed. The
-  harness demo does both in a dozen lines. A `toast()` helper or a toaster
-  method would save every app writing them, but its shape — options, return
-  value, queue limit — is better decided by a first real consumer.
 - **Tooltip repositioning after resize.** Tooltip follows scrolling and viewport
   resize. Popover and dropdown also observe changes to their anchor dimensions.
 - **A vertical segmented group.** `join` names inline sides (`start`/`end`).

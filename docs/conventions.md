@@ -82,6 +82,13 @@ caller disabled.
   picker calls `stopPropagation()` on the calendar's `ssChange` and emits its
   own; `ssMonthChange`, which means the same thing at both levels, passes.
 
+- **Never set `textContent` on a scoped host with text you did not write.**
+  `experimentalSlotFixes` replaces the setter, and in Stencil 4.32 the
+  replacement calls `insertAdjacentHTML`: `toast.textContent = '<b>x</b>'`
+  creates a `<b>`, so untrusted text is an injection. Append a text node
+  (`el.append(document.createTextNode(text))`), as `ss-toaster.show()` does.
+  Stencil 4.45 builds a text node instead.
+
 ## Accessibility
 
 - **Assert against the accessibility tree, not attributes.** An `aria-*`

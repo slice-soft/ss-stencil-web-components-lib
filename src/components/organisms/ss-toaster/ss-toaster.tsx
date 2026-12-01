@@ -1,7 +1,31 @@
-import { Component, h, Prop } from '@stencil/core';
+import { Component, Element, h, Method, Prop } from '@stencil/core';
+import { nextId } from '../../../utils/id';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
+import type { AlertColor } from '../../molecules/ss-alert/ss-alert';
+import type { SsToastOpenChangeEvent } from '../ss-toast/ss-toast';
 
 export type ToasterPlacement = 'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end';
+
+/** Why a toast from `show()` closed: its clock, the reader, its action, or a newer toast past `max`. */
+export type ToastShowCloseReason = 'timeout' | 'dismiss' | 'action' | 'overflow';
+
+/** What `show()` puts in the toast; `ss-toast`'s defaults apply to anything left out. */
+export type ToastOptions = {
+  message?: string;
+  heading?: string;
+  color?: AlertColor;
+  duration?: number;
+  dismissible?: boolean;
+  dismissLabel?: string;
+  /** Label of a button in the toast, such as Undo; pressing it closes the toast with `action`. */
+  action?: string;
+  xId?: string;
+};
+
+/** A toast shown from code: how it closed, and a way to close it. */
+export type ToastHandle = { id: string; closed: Promise<ToastShowCloseReason>; dismiss: () => void };
+
+type Entry = { el: HTMLSsToastElement; resolve: (reason: ToastShowCloseReason) => void; done: boolean };
 
 /**
  * The corner of the screen toasts appear in.
@@ -21,6 +45,10 @@ export type ToasterPlacement = 'top-start' | 'top-center' | 'top-end' | 'bottom-
  * direct child of the host, in the page flow, instead of in the fixed corner.
  * A shadow root slots a child the moment it is added.
  *
+ * Toasts can also come from code: `show()` builds one, keeps at most `max`
+ * of its own open, and removes each from the DOM once it has closed and played
+ * its exit. Toasts written in HTML are left as they are.
+ *
  * @slot - The `ss-toast` elements.
  */
 @Component({
@@ -29,6 +57,8 @@ export type ToasterPlacement = 'top-start' | 'top-center' | 'top-end' | 'bottom-
   shadow: true,
 })
 export class SsToaster {
+  @Element() el!: HTMLElement;
+
   /** Id applied to the region. */
   @Prop() xId?: string;
   /** Corner of the viewport the toasts are pinned to. */
@@ -37,6 +67,90 @@ export class SsToaster {
   @Prop() accessibilityLabel: string = 'Notifications';
   /** Inline CSS styles applied to the region. */
   @Prop() inlineStyles?: InlineStyles;
+  /** Most toasts from `show()` open at once; the oldest closes with `overflow`. Below 1, no limit. */
+  @Prop() max: number = 5;
+
+  /** The toasts `show()` made and that have not finished, oldest first. */
+  private entries = new Map<string, Entry>();
+  private observer?: MutationObserver;
+
+  /** Shows a toast built from `options` and returns a handle to it. */
+  @Method()
+  async show(options: ToastOptions = {}): Promise<ToastHandle> {
+    const id = nextId('ss-toast');
+    const el = document.createElement('ss-toast');
+    Object.assign(el, {
+      xId: options.xId,
+      heading: options.heading,
+      ...(options.color !== undefined && { color: options.color }),
+      ...(options.duration !== undefined && { duration: options.duration }),
+      ...(options.dismissible !== undefined && { dismissible: options.dismissible }),
+      ...(options.dismissLabel !== undefined && { dismissLabel: options.dismissLabel }),
+      open: true,
+    });
+    // A text node, not textContent: with experimentalSlotFixes a scoped host's textContent setter can parse markup.
+    el.append(document.createTextNode(options.message ?? ''));
+
+    if (options.action) {
+      const action = document.createElement('ss-button');
+      Object.assign(action, { slot: 'actions', label: options.action, size: 'sm', appearance: 'outline', oneClick: false });
+      action.setAttribute('slot', 'actions');
+      action.addEventListener('ssClick', () => this.close(id, 'action'));
+      el.append(action);
+    }
+
+    let resolve!: Entry['resolve'];
+    const closed = new Promise<ToastShowCloseReason>(done => (resolve = done));
+    this.entries.set(id, { el, resolve, done: false });
+    el.addEventListener('ssOpenChange', (event: Event) => {
+      const { open, reason } = (event as CustomEvent<SsToastOpenChangeEvent>).detail;
+      if (!open) this.finish(id, reason);
+    });
+
+    this.watchRemovals();
+    this.el.append(el);
+    this.enforceMax();
+    return { id, closed, dismiss: () => this.close(id, 'dismiss') };
+  }
+
+  disconnectedCallback() {
+    this.observer?.disconnect();
+    this.observer = undefined;
+  }
+
+  /** Closes a toast from the toaster's side; setting `open` emits nothing, so the entry is finished here. */
+  private close(id: string, reason: ToastShowCloseReason) {
+    const entry = this.entries.get(id);
+    if (!entry || entry.done) return;
+    entry.el.open = false;
+    this.finish(id, reason);
+  }
+
+  /** Resolves once, then removes the toast after its exit has played. */
+  private finish(id: string, reason: ToastShowCloseReason) {
+    const entry = this.entries.get(id);
+    if (!entry || entry.done) return;
+    entry.done = true;
+    entry.resolve(reason);
+    this.entries.delete(id);
+    const exits = entry.el.getAnimations?.({ subtree: true }) ?? [];
+    Promise.all(exits.map(animation => animation.finished.catch(() => undefined))).then(() => entry.el.remove());
+  }
+
+  private enforceMax() {
+    if (!(this.max >= 1)) return;
+    const open = Array.from(this.entries.keys());
+    open.slice(0, Math.max(0, open.length - this.max)).forEach(id => this.close(id, 'overflow'));
+  }
+
+  /** A toast the shell removes itself still settles its handle. */
+  private watchRemovals() {
+    if (this.observer) return;
+    this.observer = new MutationObserver(() => {
+      this.entries.forEach((entry, id) => !entry.el.isConnected && this.finish(id, 'dismiss'));
+    });
+    this.observer.observe(this.el, { childList: true });
+  }
 
   render() {
     return (

@@ -57,6 +57,10 @@ into the `ss-alert` element, where the alert slots it natively.
 
 ## Dependencies
 
+### Used by
+
+ - [ss-toaster](../ss-toaster)
+
 ### Depends on
 
 - [ss-alert](../../molecules/ss-alert)
@@ -66,6 +70,7 @@ into the `ss-alert` element, where the alert slots it natively.
 graph TD;
   ss-toast --> ss-alert
   ss-alert --> ss-typography
+  ss-toaster --> ss-toast
   style ss-toast fill:#000,stroke:#fff,stroke-width:4px
 ```
 
