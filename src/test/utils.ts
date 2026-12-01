@@ -81,6 +81,7 @@ async function findAxNode(page: E2EPage, match: (candidate: AxSnapshotNode) => b
         valuetext: found.valuetext,
         modal: found.modal,
         level: found.level,
+        disabled: found.disabled,
       };
       if (settled(node)) return node;
     }
@@ -107,6 +108,8 @@ export interface AxNode {
   modal?: boolean;
   /** A heading's level. */
   level?: number;
+  /** Present on nodes that are disabled, through `disabled` or `aria-disabled`. */
+  disabled?: boolean;
 }
 
 /** The slice of a Puppeteer accessibility snapshot this helper reads. */
@@ -123,6 +126,7 @@ interface AxSnapshotNode {
   valuetext?: string;
   modal?: boolean;
   level?: number;
+  disabled?: boolean;
   children?: AxSnapshotNode[];
 }
 

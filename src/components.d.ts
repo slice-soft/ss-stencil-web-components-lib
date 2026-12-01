@@ -18,6 +18,7 @@ import { JoinSide } from "./types/join";
 import { PopupKind } from "./types/popup";
 import { ButtonAppearance, ButtonShape, ButtonStatus, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
 import { ButtonGroupOrientation } from "./components/molecules/ss-button-group/ss-button-group";
+import { CalendarMode, SsCalendarChangeEvent, SsCalendarMonthEvent } from "./components/molecules/ss-calendar/ss-calendar";
 import { CardAppearance, CardPadding, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
 import { InputAppearance, SsCheckedChangeEvent, SsInputValueEvent } from "./types/control-events";
 import { CheckboxGroupOrientation, SsCheckboxGroupChangeEvent } from "./components/molecules/ss-checkbox-group/ss-checkbox-group";
@@ -74,6 +75,7 @@ export { JoinSide } from "./types/join";
 export { PopupKind } from "./types/popup";
 export { ButtonAppearance, ButtonShape, ButtonStatus, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
 export { ButtonGroupOrientation } from "./components/molecules/ss-button-group/ss-button-group";
+export { CalendarMode, SsCalendarChangeEvent, SsCalendarMonthEvent } from "./components/molecules/ss-calendar/ss-calendar";
 export { CardAppearance, CardPadding, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
 export { InputAppearance, SsCheckedChangeEvent, SsInputValueEvent } from "./types/control-events";
 export { CheckboxGroupOrientation, SsCheckboxGroupChangeEvent } from "./components/molecules/ss-checkbox-group/ss-checkbox-group";
@@ -631,6 +633,72 @@ export namespace Components {
         "size"?: Size;
         /**
           * Id applied to the rendered container.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A month grid to choose a date from: the WAI-ARIA date picker grid.
+     * It only shows. A choice updates `value` at once, the way a native control
+     * does, and is reported in `ssChange`; a shell that must refuse it sets
+     * `value` back. Which days can be chosen is the shell's to say, through `min`,
+     * `max` and `isDateDisabled`, and `ssMonthChange` tells it which month to load.
+     * Dates are ISO 8601 strings and never pass through local time, so no time
+     * zone moves a day.
+     */
+    interface SsCalendar {
+        /**
+          * First day of the week, 0 = Sunday. The locale decides when unset.
+         */
+        "firstDayOfWeek"?: number;
+        /**
+          * Custom inline styles for the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Days the shell rules out, asked once per day shown.
+         */
+        "isDateDisabled"?: (iso: string) => boolean;
+        /**
+          * Language for names and the week; else the nearest `lang`.
+         */
+        "locale"?: string;
+        /**
+          * The latest day that can be chosen, `YYYY-MM-DD`.
+         */
+        "max"?: string;
+        /**
+          * The earliest day that can be chosen, `YYYY-MM-DD`.
+         */
+        "min"?: string;
+        /**
+          * One date, or a range written `start/end`.
+          * @default 'single'
+         */
+        "mode": CalendarMode;
+        /**
+          * The month shown, `YYYY-MM`. Defaults to the value's month, else today's.
+         */
+        "month"?: string;
+        /**
+          * Accessible name of the next-month button.
+          * @default 'Next month'
+         */
+        "nextMonthLabel": string;
+        /**
+          * Accessible name of the previous-month button.
+          * @default 'Previous month'
+         */
+        "previousMonthLabel": string;
+        /**
+          * Today, `YYYY-MM-DD`; the local clock when unset.
+         */
+        "today"?: string;
+        /**
+          * The chosen date, `YYYY-MM-DD`.
+         */
+        "value"?: string;
+        /**
+          * Id included in every event's detail.
          */
         "xId"?: string;
     }
@@ -3141,6 +3209,10 @@ export interface SsButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSsButtonElement;
 }
+export interface SsCalendarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSsCalendarElement;
+}
 export interface SsCardCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSsCardElement;
@@ -3461,6 +3533,33 @@ declare global {
     var HTMLSsButtonGroupElement: {
         prototype: HTMLSsButtonGroupElement;
         new (): HTMLSsButtonGroupElement;
+    };
+    interface HTMLSsCalendarElementEventMap {
+        "ssChange": SsCalendarChangeEvent;
+        "ssMonthChange": SsCalendarMonthEvent;
+    }
+    /**
+     * A month grid to choose a date from: the WAI-ARIA date picker grid.
+     * It only shows. A choice updates `value` at once, the way a native control
+     * does, and is reported in `ssChange`; a shell that must refuse it sets
+     * `value` back. Which days can be chosen is the shell's to say, through `min`,
+     * `max` and `isDateDisabled`, and `ssMonthChange` tells it which month to load.
+     * Dates are ISO 8601 strings and never pass through local time, so no time
+     * zone moves a day.
+     */
+    interface HTMLSsCalendarElement extends Components.SsCalendar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSsCalendarElementEventMap>(type: K, listener: (this: HTMLSsCalendarElement, ev: SsCalendarCustomEvent<HTMLSsCalendarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSsCalendarElementEventMap>(type: K, listener: (this: HTMLSsCalendarElement, ev: SsCalendarCustomEvent<HTMLSsCalendarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSsCalendarElement: {
+        prototype: HTMLSsCalendarElement;
+        new (): HTMLSsCalendarElement;
     };
     interface HTMLSsCardElementEventMap {
         "ssNavigate": SsCardNavigateEvent;
@@ -4412,6 +4511,7 @@ declare global {
         "ss-breadcrumb-item": HTMLSsBreadcrumbItemElement;
         "ss-button": HTMLSsButtonElement;
         "ss-button-group": HTMLSsButtonGroupElement;
+        "ss-calendar": HTMLSsCalendarElement;
         "ss-card": HTMLSsCardElement;
         "ss-checkbox": HTMLSsCheckboxElement;
         "ss-checkbox-group": HTMLSsCheckboxGroupElement;
@@ -4998,6 +5098,80 @@ declare namespace LocalJSX {
         "size"?: Size;
         /**
           * Id applied to the rendered container.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A month grid to choose a date from: the WAI-ARIA date picker grid.
+     * It only shows. A choice updates `value` at once, the way a native control
+     * does, and is reported in `ssChange`; a shell that must refuse it sets
+     * `value` back. Which days can be chosen is the shell's to say, through `min`,
+     * `max` and `isDateDisabled`, and `ssMonthChange` tells it which month to load.
+     * Dates are ISO 8601 strings and never pass through local time, so no time
+     * zone moves a day.
+     */
+    interface SsCalendar {
+        /**
+          * First day of the week, 0 = Sunday. The locale decides when unset.
+         */
+        "firstDayOfWeek"?: number;
+        /**
+          * Custom inline styles for the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Days the shell rules out, asked once per day shown.
+         */
+        "isDateDisabled"?: (iso: string) => boolean;
+        /**
+          * Language for names and the week; else the nearest `lang`.
+         */
+        "locale"?: string;
+        /**
+          * The latest day that can be chosen, `YYYY-MM-DD`.
+         */
+        "max"?: string;
+        /**
+          * The earliest day that can be chosen, `YYYY-MM-DD`.
+         */
+        "min"?: string;
+        /**
+          * One date, or a range written `start/end`.
+          * @default 'single'
+         */
+        "mode"?: CalendarMode;
+        /**
+          * The month shown, `YYYY-MM`. Defaults to the value's month, else today's.
+         */
+        "month"?: string;
+        /**
+          * Accessible name of the next-month button.
+          * @default 'Next month'
+         */
+        "nextMonthLabel"?: string;
+        /**
+          * Emitted when a day is chosen.
+         */
+        "onSsChange"?: (event: SsCalendarCustomEvent<SsCalendarChangeEvent>) => void;
+        /**
+          * Emitted when the month shown changes.
+         */
+        "onSsMonthChange"?: (event: SsCalendarCustomEvent<SsCalendarMonthEvent>) => void;
+        /**
+          * Accessible name of the previous-month button.
+          * @default 'Previous month'
+         */
+        "previousMonthLabel"?: string;
+        /**
+          * Today, `YYYY-MM-DD`; the local clock when unset.
+         */
+        "today"?: string;
+        /**
+          * The chosen date, `YYYY-MM-DD`.
+         */
+        "value"?: string;
+        /**
+          * Id included in every event's detail.
          */
         "xId"?: string;
     }
@@ -7756,6 +7930,7 @@ declare namespace LocalJSX {
         "ss-breadcrumb-item": SsBreadcrumbItem;
         "ss-button": SsButton;
         "ss-button-group": SsButtonGroup;
+        "ss-calendar": SsCalendar;
         "ss-card": SsCard;
         "ss-checkbox": SsCheckbox;
         "ss-checkbox-group": SsCheckboxGroup;
@@ -7900,6 +8075,16 @@ declare module "@stencil/core" {
              * group would need to flatten block corners, which `join` does not describe.
              */
             "ss-button-group": LocalJSX.SsButtonGroup & JSXBase.HTMLAttributes<HTMLSsButtonGroupElement>;
+            /**
+             * A month grid to choose a date from: the WAI-ARIA date picker grid.
+             * It only shows. A choice updates `value` at once, the way a native control
+             * does, and is reported in `ssChange`; a shell that must refuse it sets
+             * `value` back. Which days can be chosen is the shell's to say, through `min`,
+             * `max` and `isDateDisabled`, and `ssMonthChange` tells it which month to load.
+             * Dates are ISO 8601 strings and never pass through local time, so no time
+             * zone moves a day.
+             */
+            "ss-calendar": LocalJSX.SsCalendar & JSXBase.HTMLAttributes<HTMLSsCalendarElement>;
             /**
              * A surface that groups related content, with optional media, header and footer
              * regions around it.
