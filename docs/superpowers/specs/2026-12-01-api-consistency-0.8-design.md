@@ -24,9 +24,9 @@ ready for 1.0. These breaking changes ship as **0.8.0**: release-please has
    button, badge, input, textarea, select, combobox, search-select and card.
    Pagination, file-drop and file-item only pass it on to an inner
    `ss-button`; they change at the call site.
-3. **`ssClick` carries an object.** `ss-button` and `ss-link` emit
-   `{ xId }` instead of the bare `xId` string, like every other event in
-   the library.
+3. **`ssClick` carries an object.** `ss-button` emits `{ xId }` instead of
+   the bare `xId` string, like every other event in the library. (`ss-link`
+   already emits `{ xId, href }`; found while planning.)
 
 ## Non-goals
 
