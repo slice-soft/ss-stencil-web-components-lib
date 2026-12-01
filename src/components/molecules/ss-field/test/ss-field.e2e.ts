@@ -65,6 +65,20 @@ describe('ss-field naming a shadow-rendered control', () => {
     expect(await axNodeByRole(page, 'slider')).toMatchObject({ name: 'Level', description: 'Drag to adjust.' });
   });
 
+  it('names and describes a date picker', async () => {
+    const page = await newTestPage();
+    await page.setContent(`<ss-field label="Due" helper-text="DD/MM/YYYY"><ss-date-picker locale="es-CO"></ss-date-picker></ss-field>`);
+    await page.waitForChanges();
+    expect(await axNodeByRole(page, 'textbox')).toMatchObject({ name: 'Due', description: 'DD/MM/YYYY' });
+  });
+
+  it('names the two inputs of a date range as one group', async () => {
+    const page = await newTestPage();
+    await page.setContent(`<ss-field label="Stay"><ss-date-picker mode="range"></ss-date-picker></ss-field>`);
+    await page.waitForChanges();
+    expect((await axNodeByRole(page, 'group')).name).toBe('Stay');
+  });
+
   it('names a textarea', async () => {
     const page = await newTestPage();
     await page.setContent(`<ss-field label="Bio"><ss-textarea></ss-textarea></ss-field>`);

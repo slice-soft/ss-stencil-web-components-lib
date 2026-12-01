@@ -75,6 +75,13 @@ Forward only what the wrapper was actually given, and clear only what it set
 itself — `ss-field` tracks this so it never silently re-enables a control the
 caller disabled.
 
+- **A wrapper that re-emits a child's event stops the child's.** Stencil
+  events are `composed`, so an `ss-calendar` inside `ss-date-picker`'s shadow
+  root fires its `ssChange` out of the picker's host too, and a listener on the
+  picker would hear two changes, one of them in the calendar's shape. The
+  picker calls `stopPropagation()` on the calendar's `ssChange` and emits its
+  own; `ssMonthChange`, which means the same thing at both levels, passes.
+
 ## Accessibility
 
 - **Assert against the accessibility tree, not attributes.** An `aria-*`
@@ -137,6 +144,7 @@ test pass without testing anything:
 | focus tracking | `focus()` does not move `document.activeElement` | e2e |
 | `disabled` on form controls | `button.disabled` is `undefined` whatever the attribute says, so a check on the property fails on a control that is plainly disabled | assert `hasAttribute('disabled')` |
 | the query's own element as an ancestor | `el.querySelectorAll('a b')` does not let `el` itself be the `a`. A browser matches the selector against the whole document; mock-doc only inside `el`. Checked: `section.querySelectorAll('section p')` is 1 in a browser, 0 here. A nested-component test written the obvious way comes back empty | query from the inner element itself |
+| a re-render after `autoApplyChanges: true` | With that option `newSpecPage` renders on its own schedule, and `waitForChanges()` after a click or a prop set can return before the new render: the calendar's spec saw stale `aria-selected`/`aria-disabled` until it was dropped | leave it off and `await page.waitForChanges()` |
 
 Checking a capability by reading a property off mock-doc's `ElementInternals`
 stand-in logs a console error for every access. Use `'setFormValue' in internals`
