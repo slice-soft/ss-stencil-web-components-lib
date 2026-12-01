@@ -21,10 +21,10 @@ item's value, so a set of items needs one listener, not one per item.
 
 | Property   | Attribute  | Description                                                                                  | Type                         | Default     |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------- | ---------------------------- | ----------- |
+| `color`    | `color`    | Visual treatment. `destructive` marks an action that removes something.                      | `"default" \| "destructive"` | `'default'` |
 | `disabled` | `disabled` | Disables the item; it is skipped by the arrow keys and cannot be picked.                     | `boolean`                    | `false`     |
 | `label`    | `label`    | Item text, used when no slot content is provided. Also what typing a letter matches against. | `string`                     | `undefined` |
 | `value`    | `value`    | Value reported by the menu when this item is picked. Defaults to the label, then the text.   | `string`                     | `undefined` |
-| `variant`  | `variant`  | Visual treatment. `destructive` marks an action that removes something.                      | `"default" \| "destructive"` | `'default'` |
 
 
 ## Slots

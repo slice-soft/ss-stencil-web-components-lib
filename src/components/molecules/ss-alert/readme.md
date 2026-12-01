@@ -18,13 +18,13 @@ built-in icon set, following `ss-icon`, which is also a slot.
 
 | Property       | Attribute       | Description                                                                                                                                        | Type                                                     | Default     |
 | -------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------- |
+| `color`        | `color`         | Severity, which sets both the colour and how insistently it is announced.                                                                          | `"error" \| "info" \| "success" \| "warning"`            | `'info'`    |
 | `dismissLabel` | `dismiss-label` | Accessible label for the dismiss button.                                                                                                           | `string`                                                 | `'Dismiss'` |
 | `dismissible`  | `dismissible`   | Renders a dismiss button.                                                                                                                          | `boolean`                                                | `false`     |
 | `fullWidth`    | `full-width`    | Expands the alert to the full width of its container.                                                                                              | `boolean`                                                | `false`     |
 | `heading`      | `heading`       | Title text, used when no title slot content is provided. Named `heading` because `title` is a global attribute and would render a browser tooltip. | `string`                                                 | `undefined` |
 | `inlineStyles` | `inline-styles` | Inline CSS styles applied to the container.                                                                                                        | `string \| { [x: string]: string; }`                     | `undefined` |
 | `size`         | `size`          | Size of the alert.                                                                                                                                 | `"2xl" \| "3xl" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` | `'md'`      |
-| `variant`      | `variant`       | Severity, which sets both the colour and how insistently it is announced.                                                                          | `"error" \| "info" \| "success" \| "warning"`            | `'info'`    |
 | `xId`          | `x-id`          | Id applied to the rendered container.                                                                                                              | `string`                                                 | `undefined` |
 
 

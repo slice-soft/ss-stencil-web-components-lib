@@ -15,10 +15,10 @@ This library keeps atoms as small, generic Web Components that map directly to t
 | `ss-icon`       | `ss-icon`       | Size/color wrapper for SVG or icon-font glyphs                           |
 | `ss-input`      | `ss-input`      | Native text input, all types                                             |
 | `ss-label`      | `ss-label`      | Native `<label>` with `for` wiring and required marker                   |
-| `ss-link`       | `ss-link`       | Anchor with variant, underline, and disabled state                       |
+| `ss-link`       | `ss-link`       | Anchor with color, underline, and disabled state                         |
 | `ss-option`     | `ss-option`     | Data-only option for `ss-search-select` (value, label, disabled, selected) |
 | `ss-radio`      | `ss-radio`      | Native radio button                                                      |
-| `ss-select`     | `ss-select`     | Native select with style variants                                        |
+| `ss-select`     | `ss-select`     | Native select with appearance options                                    |
 | `ss-skeleton`   | `ss-skeleton`   | Pulsing placeholder (text lines, block, circle) while content loads      |
 | `ss-slider`     | `ss-slider`     | Native range input with optional value output                            |
 | `ss-spinner`    | `ss-spinner`    | Loading indicator                                                        |
@@ -54,4 +54,4 @@ All text/typography rendering lives in `ss-typography`. Use its props rather tha
 
 BEM is useful here only inside component styles. The repo already uses classes such as `ss-button__label` and `ss-button--loading`, and that maps well to Stencil internals: block equals component tag, elements are internal parts, and modifiers are prop/state classes.
 
-Do not make BEM part of the public consumer API beyond documented props and slots. Consumers should use `ss-button variant="primary"` rather than depending on `.ss-button--primary` selectors.
+Do not make BEM part of the public consumer API beyond documented props and slots. Consumers should use `ss-button color="primary"` rather than depending on `.ss-button--primary` selectors.
