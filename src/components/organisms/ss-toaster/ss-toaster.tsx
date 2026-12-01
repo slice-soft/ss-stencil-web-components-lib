@@ -27,6 +27,27 @@ export type ToastHandle = { id: string; closed: Promise<ToastShowCloseReason>; d
 
 type Entry = { el: HTMLSsToastElement; resolve: (reason: ToastShowCloseReason) => void; done: boolean };
 
+/** The longest a toast waits for its exit before it is removed anyway. */
+const EXIT_CAP = 3000;
+
+const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+/**
+ * Settles once a closed toast's exit has played.
+ *
+ * `open` reaches the attribute, and so the exit transition, only on the
+ * toast's next render, which comes after the close that started this; read
+ * too early, there is nothing to wait for and the toast vanishes mid-stack.
+ * Endless animations (a busy button's spinner) are not waited for, and
+ * nothing waits longer than EXIT_CAP.
+ */
+async function afterExit(el: HTMLElement): Promise<void> {
+  for (let tries = 0; el.hasAttribute('open') && tries < 20; tries++) await wait(10);
+  await wait(0);
+  const exits = (el.getAnimations?.({ subtree: true }) ?? []).filter(animation => animation.effect?.getTiming().iterations !== Infinity);
+  await Promise.race([Promise.all(exits.map(animation => animation.finished.catch(() => undefined))), wait(EXIT_CAP)]);
+}
+
 /**
  * The corner of the screen toasts appear in.
  *
@@ -93,7 +114,7 @@ export class SsToaster {
 
     if (options.action) {
       const action = document.createElement('ss-button');
-      Object.assign(action, { slot: 'actions', label: options.action, size: 'sm', appearance: 'outline', oneClick: false });
+      Object.assign(action, { slot: 'actions', label: options.action, size: 'sm', appearance: 'outline' });
       action.setAttribute('slot', 'actions');
       action.addEventListener('ssClick', () => this.close(id, 'action'));
       el.append(action);
@@ -133,8 +154,7 @@ export class SsToaster {
     entry.done = true;
     entry.resolve(reason);
     this.entries.delete(id);
-    const exits = entry.el.getAnimations?.({ subtree: true }) ?? [];
-    Promise.all(exits.map(animation => animation.finished.catch(() => undefined))).then(() => entry.el.remove());
+    afterExit(entry.el).then(() => entry.el.remove());
   }
 
   private enforceMax() {

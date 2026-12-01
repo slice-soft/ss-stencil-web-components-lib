@@ -1,5 +1,5 @@
 import { E2EPage } from '@stencil/core/testing';
-import { newTestPage } from '../../../../test/utils';
+import { newTestPage, useTokens } from '../../../../test/utils';
 
 async function toaster(html = '<ss-toaster></ss-toaster>') {
   const page = await newTestPage();
@@ -119,4 +119,50 @@ describe('ss-toaster show()', () => {
     );
     expect(typeof id).toBe('string');
   });
+});
+
+/** useTokens zeroes durations; stretch them, as motion.e2e does, so an exit is surely still running when read. */
+const SLOW =
+  ':root { --ss-transitions-durations-brief: 2s; --ss-transitions-durations-moderate: 2s; --ss-transitions-durations-deliberate: 2s; --ss-transitions-durations-leisurely: 2s; --ss-transitions-durations-ambient: 2s; --ss-transitions-durations-medium: 2s; }';
+
+async function slowToaster() {
+  const page = await toaster();
+  await useTokens(page);
+  await page.addStyleTag({ content: SLOW });
+  await page.waitForChanges();
+  return page;
+}
+
+describe('ss-toaster show() exit', () => {
+  it('plays the exit before the toast leaves the DOM', async () => {
+    const page = await slowToaster();
+    await show(page, 'a', { message: 'M', duration: 0 });
+    await settle(2300);
+    await page.evaluate(`window.a.dismiss()`);
+    await settle(300);
+    const [connected, opacity] = (await page.evaluate(
+      `(() => { const t = document.querySelector('ss-toaster > ss-toast'); return [!!t?.isConnected, t ? Number(getComputedStyle(t).opacity) : -1]; })()`,
+    )) as [boolean, number];
+    expect(connected).toBe(true);
+    expect(opacity).toBeGreaterThan(0);
+    expect(opacity).toBeLessThan(1);
+    await settle(2600);
+    expect(await count(page)).toBe(0);
+  }, 60_000);
+
+  it('leaves the DOM after its action, without a busy spinner on the button', async () => {
+    const page = await slowToaster();
+    await show(page, 'a', { message: 'M', duration: 0, action: 'Undo' });
+    await settle(2300);
+    await (await page.find('ss-toaster > ss-toast ss-button >>> button')).click();
+    expect(await closed(page, 'a')).toBe('action');
+    await settle(100);
+    expect(
+      await page.evaluate(
+        `document.querySelector('ss-toaster > ss-toast ss-button')?.shadowRoot.querySelector('button').classList.contains('ss-button--status-loading') ?? 'gone'`,
+      ),
+    ).toBe(false);
+    await settle(3500);
+    expect(await count(page)).toBe(0);
+  }, 60_000);
 });
