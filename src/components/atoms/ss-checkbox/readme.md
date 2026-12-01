@@ -13,7 +13,7 @@
 | `describedBy`   | `described-by`  | Id of the element that describes the checkbox, set as aria-describedby.                     | `string`                                                 | `undefined` |
 | `disabled`      | `disabled`      | Disables the checkbox.                                                                      | `boolean`                                                | `false`     |
 | `indeterminate` | `indeterminate` | Shows the indeterminate state; cleared when the user toggles the checkbox.                  | `boolean`                                                | `false`     |
-| `inlineStyles`  | `inline-styles` | Inline CSS styles applied to the root label element.                                        | `string \| { [x: string]: string; }`                     | `undefined` |
+| `inlineStyles`  | `inline-styles` | Inline CSS styles applied to the root label element.                                        | `string`                                                 | `undefined` |
 | `invalid`       | `invalid`       | Applies error styling and sets aria-invalid.                                                | `boolean`                                                | `false`     |
 | `label`         | `label`         | Label text rendered when no slot content is provided.                                       | `string`                                                 | `undefined` |
 | `name`          | `name`          | Name of the native input for form submission.                                               | `string`                                                 | `undefined` |

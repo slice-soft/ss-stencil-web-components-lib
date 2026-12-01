@@ -18,7 +18,7 @@
 | `describedBy`        | `described-by`        | Id of the element that describes the input, set as aria-describedby.                                                                                                                                                       | `string`                                                                                                                                                       | `undefined` |
 | `disabled`           | `disabled`            | Disables the input.                                                                                                                                                                                                        | `boolean`                                                                                                                                                      | `false`     |
 | `fullWidth`          | `full-width`          | Expands the input to the full width of its container.                                                                                                                                                                      | `boolean`                                                                                                                                                      | `false`     |
-| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the input element.                                                                                                                                                                            | `string \| { [x: string]: string; }`                                                                                                                           | `undefined` |
+| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the input element.                                                                                                                                                                            | `string`                                                                                                                                                       | `undefined` |
 | `invalid`            | `invalid`             | Applies error styling and sets aria-invalid without changing native validity.                                                                                                                                              | `boolean`                                                                                                                                                      | `false`     |
 | `join`               | `join`                | Flattens the corners on the side that meets a neighbour, so a group can present several controls as one segmented unit. A wrapper sets this rather than reaching into the shadow root, which nothing outside it can style. | `"both" \| "end" \| "start"`                                                                                                                                   | `undefined` |
 | `labelledBy`         | `labelled-by`         | Id of the element that labels the input, set as aria-labelledby.                                                                                                                                                           | `string`                                                                                                                                                       | `undefined` |
@@ -46,6 +46,14 @@
 | `ssFocus`   | Emitted when the input gains focus; detail is the native FocusEvent. | `CustomEvent<FocusEvent>`                       |
 | `ssInput`   | Emitted on native input events; detail contains xId and value.       | `CustomEvent<{ xId?: string; value: string; }>` |
 | `ssInvalid` | Emitted on native invalid events; detail contains xId and value.     | `CustomEvent<{ xId?: string; value: string; }>` |
+
+
+## Slots
+
+| Slot      | Description |
+| --------- | ----------- |
+| `"end"`   |             |
+| `"start"` |             |
 
 
 ----------------------------------------------

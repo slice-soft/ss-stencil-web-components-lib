@@ -27,7 +27,7 @@ A menu is for actions. For a value a form submits, use `ss-select`.
 | `accessibilityLabel` | `accessibility-label` | Accessible name for the menu. Defaults to the trigger's label, which is what the reader just pressed. | `string`                                 | `undefined` |
 | `align`              | `align`               | Alignment along the trigger's edge: start, center or end. A menu reads best hanging from the start.   | `"center" \| "end" \| "start"`           | `'start'`   |
 | `disabled`           | `disabled`            | Disables the dropdown; the menu stays closed and the trigger does nothing.                            | `boolean`                                | `false`     |
-| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the menu.                                                                | `string \| { [x: string]: string; }`     | `undefined` |
+| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the menu.                                                                | `string`                                 | `undefined` |
 | `open`               | `open`                | Whether the menu is showing. Updated on interaction, and reflected.                                   | `boolean`                                | `false`     |
 | `placement`          | `placement`           | Side of the trigger to open on. Moves to the opposite side when there is no room.                     | `"bottom" \| "left" \| "right" \| "top"` | `'bottom'`  |
 | `xId`                | `x-id`                | Id applied to the menu.                                                                               | `string`                                 | `undefined` |

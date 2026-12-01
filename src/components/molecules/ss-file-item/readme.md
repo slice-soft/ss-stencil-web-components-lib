@@ -20,7 +20,7 @@ around the items (`<ul>` or `role="list"`).
 | ---------------- | ----------------- | ---------------------------------------------------------------------- | ---------------------------------------------- | ------------- |
 | `doneLabel`      | `done-label`      |                                                                        | `string`                                       | `'Uploaded'`  |
 | `errorLabel`     | `error-label`     |                                                                        | `string`                                       | `'Failed'`    |
-| `inlineStyles`   | `inline-styles`   | Inline CSS styles applied to the root element.                         | `string \| { [x: string]: string; }`           | `undefined`   |
+| `inlineStyles`   | `inline-styles`   | Inline CSS styles applied to the root element.                         | `string`                                       | `undefined`   |
 | `message`        | `message`         | A line under the name; the error text when `status` is `error`.        | `string`                                       | `undefined`   |
 | `name`           | `name`            | The file name.                                                         | `string`                                       | `undefined`   |
 | `progress`       | `progress`        | Upload progress from 0 to 100, while uploading. Absent: indeterminate. | `number`                                       | `undefined`   |

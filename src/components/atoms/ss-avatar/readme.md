@@ -11,7 +11,7 @@
 | -------------- | --------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------- | ----------- |
 | `alt`          | `alt`           | Alt text for the image; also used as the accessible label of the avatar.                 | `string`                                        | `undefined` |
 | `initials`     | `initials`      | Initials shown as fallback when no image is available and no slot content is provided.   | `string`                                        | `undefined` |
-| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the root element.                                           | `string \| { [x: string]: string; }`            | `undefined` |
+| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the root element.                                           | `string`                                        | `undefined` |
 | `loading`      | `loading`       | Native image loading behavior; lazy defers loading until the image is near the viewport. | `"eager" \| "lazy"`                             | `'lazy'`    |
 | `shape`        | `shape`         | Shape of the avatar: circle, rounded or square.                                          | `"circle" \| "rounded" \| "square"`             | `'circle'`  |
 | `size`         | `size`          | Size of the avatar.                                                                      | `"2xl" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` | `'md'`      |

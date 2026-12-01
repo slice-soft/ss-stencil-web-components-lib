@@ -29,7 +29,7 @@ A shadow root slots a child the moment it is added.
 | Property             | Attribute             | Description                                                                | Type                                                                                            | Default           |
 | -------------------- | --------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------- |
 | `accessibilityLabel` | `accessibility-label` | Accessible name for the region, which is what a screen reader lists it as. | `string`                                                                                        | `'Notifications'` |
-| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the region.                                   | `string \| { [x: string]: string; }`                                                            | `undefined`       |
+| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the region.                                   | `string`                                                                                        | `undefined`       |
 | `placement`          | `placement`           | Corner of the viewport the toasts are pinned to.                           | `"bottom-center" \| "bottom-end" \| "bottom-start" \| "top-center" \| "top-end" \| "top-start"` | `'bottom-end'`    |
 | `xId`                | `x-id`                | Id applied to the region.                                                  | `string`                                                                                        | `undefined`       |
 

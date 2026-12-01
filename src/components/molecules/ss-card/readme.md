@@ -34,7 +34,7 @@ leaves no gap and draws no divider.
 | `appearance`         | `appearance`          | Appearance: raised off the page, outlined, or filled with a surface tone.         | `"elevated" \| "filled" \| "outlined"` | `'elevated'` |
 | `fullWidth`          | `full-width`          | Expands the card to the full width of its container.                              | `boolean`                              | `false`      |
 | `href`               | `href`                | Makes the whole card a link to this address.                                      | `string`                               | `undefined`  |
-| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the container.                                       | `string \| { [x: string]: string; }`   | `undefined`  |
+| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the container.                                       | `string`                               | `undefined`  |
 | `padding`            | `padding`             | Inner spacing applied to the header, content and footer regions.                  | `"lg" \| "md" \| "none" \| "sm"`       | `'md'`       |
 | `rel`                | `rel`                 | Relationship of the linked page, as on an anchor.                                 | `string`                               | `undefined`  |
 | `target`             | `target`              | Where the link opens, as on an anchor.                                            | `string`                               | `undefined`  |

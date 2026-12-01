@@ -30,6 +30,12 @@ const TEST_BROWSER = computeExecutablePath({
   cacheDir: process.env.PUPPETEER_CACHE_DIR ?? join(__dirname, 'node_modules', '.cache', 'puppeteer'),
 });
 
+// Stencil 4.45 launches puppeteer from PUPPETEER_EXECUTABLE_PATH, else asks
+// puppeteer, and its fallback passes puppeteer 25's executablePath() Promise on
+// unawaited ("Browser was not found at … [object Promise]"). Naming the pinned
+// browser in the environment keeps both paths on it.
+process.env.PUPPETEER_EXECUTABLE_PATH ??= TEST_BROWSER;
+
 export const config: Config = {
   namespace: 'ss-stencil-web-components-lib',
   srcIndexHtml: existsSync(PLAYGROUND) ? PLAYGROUND : 'src/index.html',
@@ -74,6 +80,11 @@ export const config: Config = {
   ],
   extras: {
     experimentalSlotFixes: true,
+    // Since 4.4x Stencil also adopts globalStyle (reset.css included) into every
+    // shadow root, after the component's own sheet, so equal-specificity reset
+    // rules win: muted text turns foreground, inputs change font and line
+    // height. Components style themselves from their own tokens; keep them so.
+    addGlobalStyleToComponents: false,
   },
   testing: {
     browserHeadless: "shell",

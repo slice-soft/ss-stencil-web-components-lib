@@ -887,10 +887,6 @@
           "description": "Custom inline styles for the root element."
         },
         {
-          "name": "is-date-disabled",
-          "description": "Days the shell rules out, asked once per day shown."
-        },
-        {
           "name": "locale",
           "description": "Language for names and the week; else the nearest `lang`."
         },
@@ -1177,10 +1173,6 @@
           ]
         },
         {
-          "name": "value",
-          "description": "The selected values. An array is not an attribute, so assign it as a\nproperty, following `ss-select.value`; no comma-separated form is accepted."
-        },
-        {
           "name": "x-id",
           "description": "Id of the container; also the seed for the generated message ids."
         }
@@ -1436,10 +1428,6 @@
         {
           "name": "invalid",
           "description": "Marks the field invalid regardless of its own checks."
-        },
-        {
-          "name": "is-date-disabled",
-          "description": "Dates the shell rules out."
         },
         {
           "name": "labelled-by",
@@ -3342,10 +3330,6 @@
           "description": "Name submitted with the surrounding form."
         },
         {
-          "name": "options",
-          "description": "The options, as data. When set, it wins over `ss-option` children."
-        },
-        {
           "name": "placeholder",
           "description": "Placeholder shown while the field is empty."
         },
@@ -4198,10 +4182,6 @@
           "description": "Caption, which is also the table's accessible name."
         },
         {
-          "name": "columns",
-          "description": "The columns, in order. Set as a property."
-        },
-        {
           "name": "empty-text",
           "description": "Text shown when there are no rows."
         },
@@ -4220,10 +4200,6 @@
         {
           "name": "row-key",
           "description": "Property holding each row's identity, so the rows keep their elements when the order changes. Defaults to position."
-        },
-        {
-          "name": "rows",
-          "description": "The rows, one object each. Set as a property; never modified."
         },
         {
           "name": "size",

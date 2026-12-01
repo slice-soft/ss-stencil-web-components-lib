@@ -25,7 +25,7 @@ control; the field only clears what it applied itself.
 | `disabled`     | `disabled`      | Disables the field: attenuates the label and disables the control.                       | `boolean`                                                | `false`      |
 | `errorText`    | `error-text`    | Error text, used when no error slot content is provided; shown only while invalid.       | `string`                                                 | `undefined`  |
 | `helperText`   | `helper-text`   | Helper text, used when no helper slot content is provided.                               | `string`                                                 | `undefined`  |
-| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the container.                                              | `string \| { [x: string]: string; }`                     | `undefined`  |
+| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the container.                                              | `string`                                                 | `undefined`  |
 | `invalid`      | `invalid`       | Marks the field invalid: reveals the error message and sets the control's invalid state. | `boolean`                                                | `false`      |
 | `label`        | `label`         | Label text, used when no label slot content is provided.                                 | `string`                                                 | `undefined`  |
 | `orientation`  | `orientation`   | Places the label above the control, or beside it.                                        | `"horizontal" \| "vertical"`                             | `'vertical'` |

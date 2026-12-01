@@ -19,21 +19,21 @@ zone moves a day.
 
 ## Properties
 
-| Property             | Attribute              | Description                                                              | Type                                 | Default            |
-| -------------------- | ---------------------- | ------------------------------------------------------------------------ | ------------------------------------ | ------------------ |
-| `firstDayOfWeek`     | `first-day-of-week`    | First day of the week, 0 = Sunday. The locale decides when unset.        | `number`                             | `undefined`        |
-| `inlineStyles`       | `inline-styles`        | Custom inline styles for the root element.                               | `string \| { [x: string]: string; }` | `undefined`        |
-| `isDateDisabled`     | `is-date-disabled`     | Days the shell rules out, asked once per day shown.                      | `(iso: string) => boolean`           | `undefined`        |
-| `locale`             | `locale`               | Language for names and the week; else the nearest `lang`.                | `string`                             | `undefined`        |
-| `max`                | `max`                  | The latest day that can be chosen, `YYYY-MM-DD`.                         | `string`                             | `undefined`        |
-| `min`                | `min`                  | The earliest day that can be chosen, `YYYY-MM-DD`.                       | `string`                             | `undefined`        |
-| `mode`               | `mode`                 | One date, or a range written `start/end`.                                | `"range" \| "single"`                | `'single'`         |
-| `month`              | `month`                | The month shown, `YYYY-MM`. Defaults to the value's month, else today's. | `string`                             | `undefined`        |
-| `nextMonthLabel`     | `next-month-label`     | Accessible name of the next-month button.                                | `string`                             | `'Next month'`     |
-| `previousMonthLabel` | `previous-month-label` | Accessible name of the previous-month button.                            | `string`                             | `'Previous month'` |
-| `today`              | `today`                | Today, `YYYY-MM-DD`; the local clock when unset.                         | `string`                             | `undefined`        |
-| `value`              | `value`                | The chosen date, `YYYY-MM-DD`.                                           | `string`                             | `undefined`        |
-| `xId`                | `x-id`                 | Id included in every event's detail.                                     | `string`                             | `undefined`        |
+| Property             | Attribute              | Description                                                              | Type                       | Default            |
+| -------------------- | ---------------------- | ------------------------------------------------------------------------ | -------------------------- | ------------------ |
+| `firstDayOfWeek`     | `first-day-of-week`    | First day of the week, 0 = Sunday. The locale decides when unset.        | `number`                   | `undefined`        |
+| `inlineStyles`       | `inline-styles`        | Custom inline styles for the root element.                               | `string`                   | `undefined`        |
+| `isDateDisabled`     | --                     | Days the shell rules out, asked once per day shown.                      | `(iso: string) => boolean` | `undefined`        |
+| `locale`             | `locale`               | Language for names and the week; else the nearest `lang`.                | `string`                   | `undefined`        |
+| `max`                | `max`                  | The latest day that can be chosen, `YYYY-MM-DD`.                         | `string`                   | `undefined`        |
+| `min`                | `min`                  | The earliest day that can be chosen, `YYYY-MM-DD`.                       | `string`                   | `undefined`        |
+| `mode`               | `mode`                 | One date, or a range written `start/end`.                                | `"range" \| "single"`      | `'single'`         |
+| `month`              | `month`                | The month shown, `YYYY-MM`. Defaults to the value's month, else today's. | `string`                   | `undefined`        |
+| `nextMonthLabel`     | `next-month-label`     | Accessible name of the next-month button.                                | `string`                   | `'Next month'`     |
+| `previousMonthLabel` | `previous-month-label` | Accessible name of the previous-month button.                            | `string`                   | `'Previous month'` |
+| `today`              | `today`                | Today, `YYYY-MM-DD`; the local clock when unset.                         | `string`                   | `undefined`        |
+| `value`              | `value`                | The chosen date, `YYYY-MM-DD`.                                           | `string`                   | `undefined`        |
+| `xId`                | `x-id`                 | Id included in every event's detail.                                     | `string`                   | `undefined`        |
 
 
 ## Events

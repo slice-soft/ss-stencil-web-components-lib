@@ -15,11 +15,11 @@ order; newest or oldest first is the shell's.
 
 ## Properties
 
-| Property             | Attribute             | Description                                | Type                                 | Default      |
-| -------------------- | --------------------- | ------------------------------------------ | ------------------------------------ | ------------ |
-| `accessibilityLabel` | `accessibility-label` | Accessible name of the list. Translate it. | `string`                             | `'Activity'` |
-| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the list.     | `string \| { [x: string]: string; }` | `undefined`  |
-| `xId`                | `x-id`                | Id applied to the list.                    | `string`                             | `undefined`  |
+| Property             | Attribute             | Description                                | Type     | Default      |
+| -------------------- | --------------------- | ------------------------------------------ | -------- | ------------ |
+| `accessibilityLabel` | `accessibility-label` | Accessible name of the list. Translate it. | `string` | `'Activity'` |
+| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the list.     | `string` | `undefined`  |
+| `xId`                | `x-id`                | Id applied to the list.                    | `string` | `undefined`  |
 
 
 ## Slots

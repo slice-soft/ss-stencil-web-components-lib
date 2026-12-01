@@ -15,13 +15,13 @@ call; the shell puts the empty state there when it is empty.
 
 ## Properties
 
-| Property       | Attribute       | Description                                                        | Type                                 | Default     |
-| -------------- | --------------- | ------------------------------------------------------------------ | ------------------------------------ | ----------- |
-| `heading`      | `heading`       | The title.                                                         | `string`                             | `undefined` |
-| `headingLevel` | `heading-level` | The heading level the title renders as, to fit the page's outline. | `1 \| 2 \| 3 \| 4 \| 5 \| 6`         | `2`         |
-| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the root element.                     | `string \| { [x: string]: string; }` | `undefined` |
-| `size`         | `size`          | `sm` inside a table or a card, `lg` for a whole page.              | `"lg" \| "md" \| "sm"`               | `'md'`      |
-| `xId`          | `x-id`          | Id applied to the root element.                                    | `string`                             | `undefined` |
+| Property       | Attribute       | Description                                                        | Type                         | Default     |
+| -------------- | --------------- | ------------------------------------------------------------------ | ---------------------------- | ----------- |
+| `heading`      | `heading`       | The title.                                                         | `string`                     | `undefined` |
+| `headingLevel` | `heading-level` | The heading level the title renders as, to fit the page's outline. | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2`         |
+| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the root element.                     | `string`                     | `undefined` |
+| `size`         | `size`          | `sm` inside a table or a card, `lg` for a whole page.              | `"lg" \| "md" \| "sm"`       | `'md'`      |
+| `xId`          | `x-id`          | Id applied to the root element.                                    | `string`                     | `undefined` |
 
 
 ## Slots

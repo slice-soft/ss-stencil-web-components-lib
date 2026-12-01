@@ -25,7 +25,7 @@ itself with its scope class, never the children the caller slots in, so
 | Property             | Attribute             | Description                                               | Type                                            | Default     |
 | -------------------- | --------------------- | --------------------------------------------------------- | ----------------------------------------------- | ----------- |
 | `accessibilityLabel` | `accessibility-label` | Accessible name for the stack as a whole.                 | `string`                                        | `undefined` |
-| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the container.               | `string \| { [x: string]: string; }`            | `undefined` |
+| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the container.               | `string`                                        | `undefined` |
 | `max`                | `max`                 | Shows at most this many avatars; the rest become a count. | `number`                                        | `undefined` |
 | `shape`              | `shape`               | Shape shared by every avatar.                             | `"circle" \| "rounded" \| "square"`             | `'circle'`  |
 | `size`               | `size`                | Size shared by every avatar, and by the overflow count.   | `"2xl" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` | `'md'`      |

@@ -317,3 +317,15 @@ instead — the `has` trap is not instrumented.
 - **`axNodeByRole` takes the first node with the role.** On a page with several
   buttons that is whichever comes first, not the one under test. Use
   `axNodeNamed` to pick by accessible name.
+- **Stencil 4.32 → 4.45.6, and what to check after any Stencil update.**
+  4.32's `experimentalSlotFixes` replaced a scoped host's `textContent` setter
+  with `insertAdjacentHTML`, so text a page set on a toast became markup — an
+  injection; 4.45 builds a text node. `src/test/text-content.e2e.ts` checks
+  every scoped host that slots content: rerun it, `late-children.e2e.ts` and
+  the snapshots. 4.4x also adopts `globalStyle` (reset.css included) into every
+  shadow root, after the component's sheet, where equal-specificity reset rules
+  win (muted text turned foreground, inputs took the page font):
+  `extras.addGlobalStyleToComponents: false` keeps components styled by their
+  own sheets. And its puppeteer launch ignores `browserExecutablePath` when
+  puppeteer answers, falling back to an unawaited Promise:
+  `stencil.config.ts` sets `PUPPETEER_EXECUTABLE_PATH` to the pinned browser.

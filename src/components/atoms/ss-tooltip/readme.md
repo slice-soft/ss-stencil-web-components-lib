@@ -19,7 +19,7 @@ at all — correct-looking markup, nothing reaching the user.
 | -------------- | --------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------- | ----------- |
 | `content`      | `content`       | Tooltip text rendered when no default slot content is provided.                                       | `string`                                 | `undefined` |
 | `disabled`     | `disabled`      | Disables the tooltip; it stays closed and ignores interactions.                                       | `boolean`                                | `false`     |
-| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the root element.                                                        | `string \| { [x: string]: string; }`     | `undefined` |
+| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the root element.                                                        | `string`                                 | `undefined` |
 | `open`         | `open`          | Whether the tooltip is open; updated by hover and click interactions and reflected as an attribute.   | `boolean`                                | `false`     |
 | `placement`    | `placement`     | Placement relative to the trigger: top, right, bottom or left.                                        | `"bottom" \| "left" \| "right" \| "top"` | `'top'`     |
 | `trigger`      | `trigger`       | Interaction that toggles the tooltip: hover (also focus), click, or manual (controlled through open). | `"click" \| "hover" \| "manual"`         | `'hover'`   |
