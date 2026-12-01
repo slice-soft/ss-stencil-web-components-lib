@@ -20,11 +20,11 @@ the arrows are a shortcut, not a replacement.
 
 ## Properties
 
-| Property       | Attribute       | Description                                 | Type                                 | Default     |
-| -------------- | --------------- | ------------------------------------------- | ------------------------------------ | ----------- |
-| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the container. | `string \| { [x: string]: string; }` | `undefined` |
-| `multiple`     | `multiple`      | Lets several sections stay open at once.    | `boolean`                            | `false`     |
-| `xId`          | `x-id`          | Id applied to the container.                | `string`                             | `undefined` |
+| Property       | Attribute       | Description                                 | Type      | Default     |
+| -------------- | --------------- | ------------------------------------------- | --------- | ----------- |
+| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the container. | `string`  | `undefined` |
+| `multiple`     | `multiple`      | Lets several sections stay open at once.    | `boolean` | `false`     |
+| `xId`          | `x-id`          | Id applied to the container.                | `string`  | `undefined` |
 
 
 ## Slots

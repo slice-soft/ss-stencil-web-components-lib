@@ -18,13 +18,13 @@ read a custom property.
 
 ## Properties
 
-| Property       | Attribute        | Description                                                                                      | Type                                 | Default     |
-| -------------- | ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------ | ----------- |
-| `columns`      | `columns`        | The most columns it will use.                                                                    | `number`                             | `4`         |
-| `dense`        | `dense`          | Later small tiles fill the holes large ones leave. Visual order then differs from reading order. | `boolean`                            | `false`     |
-| `inlineStyles` | `inline-styles`  | Inline CSS styles applied to the grid.                                                           | `string \| { [x: string]: string; }` | `undefined` |
-| `minItemWidth` | `min-item-width` | The narrowest a one-column tile may be (a CSS length). Defaults to `--ss-bento-min-item-width`.  | `string`                             | `undefined` |
-| `xId`          | `x-id`           | Id applied to the grid.                                                                          | `string`                             | `undefined` |
+| Property       | Attribute        | Description                                                                                      | Type      | Default     |
+| -------------- | ---------------- | ------------------------------------------------------------------------------------------------ | --------- | ----------- |
+| `columns`      | `columns`        | The most columns it will use.                                                                    | `number`  | `4`         |
+| `dense`        | `dense`          | Later small tiles fill the holes large ones leave. Visual order then differs from reading order. | `boolean` | `false`     |
+| `inlineStyles` | `inline-styles`  | Inline CSS styles applied to the grid.                                                           | `string`  | `undefined` |
+| `minItemWidth` | `min-item-width` | The narrowest a one-column tile may be (a CSS length). Defaults to `--ss-bento-min-item-width`.  | `string`  | `undefined` |
+| `xId`          | `x-id`           | Id applied to the grid.                                                                          | `string`  | `undefined` |
 
 
 ## Slots

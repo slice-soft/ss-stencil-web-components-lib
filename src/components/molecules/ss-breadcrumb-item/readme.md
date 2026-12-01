@@ -20,15 +20,15 @@ a link, and carries `aria-current="page"`.
 
 ## Properties
 
-| Property       | Attribute       | Description                                                                                       | Type                                 | Default     |
-| -------------- | --------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------ | ----------- |
-| `href`         | `href`          | Where this step leads. Omitted, or on the last step, it renders as plain text.                    | `string`                             | `undefined` |
-| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the rendered element.                                                | `string \| { [x: string]: string; }` | `undefined` |
-| `label`        | `label`         | Step text, used when no slot content is provided.                                                 | `string`                             | `undefined` |
-| `last`         | `last`          | Whether this is the last step. Set by `ss-breadcrumb`; it decides the separator and aria-current. | `boolean`                            | `false`     |
-| `separator`    | `separator`     | Separator drawn after this step. Set by `ss-breadcrumb`.                                          | `string`                             | `'/'`       |
-| `size`         | `size`          | Size of the step. Set by `ss-breadcrumb`.                                                         | `"lg" \| "md" \| "sm"`               | `'md'`      |
-| `xId`          | `x-id`          | Id applied to the rendered element.                                                               | `string`                             | `undefined` |
+| Property       | Attribute       | Description                                                                                       | Type                   | Default     |
+| -------------- | --------------- | ------------------------------------------------------------------------------------------------- | ---------------------- | ----------- |
+| `href`         | `href`          | Where this step leads. Omitted, or on the last step, it renders as plain text.                    | `string`               | `undefined` |
+| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the rendered element.                                                | `string`               | `undefined` |
+| `label`        | `label`         | Step text, used when no slot content is provided.                                                 | `string`               | `undefined` |
+| `last`         | `last`          | Whether this is the last step. Set by `ss-breadcrumb`; it decides the separator and aria-current. | `boolean`              | `false`     |
+| `separator`    | `separator`     | Separator drawn after this step. Set by `ss-breadcrumb`.                                          | `string`               | `'/'`       |
+| `size`         | `size`          | Size of the step. Set by `ss-breadcrumb`.                                                         | `"lg" \| "md" \| "sm"` | `'md'`      |
+| `xId`          | `x-id`          | Id applied to the rendered element.                                                               | `string`               | `undefined` |
 
 
 ## Slots

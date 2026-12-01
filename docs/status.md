@@ -104,6 +104,7 @@ browser coverage for interactive behavior.
   yet; glass's surface is a CSS `color-mix()` with no native equivalent (see the design
   system's `docs/superpowers/specs/2026-11-24-visual-styles-design.md`).
 
+- **Stencil 4.45.6** (from 4.32): fixes `textContent` on scoped hosts parsing markup (XSS); rendering and the pinned test browser unchanged (see `docs/conventions.md`, Tests and tooling).
 - **Children added after render: fixed in phase 4** for every scoped
   component that slots content (see `docs/conventions.md`, "Children added
   after render"). Left: `experimentalSlotFixes` is named experimental by

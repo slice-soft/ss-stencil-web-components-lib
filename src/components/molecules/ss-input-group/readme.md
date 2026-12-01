@@ -21,7 +21,7 @@ is also why the addon, not the control, is what this component draws.
 | -------------- | --------------- | ----------------------------------------------------------------------- | -------------------------------------------------------- | ----------- |
 | `disabled`     | `disabled`      | Disables the control.                                                   | `boolean`                                                | `false`     |
 | `fullWidth`    | `full-width`    | Expands the group, and its control, to the full width of the container. | `boolean`                                                | `false`     |
-| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the container.                             | `string \| { [x: string]: string; }`                     | `undefined` |
+| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the container.                             | `string`                                                 | `undefined` |
 | `size`         | `size`          | Size shared by the control and the addons.                              | `"2xl" \| "3xl" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` | `'md'`      |
 | `xId`          | `x-id`          | Id applied to the rendered container.                                   | `string`                                                 | `undefined` |
 

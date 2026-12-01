@@ -28,7 +28,7 @@ of the caller's controls would look empty and trap focus on nothing.
 | `dismissLabel`       | `dismiss-label`       | Accessible label for the close button.                                      | `string`                                                 | `'Close'`   |
 | `dismissible`        | `dismissible`         | Renders a close button in the header.                                       | `boolean`                                                | `true`      |
 | `heading`            | `heading`             | Heading text, used when no header slot content is provided.                 | `string`                                                 | `undefined` |
-| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the dialog element.                            | `string \| { [x: string]: string; }`                     | `undefined` |
+| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the dialog element.                            | `string`                                                 | `undefined` |
 | `open`               | `open`                | Whether the dialog is showing. Updated when it is dismissed, and reflected. | `boolean`                                                | `false`     |
 | `size`               | `size`                | Width of the dialog.                                                        | `"2xl" \| "3xl" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"` | `'md'`      |
 | `xId`                | `x-id`                | Id applied to the dialog element.                                           | `string`                                                 | `undefined` |

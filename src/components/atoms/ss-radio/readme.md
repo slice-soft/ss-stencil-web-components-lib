@@ -12,7 +12,7 @@
 | `checked`      | `checked`       | Whether this radio is the selected one; updated on user interaction and reflected as an attribute. | `boolean`                                                | `false`     |
 | `describedBy`  | `described-by`  | Id of the element that describes the radio, set as aria-describedby.                               | `string`                                                 | `undefined` |
 | `disabled`     | `disabled`      | Disables the radio.                                                                                | `boolean`                                                | `false`     |
-| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the rendered label element.                                           | `string \| { [x: string]: string; }`                     | `undefined` |
+| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the rendered label element.                                           | `string`                                                 | `undefined` |
 | `invalid`      | `invalid`       | Applies error styling and sets aria-invalid.                                                       | `boolean`                                                | `false`     |
 | `label`        | `label`         | Label text rendered when no slot content is provided.                                              | `string`                                                 | `undefined` |
 | `name`         | `name`          | Name shared by the radios that form one group; what makes the browser treat them as a set.         | `string`                                                 | `undefined` |

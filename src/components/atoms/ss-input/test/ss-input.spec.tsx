@@ -10,7 +10,7 @@ describe('ss-input', () => {
     });
     expect(getRoot(page)).toEqualHtml(`
       <ss-input>
-        <mock:shadow-root>
+        <mock:shadow-root shadowrootdelegatesfocus>
           <div class="ss-input__field ss-input__field--md">
             <span class="ss-input__start"><slot name="start"></slot></span>
             <input class="ss-input ss-input--md ss-input--primary ss-input--solid" type="text">
@@ -36,7 +36,7 @@ describe('ss-input', () => {
     });
     expect(getRoot(page)).toEqualHtml(`
       <ss-input type="email" placeholder="test placeholder" value="initial" disabled full-width appearance="underline" inline-styles="background-color: red;">
-        <mock:shadow-root>
+        <mock:shadow-root shadowrootdelegatesfocus>
           <div class="ss-input__field ss-input__field--md ss-input__field--full-width">
             <span class="ss-input__start"><slot name="start"></slot></span>
             <input
@@ -61,7 +61,7 @@ describe('ss-input', () => {
     });
     expect(getRoot(page)).toEqualHtml(`
       <ss-input x-id="my-id" color="secondary" size="lg" appearance="outline">
-        <mock:shadow-root>
+        <mock:shadow-root shadowrootdelegatesfocus>
           <div class="ss-input__field ss-input__field--lg">
             <span class="ss-input__start"><slot name="start"></slot></span>
             <input id="my-id" class="ss-input ss-input--secondary ss-input--outline ss-input--lg" type="text">

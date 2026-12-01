@@ -22,17 +22,17 @@ the tokens arrive after the stepper renders.
 
 ## Properties
 
-| Property             | Attribute             | Description                                                               | Type                                 | Default                       |
-| -------------------- | --------------------- | ------------------------------------------------------------------------- | ------------------------------------ | ----------------------------- |
-| `accessibilityLabel` | `accessibility-label` | Accessible name of the list. Translate it.                                | `string`                             | `'Steps'`                     |
-| `completeLabel`      | `complete-label`      | Read after a completed step's label. Translate it.                        | `string`                             | `'Completed'`                 |
-| `errorLabel`         | `error-label`         | Read after the label of a step in error. Translate it.                    | `string`                             | `'Error'`                     |
-| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the root element.                            | `string \| { [x: string]: string; }` | `undefined`                   |
-| `interactive`        | `interactive`         | Steps are buttons that ask to become current. Off: a read-only indicator. | `boolean`                            | `false`                       |
-| `orientation`        | `orientation`         | Lays the steps out in a row or a column.                                  | `"horizontal" \| "vertical"`         | `'horizontal'`                |
-| `summaryLabel`       | `summary-label`       | The compact form's text; `{current}` and `{total}` are filled in.         | `string`                             | `'Step {current} of {total}'` |
-| `value`              | `value`               | The current step's value. Absent: the first step.                         | `string`                             | `undefined`                   |
-| `xId`                | `x-id`                | Id applied to the list.                                                   | `string`                             | `undefined`                   |
+| Property             | Attribute             | Description                                                               | Type                         | Default                       |
+| -------------------- | --------------------- | ------------------------------------------------------------------------- | ---------------------------- | ----------------------------- |
+| `accessibilityLabel` | `accessibility-label` | Accessible name of the list. Translate it.                                | `string`                     | `'Steps'`                     |
+| `completeLabel`      | `complete-label`      | Read after a completed step's label. Translate it.                        | `string`                     | `'Completed'`                 |
+| `errorLabel`         | `error-label`         | Read after the label of a step in error. Translate it.                    | `string`                     | `'Error'`                     |
+| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the root element.                            | `string`                     | `undefined`                   |
+| `interactive`        | `interactive`         | Steps are buttons that ask to become current. Off: a read-only indicator. | `boolean`                    | `false`                       |
+| `orientation`        | `orientation`         | Lays the steps out in a row or a column.                                  | `"horizontal" \| "vertical"` | `'horizontal'`                |
+| `summaryLabel`       | `summary-label`       | The compact form's text; `{current}` and `{total}` are filled in.         | `string`                     | `'Step {current} of {total}'` |
+| `value`              | `value`               | The current step's value. Absent: the first step.                         | `string`                     | `undefined`                   |
+| `xId`                | `x-id`                | Id applied to the list.                                                   | `string`                     | `undefined`                   |
 
 
 ## Events

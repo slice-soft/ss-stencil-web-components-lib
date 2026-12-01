@@ -5710,6 +5710,10 @@ declare namespace LocalJSX {
          */
         "firstDayOfWeek"?: number;
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * @default false
          */
         "fullWidth"?: boolean;
@@ -6257,6 +6261,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
         /**
           * Expands the input to the full width of its container.
           * @default false
@@ -7046,6 +7054,10 @@ declare namespace LocalJSX {
          */
         "filter"?: SearchSelectFilter;
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * Expands the field to the full width of its container.
           * @default false
          */
@@ -7269,6 +7281,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
         /**
           * Expands the slider to the full width of its container.
           * @default false
@@ -7891,6 +7907,10 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * Expands the textarea to the full width of its container.
           * @default false
          */
@@ -8232,67 +8252,779 @@ declare namespace LocalJSX {
          */
         "xId"?: string;
     }
+
+    interface SsAccordionAttributes {
+        "xId": string;
+        "multiple": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsAccordionItemAttributes {
+        "xId": string;
+        "value": string;
+        "heading": string;
+        "headingLevel": number;
+        "open": boolean;
+        "disabled": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsAlertAttributes {
+        "xId": string;
+        "color": AlertColor;
+        "heading": string;
+        "dismissible": boolean;
+        "dismissLabel": string;
+        "size": Size;
+        "fullWidth": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsAvatarAttributes {
+        "xId": string;
+        "src": string;
+        "alt": string;
+        "initials": string;
+        "size": AvatarSize;
+        "shape": AvatarShape;
+        "loading": 'eager' | 'lazy';
+        "inlineStyles": InlineStyles;
+    }
+    interface SsAvatarGroupAttributes {
+        "xId": string;
+        "accessibilityLabel": string;
+        "size": AvatarSize;
+        "shape": AvatarShape;
+        "max": number;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsBadgeAttributes {
+        "xId": string;
+        "label": string;
+        "color": Variant;
+        "appearance": BadgeAppearance;
+        "size": Size;
+        "pill": boolean;
+        "disabled": boolean;
+        "dismissible": boolean;
+        "dismissLabel": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsBentoAttributes {
+        "xId": string;
+        "columns": number;
+        "minItemWidth": string;
+        "dense": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsBentoItemAttributes {
+        "colSpan": number;
+        "rowSpan": number;
+        "cols": number;
+    }
+    interface SsBreadcrumbAttributes {
+        "xId": string;
+        "accessibilityLabel": string;
+        "separator": string;
+        "size": LinkSize;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsBreadcrumbItemAttributes {
+        "xId": string;
+        "href": string;
+        "label": string;
+        "last": boolean;
+        "separator": string;
+        "size": LinkSize;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsButtonAttributes {
+        "xId": string;
+        "label": string;
+        "accessibilityLabel": string;
+        "join": JoinSide;
+        "describedBy": string;
+        "popup": PopupKind;
+        "expanded": boolean;
+        "type": ButtonType;
+        "disabled": boolean;
+        "loading": boolean;
+        "oneClick": boolean;
+        "disableDuration": number;
+        "size": Size;
+        "color": Variant;
+        "appearance": ButtonAppearance;
+        "inlineStyles": InlineStyles;
+        "shape": ButtonShape;
+        "fullWidth": boolean;
+        "status": ButtonStatus;
+        "iconPosition": IconPosition;
+    }
+    interface SsButtonGroupAttributes {
+        "xId": string;
+        "accessibilityLabel": string;
+        "orientation": ButtonGroupOrientation;
+        "size": Size;
+        "color": Variant;
+        "attached": boolean;
+        "disabled": boolean;
+        "fullWidth": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsCalendarAttributes {
+        "xId": string;
+        "value": string;
+        "mode": CalendarMode;
+        "min": string;
+        "max": string;
+        "firstDayOfWeek": number;
+        "locale": string;
+        "month": string;
+        "today": string;
+        "previousMonthLabel": string;
+        "nextMonthLabel": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsCardAttributes {
+        "xId": string;
+        "appearance": CardAppearance;
+        "padding": CardPadding;
+        "fullWidth": boolean;
+        "inlineStyles": InlineStyles;
+        "href": string;
+        "target": string;
+        "rel": string;
+        "accessibilityLabel": string;
+    }
+    interface SsCheckboxAttributes {
+        "xId": string;
+        "name": string;
+        "value": string;
+        "checked": boolean;
+        "indeterminate": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "label": string;
+        "size": Size;
+        "describedBy": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsCheckboxGroupAttributes {
+        "xId": string;
+        "name": string;
+        "label": string;
+        "helperText": string;
+        "errorText": string;
+        "required": boolean;
+        "invalid": boolean;
+        "disabled": boolean;
+        "orientation": CheckboxGroupOrientation;
+        "size": Size;
+        "selectAllLabel": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsComboboxAttributes {
+        "xId": string;
+        "name": string;
+        "value": string;
+        "placeholder": string;
+        "color": Variant;
+        "appearance": InputAppearance;
+        "size": Size;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "autocomplete": string;
+        "minLength": number;
+        "maxLength": number;
+        "fullWidth": boolean;
+        "listId": string;
+        "accessibilityLabel": string;
+        "describedBy": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsDatePickerAttributes {
+        "xId": string;
+        "name": string;
+        "value": string;
+        "mode": CalendarMode;
+        "min": string;
+        "max": string;
+        "firstDayOfWeek": number;
+        "locale": string;
+        "today": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "invalid": boolean;
+        "placeholder": string;
+        "size": Size;
+        "color": Variant;
+        "appearance": InputAppearance;
+        "fullWidth": boolean;
+        "labelledBy": string;
+        "describedBy": string;
+        "openLabel": string;
+        "startLabel": string;
+        "endLabel": string;
+        "badInputMessage": string;
+        "incompleteRangeMessage": string;
+        "unavailableMessage": string;
+        "previousMonthLabel": string;
+        "nextMonthLabel": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsDividerAttributes {
+        "xId": string;
+        "orientation": DividerOrientation;
+        "spacing": DividerSpacing;
+        "decorative": boolean;
+        "label": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsDrawerAttributes {
+        "xId": string;
+        "open": boolean;
+        "placement": DrawerPlacement;
+        "size": Size;
+        "modal": boolean;
+        "heading": string;
+        "accessibilityLabel": string;
+        "dismissible": boolean;
+        "dismissLabel": string;
+        "closeOnEscape": boolean;
+        "closeOnBackdrop": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsDropdownAttributes {
+        "xId": string;
+        "open": boolean;
+        "accessibilityLabel": string;
+        "placement": Placement;
+        "align": Align;
+        "disabled": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsDropdownItemAttributes {
+        "value": string;
+        "label": string;
+        "disabled": boolean;
+        "color": DropdownItemColor;
+    }
+    interface SsEmptyStateAttributes {
+        "xId": string;
+        "heading": string;
+        "headingLevel": HeadingLevel;
+        "size": EmptyStateSize;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsFieldAttributes {
+        "xId": string;
+        "label": string;
+        "helperText": string;
+        "errorText": string;
+        "required": boolean;
+        "invalid": boolean;
+        "disabled": boolean;
+        "size": Size;
+        "orientation": FieldOrientation;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsFileDropAttributes {
+        "xId": string;
+        "accept": string;
+        "multiple": boolean;
+        "disabled": boolean;
+        "buttonLabel": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsFileItemAttributes {
+        "xId": string;
+        "name": string;
+        "size": number;
+        "status": FileStatus;
+        "progress": number;
+        "message": string;
+        "removable": boolean;
+        "removeLabel": string;
+        "queuedLabel": string;
+        "uploadingLabel": string;
+        "doneLabel": string;
+        "errorLabel": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsIconAttributes {
+        "xId": string;
+        "label": string;
+        "size": IconSize;
+        "color": Variant | 'foreground' | 'muted' | 'current';
+        "decorative": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsInputAttributes {
+        "xId": string;
+        "name": string;
+        "type": SsInputType;
+        "color": Variant;
+        "value": string;
+        "placeholder": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "autocomplete": string;
+        "min": string;
+        "max": string;
+        "step": string;
+        "minLength": number;
+        "maxLength": number;
+        "accessibilityLabel": string;
+        "labelledBy": string;
+        "describedBy": string;
+        "inlineStyles": InlineStyles;
+        "size": Size;
+        "fullWidth": boolean;
+        "join": JoinSide;
+        "appearance": InputAppearance;
+        "clearable": boolean;
+        "clearLabel": string;
+    }
+    interface SsInputGroupAttributes {
+        "xId": string;
+        "size": Size;
+        "disabled": boolean;
+        "fullWidth": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsLabelAttributes {
+        "xId": string;
+        "htmlFor": string;
+        "label": string;
+        "size": Size;
+        "required": boolean;
+        "disabled": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsLinkAttributes {
+        "xId": string;
+        "href": string;
+        "label": string;
+        "target": LinkTarget;
+        "rel": string;
+        "download": string;
+        "color": Variant;
+        "size": LinkSize;
+        "underline": LinkUnderline;
+        "disabled": boolean;
+        "accessibilityLabel": string;
+        "current": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsModalAttributes {
+        "xId": string;
+        "open": boolean;
+        "heading": string;
+        "accessibilityLabel": string;
+        "size": Size;
+        "dismissible": boolean;
+        "dismissLabel": string;
+        "closeOnEscape": boolean;
+        "closeOnBackdrop": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsNavAttributes {
+        "xId": string;
+        "value": string;
+        "orientation": Orientation;
+        "accessibilityLabel": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsNavItemAttributes {
+        "href": string;
+        "label": string;
+        "value": string;
+        "disabled": boolean;
+        "current": boolean;
+        "orientation": Orientation;
+    }
+    interface SsOptionAttributes {
+        "value": string;
+        "disabled": boolean;
+        "selected": boolean;
+    }
+    interface SsPaginationAttributes {
+        "xId": string;
+        "page": number;
+        "total": number;
+        "siblingCount": number;
+        "accessibilityLabel": string;
+        "previousLabel": string;
+        "nextLabel": string;
+        "size": Size;
+        "disabled": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsPopoverAttributes {
+        "xId": string;
+        "open": boolean;
+        "heading": string;
+        "accessibilityLabel": string;
+        "placement": Placement;
+        "align": Align;
+        "closeOnEscape": boolean;
+        "closeOnOutside": boolean;
+        "disabled": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsProgressAttributes {
+        "xId": string;
+        "value": number;
+        "max": number;
+        "shape": ProgressShape;
+        "size": Size;
+        "color": Variant | 'foreground' | 'muted';
+        "label": string;
+        "labelledBy": string;
+        "valueText": string;
+        "showValue": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsRadioAttributes {
+        "xId": string;
+        "name": string;
+        "value": string;
+        "checked": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "label": string;
+        "size": Size;
+        "describedBy": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsRadioGroupAttributes {
+        "xId": string;
+        "name": string;
+        "value": string;
+        "label": string;
+        "helperText": string;
+        "errorText": string;
+        "required": boolean;
+        "invalid": boolean;
+        "disabled": boolean;
+        "orientation": RadioGroupOrientation;
+        "size": Size;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsSearchSelectAttributes {
+        "xId": string;
+        "name": string;
+        "value": string | string[];
+        "multiple": boolean;
+        "filter": SearchSelectFilter;
+        "loading": boolean;
+        "clearable": boolean;
+        "placeholder": string;
+        "size": Size;
+        "appearance": InputAppearance;
+        "color": Variant;
+        "disabled": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "fullWidth": boolean;
+        "accessibilityLabel": string;
+        "labelledBy": string;
+        "describedBy": string;
+        "inlineStyles": InlineStyles;
+        "clearLabel": string;
+        "loadingLabel": string;
+        "emptyLabel": string;
+        "removeLabel": string;
+    }
+    interface SsSelectAttributes {
+        "xId": string;
+        "name": string;
+        "value": string | string[];
+        "placeholder": string;
+        "color": Variant;
+        "appearance": SelectAppearance;
+        "size": Size;
+        "disabled": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "multiple": boolean;
+        "fullWidth": boolean;
+        "accessibilityLabel": string;
+        "describedBy": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsSkeletonAttributes {
+        "xId": string;
+        "shape": SkeletonShape;
+        "lines": number;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsSliderAttributes {
+        "xId": string;
+        "name": string;
+        "value": number;
+        "min": number;
+        "max": number;
+        "step": number;
+        "color": Variant;
+        "size": Size;
+        "disabled": boolean;
+        "readonly": boolean;
+        "invalid": boolean;
+        "fullWidth": boolean;
+        "showValue": boolean;
+        "valueLabel": string;
+        "accessibilityLabel": string;
+        "labelledBy": string;
+        "describedBy": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsSparklineAttributes {
+        "xId": string;
+        "values": number[] | string;
+        "min": number;
+        "max": number;
+        "color": SparklineColor;
+        "fill": boolean;
+        "size": SparklineSize;
+        "label": string;
+        "inlineStyles": InlineStyles;
+        "trendColor": SparklineTrend;
+    }
+    interface SsSpinnerAttributes {
+        "xId": string;
+        "size": Size;
+        "color": Variant | 'foreground' | 'muted' | 'current';
+        "label": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsStatAttributes {
+        "xId": string;
+        "label": string;
+        "value": string;
+        "change": string;
+        "trend": Trend;
+        "invert": boolean;
+        "trendUpLabel": string;
+        "trendDownLabel": string;
+        "trendNeutralLabel": string;
+        "size": StatSize;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsStepAttributes {
+        "value": string;
+        "label": string;
+        "status": StepStatus;
+        "disabled": boolean;
+        "index": number;
+        "derived": StepState;
+        "orientation": Orientation;
+        "interactive": boolean;
+        "last": boolean;
+        "completeLabel": string;
+        "errorLabel": string;
+    }
+    interface SsStepperAttributes {
+        "xId": string;
+        "value": string;
+        "orientation": Orientation;
+        "interactive": boolean;
+        "accessibilityLabel": string;
+        "completeLabel": string;
+        "errorLabel": string;
+        "summaryLabel": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsSwitchAttributes {
+        "xId": string;
+        "name": string;
+        "value": string;
+        "checked": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "label": string;
+        "labelPosition": SwitchLabelPosition;
+        "size": Size;
+        "describedBy": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsTabAttributes {
+        "value": string;
+        "label": string;
+        "disabled": boolean;
+        "selected": boolean;
+        "panelId": string;
+        "tabId": string;
+    }
+    interface SsTableAttributes {
+        "xId": string;
+        "caption": string;
+        "hideCaption": boolean;
+        "sortKey": string;
+        "sortDirection": TableSortDirection;
+        "manualSort": boolean;
+        "rowKey": string;
+        "striped": boolean;
+        "stickyHeader": boolean;
+        "size": TableSize;
+        "emptyText": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsTabsAttributes {
+        "xId": string;
+        "value": string;
+        "orientation": Orientation;
+        "activation": TabsActivation;
+        "accessibilityLabel": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsTextareaAttributes {
+        "xId": string;
+        "name": string;
+        "value": string;
+        "placeholder": string;
+        "color": Variant;
+        "appearance": InputAppearance;
+        "size": Size;
+        "rows": number;
+        "cols": number;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "fullWidth": boolean;
+        "resize": TextareaResize;
+        "minLength": number;
+        "maxLength": number;
+        "accessibilityLabel": string;
+        "labelledBy": string;
+        "describedBy": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsTimelineAttributes {
+        "xId": string;
+        "accessibilityLabel": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsTimelineItemAttributes {
+        "xId": string;
+        "time": string;
+        "datetime": string;
+        "color": TimelineColor;
+        "statusLabel": string;
+        "inlineStyles": InlineStyles;
+        "last": boolean;
+    }
+    interface SsToastAttributes {
+        "xId": string;
+        "open": boolean;
+        "color": AlertColor;
+        "heading": string;
+        "duration": number;
+        "dismissible": boolean;
+        "dismissLabel": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsToasterAttributes {
+        "xId": string;
+        "placement": ToasterPlacement;
+        "accessibilityLabel": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsTooltipAttributes {
+        "xId": string;
+        "open": boolean;
+        "content": string;
+        "placement": TooltipPlacement;
+        "trigger": TooltipTrigger;
+        "disabled": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsTypographyAttributes {
+        "xId": string;
+        "as": TypographyTag;
+        "level": TypographyLevel;
+        "family": TypographyFamily;
+        "fontSize": TypographySize;
+        "align": TextAlign;
+        "color": TypographyColor;
+        "fontWeight": FontWeight;
+        "lineHeight": LineHeight;
+        "letterSpacing": LetterSpacing;
+        "inlineStyles": InlineStyles;
+        "truncate": boolean;
+        "transform": TextTransform;
+    }
+
     interface IntrinsicElements {
-        "ss-accordion": SsAccordion;
-        "ss-accordion-item": SsAccordionItem;
-        "ss-alert": SsAlert;
-        "ss-avatar": SsAvatar;
-        "ss-avatar-group": SsAvatarGroup;
-        "ss-badge": SsBadge;
-        "ss-bento": SsBento;
-        "ss-bento-item": SsBentoItem;
-        "ss-breadcrumb": SsBreadcrumb;
-        "ss-breadcrumb-item": SsBreadcrumbItem;
-        "ss-button": SsButton;
-        "ss-button-group": SsButtonGroup;
-        "ss-calendar": SsCalendar;
-        "ss-card": SsCard;
-        "ss-checkbox": SsCheckbox;
-        "ss-checkbox-group": SsCheckboxGroup;
-        "ss-combobox": SsCombobox;
-        "ss-date-picker": SsDatePicker;
-        "ss-divider": SsDivider;
-        "ss-drawer": SsDrawer;
-        "ss-dropdown": SsDropdown;
-        "ss-dropdown-item": SsDropdownItem;
-        "ss-empty-state": SsEmptyState;
-        "ss-field": SsField;
-        "ss-file-drop": SsFileDrop;
-        "ss-file-item": SsFileItem;
-        "ss-icon": SsIcon;
-        "ss-input": SsInput;
-        "ss-input-group": SsInputGroup;
-        "ss-label": SsLabel;
-        "ss-link": SsLink;
-        "ss-modal": SsModal;
-        "ss-nav": SsNav;
-        "ss-nav-item": SsNavItem;
-        "ss-option": SsOption;
-        "ss-pagination": SsPagination;
-        "ss-popover": SsPopover;
-        "ss-progress": SsProgress;
-        "ss-radio": SsRadio;
-        "ss-radio-group": SsRadioGroup;
-        "ss-search-select": SsSearchSelect;
-        "ss-select": SsSelect;
-        "ss-skeleton": SsSkeleton;
-        "ss-slider": SsSlider;
-        "ss-sparkline": SsSparkline;
-        "ss-spinner": SsSpinner;
-        "ss-stat": SsStat;
-        "ss-step": SsStep;
-        "ss-stepper": SsStepper;
-        "ss-switch": SsSwitch;
-        "ss-tab": SsTab;
-        "ss-table": SsTable;
-        "ss-tabs": SsTabs;
-        "ss-textarea": SsTextarea;
-        "ss-timeline": SsTimeline;
-        "ss-timeline-item": SsTimelineItem;
-        "ss-toast": SsToast;
-        "ss-toaster": SsToaster;
-        "ss-tooltip": SsTooltip;
-        "ss-typography": SsTypography;
+        "ss-accordion": Omit<SsAccordion, keyof SsAccordionAttributes> & { [K in keyof SsAccordion & keyof SsAccordionAttributes]?: SsAccordion[K] } & { [K in keyof SsAccordion & keyof SsAccordionAttributes as `attr:${K}`]?: SsAccordionAttributes[K] } & { [K in keyof SsAccordion & keyof SsAccordionAttributes as `prop:${K}`]?: SsAccordion[K] };
+        "ss-accordion-item": Omit<SsAccordionItem, keyof SsAccordionItemAttributes> & { [K in keyof SsAccordionItem & keyof SsAccordionItemAttributes]?: SsAccordionItem[K] } & { [K in keyof SsAccordionItem & keyof SsAccordionItemAttributes as `attr:${K}`]?: SsAccordionItemAttributes[K] } & { [K in keyof SsAccordionItem & keyof SsAccordionItemAttributes as `prop:${K}`]?: SsAccordionItem[K] };
+        "ss-alert": Omit<SsAlert, keyof SsAlertAttributes> & { [K in keyof SsAlert & keyof SsAlertAttributes]?: SsAlert[K] } & { [K in keyof SsAlert & keyof SsAlertAttributes as `attr:${K}`]?: SsAlertAttributes[K] } & { [K in keyof SsAlert & keyof SsAlertAttributes as `prop:${K}`]?: SsAlert[K] };
+        "ss-avatar": Omit<SsAvatar, keyof SsAvatarAttributes> & { [K in keyof SsAvatar & keyof SsAvatarAttributes]?: SsAvatar[K] } & { [K in keyof SsAvatar & keyof SsAvatarAttributes as `attr:${K}`]?: SsAvatarAttributes[K] } & { [K in keyof SsAvatar & keyof SsAvatarAttributes as `prop:${K}`]?: SsAvatar[K] };
+        "ss-avatar-group": Omit<SsAvatarGroup, keyof SsAvatarGroupAttributes> & { [K in keyof SsAvatarGroup & keyof SsAvatarGroupAttributes]?: SsAvatarGroup[K] } & { [K in keyof SsAvatarGroup & keyof SsAvatarGroupAttributes as `attr:${K}`]?: SsAvatarGroupAttributes[K] } & { [K in keyof SsAvatarGroup & keyof SsAvatarGroupAttributes as `prop:${K}`]?: SsAvatarGroup[K] };
+        "ss-badge": Omit<SsBadge, keyof SsBadgeAttributes> & { [K in keyof SsBadge & keyof SsBadgeAttributes]?: SsBadge[K] } & { [K in keyof SsBadge & keyof SsBadgeAttributes as `attr:${K}`]?: SsBadgeAttributes[K] } & { [K in keyof SsBadge & keyof SsBadgeAttributes as `prop:${K}`]?: SsBadge[K] };
+        "ss-bento": Omit<SsBento, keyof SsBentoAttributes> & { [K in keyof SsBento & keyof SsBentoAttributes]?: SsBento[K] } & { [K in keyof SsBento & keyof SsBentoAttributes as `attr:${K}`]?: SsBentoAttributes[K] } & { [K in keyof SsBento & keyof SsBentoAttributes as `prop:${K}`]?: SsBento[K] };
+        "ss-bento-item": Omit<SsBentoItem, keyof SsBentoItemAttributes> & { [K in keyof SsBentoItem & keyof SsBentoItemAttributes]?: SsBentoItem[K] } & { [K in keyof SsBentoItem & keyof SsBentoItemAttributes as `attr:${K}`]?: SsBentoItemAttributes[K] } & { [K in keyof SsBentoItem & keyof SsBentoItemAttributes as `prop:${K}`]?: SsBentoItem[K] };
+        "ss-breadcrumb": Omit<SsBreadcrumb, keyof SsBreadcrumbAttributes> & { [K in keyof SsBreadcrumb & keyof SsBreadcrumbAttributes]?: SsBreadcrumb[K] } & { [K in keyof SsBreadcrumb & keyof SsBreadcrumbAttributes as `attr:${K}`]?: SsBreadcrumbAttributes[K] } & { [K in keyof SsBreadcrumb & keyof SsBreadcrumbAttributes as `prop:${K}`]?: SsBreadcrumb[K] };
+        "ss-breadcrumb-item": Omit<SsBreadcrumbItem, keyof SsBreadcrumbItemAttributes> & { [K in keyof SsBreadcrumbItem & keyof SsBreadcrumbItemAttributes]?: SsBreadcrumbItem[K] } & { [K in keyof SsBreadcrumbItem & keyof SsBreadcrumbItemAttributes as `attr:${K}`]?: SsBreadcrumbItemAttributes[K] } & { [K in keyof SsBreadcrumbItem & keyof SsBreadcrumbItemAttributes as `prop:${K}`]?: SsBreadcrumbItem[K] };
+        "ss-button": Omit<SsButton, keyof SsButtonAttributes> & { [K in keyof SsButton & keyof SsButtonAttributes]?: SsButton[K] } & { [K in keyof SsButton & keyof SsButtonAttributes as `attr:${K}`]?: SsButtonAttributes[K] } & { [K in keyof SsButton & keyof SsButtonAttributes as `prop:${K}`]?: SsButton[K] };
+        "ss-button-group": Omit<SsButtonGroup, keyof SsButtonGroupAttributes> & { [K in keyof SsButtonGroup & keyof SsButtonGroupAttributes]?: SsButtonGroup[K] } & { [K in keyof SsButtonGroup & keyof SsButtonGroupAttributes as `attr:${K}`]?: SsButtonGroupAttributes[K] } & { [K in keyof SsButtonGroup & keyof SsButtonGroupAttributes as `prop:${K}`]?: SsButtonGroup[K] };
+        "ss-calendar": Omit<SsCalendar, keyof SsCalendarAttributes> & { [K in keyof SsCalendar & keyof SsCalendarAttributes]?: SsCalendar[K] } & { [K in keyof SsCalendar & keyof SsCalendarAttributes as `attr:${K}`]?: SsCalendarAttributes[K] } & { [K in keyof SsCalendar & keyof SsCalendarAttributes as `prop:${K}`]?: SsCalendar[K] };
+        "ss-card": Omit<SsCard, keyof SsCardAttributes> & { [K in keyof SsCard & keyof SsCardAttributes]?: SsCard[K] } & { [K in keyof SsCard & keyof SsCardAttributes as `attr:${K}`]?: SsCardAttributes[K] } & { [K in keyof SsCard & keyof SsCardAttributes as `prop:${K}`]?: SsCard[K] };
+        "ss-checkbox": Omit<SsCheckbox, keyof SsCheckboxAttributes> & { [K in keyof SsCheckbox & keyof SsCheckboxAttributes]?: SsCheckbox[K] } & { [K in keyof SsCheckbox & keyof SsCheckboxAttributes as `attr:${K}`]?: SsCheckboxAttributes[K] } & { [K in keyof SsCheckbox & keyof SsCheckboxAttributes as `prop:${K}`]?: SsCheckbox[K] };
+        "ss-checkbox-group": Omit<SsCheckboxGroup, keyof SsCheckboxGroupAttributes> & { [K in keyof SsCheckboxGroup & keyof SsCheckboxGroupAttributes]?: SsCheckboxGroup[K] } & { [K in keyof SsCheckboxGroup & keyof SsCheckboxGroupAttributes as `attr:${K}`]?: SsCheckboxGroupAttributes[K] } & { [K in keyof SsCheckboxGroup & keyof SsCheckboxGroupAttributes as `prop:${K}`]?: SsCheckboxGroup[K] };
+        "ss-combobox": Omit<SsCombobox, keyof SsComboboxAttributes> & { [K in keyof SsCombobox & keyof SsComboboxAttributes]?: SsCombobox[K] } & { [K in keyof SsCombobox & keyof SsComboboxAttributes as `attr:${K}`]?: SsComboboxAttributes[K] } & { [K in keyof SsCombobox & keyof SsComboboxAttributes as `prop:${K}`]?: SsCombobox[K] };
+        "ss-date-picker": Omit<SsDatePicker, keyof SsDatePickerAttributes> & { [K in keyof SsDatePicker & keyof SsDatePickerAttributes]?: SsDatePicker[K] } & { [K in keyof SsDatePicker & keyof SsDatePickerAttributes as `attr:${K}`]?: SsDatePickerAttributes[K] } & { [K in keyof SsDatePicker & keyof SsDatePickerAttributes as `prop:${K}`]?: SsDatePicker[K] };
+        "ss-divider": Omit<SsDivider, keyof SsDividerAttributes> & { [K in keyof SsDivider & keyof SsDividerAttributes]?: SsDivider[K] } & { [K in keyof SsDivider & keyof SsDividerAttributes as `attr:${K}`]?: SsDividerAttributes[K] } & { [K in keyof SsDivider & keyof SsDividerAttributes as `prop:${K}`]?: SsDivider[K] };
+        "ss-drawer": Omit<SsDrawer, keyof SsDrawerAttributes> & { [K in keyof SsDrawer & keyof SsDrawerAttributes]?: SsDrawer[K] } & { [K in keyof SsDrawer & keyof SsDrawerAttributes as `attr:${K}`]?: SsDrawerAttributes[K] } & { [K in keyof SsDrawer & keyof SsDrawerAttributes as `prop:${K}`]?: SsDrawer[K] };
+        "ss-dropdown": Omit<SsDropdown, keyof SsDropdownAttributes> & { [K in keyof SsDropdown & keyof SsDropdownAttributes]?: SsDropdown[K] } & { [K in keyof SsDropdown & keyof SsDropdownAttributes as `attr:${K}`]?: SsDropdownAttributes[K] } & { [K in keyof SsDropdown & keyof SsDropdownAttributes as `prop:${K}`]?: SsDropdown[K] };
+        "ss-dropdown-item": Omit<SsDropdownItem, keyof SsDropdownItemAttributes> & { [K in keyof SsDropdownItem & keyof SsDropdownItemAttributes]?: SsDropdownItem[K] } & { [K in keyof SsDropdownItem & keyof SsDropdownItemAttributes as `attr:${K}`]?: SsDropdownItemAttributes[K] } & { [K in keyof SsDropdownItem & keyof SsDropdownItemAttributes as `prop:${K}`]?: SsDropdownItem[K] };
+        "ss-empty-state": Omit<SsEmptyState, keyof SsEmptyStateAttributes> & { [K in keyof SsEmptyState & keyof SsEmptyStateAttributes]?: SsEmptyState[K] } & { [K in keyof SsEmptyState & keyof SsEmptyStateAttributes as `attr:${K}`]?: SsEmptyStateAttributes[K] } & { [K in keyof SsEmptyState & keyof SsEmptyStateAttributes as `prop:${K}`]?: SsEmptyState[K] };
+        "ss-field": Omit<SsField, keyof SsFieldAttributes> & { [K in keyof SsField & keyof SsFieldAttributes]?: SsField[K] } & { [K in keyof SsField & keyof SsFieldAttributes as `attr:${K}`]?: SsFieldAttributes[K] } & { [K in keyof SsField & keyof SsFieldAttributes as `prop:${K}`]?: SsField[K] };
+        "ss-file-drop": Omit<SsFileDrop, keyof SsFileDropAttributes> & { [K in keyof SsFileDrop & keyof SsFileDropAttributes]?: SsFileDrop[K] } & { [K in keyof SsFileDrop & keyof SsFileDropAttributes as `attr:${K}`]?: SsFileDropAttributes[K] } & { [K in keyof SsFileDrop & keyof SsFileDropAttributes as `prop:${K}`]?: SsFileDrop[K] };
+        "ss-file-item": Omit<SsFileItem, keyof SsFileItemAttributes> & { [K in keyof SsFileItem & keyof SsFileItemAttributes]?: SsFileItem[K] } & { [K in keyof SsFileItem & keyof SsFileItemAttributes as `attr:${K}`]?: SsFileItemAttributes[K] } & { [K in keyof SsFileItem & keyof SsFileItemAttributes as `prop:${K}`]?: SsFileItem[K] };
+        "ss-icon": Omit<SsIcon, keyof SsIconAttributes> & { [K in keyof SsIcon & keyof SsIconAttributes]?: SsIcon[K] } & { [K in keyof SsIcon & keyof SsIconAttributes as `attr:${K}`]?: SsIconAttributes[K] } & { [K in keyof SsIcon & keyof SsIconAttributes as `prop:${K}`]?: SsIcon[K] };
+        "ss-input": Omit<SsInput, keyof SsInputAttributes> & { [K in keyof SsInput & keyof SsInputAttributes]?: SsInput[K] } & { [K in keyof SsInput & keyof SsInputAttributes as `attr:${K}`]?: SsInputAttributes[K] } & { [K in keyof SsInput & keyof SsInputAttributes as `prop:${K}`]?: SsInput[K] };
+        "ss-input-group": Omit<SsInputGroup, keyof SsInputGroupAttributes> & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes]?: SsInputGroup[K] } & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes as `attr:${K}`]?: SsInputGroupAttributes[K] } & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes as `prop:${K}`]?: SsInputGroup[K] };
+        "ss-label": Omit<SsLabel, keyof SsLabelAttributes> & { [K in keyof SsLabel & keyof SsLabelAttributes]?: SsLabel[K] } & { [K in keyof SsLabel & keyof SsLabelAttributes as `attr:${K}`]?: SsLabelAttributes[K] } & { [K in keyof SsLabel & keyof SsLabelAttributes as `prop:${K}`]?: SsLabel[K] };
+        "ss-link": Omit<SsLink, keyof SsLinkAttributes> & { [K in keyof SsLink & keyof SsLinkAttributes]?: SsLink[K] } & { [K in keyof SsLink & keyof SsLinkAttributes as `attr:${K}`]?: SsLinkAttributes[K] } & { [K in keyof SsLink & keyof SsLinkAttributes as `prop:${K}`]?: SsLink[K] };
+        "ss-modal": Omit<SsModal, keyof SsModalAttributes> & { [K in keyof SsModal & keyof SsModalAttributes]?: SsModal[K] } & { [K in keyof SsModal & keyof SsModalAttributes as `attr:${K}`]?: SsModalAttributes[K] } & { [K in keyof SsModal & keyof SsModalAttributes as `prop:${K}`]?: SsModal[K] };
+        "ss-nav": Omit<SsNav, keyof SsNavAttributes> & { [K in keyof SsNav & keyof SsNavAttributes]?: SsNav[K] } & { [K in keyof SsNav & keyof SsNavAttributes as `attr:${K}`]?: SsNavAttributes[K] } & { [K in keyof SsNav & keyof SsNavAttributes as `prop:${K}`]?: SsNav[K] };
+        "ss-nav-item": Omit<SsNavItem, keyof SsNavItemAttributes> & { [K in keyof SsNavItem & keyof SsNavItemAttributes]?: SsNavItem[K] } & { [K in keyof SsNavItem & keyof SsNavItemAttributes as `attr:${K}`]?: SsNavItemAttributes[K] } & { [K in keyof SsNavItem & keyof SsNavItemAttributes as `prop:${K}`]?: SsNavItem[K] };
+        "ss-option": Omit<SsOption, keyof SsOptionAttributes> & { [K in keyof SsOption & keyof SsOptionAttributes]?: SsOption[K] } & { [K in keyof SsOption & keyof SsOptionAttributes as `attr:${K}`]?: SsOptionAttributes[K] } & { [K in keyof SsOption & keyof SsOptionAttributes as `prop:${K}`]?: SsOption[K] };
+        "ss-pagination": Omit<SsPagination, keyof SsPaginationAttributes> & { [K in keyof SsPagination & keyof SsPaginationAttributes]?: SsPagination[K] } & { [K in keyof SsPagination & keyof SsPaginationAttributes as `attr:${K}`]?: SsPaginationAttributes[K] } & { [K in keyof SsPagination & keyof SsPaginationAttributes as `prop:${K}`]?: SsPagination[K] };
+        "ss-popover": Omit<SsPopover, keyof SsPopoverAttributes> & { [K in keyof SsPopover & keyof SsPopoverAttributes]?: SsPopover[K] } & { [K in keyof SsPopover & keyof SsPopoverAttributes as `attr:${K}`]?: SsPopoverAttributes[K] } & { [K in keyof SsPopover & keyof SsPopoverAttributes as `prop:${K}`]?: SsPopover[K] };
+        "ss-progress": Omit<SsProgress, keyof SsProgressAttributes> & { [K in keyof SsProgress & keyof SsProgressAttributes]?: SsProgress[K] } & { [K in keyof SsProgress & keyof SsProgressAttributes as `attr:${K}`]?: SsProgressAttributes[K] } & { [K in keyof SsProgress & keyof SsProgressAttributes as `prop:${K}`]?: SsProgress[K] };
+        "ss-radio": Omit<SsRadio, keyof SsRadioAttributes> & { [K in keyof SsRadio & keyof SsRadioAttributes]?: SsRadio[K] } & { [K in keyof SsRadio & keyof SsRadioAttributes as `attr:${K}`]?: SsRadioAttributes[K] } & { [K in keyof SsRadio & keyof SsRadioAttributes as `prop:${K}`]?: SsRadio[K] };
+        "ss-radio-group": Omit<SsRadioGroup, keyof SsRadioGroupAttributes> & { [K in keyof SsRadioGroup & keyof SsRadioGroupAttributes]?: SsRadioGroup[K] } & { [K in keyof SsRadioGroup & keyof SsRadioGroupAttributes as `attr:${K}`]?: SsRadioGroupAttributes[K] } & { [K in keyof SsRadioGroup & keyof SsRadioGroupAttributes as `prop:${K}`]?: SsRadioGroup[K] };
+        "ss-search-select": Omit<SsSearchSelect, keyof SsSearchSelectAttributes> & { [K in keyof SsSearchSelect & keyof SsSearchSelectAttributes]?: SsSearchSelect[K] } & { [K in keyof SsSearchSelect & keyof SsSearchSelectAttributes as `attr:${K}`]?: SsSearchSelectAttributes[K] } & { [K in keyof SsSearchSelect & keyof SsSearchSelectAttributes as `prop:${K}`]?: SsSearchSelect[K] };
+        "ss-select": Omit<SsSelect, keyof SsSelectAttributes> & { [K in keyof SsSelect & keyof SsSelectAttributes]?: SsSelect[K] } & { [K in keyof SsSelect & keyof SsSelectAttributes as `attr:${K}`]?: SsSelectAttributes[K] } & { [K in keyof SsSelect & keyof SsSelectAttributes as `prop:${K}`]?: SsSelect[K] };
+        "ss-skeleton": Omit<SsSkeleton, keyof SsSkeletonAttributes> & { [K in keyof SsSkeleton & keyof SsSkeletonAttributes]?: SsSkeleton[K] } & { [K in keyof SsSkeleton & keyof SsSkeletonAttributes as `attr:${K}`]?: SsSkeletonAttributes[K] } & { [K in keyof SsSkeleton & keyof SsSkeletonAttributes as `prop:${K}`]?: SsSkeleton[K] };
+        "ss-slider": Omit<SsSlider, keyof SsSliderAttributes> & { [K in keyof SsSlider & keyof SsSliderAttributes]?: SsSlider[K] } & { [K in keyof SsSlider & keyof SsSliderAttributes as `attr:${K}`]?: SsSliderAttributes[K] } & { [K in keyof SsSlider & keyof SsSliderAttributes as `prop:${K}`]?: SsSlider[K] };
+        "ss-sparkline": Omit<SsSparkline, keyof SsSparklineAttributes> & { [K in keyof SsSparkline & keyof SsSparklineAttributes]?: SsSparkline[K] } & { [K in keyof SsSparkline & keyof SsSparklineAttributes as `attr:${K}`]?: SsSparklineAttributes[K] } & { [K in keyof SsSparkline & keyof SsSparklineAttributes as `prop:${K}`]?: SsSparkline[K] };
+        "ss-spinner": Omit<SsSpinner, keyof SsSpinnerAttributes> & { [K in keyof SsSpinner & keyof SsSpinnerAttributes]?: SsSpinner[K] } & { [K in keyof SsSpinner & keyof SsSpinnerAttributes as `attr:${K}`]?: SsSpinnerAttributes[K] } & { [K in keyof SsSpinner & keyof SsSpinnerAttributes as `prop:${K}`]?: SsSpinner[K] };
+        "ss-stat": Omit<SsStat, keyof SsStatAttributes> & { [K in keyof SsStat & keyof SsStatAttributes]?: SsStat[K] } & { [K in keyof SsStat & keyof SsStatAttributes as `attr:${K}`]?: SsStatAttributes[K] } & { [K in keyof SsStat & keyof SsStatAttributes as `prop:${K}`]?: SsStat[K] };
+        "ss-step": Omit<SsStep, keyof SsStepAttributes> & { [K in keyof SsStep & keyof SsStepAttributes]?: SsStep[K] } & { [K in keyof SsStep & keyof SsStepAttributes as `attr:${K}`]?: SsStepAttributes[K] } & { [K in keyof SsStep & keyof SsStepAttributes as `prop:${K}`]?: SsStep[K] };
+        "ss-stepper": Omit<SsStepper, keyof SsStepperAttributes> & { [K in keyof SsStepper & keyof SsStepperAttributes]?: SsStepper[K] } & { [K in keyof SsStepper & keyof SsStepperAttributes as `attr:${K}`]?: SsStepperAttributes[K] } & { [K in keyof SsStepper & keyof SsStepperAttributes as `prop:${K}`]?: SsStepper[K] };
+        "ss-switch": Omit<SsSwitch, keyof SsSwitchAttributes> & { [K in keyof SsSwitch & keyof SsSwitchAttributes]?: SsSwitch[K] } & { [K in keyof SsSwitch & keyof SsSwitchAttributes as `attr:${K}`]?: SsSwitchAttributes[K] } & { [K in keyof SsSwitch & keyof SsSwitchAttributes as `prop:${K}`]?: SsSwitch[K] };
+        "ss-tab": Omit<SsTab, keyof SsTabAttributes> & { [K in keyof SsTab & keyof SsTabAttributes]?: SsTab[K] } & { [K in keyof SsTab & keyof SsTabAttributes as `attr:${K}`]?: SsTabAttributes[K] } & { [K in keyof SsTab & keyof SsTabAttributes as `prop:${K}`]?: SsTab[K] };
+        "ss-table": Omit<SsTable, keyof SsTableAttributes> & { [K in keyof SsTable & keyof SsTableAttributes]?: SsTable[K] } & { [K in keyof SsTable & keyof SsTableAttributes as `attr:${K}`]?: SsTableAttributes[K] } & { [K in keyof SsTable & keyof SsTableAttributes as `prop:${K}`]?: SsTable[K] };
+        "ss-tabs": Omit<SsTabs, keyof SsTabsAttributes> & { [K in keyof SsTabs & keyof SsTabsAttributes]?: SsTabs[K] } & { [K in keyof SsTabs & keyof SsTabsAttributes as `attr:${K}`]?: SsTabsAttributes[K] } & { [K in keyof SsTabs & keyof SsTabsAttributes as `prop:${K}`]?: SsTabs[K] };
+        "ss-textarea": Omit<SsTextarea, keyof SsTextareaAttributes> & { [K in keyof SsTextarea & keyof SsTextareaAttributes]?: SsTextarea[K] } & { [K in keyof SsTextarea & keyof SsTextareaAttributes as `attr:${K}`]?: SsTextareaAttributes[K] } & { [K in keyof SsTextarea & keyof SsTextareaAttributes as `prop:${K}`]?: SsTextarea[K] };
+        "ss-timeline": Omit<SsTimeline, keyof SsTimelineAttributes> & { [K in keyof SsTimeline & keyof SsTimelineAttributes]?: SsTimeline[K] } & { [K in keyof SsTimeline & keyof SsTimelineAttributes as `attr:${K}`]?: SsTimelineAttributes[K] } & { [K in keyof SsTimeline & keyof SsTimelineAttributes as `prop:${K}`]?: SsTimeline[K] };
+        "ss-timeline-item": Omit<SsTimelineItem, keyof SsTimelineItemAttributes> & { [K in keyof SsTimelineItem & keyof SsTimelineItemAttributes]?: SsTimelineItem[K] } & { [K in keyof SsTimelineItem & keyof SsTimelineItemAttributes as `attr:${K}`]?: SsTimelineItemAttributes[K] } & { [K in keyof SsTimelineItem & keyof SsTimelineItemAttributes as `prop:${K}`]?: SsTimelineItem[K] };
+        "ss-toast": Omit<SsToast, keyof SsToastAttributes> & { [K in keyof SsToast & keyof SsToastAttributes]?: SsToast[K] } & { [K in keyof SsToast & keyof SsToastAttributes as `attr:${K}`]?: SsToastAttributes[K] } & { [K in keyof SsToast & keyof SsToastAttributes as `prop:${K}`]?: SsToast[K] };
+        "ss-toaster": Omit<SsToaster, keyof SsToasterAttributes> & { [K in keyof SsToaster & keyof SsToasterAttributes]?: SsToaster[K] } & { [K in keyof SsToaster & keyof SsToasterAttributes as `attr:${K}`]?: SsToasterAttributes[K] } & { [K in keyof SsToaster & keyof SsToasterAttributes as `prop:${K}`]?: SsToaster[K] };
+        "ss-tooltip": Omit<SsTooltip, keyof SsTooltipAttributes> & { [K in keyof SsTooltip & keyof SsTooltipAttributes]?: SsTooltip[K] } & { [K in keyof SsTooltip & keyof SsTooltipAttributes as `attr:${K}`]?: SsTooltipAttributes[K] } & { [K in keyof SsTooltip & keyof SsTooltipAttributes as `prop:${K}`]?: SsTooltip[K] };
+        "ss-typography": Omit<SsTypography, keyof SsTypographyAttributes> & { [K in keyof SsTypography & keyof SsTypographyAttributes]?: SsTypography[K] } & { [K in keyof SsTypography & keyof SsTypographyAttributes as `attr:${K}`]?: SsTypographyAttributes[K] } & { [K in keyof SsTypography & keyof SsTypographyAttributes as `prop:${K}`]?: SsTypography[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -8309,7 +9041,7 @@ declare module "@stencil/core" {
              * still goes through the headers and into each open section in page order;
              * the arrows are a shortcut, not a replacement.
              */
-            "ss-accordion": LocalJSX.SsAccordion & JSXBase.HTMLAttributes<HTMLSsAccordionElement>;
+            "ss-accordion": LocalJSX.IntrinsicElements["ss-accordion"] & JSXBase.HTMLAttributes<HTMLSsAccordionElement>;
             /**
              * A heading that shows and hides the section under it.
              * It follows the WAI-ARIA disclosure pattern the accordion is built from: the
@@ -8321,7 +9053,7 @@ declare module "@stencil/core" {
              * It works alone as a single disclosure. Inside an `ss-accordion` it also takes
              * part in single-open behaviour and arrow-key movement between headers.
              */
-            "ss-accordion-item": LocalJSX.SsAccordionItem & JSXBase.HTMLAttributes<HTMLSsAccordionItemElement>;
+            "ss-accordion-item": LocalJSX.IntrinsicElements["ss-accordion-item"] & JSXBase.HTMLAttributes<HTMLSsAccordionItemElement>;
             /**
              * A message block that states what happened and, when it matters, interrupts to
              * say so.
@@ -8329,8 +9061,8 @@ declare module "@stencil/core" {
              * supplies the words, and any icon or actions, through slots. There is no
              * built-in icon set, following `ss-icon`, which is also a slot.
              */
-            "ss-alert": LocalJSX.SsAlert & JSXBase.HTMLAttributes<HTMLSsAlertElement>;
-            "ss-avatar": LocalJSX.SsAvatar & JSXBase.HTMLAttributes<HTMLSsAvatarElement>;
+            "ss-alert": LocalJSX.IntrinsicElements["ss-alert"] & JSXBase.HTMLAttributes<HTMLSsAlertElement>;
+            "ss-avatar": LocalJSX.IntrinsicElements["ss-avatar"] & JSXBase.HTMLAttributes<HTMLSsAvatarElement>;
             /**
              * Overlaps a set of avatars into one stack, with an optional count for the ones
              * it does not show.
@@ -8343,8 +9075,8 @@ declare module "@stencil/core" {
              * itself with its scope class, never the children the caller slots in, so
              * `.ss-avatar-group ss-avatar { … }` would match nothing.
              */
-            "ss-avatar-group": LocalJSX.SsAvatarGroup & JSXBase.HTMLAttributes<HTMLSsAvatarGroupElement>;
-            "ss-badge": LocalJSX.SsBadge & JSXBase.HTMLAttributes<HTMLSsBadgeElement>;
+            "ss-avatar-group": LocalJSX.IntrinsicElements["ss-avatar-group"] & JSXBase.HTMLAttributes<HTMLSsAvatarGroupElement>;
+            "ss-badge": LocalJSX.IntrinsicElements["ss-badge"] & JSXBase.HTMLAttributes<HTMLSsBadgeElement>;
             /**
              * A grid of tiles of different sizes (`ss-bento-item`), for a landing page or
              * a dashboard alike.
@@ -8354,13 +9086,13 @@ declare module "@stencil/core" {
              * tile is a single cell. The count is measured, since a container query cannot
              * read a custom property.
              */
-            "ss-bento": LocalJSX.SsBento & JSXBase.HTMLAttributes<HTMLSsBentoElement>;
+            "ss-bento": LocalJSX.IntrinsicElements["ss-bento"] & JSXBase.HTMLAttributes<HTMLSsBentoElement>;
             /**
              * One tile of an `ss-bento`: a cell that spans columns and rows. It draws
              * nothing of its own; what is inside (an `ss-card`, a chart, an image) does,
              * and is stretched to fill the cell.
              */
-            "ss-bento-item": LocalJSX.SsBentoItem & JSXBase.HTMLAttributes<HTMLSsBentoItemElement>;
+            "ss-bento-item": LocalJSX.IntrinsicElements["ss-bento-item"] & JSXBase.HTMLAttributes<HTMLSsBentoItemElement>;
             /**
              * The trail of pages leading to the one being read.
              * The trail owns the separator, the sizing and which step is the current page;
@@ -8368,7 +9100,7 @@ declare module "@stencil/core" {
              * children. The last step is marked as current, so a reader is told where they
              * are rather than being offered a link to where they already are.
              */
-            "ss-breadcrumb": LocalJSX.SsBreadcrumb & JSXBase.HTMLAttributes<HTMLSsBreadcrumbElement>;
+            "ss-breadcrumb": LocalJSX.IntrinsicElements["ss-breadcrumb"] & JSXBase.HTMLAttributes<HTMLSsBreadcrumbElement>;
             /**
              * One step in a breadcrumb trail.
              * It exists because a separator cannot be drawn between slotted children: CSS
@@ -8379,8 +9111,8 @@ declare module "@stencil/core" {
              * The last step is the page the reader is already on, so it is text rather than
              * a link, and carries `aria-current="page"`.
              */
-            "ss-breadcrumb-item": LocalJSX.SsBreadcrumbItem & JSXBase.HTMLAttributes<HTMLSsBreadcrumbItemElement>;
-            "ss-button": LocalJSX.SsButton & JSXBase.HTMLAttributes<HTMLSsButtonElement>;
+            "ss-breadcrumb-item": LocalJSX.IntrinsicElements["ss-breadcrumb-item"] & JSXBase.HTMLAttributes<HTMLSsBreadcrumbItemElement>;
+            "ss-button": LocalJSX.IntrinsicElements["ss-button"] & JSXBase.HTMLAttributes<HTMLSsButtonElement>;
             /**
              * Presents a set of related actions as one group: shared sizing and styling in
              * one place, and an accessible name for the set.
@@ -8390,7 +9122,7 @@ declare module "@stencil/core" {
              * a border radius in there. Attaching applies to a horizontal row: a vertical
              * group would need to flatten block corners, which `join` does not describe.
              */
-            "ss-button-group": LocalJSX.SsButtonGroup & JSXBase.HTMLAttributes<HTMLSsButtonGroupElement>;
+            "ss-button-group": LocalJSX.IntrinsicElements["ss-button-group"] & JSXBase.HTMLAttributes<HTMLSsButtonGroupElement>;
             /**
              * A month grid to choose a date from: the WAI-ARIA date picker grid.
              * It only shows. A choice updates `value` at once, the way a native control
@@ -8400,7 +9132,7 @@ declare module "@stencil/core" {
              * Dates are ISO 8601 strings and never pass through local time, so no time
              * zone moves a day.
              */
-            "ss-calendar": LocalJSX.SsCalendar & JSXBase.HTMLAttributes<HTMLSsCalendarElement>;
+            "ss-calendar": LocalJSX.IntrinsicElements["ss-calendar"] & JSXBase.HTMLAttributes<HTMLSsCalendarElement>;
             /**
              * A surface that groups related content, with optional media, header and footer
              * regions around it.
@@ -8418,8 +9150,8 @@ declare module "@stencil/core" {
              * Each region collapses when nothing is slotted into it, so an unused header
              * leaves no gap and draws no divider.
              */
-            "ss-card": LocalJSX.SsCard & JSXBase.HTMLAttributes<HTMLSsCardElement>;
-            "ss-checkbox": LocalJSX.SsCheckbox & JSXBase.HTMLAttributes<HTMLSsCheckboxElement>;
+            "ss-card": LocalJSX.IntrinsicElements["ss-card"] & JSXBase.HTMLAttributes<HTMLSsCardElement>;
+            "ss-checkbox": LocalJSX.IntrinsicElements["ss-checkbox"] & JSXBase.HTMLAttributes<HTMLSsCheckboxElement>;
             /**
              * Presents N `ss-checkbox` children as one `string[]` value and one change
              * event, with group semantics and an optional select-all master.
@@ -8427,8 +9159,8 @@ declare module "@stencil/core" {
              * left uncoordinated, and two checkboxes sharing a value toggle together,
              * because the aggregate holds values rather than element identities.
              */
-            "ss-checkbox-group": LocalJSX.SsCheckboxGroup & JSXBase.HTMLAttributes<HTMLSsCheckboxGroupElement>;
-            "ss-combobox": LocalJSX.SsCombobox & JSXBase.HTMLAttributes<HTMLSsComboboxElement>;
+            "ss-checkbox-group": LocalJSX.IntrinsicElements["ss-checkbox-group"] & JSXBase.HTMLAttributes<HTMLSsCheckboxGroupElement>;
+            "ss-combobox": LocalJSX.IntrinsicElements["ss-combobox"] & JSXBase.HTMLAttributes<HTMLSsComboboxElement>;
             /**
              * A date field: type the date in the page's own order, or choose it from a
              * calendar. One date, or a range in two inputs.
@@ -8436,8 +9168,8 @@ declare module "@stencil/core" {
              * `<input type="date">`; a range submits two entries under `name`, start then
              * end. Validity is reported through the form as a native field's would be.
              */
-            "ss-date-picker": LocalJSX.SsDatePicker & JSXBase.HTMLAttributes<HTMLSsDatePickerElement>;
-            "ss-divider": LocalJSX.SsDivider & JSXBase.HTMLAttributes<HTMLSsDividerElement>;
+            "ss-date-picker": LocalJSX.IntrinsicElements["ss-date-picker"] & JSXBase.HTMLAttributes<HTMLSsDatePickerElement>;
+            "ss-divider": LocalJSX.IntrinsicElements["ss-divider"] & JSXBase.HTMLAttributes<HTMLSsDividerElement>;
             /**
              * A panel that enters from an edge of the viewport.
              * Modal by default, like `ss-modal`: focus is trapped, the page behind is
@@ -8447,7 +9179,7 @@ declare module "@stencil/core" {
              * Rendered scoped rather than shadow, for the reason `ss-modal` is: the focus
              * trap has to see the caller's controls.
              */
-            "ss-drawer": LocalJSX.SsDrawer & JSXBase.HTMLAttributes<HTMLSsDrawerElement>;
+            "ss-drawer": LocalJSX.IntrinsicElements["ss-drawer"] & JSXBase.HTMLAttributes<HTMLSsDrawerElement>;
             /**
              * A button that opens a list of actions.
              * It follows the WAI-ARIA menu button pattern, because that is what a screen
@@ -8460,7 +9192,7 @@ declare module "@stencil/core" {
              * however long it is.
              * A menu is for actions. For a value a form submits, use `ss-select`.
              */
-            "ss-dropdown": LocalJSX.SsDropdown & JSXBase.HTMLAttributes<HTMLSsDropdownElement>;
+            "ss-dropdown": LocalJSX.IntrinsicElements["ss-dropdown"] & JSXBase.HTMLAttributes<HTMLSsDropdownElement>;
             /**
              * One action in an `ss-dropdown` menu.
              * The item is the host itself: `role="menuitem"` and the roving focus both sit
@@ -8470,14 +9202,14 @@ declare module "@stencil/core" {
              * It does nothing on its own. The menu listens for the press and reports the
              * item's value, so a set of items needs one listener, not one per item.
              */
-            "ss-dropdown-item": LocalJSX.SsDropdownItem & JSXBase.HTMLAttributes<HTMLSsDropdownItemElement>;
+            "ss-dropdown-item": LocalJSX.IntrinsicElements["ss-dropdown-item"] & JSXBase.HTMLAttributes<HTMLSsDropdownItemElement>;
             /**
              * What a list, a table or a page shows when there is nothing in it yet: an
              * icon or illustration, a title, a line on why, and what to do about it.
              * It only shows. Whether the list is empty, loading or failed is the shell's
              * call; the shell puts the empty state there when it is empty.
              */
-            "ss-empty-state": LocalJSX.SsEmptyState & JSXBase.HTMLAttributes<HTMLSsEmptyStateElement>;
+            "ss-empty-state": LocalJSX.IntrinsicElements["ss-empty-state"] & JSXBase.HTMLAttributes<HTMLSsEmptyStateElement>;
             /**
              * Associates one form control with its label, helper text and error message,
              * generating the ids and coordinating the state that a consumer would otherwise
@@ -8489,7 +9221,7 @@ declare module "@stencil/core" {
              * given. State the field was not given is left as the caller set it on the
              * control; the field only clears what it applied itself.
              */
-            "ss-field": LocalJSX.SsField & JSXBase.HTMLAttributes<HTMLSsFieldElement>;
+            "ss-field": LocalJSX.IntrinsicElements["ss-field"] & JSXBase.HTMLAttributes<HTMLSsFieldElement>;
             /**
              * A zone to drop files on, or to pick them from the device.
              * It only reports. It keeps no list: each drop or pick emits
@@ -8497,7 +9229,7 @@ declare module "@stencil/core" {
              * is empty again. Size limits, uploads and the list of files (`ss-file-item`)
              * are the shell's.
              */
-            "ss-file-drop": LocalJSX.SsFileDrop & JSXBase.HTMLAttributes<HTMLSsFileDropElement>;
+            "ss-file-drop": LocalJSX.IntrinsicElements["ss-file-drop"] & JSXBase.HTMLAttributes<HTMLSsFileDropElement>;
             /**
              * One file in a list: its name and size, how its upload is going, and a way
              * to take it out.
@@ -8505,9 +9237,9 @@ declare module "@stencil/core" {
              * and removes the item when `ssRemove` asks to; it also renders the list
              * around the items (`<ul>` or `role="list"`).
              */
-            "ss-file-item": LocalJSX.SsFileItem & JSXBase.HTMLAttributes<HTMLSsFileItemElement>;
-            "ss-icon": LocalJSX.SsIcon & JSXBase.HTMLAttributes<HTMLSsIconElement>;
-            "ss-input": LocalJSX.SsInput & JSXBase.HTMLAttributes<HTMLSsInputElement>;
+            "ss-file-item": LocalJSX.IntrinsicElements["ss-file-item"] & JSXBase.HTMLAttributes<HTMLSsFileItemElement>;
+            "ss-icon": LocalJSX.IntrinsicElements["ss-icon"] & JSXBase.HTMLAttributes<HTMLSsIconElement>;
+            "ss-input": LocalJSX.IntrinsicElements["ss-input"] & JSXBase.HTMLAttributes<HTMLSsInputElement>;
             /**
              * Joins a control to the addons beside it — a currency symbol, a unit, a button
              * — so the set reads as one field.
@@ -8516,9 +9248,9 @@ declare module "@stencil/core" {
              * its own shadow root, and no wrapper can reach a border radius in there. That
              * is also why the addon, not the control, is what this component draws.
              */
-            "ss-input-group": LocalJSX.SsInputGroup & JSXBase.HTMLAttributes<HTMLSsInputGroupElement>;
-            "ss-label": LocalJSX.SsLabel & JSXBase.HTMLAttributes<HTMLSsLabelElement>;
-            "ss-link": LocalJSX.SsLink & JSXBase.HTMLAttributes<HTMLSsLinkElement>;
+            "ss-input-group": LocalJSX.IntrinsicElements["ss-input-group"] & JSXBase.HTMLAttributes<HTMLSsInputGroupElement>;
+            "ss-label": LocalJSX.IntrinsicElements["ss-label"] & JSXBase.HTMLAttributes<HTMLSsLabelElement>;
+            "ss-link": LocalJSX.IntrinsicElements["ss-link"] & JSXBase.HTMLAttributes<HTMLSsLinkElement>;
             /**
              * A dialog that takes over the page until it is answered.
              * It is the first consumer of the overlay utilities, and it is what proves
@@ -8529,7 +9261,7 @@ declare module "@stencil/core" {
              * a shadow root would find only what the dialog itself renders — a dialog full
              * of the caller's controls would look empty and trap focus on nothing.
              */
-            "ss-modal": LocalJSX.SsModal & JSXBase.HTMLAttributes<HTMLSsModalElement>;
+            "ss-modal": LocalJSX.IntrinsicElements["ss-modal"] & JSXBase.HTMLAttributes<HTMLSsModalElement>;
             /**
              * A site's navigation: a named landmark holding a list of links, one of them
              * marked as the page the reader is on.
@@ -8542,7 +9274,7 @@ declare module "@stencil/core" {
              * Ctrl, Cmd, Shift or Alt, which the reader uses to open a new tab or window —
              * is left to the browser and changes nothing here.
              */
-            "ss-nav": LocalJSX.SsNav & JSXBase.HTMLAttributes<HTMLSsNavElement>;
+            "ss-nav": LocalJSX.IntrinsicElements["ss-nav"] & JSXBase.HTMLAttributes<HTMLSsNavElement>;
             /**
              * One link in an `ss-nav`.
              * It renders a real `<a>`, and marks it with `aria-current="page"` when it is
@@ -8553,7 +9285,7 @@ declare module "@stencil/core" {
              * it loses its `href`, so it drops out of the tab order, and is announced as a
              * disabled link.
              */
-            "ss-nav-item": LocalJSX.SsNavItem & JSXBase.HTMLAttributes<HTMLSsNavItemElement>;
+            "ss-nav-item": LocalJSX.IntrinsicElements["ss-nav-item"] & JSXBase.HTMLAttributes<HTMLSsNavItemElement>;
             /**
              * One option of an `ss-search-select`, written in HTML. It is data only: it
              * draws nothing, and the select reads its value, text, `disabled` and
@@ -8562,7 +9294,7 @@ declare module "@stencil/core" {
              * ids tying the field to the active option resolve.
              * When anything about it changes, it tells the select to read the list again.
              */
-            "ss-option": LocalJSX.SsOption & JSXBase.HTMLAttributes<HTMLSsOptionElement>;
+            "ss-option": LocalJSX.IntrinsicElements["ss-option"] & JSXBase.HTMLAttributes<HTMLSsOptionElement>;
             /**
              * Page navigation for a list that does not fit on one screen.
              * Unlike the other molecules this one is driven by props rather than slots: a
@@ -8573,7 +9305,7 @@ declare module "@stencil/core" {
              * The component reports the page the reader asked for and updates its own
              * `page`; fetching the rows for it stays with the consumer.
              */
-            "ss-pagination": LocalJSX.SsPagination & JSXBase.HTMLAttributes<HTMLSsPaginationElement>;
+            "ss-pagination": LocalJSX.IntrinsicElements["ss-pagination"] & JSXBase.HTMLAttributes<HTMLSsPaginationElement>;
             /**
              * Content anchored to a trigger, which the reader opens, uses and puts away
              * without losing the page.
@@ -8586,14 +9318,14 @@ declare module "@stencil/core" {
              * to focus, and telling whether focus has left, both need to see the caller's
              * content, which a shadow root would hide.
              */
-            "ss-popover": LocalJSX.SsPopover & JSXBase.HTMLAttributes<HTMLSsPopoverElement>;
+            "ss-popover": LocalJSX.IntrinsicElements["ss-popover"] & JSXBase.HTMLAttributes<HTMLSsPopoverElement>;
             /**
              * How far along something is: a bar or a circle, with a value, or
              * indeterminate when the value is not known.
              * It only shows. Whoever hosts it owns the number and when it changes.
              */
-            "ss-progress": LocalJSX.SsProgress & JSXBase.HTMLAttributes<HTMLSsProgressElement>;
-            "ss-radio": LocalJSX.SsRadio & JSXBase.HTMLAttributes<HTMLSsRadioElement>;
+            "ss-progress": LocalJSX.IntrinsicElements["ss-progress"] & JSXBase.HTMLAttributes<HTMLSsProgressElement>;
+            "ss-radio": LocalJSX.IntrinsicElements["ss-radio"] & JSXBase.HTMLAttributes<HTMLSsRadioElement>;
             /**
              * Presents N `ss-radio` children as one selected value, one change event and
              * one set of group semantics, replacing the shared `name` a consumer would
@@ -8604,7 +9336,7 @@ declare module "@stencil/core" {
              * already do it. The group adds the name, the selected value, the accessible
              * grouping and the messages.
              */
-            "ss-radio-group": LocalJSX.SsRadioGroup & JSXBase.HTMLAttributes<HTMLSsRadioGroupElement>;
+            "ss-radio-group": LocalJSX.IntrinsicElements["ss-radio-group"] & JSXBase.HTMLAttributes<HTMLSsRadioGroupElement>;
             /**
              * A select you type into to filter: a WAI-ARIA combobox over a listbox.
              * It only shows. The options come from `ss-option` children or from the
@@ -8623,8 +9355,8 @@ declare module "@stencil/core" {
              * the text; Tab closes and moves on. Leaving the field restores the selected
              * label, or clears the selection when the text was emptied.
              */
-            "ss-search-select": LocalJSX.SsSearchSelect & JSXBase.HTMLAttributes<HTMLSsSearchSelectElement>;
-            "ss-select": LocalJSX.SsSelect & JSXBase.HTMLAttributes<HTMLSsSelectElement>;
+            "ss-search-select": LocalJSX.IntrinsicElements["ss-search-select"] & JSXBase.HTMLAttributes<HTMLSsSearchSelectElement>;
+            "ss-select": LocalJSX.IntrinsicElements["ss-select"] & JSXBase.HTMLAttributes<HTMLSsSelectElement>;
             /**
              * A placeholder that holds the place of content still loading, in roughly its
              * shape, and pulses slowly while it waits.
@@ -8635,8 +9367,8 @@ declare module "@stencil/core" {
              * `height`). Text lines are one line of the surrounding font tall, and the
              * last of several is shorter, as a paragraph's last line is.
              */
-            "ss-skeleton": LocalJSX.SsSkeleton & JSXBase.HTMLAttributes<HTMLSsSkeletonElement>;
-            "ss-slider": LocalJSX.SsSlider & JSXBase.HTMLAttributes<HTMLSsSliderElement>;
+            "ss-skeleton": LocalJSX.IntrinsicElements["ss-skeleton"] & JSXBase.HTMLAttributes<HTMLSsSkeletonElement>;
+            "ss-slider": LocalJSX.IntrinsicElements["ss-slider"] & JSXBase.HTMLAttributes<HTMLSsSliderElement>;
             /**
              * A small line chart of a series: the shape of a trend, without axes or
              * values. It works alone (a table cell, a card) and inside an `ss-stat`.
@@ -8644,8 +9376,8 @@ declare module "@stencil/core" {
              * reader needs, written by the shell ("Sales, last 7 days: up from 120 to
              * 180"); without one it is decoration, hidden from assistive technology.
              */
-            "ss-sparkline": LocalJSX.SsSparkline & JSXBase.HTMLAttributes<HTMLSsSparklineElement>;
-            "ss-spinner": LocalJSX.SsSpinner & JSXBase.HTMLAttributes<HTMLSsSpinnerElement>;
+            "ss-sparkline": LocalJSX.IntrinsicElements["ss-sparkline"] & JSXBase.HTMLAttributes<HTMLSsSparklineElement>;
+            "ss-spinner": LocalJSX.IntrinsicElements["ss-spinner"] & JSXBase.HTMLAttributes<HTMLSsSpinnerElement>;
             /**
              * A metric: what is measured, its value, and how it changed. The tile a
              * dashboard or a bento holds; it has no surface of its own, so it sits in an
@@ -8653,7 +9385,7 @@ declare module "@stencil/core" {
              * It only shows. The shell formats the value and the change ("$12.400",
              * "+12 %") and says which way it went; the stat colors it and says it in words.
              */
-            "ss-stat": LocalJSX.SsStat & JSXBase.HTMLAttributes<HTMLSsStatElement>;
+            "ss-stat": LocalJSX.IntrinsicElements["ss-stat"] & JSXBase.HTMLAttributes<HTMLSsStatElement>;
             /**
              * One step of an `ss-stepper`: its marker, label and description, and the
              * line to the next step.
@@ -8661,7 +9393,7 @@ declare module "@stencil/core" {
              * and the page shows the current step's content. Its position, derived state
              * and whether it can be pressed are set by `ss-stepper`.
              */
-            "ss-step": LocalJSX.SsStep & JSXBase.HTMLAttributes<HTMLSsStepElement>;
+            "ss-step": LocalJSX.IntrinsicElements["ss-step"] & JSXBase.HTMLAttributes<HTMLSsStepElement>;
             /**
              * Where the reader is in a sequence of steps.
              * It only shows: the page decides which step is current, which are done or
@@ -8674,8 +9406,8 @@ declare module "@stencil/core" {
              * as the token is observed with the host, so the threshold is right even when
              * the tokens arrive after the stepper renders.
              */
-            "ss-stepper": LocalJSX.SsStepper & JSXBase.HTMLAttributes<HTMLSsStepperElement>;
-            "ss-switch": LocalJSX.SsSwitch & JSXBase.HTMLAttributes<HTMLSsSwitchElement>;
+            "ss-stepper": LocalJSX.IntrinsicElements["ss-stepper"] & JSXBase.HTMLAttributes<HTMLSsStepperElement>;
+            "ss-switch": LocalJSX.IntrinsicElements["ss-switch"] & JSXBase.HTMLAttributes<HTMLSsSwitchElement>;
             /**
              * One tab of an `ss-tabs`: its label, and the panel shown while it is selected.
              * The button the reader presses is drawn by `ss-tabs`, in its tab list. What
@@ -8684,7 +9416,7 @@ declare module "@stencil/core" {
              * which tab names it — the same coordination by props the rest of the library
              * uses.
              */
-            "ss-tab": LocalJSX.SsTab & JSXBase.HTMLAttributes<HTMLSsTabElement>;
+            "ss-tab": LocalJSX.IntrinsicElements["ss-tab"] & JSXBase.HTMLAttributes<HTMLSsTabElement>;
             /**
              * Rows of data under a row of headers.
              * It is driven by data rather than markup — `columns` and `rows` are set as
@@ -8702,7 +9434,7 @@ declare module "@stencil/core" {
              * scroll area become a focusable region named after the caption, so a keyboard
              * user can scroll it. A table that fits adds no stop to the tab order.
              */
-            "ss-table": LocalJSX.SsTable & JSXBase.HTMLAttributes<HTMLSsTableElement>;
+            "ss-table": LocalJSX.IntrinsicElements["ss-table"] & JSXBase.HTMLAttributes<HTMLSsTableElement>;
             /**
              * A set of panels, one shown at a time, chosen from a row of tabs.
              * It follows the WAI-ARIA tabs pattern. The tab list is a single stop in the
@@ -8717,20 +9449,20 @@ declare module "@stencil/core" {
              * list, in the same tree as the panels it controls, so the ids tying the two
              * together resolve. The trade is that a tab label is text.
              */
-            "ss-tabs": LocalJSX.SsTabs & JSXBase.HTMLAttributes<HTMLSsTabsElement>;
-            "ss-textarea": LocalJSX.SsTextarea & JSXBase.HTMLAttributes<HTMLSsTextareaElement>;
+            "ss-tabs": LocalJSX.IntrinsicElements["ss-tabs"] & JSXBase.HTMLAttributes<HTMLSsTabsElement>;
+            "ss-textarea": LocalJSX.IntrinsicElements["ss-textarea"] & JSXBase.HTMLAttributes<HTMLSsTextareaElement>;
             /**
              * An activity or history feed: what happened, in order, each event with its
              * time and a marker.
              * It only shows, read-only: no current item, no navigation. Order is DOM
              * order; newest or oldest first is the shell's.
              */
-            "ss-timeline": LocalJSX.SsTimeline & JSXBase.HTMLAttributes<HTMLSsTimelineElement>;
+            "ss-timeline": LocalJSX.IntrinsicElements["ss-timeline"] & JSXBase.HTMLAttributes<HTMLSsTimelineElement>;
             /**
              * One event of an `ss-timeline`: a marker, a line down to the next event, its
              * time and whatever describes it.
              */
-            "ss-timeline-item": LocalJSX.SsTimelineItem & JSXBase.HTMLAttributes<HTMLSsTimelineItemElement>;
+            "ss-timeline-item": LocalJSX.IntrinsicElements["ss-timeline-item"] & JSXBase.HTMLAttributes<HTMLSsTimelineItemElement>;
             /**
              * A short message that appears, says what happened, and goes away on its own.
              * The message is an `ss-alert`, so it brings the alert's severity, layout and
@@ -8746,7 +9478,7 @@ declare module "@stencil/core" {
              * Scoped so the caller's content reaches the alert's own slots: it is moved
              * into the `ss-alert` element, where the alert slots it natively.
              */
-            "ss-toast": LocalJSX.SsToast & JSXBase.HTMLAttributes<HTMLSsToastElement>;
+            "ss-toast": LocalJSX.IntrinsicElements["ss-toast"] & JSXBase.HTMLAttributes<HTMLSsToastElement>;
             /**
              * The corner of the screen toasts appear in.
              * It pins its toasts to one corner, above everything else, and stacks them in
@@ -8762,7 +9494,7 @@ declare module "@stencil/core" {
              * direct child of the host, in the page flow, instead of in the fixed corner.
              * A shadow root slots a child the moment it is added.
              */
-            "ss-toaster": LocalJSX.SsToaster & JSXBase.HTMLAttributes<HTMLSsToasterElement>;
+            "ss-toaster": LocalJSX.IntrinsicElements["ss-toaster"] & JSXBase.HTMLAttributes<HTMLSsToasterElement>;
             /**
              * Rendered scoped rather than shadow because the description has to reach the
              * trigger. A tooltip's whole job is to describe the thing it points at, and
@@ -8770,8 +9502,8 @@ declare module "@stencil/core" {
              * reference never resolved and the trigger was announced with no description
              * at all — correct-looking markup, nothing reaching the user.
              */
-            "ss-tooltip": LocalJSX.SsTooltip & JSXBase.HTMLAttributes<HTMLSsTooltipElement>;
-            "ss-typography": LocalJSX.SsTypography & JSXBase.HTMLAttributes<HTMLSsTypographyElement>;
+            "ss-tooltip": LocalJSX.IntrinsicElements["ss-tooltip"] & JSXBase.HTMLAttributes<HTMLSsTooltipElement>;
+            "ss-typography": LocalJSX.IntrinsicElements["ss-typography"] & JSXBase.HTMLAttributes<HTMLSsTypographyElement>;
         }
     }
 }

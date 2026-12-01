@@ -16,13 +16,13 @@ are rather than being offered a link to where they already are.
 
 ## Properties
 
-| Property             | Attribute             | Description                                                                | Type                                 | Default        |
-| -------------------- | --------------------- | -------------------------------------------------------------------------- | ------------------------------------ | -------------- |
-| `accessibilityLabel` | `accessibility-label` | Accessible name for the trail, so a page with two of them stays navigable. | `string`                             | `'Breadcrumb'` |
-| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the rendered navigation element.              | `string \| { [x: string]: string; }` | `undefined`    |
-| `separator`          | `separator`           | Character drawn between steps.                                             | `string`                             | `'/'`          |
-| `size`               | `size`                | Size shared by every step.                                                 | `"lg" \| "md" \| "sm"`               | `'md'`         |
-| `xId`                | `x-id`                | Id applied to the rendered navigation element.                             | `string`                             | `undefined`    |
+| Property             | Attribute             | Description                                                                | Type                   | Default        |
+| -------------------- | --------------------- | -------------------------------------------------------------------------- | ---------------------- | -------------- |
+| `accessibilityLabel` | `accessibility-label` | Accessible name for the trail, so a page with two of them stays navigable. | `string`               | `'Breadcrumb'` |
+| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the rendered navigation element.              | `string`               | `undefined`    |
+| `separator`          | `separator`           | Character drawn between steps.                                             | `string`               | `'/'`          |
+| `size`               | `size`                | Size shared by every step.                                                 | `"lg" \| "md" \| "sm"` | `'md'`         |
+| `xId`                | `x-id`                | Id applied to the rendered navigation element.                             | `string`               | `undefined`    |
 
 
 ## Slots

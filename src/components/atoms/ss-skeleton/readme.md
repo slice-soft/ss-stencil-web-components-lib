@@ -20,12 +20,12 @@ last of several is shorter, as a paragraph's last line is.
 
 ## Properties
 
-| Property       | Attribute       | Description                                                                                             | Type                                 | Default     |
-| -------------- | --------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------ | ----------- |
-| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the root element; `width` and `height` size it.                            | `string \| { [x: string]: string; }` | `undefined` |
-| `lines`        | `lines`         | Number of text lines. Only for the text shape.                                                          | `number`                             | `1`         |
-| `shape`        | `shape`         | Shape of the content it stands for: lines of text, a block (an image, a card), or a circle (an avatar). | `"circle" \| "rect" \| "text"`       | `'text'`    |
-| `xId`          | `x-id`          | Id applied to the root element.                                                                         | `string`                             | `undefined` |
+| Property       | Attribute       | Description                                                                                             | Type                           | Default     |
+| -------------- | --------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------ | ----------- |
+| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the root element; `width` and `height` size it.                            | `string`                       | `undefined` |
+| `lines`        | `lines`         | Number of text lines. Only for the text shape.                                                          | `number`                       | `1`         |
+| `shape`        | `shape`         | Shape of the content it stands for: lines of text, a block (an image, a card), or a circle (an avatar). | `"circle" \| "rect" \| "text"` | `'text'`    |
+| `xId`          | `x-id`          | Id applied to the root element.                                                                         | `string`                       | `undefined` |
 
 
 ----------------------------------------------

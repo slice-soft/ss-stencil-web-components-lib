@@ -22,13 +22,13 @@ is left to the browser and changes nothing here.
 
 ## Properties
 
-| Property             | Attribute             | Description                                                                                                      | Type                                 | Default        |
-| -------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------ | -------------- |
-| `accessibilityLabel` | `accessibility-label` | Accessible name for the landmark, so a page with two navigations tells them apart.                               | `string`                             | `'Main'`       |
-| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the navigation element.                                                             | `string \| { [x: string]: string; }` | `undefined`    |
-| `orientation`        | `orientation`         | Direction the items run in.                                                                                      | `"horizontal" \| "vertical"`         | `'horizontal'` |
-| `value`              | `value`               | Value of the current item, marked as the page the reader is on. Updated when an item is followed, and reflected. | `string`                             | `undefined`    |
-| `xId`                | `x-id`                | Id applied to the navigation element; also included in the ssChange detail.                                      | `string`                             | `undefined`    |
+| Property             | Attribute             | Description                                                                                                      | Type                         | Default        |
+| -------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------- |
+| `accessibilityLabel` | `accessibility-label` | Accessible name for the landmark, so a page with two navigations tells them apart.                               | `string`                     | `'Main'`       |
+| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the navigation element.                                                             | `string`                     | `undefined`    |
+| `orientation`        | `orientation`         | Direction the items run in.                                                                                      | `"horizontal" \| "vertical"` | `'horizontal'` |
+| `value`              | `value`               | Value of the current item, marked as the page the reader is on. Updated when an item is followed, and reflected. | `string`                     | `undefined`    |
+| `xId`                | `x-id`                | Id applied to the navigation element; also included in the ssChange detail.                                      | `string`                     | `undefined`    |
 
 
 ## Events

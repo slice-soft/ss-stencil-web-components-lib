@@ -12,7 +12,7 @@
 | `checked`       | `checked`        | Whether the switch is on; updated on user interaction and reflected as an attribute. | `boolean`                                                | `false`     |
 | `describedBy`   | `described-by`   | Id of the element that describes the switch, set as aria-describedby.                | `string`                                                 | `undefined` |
 | `disabled`      | `disabled`       | Disables the switch.                                                                 | `boolean`                                                | `false`     |
-| `inlineStyles`  | `inline-styles`  | Inline CSS styles applied to the root label element.                                 | `string \| { [x: string]: string; }`                     | `undefined` |
+| `inlineStyles`  | `inline-styles`  | Inline CSS styles applied to the root label element.                                 | `string`                                                 | `undefined` |
 | `invalid`       | `invalid`        | Applies error styling and sets aria-invalid.                                         | `boolean`                                                | `false`     |
 | `label`         | `label`          | Label text rendered when no slot content is provided.                                | `string`                                                 | `undefined` |
 | `labelPosition` | `label-position` | Position of the label relative to the control: start or end.                         | `"end" \| "start"`                                       | `'end'`     |

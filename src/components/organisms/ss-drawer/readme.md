@@ -27,7 +27,7 @@ trap has to see the caller's controls.
 | `dismissLabel`       | `dismiss-label`       | Accessible name of the close button. Translate it.                          | `string`                                                 | `'Close'`   |
 | `dismissible`        | `dismissible`         | Shows a close button in the header.                                         | `boolean`                                                | `true`      |
 | `heading`            | `heading`             | Heading text.                                                               | `string`                                                 | `undefined` |
-| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the panel element.                             | `string \| { [x: string]: string; }`                     | `undefined` |
+| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the panel element.                             | `string`                                                 | `undefined` |
 | `modal`              | `modal`               | Takes over the page (backdrop, focus trap). `false` leaves the page usable. | `boolean`                                                | `true`      |
 | `open`               | `open`                | Whether the drawer is showing. Updated when it is dismissed, and reflected. | `boolean`                                                | `false`     |
 | `placement`          | `placement`           | The edge it enters from. `start` and `end` follow the writing direction.    | `"bottom" \| "end" \| "start" \| "top"`                  | `'end'`     |

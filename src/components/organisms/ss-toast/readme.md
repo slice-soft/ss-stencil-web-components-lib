@@ -33,7 +33,7 @@ into the `ss-alert` element, where the alert slots it natively.
 | `dismissible`  | `dismissible`   | Renders a dismiss button.                                                                                               | `boolean`                                     | `true`      |
 | `duration`     | `duration`      | Milliseconds before the toast closes itself. 0 keeps it until dismissed — use that for anything the reader must act on. | `number`                                      | `5000`      |
 | `heading`      | `heading`       | Title text, used when no title slot content is provided.                                                                | `string`                                      | `undefined` |
-| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the toast's container.                                                                     | `string \| { [x: string]: string; }`          | `undefined` |
+| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the toast's container.                                                                     | `string`                                      | `undefined` |
 | `open`         | `open`          | Whether the toast is showing. Set to show it; updated when it closes, and reflected.                                    | `boolean`                                     | `false`     |
 | `xId`          | `x-id`          | Id applied to the toast's container.                                                                                    | `string`                                      | `undefined` |
 

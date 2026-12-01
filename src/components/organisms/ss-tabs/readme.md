@@ -24,14 +24,14 @@ together resolve. The trade is that a tab label is text.
 
 ## Properties
 
-| Property             | Attribute             | Description                                                                                                         | Type                                 | Default        |
-| -------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | -------------- |
-| `accessibilityLabel` | `accessibility-label` | Accessible name for the tab list.                                                                                   | `string`                             | `undefined`    |
-| `activation`         | `activation`          | Whether moving to a tab shows its panel (automatic) or waits for Enter or Space (manual).                           | `"automatic" \| "manual"`            | `'automatic'`  |
-| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the container.                                                                         | `string \| { [x: string]: string; }` | `undefined`    |
-| `orientation`        | `orientation`         | Direction the tabs run in, which also decides the arrow keys: Left and Right, or Up and Down.                       | `"horizontal" \| "vertical"`         | `'horizontal'` |
-| `value`              | `value`               | Value of the selected tab. Updated on interaction, and reflected. Falls back to the first tab that can be selected. | `string`                             | `undefined`    |
-| `xId`                | `x-id`                | Id applied to the container; also included in the ssChange detail.                                                  | `string`                             | `undefined`    |
+| Property             | Attribute             | Description                                                                                                         | Type                         | Default        |
+| -------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------- |
+| `accessibilityLabel` | `accessibility-label` | Accessible name for the tab list.                                                                                   | `string`                     | `undefined`    |
+| `activation`         | `activation`          | Whether moving to a tab shows its panel (automatic) or waits for Enter or Space (manual).                           | `"automatic" \| "manual"`    | `'automatic'`  |
+| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the container.                                                                         | `string`                     | `undefined`    |
+| `orientation`        | `orientation`         | Direction the tabs run in, which also decides the arrow keys: Left and Right, or Up and Down.                       | `"horizontal" \| "vertical"` | `'horizontal'` |
+| `value`              | `value`               | Value of the selected tab. Updated on interaction, and reflected. Falls back to the first tab that can be selected. | `string`                     | `undefined`    |
+| `xId`                | `x-id`                | Id applied to the container; also included in the ssChange detail.                                                  | `string`                     | `undefined`    |
 
 
 ## Events

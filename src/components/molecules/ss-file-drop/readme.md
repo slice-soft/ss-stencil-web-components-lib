@@ -16,14 +16,14 @@ are the shell's.
 
 ## Properties
 
-| Property       | Attribute       | Description                                                                                     | Type                                 | Default          |
-| -------------- | --------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------ | ---------------- |
-| `accept`       | `accept`        | The files to take, as on `<input accept>`: extensions, MIME types, wildcards. Absent: any file. | `string`                             | `undefined`      |
-| `buttonLabel`  | `button-label`  | Text of the button that opens the picker. Translate it.                                         | `string`                             | `'Choose files'` |
-| `disabled`     | `disabled`      | Takes no files.                                                                                 | `boolean`                            | `false`          |
-| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the zone.                                                          | `string \| { [x: string]: string; }` | `undefined`      |
-| `multiple`     | `multiple`      | Takes several files. Otherwise the first accepted file is taken and the rest refused.           | `boolean`                            | `false`          |
-| `xId`          | `x-id`          | Id applied to the zone.                                                                         | `string`                             | `undefined`      |
+| Property       | Attribute       | Description                                                                                     | Type      | Default          |
+| -------------- | --------------- | ----------------------------------------------------------------------------------------------- | --------- | ---------------- |
+| `accept`       | `accept`        | The files to take, as on `<input accept>`: extensions, MIME types, wildcards. Absent: any file. | `string`  | `undefined`      |
+| `buttonLabel`  | `button-label`  | Text of the button that opens the picker. Translate it.                                         | `string`  | `'Choose files'` |
+| `disabled`     | `disabled`      | Takes no files.                                                                                 | `boolean` | `false`          |
+| `inlineStyles` | `inline-styles` | Inline CSS styles applied to the zone.                                                          | `string`  | `undefined`      |
+| `multiple`     | `multiple`      | Takes several files. Otherwise the first accepted file is taken and the rest refused.           | `boolean` | `false`          |
+| `xId`          | `x-id`          | Id applied to the zone.                                                                         | `string`  | `undefined`      |
 
 
 ## Events
