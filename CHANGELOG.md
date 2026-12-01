@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.7](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.7.6...ss-stencil-web-components-lib-v0.7.7) (2026-12-01)
+
+
+### Bug Fixes
+
+* **tabs,dropdown:** selected tab and destructive item use the text roles ([#77](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/77)) ([4eba68c](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/4eba68c7009b7abfbe11fc8120728976192e4e7e))
+
 ## [0.7.6](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.7.5...ss-stencil-web-components-lib-v0.7.6) (2026-11-28)
 
 
