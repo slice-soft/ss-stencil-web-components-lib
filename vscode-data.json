@@ -756,7 +756,7 @@
         },
         {
           "name": "x-id",
-          "description": "Id applied to the button element; emitted as the ssClick detail."
+          "description": "Id applied to the button element; included in the ssClick detail."
         }
       ]
     },

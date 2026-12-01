@@ -579,7 +579,7 @@ export namespace Components {
          */
         "type": ButtonType;
         /**
-          * Id applied to the button element; emitted as the ssClick detail.
+          * Id applied to the button element; included in the ssClick detail.
          */
         "xId"?: string;
     }
@@ -4946,7 +4946,7 @@ declare namespace LocalJSX {
          */
         "type"?: ButtonType;
         /**
-          * Id applied to the button element; emitted as the ssClick detail.
+          * Id applied to the button element; included in the ssClick detail.
          */
         "xId"?: string;
     }

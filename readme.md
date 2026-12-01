@@ -25,7 +25,7 @@ se dibujan los componentes de adentro: `brutal`, `glass`, `clay`, `minimal` o
 zona con estilo. Cada estilo se ajusta con unos pocos parámetros
 (`--ss-style-<estilo>-<parámetro>`, en el mismo elemento del `data-style`), y
 todos sus valores salen de ellos. Se combina y se anida con `data-theme`. Ningún prop depende del
-estilo: los mismos `variant`, `x-style` y `size` funcionan igual en todos.
+estilo: los mismos `color`, `appearance` y `size` funcionan igual en todos.
 
 ```html
 <link rel="stylesheet" href="<ruta a ss-design-system>/css/_styles.css">

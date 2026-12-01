@@ -26,7 +26,7 @@ export class SsButton {
 
   private button?: HTMLButtonElement;
 
-  /** Id applied to the button element; emitted as the ssClick detail. */
+  /** Id applied to the button element; included in the ssClick detail. */
   @Prop() xId?: string;
   /** Text rendered inside the button when no slot content is provided; also the aria-label fallback. */
   @Prop() label?: string;
