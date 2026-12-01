@@ -1,4 +1,4 @@
-import { Component, Element, Event, EventEmitter, h, Method, Prop, State } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
 import {
   addDays,
   addMonths,
@@ -307,45 +307,48 @@ export class SsCalendar {
     const stop = this.tabStop(month);
 
     return (
-      <div class="ss-calendar" style={resolveInlineStyles(this.inlineStyles)}>
-        <div class="ss-calendar__header">
-          <button
-            type="button"
-            class="ss-calendar__nav ss-calendar__nav--previous"
-            aria-label={this.previousMonthLabel}
-            disabled={!!min && compare(min, first) >= 0}
-            onClick={() => this.step(-1)}
-          >
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M10 3 5 8l5 5" />
-            </svg>
-          </button>
-          <div class="ss-calendar__heading" id={this.headingId} aria-live="polite">
-            {formatDate(first, locale, { month: 'long', year: 'numeric' })}
+      // `data-pending` tells a popup holding the calendar that Escape belongs to the unfinished range.
+      <Host data-pending={this.pending ? '' : undefined}>
+        <div class="ss-calendar" style={resolveInlineStyles(this.inlineStyles)}>
+          <div class="ss-calendar__header">
+            <button
+              type="button"
+              class="ss-calendar__nav ss-calendar__nav--previous"
+              aria-label={this.previousMonthLabel}
+              disabled={!!min && compare(min, first) >= 0}
+              onClick={() => this.step(-1)}
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M10 3 5 8l5 5" />
+              </svg>
+            </button>
+            <div class="ss-calendar__heading" id={this.headingId} aria-live="polite">
+              {formatDate(first, locale, { month: 'long', year: 'numeric' })}
+            </div>
+            <button
+              type="button"
+              class="ss-calendar__nav ss-calendar__nav--next"
+              aria-label={this.nextMonthLabel}
+              disabled={!!max && compare(max, last) <= 0}
+              onClick={() => this.step(1)}
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m6 3 5 5-5 5" />
+              </svg>
+            </button>
           </div>
-          <button
-            type="button"
-            class="ss-calendar__nav ss-calendar__nav--next"
-            aria-label={this.nextMonthLabel}
-            disabled={!!max && compare(max, last) <= 0}
-            onClick={() => this.step(1)}
-          >
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="m6 3 5 5-5 5" />
-            </svg>
-          </button>
+          <table class="ss-calendar__grid" role="grid" aria-labelledby={this.headingId} onKeyDown={this.onKeyDown} onMouseLeave={() => (this.hovered = undefined)}>
+            <thead>
+              <tr>{this.renderWeekdays(locale)}</tr>
+            </thead>
+            <tbody>
+              {monthGrid(month.year, month.month, this.weekStart).map(week => (
+                <tr>{week.map(date => this.renderDay(date, stop, locale))}</tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-        <table class="ss-calendar__grid" role="grid" aria-labelledby={this.headingId} onKeyDown={this.onKeyDown} onMouseLeave={() => (this.hovered = undefined)}>
-          <thead>
-            <tr>{this.renderWeekdays(locale)}</tr>
-          </thead>
-          <tbody>
-            {monthGrid(month.year, month.month, this.weekStart).map(week => (
-              <tr>{week.map(date => this.renderDay(date, stop, locale))}</tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      </Host>
     );
   }
 }

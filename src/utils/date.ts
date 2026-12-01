@@ -126,11 +126,18 @@ export function resolveLocale(host: Element, explicit?: string): string | undefi
   return explicit || host.closest('[lang]')?.getAttribute('lang') || document.documentElement.lang || undefined;
 }
 
+/**
+ * Always the Gregorian calendar in Latin digits: a Thai or Persian default
+ * calendar would print a year the parser then reads as Gregorian, and digits a
+ * person cannot type back would turn every edit into bad input.
+ */
+const FIXED: Intl.DateTimeFormatOptions = { timeZone: 'UTC', calendar: 'gregory', numberingSystem: 'latn' };
+
 function formatter(locale: string | undefined, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
   try {
-    return new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
+    return new Intl.DateTimeFormat(locale, { ...options, ...FIXED });
   } catch {
-    return new Intl.DateTimeFormat(undefined, { ...options, timeZone: 'UTC' });
+    return new Intl.DateTimeFormat(undefined, { ...options, ...FIXED });
   }
 }
 

@@ -165,3 +165,20 @@ describe('parseRange', () => {
     expect(parseRange(undefined)).toEqual({ start: null, end: null });
   });
 });
+
+describe('the Gregorian calendar and Latin digits, whatever the locale', () => {
+  it('shows and reads a Thai date in the Gregorian year', () => {
+    expect(formatNumeric(d(2026, 4, 3), 'th-TH')).toBe('03/04/2026');
+    expect(iso(parseTyped('05/04/2026', 'th-TH'))).toBe('2026-04-05');
+  });
+
+  it('writes digits a person can type back', () => {
+    expect(formatNumeric(d(2026, 4, 3), 'ar-EG')).toMatch(/^[\d/.\-\s‏؜]+$/);
+    expect(iso(parseTyped(formatNumeric(d(2026, 4, 3), 'ar-EG'), 'ar-EG'))).toBe('2026-04-03');
+    expect(iso(parseTyped(formatNumeric(d(2026, 4, 3), 'fa-IR'), 'fa-IR'))).toBe('2026-04-03');
+  });
+
+  it('names Gregorian months in a locale whose default calendar is another', () => {
+    expect(formatDate(d(2026, 12, 1), 'fa-IR', { month: 'numeric', year: 'numeric' })).toContain('2026');
+  });
+});

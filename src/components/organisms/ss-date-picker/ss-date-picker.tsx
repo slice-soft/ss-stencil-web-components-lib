@@ -93,7 +93,11 @@ export class SsDatePicker {
   @State() open = false;
   @State() ancestorDisabled = false;
 
-  /** Emitted when the value changes by typing or choosing. */
+  /**
+   * Emitted whenever the value changes, by typing or choosing. Text that is not
+   * a date empties it. In range mode `start` and `end` carry whichever ends
+   * exist; a complete, ordered range is what the field's validity checks.
+   */
   @Event() ssChange: EventEmitter<SsCalendarChangeEvent>;
 
   private initialValue?: string;
@@ -103,6 +107,8 @@ export class SsDatePicker {
   private toggleEl?: HTMLButtonElement;
   private calendarEl?: HTMLSsCalendarElement;
   private focusOnOpen = false;
+  /** Set while the picker writes its own value, so the watcher keeps what the person is typing. */
+  private settingValue = false;
   private releaseDismiss?: () => void;
   private releaseResize?: () => void;
 
@@ -156,7 +162,9 @@ export class SsDatePicker {
   @Watch('value')
   @Watch('locale')
   @Watch('mode')
-  valueChanged() {
+  valueChanged(next?: string | null, previous?: string | null) {
+    // A reflected attribute coming back as null is the same empty value, not a new one.
+    if (this.settingValue || (next ?? '') === (previous ?? '')) return;
     this.showValue();
   }
 
@@ -201,24 +209,30 @@ export class SsDatePicker {
     this.bad = { start: false, end: false };
   }
 
+  /**
+   * Writes the value and reports it, every time it changes. In range mode the
+   * detail carries whichever ends exist; whether the range is complete and in
+   * order is the field's validity, not the event's.
+   */
   private setValue(next: string | undefined) {
     if ((next ?? '') === (this.value ?? '')) return;
+    this.settingValue = true;
     this.value = next;
+    this.settingValue = false;
+    if (!this.isRange) {
+      this.ssChange.emit({ xId: this.xId, value: next ?? '' });
+      return;
+    }
     const { start, end } = parseRange(next);
-    if (!this.isRange) this.ssChange.emit({ xId: this.xId, value: next ?? '' });
-    else if (!next) this.ssChange.emit({ xId: this.xId, value: '' });
-    else if (start && end && compare(start, end) <= 0) this.ssChange.emit({ xId: this.xId, value: next, start: toIso(start), end: toIso(end) });
+    this.ssChange.emit({ xId: this.xId, value: next ?? '', start: start ? toIso(start) : undefined, end: end ? toIso(end) : undefined });
   }
 
-  /** Reads one input's text: empty clears that end, a date sets it, anything else is kept and marked. */
+  /** Reads one input's text: empty clears that end, a date sets it, anything else clears it and is kept and marked. */
   private commit(end: End) {
     const typed = this.text[end].trim();
     const date = typed ? parseTyped(typed, this.localeName) : null;
-    if (typed && !date) {
-      this.bad = { ...this.bad, [end]: true };
-      return;
-    }
-    this.bad = { ...this.bad, [end]: false };
+    // Text that is not a date empties that end, as a native date input does, and is kept for the person to fix.
+    this.bad = { ...this.bad, [end]: !!typed && !date };
     const ends = { ...this.ends, [end]: date };
     if (this.isRange) {
       const both = ends.start || ends.end ? `${ends.start ? toIso(ends.start) : ''}/${ends.end ? toIso(ends.end) : ''}` : undefined;
@@ -300,7 +314,13 @@ export class SsDatePicker {
   private activate() {
     if (this.releaseDismiss || !this.fieldEl || !this.popupEl) return;
     this.releaseResize = onResize([this.fieldEl, this.popupEl], () => this.reposition());
-    this.releaseDismiss = onDismiss(this.el, { onDismiss: reason => this.setOpen(false, reason === 'escape' ? 'toggle' : undefined) });
+    this.releaseDismiss = onDismiss(this.el, {
+      onDismiss: reason => {
+        // The calendar takes this Escape to drop an unfinished range; the next one closes.
+        if (reason === 'escape' && this.calendarEl?.hasAttribute('data-pending')) return;
+        this.setOpen(false, reason === 'escape' ? 'toggle' : undefined);
+      },
+    });
   }
 
   private deactivate() {

@@ -5758,7 +5758,7 @@ declare namespace LocalJSX {
          */
         "nextMonthLabel"?: string;
         /**
-          * Emitted when the value changes by typing or choosing.
+          * Emitted whenever the value changes, by typing or choosing. Text that is not a date empties it. In range mode `start` and `end` carry whichever ends exist; a complete, ordered range is what the field's validity checks.
          */
         "onSsChange"?: (event: SsDatePickerCustomEvent<SsCalendarChangeEvent1>) => void;
         /**

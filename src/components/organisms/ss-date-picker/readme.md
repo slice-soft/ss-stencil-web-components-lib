@@ -52,9 +52,9 @@ end. Validity is reported through the form as a native field's would be.
 
 ## Events
 
-| Event      | Description                                           | Type                                                                          |
-| ---------- | ----------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `ssChange` | Emitted when the value changes by typing or choosing. | `CustomEvent<{ xId?: string; value: string; start?: string; end?: string; }>` |
+| Event      | Description                                                                                                                                                                                                               | Type                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `ssChange` | Emitted whenever the value changes, by typing or choosing. Text that is not a date empties it. In range mode `start` and `end` carry whichever ends exist; a complete, ordered range is what the field's validity checks. | `CustomEvent<{ xId?: string; value: string; start?: string; end?: string; }>` |
 
 
 ## Methods

@@ -208,3 +208,43 @@ describe('ss-date-picker calendar popup', () => {
     expect(popup).toBeLessThanOrEqual(field);
   });
 });
+
+describe('ss-date-picker review fixes', () => {
+  it('cancels a pending range start on Escape and stays open', async () => {
+    const page = await picker('locale="es-CO" mode="range"');
+    await openCalendar(page);
+    await pick(page, '2026-12-03');
+    await page.keyboard.press('Escape');
+    await page.waitForChanges();
+    expect(await isOpen(page)).toBe(true);
+    expect(await shadowEval(page, `root.querySelector('ss-calendar').shadowRoot.querySelectorAll('[aria-selected="true"]').length`)).toBe(0);
+    await page.keyboard.press('Escape');
+    await page.waitForChanges();
+    expect(await isOpen(page)).toBe(false);
+  });
+
+  it('reports a range that lost an end', async () => {
+    const page = await picker('locale="es-CO" mode="range" value="2026-12-03/2026-12-07"');
+    const changes = await page.spyOnEvent('ssChange');
+    await type(page, '', 1);
+    expect(changes).toHaveReceivedEventDetail({ value: '2026-12-03/', start: '2026-12-03' });
+  });
+
+  it('keeps what was typed in one input when the other is committed', async () => {
+    const page = await picker('locale="es-CO" mode="range" value="2026-12-03/2026-12-07"');
+    await type(page, 'xx', 1);
+    await type(page, '04/12/2026', 0);
+    expect(await text(page, 1)).toBe('xx');
+    expect(await flags(page)).toEqual(['badInput']);
+  });
+
+  it('empties the value when the text is not a date, as a native date input does', async () => {
+    const page = await picker('locale="es-CO" value="2026-04-03" name="d"', inForm);
+    const changes = await page.spyOnEvent('ssChange');
+    await type(page, 'xx');
+    expect(changes).toHaveReceivedEventDetail({ value: '' });
+    expect(await page.evaluate(`document.querySelector('ss-date-picker').value ?? null`)).toBeNull();
+    expect(await text(page)).toBe('xx');
+    expect(await flags(page)).toEqual(['badInput']);
+  });
+});
