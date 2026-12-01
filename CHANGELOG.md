@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.8.0](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.7.7...ss-stencil-web-components-lib-v0.8.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* color, appearance and the ssClick payload ([#79](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/79))
+
+### Features
+
+* color, appearance and the ssClick payload ([#79](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/79)) ([3fe7869](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/3fe7869c4fca4e5f819d28f67f645733b1118888))
+
 ## [0.7.7](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.7.6...ss-stencil-web-components-lib-v0.7.7) (2026-12-01)
 
 
