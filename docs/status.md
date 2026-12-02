@@ -11,16 +11,18 @@ Last updated: 2026-11-24 · 87 test suites, 709 tests.
 label, link, option, progress, radio, select, skeleton, slider, sparkline,
 spinner, switch, textarea, tooltip, typography.
 
-**Molecules (21)** — alert, avatar-group, bento, bento-item, breadcrumb,
-breadcrumb-item, button-group, card, checkbox-group, empty-state, field,
+**Molecules (22)** — alert, avatar-group, bento, bento-item, breadcrumb,
+breadcrumb-item, button-group, calendar, card, checkbox-group, empty-state, field,
 file-drop, file-item, input-group, pagination, radio-group, stat, step,
 stepper, timeline, timeline-item.
 
-**Organisms (15)** — accordion, accordion-item, drawer, dropdown, dropdown-item,
-modal, nav, nav-item, popover, search-select, tab, table, tabs, toast, toaster.
+**Organisms (17)** — accordion, accordion-item, chart, date-picker, drawer,
+dropdown, dropdown-item, modal, nav, nav-item, popover, search-select, tab,
+table, tabs, toast, toaster.
 
 **Shared helpers** — `utils/`: a11y, bytes, children, dismiss, files, focus,
-grid, id, options, popup, position, range, roving, series, slot, style, trend. `types/`: control-events, join, popup, size, typography,
+date, grid, id, options, popup, position, range, roving, scale, series, slot,
+style, trend. `types/`: control-events, join, popup, size, typography,
 variant.
 
 ## Done, in the order it was built
@@ -71,6 +73,7 @@ variant.
 | 22 | API consistency (0.8) | `color` everywhere a component takes a palette or intent color: button, badge, link, button-group, alert, toast and dropdown-item moved from `variant` (types `AlertColor`, `DropdownItemColor`). `appearance` replaces `xStyle` / `x-style` on button, badge, input, textarea, select, combobox, search-select and card (types `*Appearance`; `InputAppearance` is the exported one). `ss-button`'s `ssClick` detail is `{ xId }` (`SsButtonClickEvent`), like `ss-link`'s. No aliases. Style snapshots unchanged, value for value. `ss-typography`'s text scale is `level`, not a variant |
 | 23 | Calendar, date picker | Phase 5 (spec `docs/superpowers/specs/2026-12-01-date-picker-design.md`, plan `docs/superpowers/plans/2026-12-01-date-picker.md`). `utils/date`: plain dates (`{ year, month, day }`, ISO strings); no `Date` ever carries local time — formatting goes through `Date.UTC` + `timeZone: 'UTC'`, so no time zone moves a day (the spec runs under Tokyo and Bogotá too). Month arithmetic clamps the day; the first day of the week comes from `Intl.Locale#getWeekInfo`; typed dates are read in the locale's numeric order (`formatToParts`). `ss-calendar` (molecule, shadow): the APG date-picker grid — six weeks always, `gridcell`s named by the full date, one roving tab stop, `aria-selected`, `aria-current="date"`, disabled days focusable but not choosable; arrows, Home/End (week), PageUp/PageDown (month, Shift: year), Enter/Space; `min`/`max` clamp focus and disable the month buttons; `isDateDisabled`; `mode="range"` (`start/end`, pending start, hover/focus preview, Escape cancels a pending start and keeps the Escape); `ssChange` (a range only when complete), `ssMonthChange` for the shell to load availability; `focusDate()`. `ss-date-picker` (organism, shadow + `delegatesFocus` + form-associated, after search-select): typed input(s) in the locale order with a `DD/MM/YYYY`-style placeholder, two inputs for a range, a calendar button opening a non-modal dialog with an `ss-calendar` (rendered only while open, so an unfinished range never outlives it); a choice closes it and returns focus to the input, Escape to the button, Alt+ArrowDown opens it from the input. Form: one ISO entry, or two under `name` for a range; validity `badInput`, `valueMissing`, `rangeUnderflow`/`rangeOverflow` (the browser's own words, from a detached date input), `customError` (incomplete range, a date the shell disabled); `getValidity()`. The calendar's own `ssChange` and `ssMonthChange` stop at the picker, which reports its own `ssChange`. Polish after release: a range without its end is flagged (`customError`) at once but drawn invalid only once focus leaves the picker; opening with nothing chosen focuses the enabled day nearest today; a four-digit first part reads as ISO (`2026-12-24`) in any locale; keyboard moves to another month no longer close the popup. Left as is: `name` is not reflected (no control in the library reflects it). Colors (ss-design-system 2.20.0): the range and its preview are a tint of the chosen color (`range-tint-color` at `range-tint-opacity` over `range-background`), never the grey of a hovered day; today chosen keeps its ring inside the fill (`today-selected-ring-color`). Snapshot: `phase-5.styles.e2e.ts`. Views and two months (ss-design-system 2.20.0, `calendar.months-gap`): the month heading is a button (`aria-label` "<heading>, `choose-month-label`") to a 4×3 grid of the year's months, whose heading opens a dozen years (`start – start+11`); arrows by one and by three, Home/End to the row's ends, PageUp/PageDown by a year or a dozen, Enter/Space choose, Escape goes back to the days; months and years wholly outside `min`/`max` are disabled. `months="2"` (also on `ss-date-picker`) shows the next month beside the first: one tab stop across both, previous button on the first, next on the last, and the months move only when focus leaves what is shown. The calendar marks its host `data-view` while a month or year grid is up, so the picker leaves that Escape to it, as with `data-pending`. Not yet: times. ss-design-system 2.19.0 |
 | 24 | Toaster `show()` | Spec `docs/superpowers/specs/2026-12-01-toaster-show-design.md`. A method, not an exported function: the package's `import` entry is the loader bundle and CDN pages import nothing. `show({ message, heading, color, duration, dismissible, dismissLabel, action, xId })` builds an `ss-toast` (the message as a text node — never markup), returns `{ id, closed, dismiss() }`; `closed` resolves once with `timeout`, `dismiss`, `action` (the `action` label becomes an outline `ss-button` in `slot="actions"`) or `overflow` (`max`, default 5, below 1 no limit, counts only `show()` toasts). Each one leaves the DOM after its exit animations; one the shell removes itself settles as `dismiss` (MutationObserver). Toasts written in HTML are never counted or removed Loose ends closed after release: `ssToastClose` `{ id, reason }` on the toaster for every close of a `show()` toast (handle, action, overflow, removal included — `ssOpenChange` covers only clock and reader); a toaster that leaves the page settles its toasts as `dismiss` (a move does not: checked a microtask later); lowering `max` closes the oldest at once; focus inside a closing toast goes back to where it was before it entered the toaster. |
+| 25 | Chart | `ss-chart` (organism, shadow + `delegatesFocus`): lines or bars (`type`) of one or more `series` (`{ name, values, color? }`, `null` for a gap) over `labels`. The value axis comes from `utils/scale` `niceScale` (about five steps of 1, 2, 2.5 or 5 × 10ⁿ, from zero unless values go below); numbers in the page's language or by `formatValue`. Drawn in pixels from the frame's measured size (`onResize`), so the width follows the container and the height is `size` (`layout.chart.height.*`); the value labels' width is measured with a canvas, and category names thin out to every k-th so they never overlap. A line breaks at `null`, and a value with no neighbour is drawn as a point. Reading: the frame is `role=img` named by `label`; the numbers are also in a visually hidden table (caption = `label`); the pointer over a category, or arrows/Home/End once focused, show a tooltip with every series' value, and the keyboard's are said in a `role=status`. Legend for several series. Series colors follow primary, info, success, warning, error, secondary, tertiary, quaternary unless set. ss-design-system 2.20.0 (`chart.*`). Not yet: stacked bars, a second axis, zoom. |
 
 ## Playground and release readiness
 
@@ -94,13 +97,12 @@ browser coverage for interactive behavior.
 ## Open, and worth deciding before it is needed
 
 - **Next candidates, ranked by how often an app needs them.** The date
-  picker shipped in phase 5 (row 23). Rich table cells shipped (see below). (2) A chart
-  component with axes and tooltips, if the sparkline proves too small — it is
-  a different thing, not an option on it. Image previews in
-  `ss-file-item` are done: `preview` takes a URL (an object URL the shell
-  makes and revokes) and draws a `file-item.preview-size` thumbnail, fitted
-  with `object-fit: contain`, in place of the icon; decorative (`alt=""`), and
-  a picture that fails to load falls back to the icon until `preview` changes.
+  picker shipped in phase 5 (row 23), rich table cells (see below), the chart
+  as `ss-chart` (row 25), and image previews in `ss-file-item`: `preview`
+  takes a URL (an object URL the shell makes and revokes) and draws a
+  `file-item.preview-size` thumbnail, fitted with `object-fit: contain`, in
+  place of the icon; decorative (`alt=""`), and a picture that fails to load
+  falls back to the icon until `preview` changes. Nothing ranked is left.
 - **Native per-style outputs.** Native apps get no per-style token outputs
   yet; glass's surface is a CSS `color-mix()` with no native equivalent (see the design
   system's `docs/superpowers/specs/2026-11-24-visual-styles-design.md`).

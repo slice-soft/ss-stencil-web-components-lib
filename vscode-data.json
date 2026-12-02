@@ -1007,6 +1007,74 @@
       ]
     },
     {
+      "name": "ss-chart",
+      "description": {
+        "kind": "markdown",
+        "value": "A chart of one or more series over categories, with axes: lines, or bars\nside by side.\n\nIt only shows: `labels` name the categories along the bottom, `series`\nhold a value for each (or `null`), and the value axis is rounded to steps a\nperson reads at a glance, from zero unless the values go below it. Numbers\nare written in the page's language, or by `formatValue`.\n\nReading it: the chart is an image named by `label`, and the same numbers\nsit in a table only assistive technology sees, so nothing depends on seeing\nthe drawing. The pointer over a category, or the arrow keys once the chart\nhas focus (Home and End to the ends), show its values in a tooltip; the\nkeyboard's are also said in a live region.\n\nIts width is its container's, followed as it changes; its height is `size`."
+      },
+      "attributes": [
+        {
+          "name": "area",
+          "description": "Fills the area under each line."
+        },
+        {
+          "name": "hide-legend",
+          "description": "Hides the legend, shown when there are several series."
+        },
+        {
+          "name": "inline-styles",
+          "description": ""
+        },
+        {
+          "name": "label",
+          "description": "Accessible name and table caption: what the chart shows (\"Sales and costs, 2026\")."
+        },
+        {
+          "name": "locale",
+          "description": "Language for numbers; else the nearest `lang`."
+        },
+        {
+          "name": "max",
+          "description": "Top of the value axis. Absent: the highest value, rounded up."
+        },
+        {
+          "name": "min",
+          "description": "Bottom of the value axis. Absent: zero, or the lowest value when below zero."
+        },
+        {
+          "name": "size",
+          "description": "Height. The width is the container's.",
+          "values": [
+            {
+              "name": "lg"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "sm"
+            }
+          ]
+        },
+        {
+          "name": "type",
+          "description": "Lines, or bars.",
+          "values": [
+            {
+              "name": "bar"
+            },
+            {
+              "name": "line"
+            }
+          ]
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the chart's frame."
+        }
+      ]
+    },
+    {
       "name": "ss-checkbox",
       "description": {
         "kind": "markdown",

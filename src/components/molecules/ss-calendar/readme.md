@@ -48,7 +48,8 @@ zone moves a day.
 
 ### `focusDate(iso?: string) => Promise<void>`
 
-Moves the tab stop to a day, shows its month and focuses it: the given day, else the selected one, else today.
+Moves the tab stop to a day, shows its month and focuses it: the given day,
+else the selected one, else the day nearest today that can be chosen.
 
 #### Parameters
 

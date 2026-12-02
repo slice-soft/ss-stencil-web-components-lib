@@ -1,0 +1,188 @@
+@use 'sass:list';
+@use '../../../global/styles/control' as c;
+
+// `reset.css` sets `:defined { display: revert }` on the document, which
+// outranks `:host`; the chart must be a block to take its container's width.
+:host {
+  display: block !important;
+  inline-size: 100%;
+}
+
+.ss-chart {
+  display: flex;
+  flex-direction: column;
+  gap: c.t(chart, gap);
+  font-family: c.t(chart, font-family);
+}
+
+/* The drawing measures this box: the width is the container's, the height the size's. */
+.ss-chart__frame {
+  position: relative;
+  inline-size: 100%;
+  border-radius: c.t(chart, radius);
+  font-size: c.t(chart, label-font-size);
+  outline: none;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 c.t(chart, focus-ring-width) c.t(chart, focus-ring-color);
+  }
+}
+
+@each $size in sm, md, lg {
+  .ss-chart--#{$size} .ss-chart__frame {
+    block-size: c.t(chart, size-#{$size}-height);
+  }
+}
+
+.ss-chart__svg {
+  display: block;
+  overflow: visible;
+}
+
+@each $color in list.join((foreground, muted), c.$variants) {
+  .ss-chart__series--#{$color} {
+    color: c.t(chart, #{$color}-color);
+  }
+}
+
+.ss-chart__grid,
+.ss-chart__axis {
+  stroke: c.t(chart, grid-color);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.ss-chart__axis {
+  stroke: c.t(chart, axis-color);
+}
+
+.ss-chart__tick-label,
+.ss-chart__category {
+  fill: c.t(chart, label-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-chart__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: c.t(chart, stroke-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ss-chart__area {
+  fill: currentColor;
+  fill-opacity: c.t(chart, area-opacity);
+  stroke: none;
+}
+
+.ss-chart__point {
+  r: calc(#{c.t(chart, point-size)} / 2);
+  fill: currentColor;
+  stroke: c.t(chart, tooltip-background);
+  stroke-width: c.t(chart, stroke-width);
+}
+
+.ss-chart__bar {
+  fill: currentColor;
+  rx: c.t(chart, bar-radius);
+}
+
+.ss-chart__cursor {
+  stroke: c.t(chart, cursor-color);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  shape-rendering: crispEdges;
+}
+
+.ss-chart__band {
+  fill: c.t(chart, grid-color);
+  fill-opacity: c.t(chart, area-opacity);
+}
+
+/* Takes the pointer only to read the category under it. */
+.ss-chart__plot {
+  fill: transparent;
+  pointer-events: none;
+}
+
+.ss-chart__tooltip {
+  position: absolute;
+  z-index: c.t(chart, tooltip-z-index);
+  display: grid;
+  gap: c.t(chart, tooltip-gap);
+  min-inline-size: max-content;
+  padding: c.t(chart, tooltip-padding);
+  border: c.t(chart, tooltip-border-width) solid c.t(chart, tooltip-border-color);
+  border-radius: c.t(chart, tooltip-radius);
+  background: c.t(chart, tooltip-background);
+  color: c.t(chart, tooltip-foreground);
+  box-shadow: c.t(chart, tooltip-shadow);
+  backdrop-filter: c.t(chart, tooltip-backdrop-filter);
+  font-size: c.t(chart, tooltip-font-size);
+  pointer-events: none;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.ss-chart__tooltip--before {
+  transform: translateX(-100%);
+}
+
+.ss-chart__tooltip-title {
+  font-weight: 600;
+}
+
+.ss-chart__tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: c.t(chart, tooltip-gap);
+}
+
+.ss-chart__tooltip-name {
+  flex: 1;
+  color: c.t(chart, tooltip-foreground);
+}
+
+.ss-chart__tooltip-value {
+  font-variant-numeric: tabular-nums;
+  color: c.t(chart, tooltip-foreground);
+}
+
+.ss-chart__swatch {
+  flex: none;
+  inline-size: c.t(chart, swatch-size);
+  block-size: c.t(chart, swatch-size);
+  border-radius: c.t(chart, swatch-radius);
+  background: currentColor;
+}
+
+.ss-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: c.t(chart, legend-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ss-chart__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: c.t(chart, tooltip-gap);
+  font-size: c.t(chart, legend-font-size);
+  color: c.t(chart, legend-color);
+}
+
+/* Read by assistive technology, invisible on screen. */
+.ss-chart__table,
+.ss-chart__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

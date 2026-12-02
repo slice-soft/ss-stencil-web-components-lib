@@ -20,6 +20,7 @@ import { ButtonAppearance, ButtonShape, ButtonStatus, ButtonType, IconPosition, 
 import { ButtonGroupOrientation } from "./components/molecules/ss-button-group/ss-button-group";
 import { CalendarMode, SsCalendarChangeEvent, SsCalendarMonthEvent } from "./components/molecules/ss-calendar/ss-calendar";
 import { CardAppearance, CardPadding, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
+import { ChartSeries, ChartSize, ChartType } from "./components/organisms/ss-chart/ss-chart";
 import { InputAppearance, SsCheckedChangeEvent, SsInputValueEvent } from "./types/control-events";
 import { CheckboxGroupOrientation, SsCheckboxGroupChangeEvent } from "./components/molecules/ss-checkbox-group/ss-checkbox-group";
 import { CalendarMode as CalendarMode1, SsCalendarChangeEvent as SsCalendarChangeEvent1 } from "./components/molecules/ss-calendar/ss-calendar";
@@ -79,6 +80,7 @@ export { ButtonAppearance, ButtonShape, ButtonStatus, ButtonType, IconPosition, 
 export { ButtonGroupOrientation } from "./components/molecules/ss-button-group/ss-button-group";
 export { CalendarMode, SsCalendarChangeEvent, SsCalendarMonthEvent } from "./components/molecules/ss-calendar/ss-calendar";
 export { CardAppearance, CardPadding, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
+export { ChartSeries, ChartSize, ChartType } from "./components/organisms/ss-chart/ss-chart";
 export { InputAppearance, SsCheckedChangeEvent, SsInputValueEvent } from "./types/control-events";
 export { CheckboxGroupOrientation, SsCheckboxGroupChangeEvent } from "./components/molecules/ss-checkbox-group/ss-checkbox-group";
 export { CalendarMode as CalendarMode1, SsCalendarChangeEvent as SsCalendarChangeEvent1 } from "./components/molecules/ss-calendar/ss-calendar";
@@ -802,6 +804,77 @@ export namespace Components {
         "target"?: string;
         /**
           * Id applied to the rendered container.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A chart of one or more series over categories, with axes: lines, or bars
+     * side by side.
+     * It only shows: `labels` name the categories along the bottom, `series`
+     * hold a value for each (or `null`), and the value axis is rounded to steps a
+     * person reads at a glance, from zero unless the values go below it. Numbers
+     * are written in the page's language, or by `formatValue`.
+     * Reading it: the chart is an image named by `label`, and the same numbers
+     * sit in a table only assistive technology sees, so nothing depends on seeing
+     * the drawing. The pointer over a category, or the arrow keys once the chart
+     * has focus (Home and End to the ends), show its values in a tooltip; the
+     * keyboard's are also said in a live region.
+     * Its width is its container's, followed as it changes; its height is `size`.
+     */
+    interface SsChart {
+        /**
+          * Fills the area under each line.
+          * @default false
+         */
+        "area": boolean;
+        /**
+          * Writes a value for the axis, the tooltip and the table. Absent: the locale's number format.
+         */
+        "formatValue"?: (value: number) => string;
+        /**
+          * Hides the legend, shown when there are several series.
+          * @default false
+         */
+        "hideLegend": boolean;
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Accessible name and table caption: what the chart shows ("Sales and costs, 2026").
+         */
+        "label"?: string;
+        /**
+          * The categories, along the bottom. Set as a property.
+          * @default []
+         */
+        "labels": string[];
+        /**
+          * Language for numbers; else the nearest `lang`.
+         */
+        "locale"?: string;
+        /**
+          * Top of the value axis. Absent: the highest value, rounded up.
+         */
+        "max"?: number;
+        /**
+          * Bottom of the value axis. Absent: zero, or the lowest value when below zero.
+         */
+        "min"?: number;
+        /**
+          * The series, each with a value per label. Set as a property.
+          * @default []
+         */
+        "series": ChartSeries[];
+        /**
+          * Height. The width is the container's.
+          * @default 'md'
+         */
+        "size": ChartSize;
+        /**
+          * Lines, or bars.
+          * @default 'line'
+         */
+        "type": ChartType;
+        /**
+          * Id applied to the chart's frame.
          */
         "xId"?: string;
     }
@@ -3901,6 +3974,26 @@ declare global {
         prototype: HTMLSsCardElement;
         new (): HTMLSsCardElement;
     };
+    /**
+     * A chart of one or more series over categories, with axes: lines, or bars
+     * side by side.
+     * It only shows: `labels` name the categories along the bottom, `series`
+     * hold a value for each (or `null`), and the value axis is rounded to steps a
+     * person reads at a glance, from zero unless the values go below it. Numbers
+     * are written in the page's language, or by `formatValue`.
+     * Reading it: the chart is an image named by `label`, and the same numbers
+     * sit in a table only assistive technology sees, so nothing depends on seeing
+     * the drawing. The pointer over a category, or the arrow keys once the chart
+     * has focus (Home and End to the ends), show its values in a tooltip; the
+     * keyboard's are also said in a live region.
+     * Its width is its container's, followed as it changes; its height is `size`.
+     */
+    interface HTMLSsChartElement extends Components.SsChart, HTMLStencilElement {
+    }
+    var HTMLSsChartElement: {
+        prototype: HTMLSsChartElement;
+        new (): HTMLSsChartElement;
+    };
     interface HTMLSsCheckboxElementEventMap {
         "ssChange": SsCheckedChangeEvent;
         "ssFocus": FocusEvent;
@@ -4877,6 +4970,7 @@ declare global {
         "ss-button-group": HTMLSsButtonGroupElement;
         "ss-calendar": HTMLSsCalendarElement;
         "ss-card": HTMLSsCardElement;
+        "ss-chart": HTMLSsChartElement;
         "ss-checkbox": HTMLSsCheckboxElement;
         "ss-checkbox-group": HTMLSsCheckboxGroupElement;
         "ss-combobox": HTMLSsComboboxElement;
@@ -5636,6 +5730,77 @@ declare namespace LocalJSX {
         "target"?: string;
         /**
           * Id applied to the rendered container.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A chart of one or more series over categories, with axes: lines, or bars
+     * side by side.
+     * It only shows: `labels` name the categories along the bottom, `series`
+     * hold a value for each (or `null`), and the value axis is rounded to steps a
+     * person reads at a glance, from zero unless the values go below it. Numbers
+     * are written in the page's language, or by `formatValue`.
+     * Reading it: the chart is an image named by `label`, and the same numbers
+     * sit in a table only assistive technology sees, so nothing depends on seeing
+     * the drawing. The pointer over a category, or the arrow keys once the chart
+     * has focus (Home and End to the ends), show its values in a tooltip; the
+     * keyboard's are also said in a live region.
+     * Its width is its container's, followed as it changes; its height is `size`.
+     */
+    interface SsChart {
+        /**
+          * Fills the area under each line.
+          * @default false
+         */
+        "area"?: boolean;
+        /**
+          * Writes a value for the axis, the tooltip and the table. Absent: the locale's number format.
+         */
+        "formatValue"?: (value: number) => string;
+        /**
+          * Hides the legend, shown when there are several series.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Accessible name and table caption: what the chart shows ("Sales and costs, 2026").
+         */
+        "label"?: string;
+        /**
+          * The categories, along the bottom. Set as a property.
+          * @default []
+         */
+        "labels"?: string[];
+        /**
+          * Language for numbers; else the nearest `lang`.
+         */
+        "locale"?: string;
+        /**
+          * Top of the value axis. Absent: the highest value, rounded up.
+         */
+        "max"?: number;
+        /**
+          * Bottom of the value axis. Absent: zero, or the lowest value when below zero.
+         */
+        "min"?: number;
+        /**
+          * The series, each with a value per label. Set as a property.
+          * @default []
+         */
+        "series"?: ChartSeries[];
+        /**
+          * Height. The width is the container's.
+          * @default 'md'
+         */
+        "size"?: ChartSize;
+        /**
+          * Lines, or bars.
+          * @default 'line'
+         */
+        "type"?: ChartType;
+        /**
+          * Id applied to the chart's frame.
          */
         "xId"?: string;
     }
@@ -8742,6 +8907,18 @@ declare namespace LocalJSX {
         "rel": string;
         "accessibilityLabel": string;
     }
+    interface SsChartAttributes {
+        "xId": string;
+        "type": ChartType;
+        "min": number;
+        "max": number;
+        "area": boolean;
+        "size": ChartSize;
+        "label": string;
+        "locale": string;
+        "hideLegend": boolean;
+        "inlineStyles": InlineStyles;
+    }
     interface SsCheckboxAttributes {
         "xId": string;
         "name": string;
@@ -9345,6 +9522,7 @@ declare namespace LocalJSX {
         "ss-button-group": Omit<SsButtonGroup, keyof SsButtonGroupAttributes> & { [K in keyof SsButtonGroup & keyof SsButtonGroupAttributes]?: SsButtonGroup[K] } & { [K in keyof SsButtonGroup & keyof SsButtonGroupAttributes as `attr:${K}`]?: SsButtonGroupAttributes[K] } & { [K in keyof SsButtonGroup & keyof SsButtonGroupAttributes as `prop:${K}`]?: SsButtonGroup[K] };
         "ss-calendar": Omit<SsCalendar, keyof SsCalendarAttributes> & { [K in keyof SsCalendar & keyof SsCalendarAttributes]?: SsCalendar[K] } & { [K in keyof SsCalendar & keyof SsCalendarAttributes as `attr:${K}`]?: SsCalendarAttributes[K] } & { [K in keyof SsCalendar & keyof SsCalendarAttributes as `prop:${K}`]?: SsCalendar[K] };
         "ss-card": Omit<SsCard, keyof SsCardAttributes> & { [K in keyof SsCard & keyof SsCardAttributes]?: SsCard[K] } & { [K in keyof SsCard & keyof SsCardAttributes as `attr:${K}`]?: SsCardAttributes[K] } & { [K in keyof SsCard & keyof SsCardAttributes as `prop:${K}`]?: SsCard[K] };
+        "ss-chart": Omit<SsChart, keyof SsChartAttributes> & { [K in keyof SsChart & keyof SsChartAttributes]?: SsChart[K] } & { [K in keyof SsChart & keyof SsChartAttributes as `attr:${K}`]?: SsChartAttributes[K] } & { [K in keyof SsChart & keyof SsChartAttributes as `prop:${K}`]?: SsChart[K] };
         "ss-checkbox": Omit<SsCheckbox, keyof SsCheckboxAttributes> & { [K in keyof SsCheckbox & keyof SsCheckboxAttributes]?: SsCheckbox[K] } & { [K in keyof SsCheckbox & keyof SsCheckboxAttributes as `attr:${K}`]?: SsCheckboxAttributes[K] } & { [K in keyof SsCheckbox & keyof SsCheckboxAttributes as `prop:${K}`]?: SsCheckbox[K] };
         "ss-checkbox-group": Omit<SsCheckboxGroup, keyof SsCheckboxGroupAttributes> & { [K in keyof SsCheckboxGroup & keyof SsCheckboxGroupAttributes]?: SsCheckboxGroup[K] } & { [K in keyof SsCheckboxGroup & keyof SsCheckboxGroupAttributes as `attr:${K}`]?: SsCheckboxGroupAttributes[K] } & { [K in keyof SsCheckboxGroup & keyof SsCheckboxGroupAttributes as `prop:${K}`]?: SsCheckboxGroup[K] };
         "ss-combobox": Omit<SsCombobox, keyof SsComboboxAttributes> & { [K in keyof SsCombobox & keyof SsComboboxAttributes]?: SsCombobox[K] } & { [K in keyof SsCombobox & keyof SsComboboxAttributes as `attr:${K}`]?: SsComboboxAttributes[K] } & { [K in keyof SsCombobox & keyof SsComboboxAttributes as `prop:${K}`]?: SsCombobox[K] };
@@ -9523,6 +9701,21 @@ declare module "@stencil/core" {
              * leaves no gap and draws no divider.
              */
             "ss-card": LocalJSX.IntrinsicElements["ss-card"] & JSXBase.HTMLAttributes<HTMLSsCardElement>;
+            /**
+             * A chart of one or more series over categories, with axes: lines, or bars
+             * side by side.
+             * It only shows: `labels` name the categories along the bottom, `series`
+             * hold a value for each (or `null`), and the value axis is rounded to steps a
+             * person reads at a glance, from zero unless the values go below it. Numbers
+             * are written in the page's language, or by `formatValue`.
+             * Reading it: the chart is an image named by `label`, and the same numbers
+             * sit in a table only assistive technology sees, so nothing depends on seeing
+             * the drawing. The pointer over a category, or the arrow keys once the chart
+             * has focus (Home and End to the ends), show its values in a tooltip; the
+             * keyboard's are also said in a live region.
+             * Its width is its container's, followed as it changes; its height is `size`.
+             */
+            "ss-chart": LocalJSX.IntrinsicElements["ss-chart"] & JSXBase.HTMLAttributes<HTMLSsChartElement>;
             "ss-checkbox": LocalJSX.IntrinsicElements["ss-checkbox"] & JSXBase.HTMLAttributes<HTMLSsCheckboxElement>;
             /**
              * Presents N `ss-checkbox` children as one `string[]` value and one change
