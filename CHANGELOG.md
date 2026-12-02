@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.3](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.2...ss-stencil-web-components-lib-v0.8.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* **date-picker:** keep the popup open across months and polish validity, focus and typing ([#86](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/86)) ([4bee8bd](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/4bee8bd3a7c0a6d1faf429e55123b4ad16794b60))
+
 ## [0.8.2](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.1...ss-stencil-web-components-lib-v0.8.2) (2026-12-01)
 
 
