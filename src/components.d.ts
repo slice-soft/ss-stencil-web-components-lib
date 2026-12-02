@@ -14,7 +14,7 @@ import { AvatarShape as AvatarShape1, AvatarSize as AvatarSize1 } from "./compon
 import { Variant } from "./types/variant";
 import { BadgeAppearance, SsBadgeDismissEvent } from "./components/atoms/ss-badge/ss-badge";
 import { LinkSize } from "./components/atoms/ss-link/ss-link";
-import { JoinSide } from "./types/join";
+import { BlockJoinSide, JoinSide } from "./types/join";
 import { PopupKind } from "./types/popup";
 import { ButtonAppearance, ButtonShape, ButtonStatus, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
 import { ButtonGroupOrientation } from "./components/molecules/ss-button-group/ss-button-group";
@@ -73,7 +73,7 @@ export { AvatarShape as AvatarShape1, AvatarSize as AvatarSize1 } from "./compon
 export { Variant } from "./types/variant";
 export { BadgeAppearance, SsBadgeDismissEvent } from "./components/atoms/ss-badge/ss-badge";
 export { LinkSize } from "./components/atoms/ss-link/ss-link";
-export { JoinSide } from "./types/join";
+export { BlockJoinSide, JoinSide } from "./types/join";
 export { PopupKind } from "./types/popup";
 export { ButtonAppearance, ButtonShape, ButtonStatus, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
 export { ButtonGroupOrientation } from "./components/molecules/ss-button-group/ss-button-group";
@@ -543,9 +543,9 @@ export namespace Components {
          */
         "inlineStyles"?: InlineStyles;
         /**
-          * Flattens the corners on the side that meets a neighbour, so a group can present several controls as one segmented unit. A wrapper sets this rather than reaching into the shadow root, which nothing outside it can style.
+          * Flattens the corners on the side that meets a neighbour, so a group can present several controls as one segmented unit. A wrapper sets this rather than reaching into the shadow root, which nothing outside it can style. `block-*` sides do the same for a stacked group.
          */
-        "join"?: JoinSide;
+        "join"?: JoinSide | BlockJoinSide;
         /**
           * Text rendered inside the button when no slot content is provided; also the aria-label fallback.
          */
@@ -595,8 +595,8 @@ export namespace Components {
      * With `attached`, the buttons become one segmented control. The seam is made
      * by telling each button which of its corners meet a neighbour, through `join`,
      * because `ss-button` renders into its own shadow root and no wrapper can reach
-     * a border radius in there. Attaching applies to a horizontal row: a vertical
-     * group would need to flatten block corners, which `join` does not describe.
+     * a border radius in there. A row joins on inline sides (`start`/`end`), a
+     * vertical group on block sides (`block-start`/`block-end`).
      */
     interface SsButtonGroup {
         /**
@@ -604,7 +604,7 @@ export namespace Components {
          */
         "accessibilityLabel"?: string;
         /**
-          * Joins the buttons into one segmented control. Horizontal groups only.
+          * Joins the buttons into one segmented control, in a row or a column.
           * @default false
          */
         "attached": boolean;
@@ -3689,8 +3689,8 @@ declare global {
      * With `attached`, the buttons become one segmented control. The seam is made
      * by telling each button which of its corners meet a neighbour, through `join`,
      * because `ss-button` renders into its own shadow root and no wrapper can reach
-     * a border radius in there. Attaching applies to a horizontal row: a vertical
-     * group would need to flatten block corners, which `join` does not describe.
+     * a border radius in there. A row joins on inline sides (`start`/`end`), a
+     * vertical group on block sides (`block-start`/`block-end`).
      */
     interface HTMLSsButtonGroupElement extends Components.SsButtonGroup, HTMLStencilElement {
     }
@@ -5192,9 +5192,9 @@ declare namespace LocalJSX {
          */
         "inlineStyles"?: InlineStyles;
         /**
-          * Flattens the corners on the side that meets a neighbour, so a group can present several controls as one segmented unit. A wrapper sets this rather than reaching into the shadow root, which nothing outside it can style.
+          * Flattens the corners on the side that meets a neighbour, so a group can present several controls as one segmented unit. A wrapper sets this rather than reaching into the shadow root, which nothing outside it can style. `block-*` sides do the same for a stacked group.
          */
-        "join"?: JoinSide;
+        "join"?: JoinSide | BlockJoinSide;
         /**
           * Text rendered inside the button when no slot content is provided; also the aria-label fallback.
          */
@@ -5248,8 +5248,8 @@ declare namespace LocalJSX {
      * With `attached`, the buttons become one segmented control. The seam is made
      * by telling each button which of its corners meet a neighbour, through `join`,
      * because `ss-button` renders into its own shadow root and no wrapper can reach
-     * a border radius in there. Attaching applies to a horizontal row: a vertical
-     * group would need to flatten block corners, which `join` does not describe.
+     * a border radius in there. A row joins on inline sides (`start`/`end`), a
+     * vertical group on block sides (`block-start`/`block-end`).
      */
     interface SsButtonGroup {
         /**
@@ -5257,7 +5257,7 @@ declare namespace LocalJSX {
          */
         "accessibilityLabel"?: string;
         /**
-          * Joins the buttons into one segmented control. Horizontal groups only.
+          * Joins the buttons into one segmented control, in a row or a column.
           * @default false
          */
         "attached"?: boolean;
@@ -8364,7 +8364,7 @@ declare namespace LocalJSX {
         "xId": string;
         "label": string;
         "accessibilityLabel": string;
-        "join": JoinSide;
+        "join": JoinSide | BlockJoinSide;
         "describedBy": string;
         "popup": PopupKind;
         "expanded": boolean;
@@ -9145,8 +9145,8 @@ declare module "@stencil/core" {
              * With `attached`, the buttons become one segmented control. The seam is made
              * by telling each button which of its corners meet a neighbour, through `join`,
              * because `ss-button` renders into its own shadow root and no wrapper can reach
-             * a border radius in there. Attaching applies to a horizontal row: a vertical
-             * group would need to flatten block corners, which `join` does not describe.
+             * a border radius in there. A row joins on inline sides (`start`/`end`), a
+             * vertical group on block sides (`block-start`/`block-end`).
              */
             "ss-button-group": LocalJSX.IntrinsicElements["ss-button-group"] & JSXBase.HTMLAttributes<HTMLSsButtonGroupElement>;
             /**

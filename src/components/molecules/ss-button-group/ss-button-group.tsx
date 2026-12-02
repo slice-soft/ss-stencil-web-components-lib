@@ -1,5 +1,5 @@
 import { Component, Element, h, Prop } from '@stencil/core';
-import { JoinSide } from '../../../types/join';
+import { BlockJoinSide, JoinSide } from '../../../types/join';
 import { Size } from '../../../types/size';
 import { Variant } from '../../../types/variant';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
@@ -13,8 +13,8 @@ export type ButtonGroupOrientation = 'horizontal' | 'vertical';
  * With `attached`, the buttons become one segmented control. The seam is made
  * by telling each button which of its corners meet a neighbour, through `join`,
  * because `ss-button` renders into its own shadow root and no wrapper can reach
- * a border radius in there. Attaching applies to a horizontal row: a vertical
- * group would need to flatten block corners, which `join` does not describe.
+ * a border radius in there. A row joins on inline sides (`start`/`end`), a
+ * vertical group on block sides (`block-start`/`block-end`).
  *
  * @slot - The `ss-button` children. Other elements are laid out but not coordinated.
  */
@@ -36,7 +36,7 @@ export class SsButtonGroup {
   @Prop() size?: Size;
   /** Color shared by every button. */
   @Prop() color?: Variant;
-  /** Joins the buttons into one segmented control. Horizontal groups only. */
+  /** Joins the buttons into one segmented control, in a row or a column. */
   @Prop() attached: boolean = false;
   /** Disables every button in the group. */
   @Prop() disabled: boolean = false;
@@ -75,11 +75,12 @@ export class SsButtonGroup {
   }
 
   /** A lone button has no neighbour, so nothing about it is flattened. */
-  private joinFor(index: number, total: number): JoinSide | undefined {
-    if (!this.attached || this.orientation !== 'horizontal' || total < 2) return undefined;
-    if (index === 0) return 'end';
-    if (index === total - 1) return 'start';
-    return 'both';
+  private joinFor(index: number, total: number): JoinSide | BlockJoinSide | undefined {
+    if (!this.attached || total < 2) return undefined;
+    const prefix = this.orientation === 'vertical' ? 'block-' : '';
+    if (index === 0) return `${prefix}end` as JoinSide | BlockJoinSide;
+    if (index === total - 1) return `${prefix}start` as JoinSide | BlockJoinSide;
+    return `${prefix}both` as JoinSide | BlockJoinSide;
   }
 
   private getClasses() {
@@ -89,7 +90,7 @@ export class SsButtonGroup {
       [`${b}--${this.orientation}`]: true,
       [`${b}--full-width`]: this.fullWidth,
       [`${b}--disabled`]: this.disabled,
-      [`${b}--attached`]: this.attached && this.orientation === 'horizontal',
+      [`${b}--attached`]: this.attached,
     };
   }
 

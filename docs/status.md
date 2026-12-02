@@ -117,9 +117,11 @@ browser coverage for interactive behavior.
   cannot style. Worth designing against a real consumer.
 - **Tooltip repositioning after resize.** Tooltip follows scrolling and viewport
   resize. Popover and dropdown also observe changes to their anchor dimensions.
-- **A vertical segmented group.** `join` names inline sides (`start`/`end`).
-  Flattening block corners for a stacked group is a different contract, not an
-  extra value, so `ss-button-group` refuses to attach when vertical.
+- **A vertical segmented group: done.** `ss-button` takes `block-start`,
+  `block-end` and `block-both` as well (`BlockJoinSide`, a separate type, so
+  `ss-input`'s `join` stays inline-only), and `ss-button-group` attaches a
+  vertical group along the block axis, overlapping the seam with
+  `margin-block-start`.
 - **`::part`.** Nothing exposes styling parts. Everything so far has been solved
   by prop coordination instead; revisit only when something genuinely cannot be.
 - **`choice-control($block)` mixin and a `bem()` helper.** Both optional, both
