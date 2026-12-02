@@ -2,7 +2,7 @@ import { Component, h, Prop, Event, EventEmitter, State, Element } from '@stenci
 import { Variant } from '../../../types/variant';
 import { applyDescribedBy } from '../../../utils/a11y';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
-import { JoinSide } from '../../../types/join';
+import { BlockJoinSide, JoinSide } from '../../../types/join';
 import type { PopupKind } from '../../../types/popup';
 import { Size } from '../../../types/size';
 
@@ -36,8 +36,9 @@ export class SsButton {
    * Flattens the corners on the side that meets a neighbour, so a group can
    * present several controls as one segmented unit. A wrapper sets this rather
    * than reaching into the shadow root, which nothing outside it can style.
+   * `block-*` sides do the same for a stacked group.
    */
-  @Prop() join?: JoinSide;
+  @Prop() join?: JoinSide | BlockJoinSide;
   /** Id of the element that describes the button, set as aria-describedby. */
   @Prop() describedBy?: string;
   /**

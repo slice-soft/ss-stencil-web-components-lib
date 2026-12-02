@@ -98,9 +98,10 @@ describe('ss-button-group attached', () => {
     expect(hosts(page)[0].join).toBeUndefined();
   });
 
-  it('does not attach a vertical group, which join cannot describe', async () => {
+  it('attaches a vertical group along the block axis', async () => {
     const page = await group(`<ss-button-group attached orientation="vertical">${THREE}</ss-button-group>`);
-    expect(hosts(page).map(button => button.join)).toEqual([undefined, undefined, undefined]);
+    expect(hosts(page).map(button => button.join)).toEqual(['block-end', 'block-both', 'block-start']);
+    expect(rendered(page).querySelector('.ss-button-group')?.className).toContain('ss-button-group--attached');
   });
 
   it('releases the seam when attached is turned off', async () => {

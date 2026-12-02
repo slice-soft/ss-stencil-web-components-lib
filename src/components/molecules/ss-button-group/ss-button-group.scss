@@ -23,6 +23,10 @@
   gap: 0;
 }
 
-.ss-button-group--attached ::slotted(ss-button:not(:first-child)) {
+.ss-button-group--attached:not(.ss-button-group--vertical) ::slotted(ss-button:not(:first-child)) {
   margin-inline-start: calc(#{c.t(button-group, seam-width)} * -1);
+}
+
+.ss-button-group--attached.ss-button-group--vertical ::slotted(ss-button:not(:first-child)) {
+  margin-block-start: calc(#{c.t(button-group, seam-width)} * -1);
 }

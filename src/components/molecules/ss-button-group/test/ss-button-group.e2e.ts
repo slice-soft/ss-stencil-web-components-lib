@@ -77,6 +77,26 @@ describe('ss-button-group attached', () => {
     expect(margins).toEqual(['0px', '-2px', '-2px']);
   });
 
+  it('stacks a vertical group into one column, rounded only at its ends', async () => {
+    const page = await newTestPage();
+    await page.setContent(TOKENS + THREE.replace('attached', 'attached orientation="vertical"'));
+    await page.waitForChanges();
+
+    const shape = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('ss-button')).map(host => {
+        const cs = getComputedStyle((host as HTMLElement).shadowRoot!.querySelector('button')!);
+        return [`${cs.borderStartStartRadius}/${cs.borderEndStartRadius}`, getComputedStyle(host).marginBlockStart];
+      }),
+    );
+
+    // Top keeps its top corners, bottom its bottom ones; each below the first overlaps the seam.
+    expect(shape).toEqual([
+      ['8px/0px', '0px'],
+      ['0px/0px', '-2px'],
+      ['0px/8px', '-2px'],
+    ]);
+  });
+
   it('still lets each button be pressed on its own', async () => {
     const page = await newTestPage();
     await page.setContent(TOKENS + THREE);
