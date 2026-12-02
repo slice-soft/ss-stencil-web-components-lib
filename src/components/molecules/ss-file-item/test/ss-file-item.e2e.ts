@@ -101,3 +101,37 @@ describe('ss-file-item', () => {
     expect(names).toContain('Queued');
   });
 });
+
+describe('ss-file-item preview', () => {
+  // A 2×1 red PNG: wider than tall, so fitting it shows the background around it.
+  const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR42mP8z8DwnwEIGAAZBgICnN3hcQAAAABJRU5ErkJggg==';
+  const loaded = (page: E2EPage) => js<boolean>(page, `(() => { const img = ${part('.ss-file-item__preview')}; return !!img && img.complete && img.naturalWidth > 0; })()`);
+
+  it('shows a picture in place of the icon, hidden from the accessibility tree', async () => {
+    const page = await setup(`<ss-file-item name="photo.png" preview="${PNG}"></ss-file-item>`);
+    await page.waitForChanges();
+    await page.waitForFunction(`(() => { const img = ${part('.ss-file-item__preview')}; return img && img.complete; })()`);
+    expect(await loaded(page)).toBe(true);
+    expect(await js(page, `${part('.ss-file-item__preview')}.getAttribute('alt')`)).toBe('');
+    expect(await js(page, `!!${part('.ss-file-item__file')}`)).toBe(false);
+    const size = await js<number[]>(page, `(() => { const r = ${part('.ss-file-item__preview')}.getBoundingClientRect(); return [r.width, r.height]; })()`);
+    expect(size[0]).toBe(size[1]);
+    expect(size[0]).toBeGreaterThan(24);
+    expect((await axNodeByRole(page, 'img', () => true)).name).toBeNull();
+  });
+
+  it('falls back to the file icon when the picture cannot load', async () => {
+    const page = await setup(`<ss-file-item name="photo.png" preview="data:image/png;base64,broken"></ss-file-item>`);
+    await page.waitForFunction(`!!${part('.ss-file-item__file')}`);
+    expect(await js(page, `!!${part('.ss-file-item__preview')}`)).toBe(false);
+  });
+
+  it('tries again when the preview changes after a failure', async () => {
+    const page = await setup(`<ss-file-item name="photo.png" preview="data:image/png;base64,broken"></ss-file-item>`);
+    await page.waitForFunction(`!!${part('.ss-file-item__file')}`);
+    await page.evaluate(`document.querySelector('ss-file-item').preview = '${PNG}'`);
+    await page.waitForChanges();
+    await page.waitForFunction(`(() => { const img = ${part('.ss-file-item__preview')}; return img && img.complete; })()`);
+    expect(await loaded(page)).toBe(true);
+  });
+});
