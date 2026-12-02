@@ -23,6 +23,10 @@ export class SsOption {
   @Prop({ reflect: true }) disabled: boolean = false;
   /** Whether the option starts selected, as on a native option. */
   @Prop({ reflect: true }) selected: boolean = false;
+  /** Heading of the group the select lists this option under. */
+  @Prop({ reflect: true }) group?: string;
+  /** A second line under the label, read as the option's description. */
+  @Prop({ reflect: true }) description?: string;
 
   /** Internal: the option changed and its select should read the list again. */
   @Event({ bubbles: true, composed: false }) ssOptionChange: EventEmitter<void>;
@@ -32,6 +36,8 @@ export class SsOption {
   @Watch('value')
   @Watch('disabled')
   @Watch('selected')
+  @Watch('group')
+  @Watch('description')
   changed() {
     this.ssOptionChange.emit();
   }

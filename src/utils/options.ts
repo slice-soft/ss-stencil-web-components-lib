@@ -4,6 +4,10 @@ export interface SelectOption {
   label: string;
   disabled?: boolean;
   selected?: boolean;
+  /** Heading of the group the option is listed under. */
+  group?: string;
+  /** A second line under the label, read as the option's description. */
+  description?: string;
 }
 
 /** Lower case, without accents or other combining marks: "Perú" → "peru". */
@@ -30,6 +34,26 @@ export function readOptions(host: HTMLElement): SelectOption[] {
         label,
         disabled: option.hasAttribute('disabled'),
         selected: option.hasAttribute('selected'),
+        group: option.getAttribute('group') || undefined,
+        description: option.getAttribute('description') || undefined,
       };
     });
+}
+
+/** Whether two labels are the same, ignoring case, accents and surrounding space. */
+export function sameLabel(a: string, b: string): boolean {
+  return fold(a.trim()) === fold(b.trim());
+}
+
+/**
+ * The options gathered by group, each group where it first appears, keeping
+ * their order inside it. Options with no group are a bucket of their own.
+ */
+export function groupOptions<T extends SelectOption>(options: T[]): T[] {
+  const buckets = new Map<string, T[]>();
+  options.forEach(option => {
+    const key = option.group ?? '';
+    buckets.set(key, [...(buckets.get(key) ?? []), option]);
+  });
+  return Array.from(buckets.values()).flat();
 }

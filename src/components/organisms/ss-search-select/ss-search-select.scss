@@ -223,6 +223,38 @@
   cursor: pointer;
 }
 
+.ss-search-select__option-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ss-search-select__option-description {
+  color: c.t(search-select, description-foreground);
+  font-size: c.t(search-select, description-font-size);
+}
+
+.ss-search-select__group,
+.ss-search-select__group-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ss-search-select__group + .ss-search-select__group,
+.ss-search-select__option + .ss-search-select__group,
+.ss-search-select__group + .ss-search-select__option {
+  margin-block-start: c.t(search-select, group-gap);
+}
+
+.ss-search-select__group-label {
+  padding: c.t(search-select, option-padding-y) c.t(search-select, option-padding-x);
+  color: c.t(search-select, group-label-foreground);
+  font-size: c.t(search-select, group-label-font-size);
+  font-weight: c.t(search-select, group-label-font-weight);
+  cursor: default;
+}
+
 .ss-search-select__option--active {
   background: c.t(search-select, option-active-background);
 }

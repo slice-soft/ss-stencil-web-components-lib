@@ -1,4 +1,4 @@
-import { matches, readOptions } from './options';
+import { groupOptions, matches, readOptions, sameLabel } from './options';
 
 describe('matches', () => {
   it('ignores case and accents', () => {
@@ -37,5 +37,26 @@ describe('readOptions', () => {
 
   it('reads direct children only', () => {
     expect(readOptions(host('<div><ss-option value="x">X</ss-option></div><ss-option value="y">Y</ss-option>')).map(o => o.value)).toEqual(['y']);
+  });
+});
+
+describe('groups and descriptions', () => {
+  it('reads group and description from ss-option', () => {
+    const el = document.createElement('div');
+    el.innerHTML = '<ss-option value="lim" group="Perú" description="Capital">Lima</ss-option><ss-option>X</ss-option>';
+    expect(readOptions(el)).toEqual([
+      { value: 'lim', label: 'Lima', disabled: false, selected: false, group: 'Perú', description: 'Capital' },
+      { value: 'X', label: 'X', disabled: false, selected: false, group: undefined, description: undefined },
+    ]);
+  });
+
+  it('gathers options by group where each first appears', () => {
+    const o = (label: string, group?: string) => ({ value: label, label, group });
+    expect(groupOptions([o('a', 'G'), o('b'), o('c', 'H'), o('d', 'G'), o('e')]).map(x => x.label)).toEqual(['a', 'd', 'b', 'e', 'c']);
+  });
+
+  it('compares labels ignoring case, accents and space', () => {
+    expect(sameLabel(' peru ', 'Perú')).toBe(true);
+    expect(sameLabel('Per', 'Perú')).toBe(false);
   });
 });
