@@ -41,6 +41,8 @@ export class SsCheckbox {
   @Prop() size: Size = 'md';
   /** Id of the element that describes the checkbox, set as aria-describedby. */
   @Prop() describedBy?: string;
+  /** Accessible name when there is no visible label, such as a checkbox that selects a table row. */
+  @Prop() accessibilityLabel?: string;
   /** Inline CSS styles applied to the root label element. */
   @Prop() inlineStyles?: InlineStyles;
 
@@ -137,6 +139,7 @@ export class SsCheckbox {
           required={this.required}
           aria-invalid={this.invalid ? 'true' : undefined}
           aria-describedby={this.describedBy}
+          aria-label={this.accessibilityLabel}
           onChange={this.handleChange}
           onFocus={event => this.ssFocus.emit(event)}
           onBlur={event => this.ssBlur.emit(event)}
