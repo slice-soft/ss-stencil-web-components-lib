@@ -17,6 +17,12 @@ export interface SsFileItemRemoveEvent {
  * and removes the item when `ssRemove` asks to; it also renders the list
  * around the items (`<ul>` or `role="list"`).
  *
+ * A picture can show itself: `preview` takes a URL the shell made (an object
+ * URL from `URL.createObjectURL(file)`, or the uploaded file's address) and
+ * draws it as a thumbnail in place of the icon. Generating it, and revoking an
+ * object URL once the item is gone, is the shell's. A preview that cannot load
+ * falls back to the icon.
+ *
  * @slot icon - A file type icon. Default: a generic file.
  */
 @Component({
@@ -48,6 +54,8 @@ export class SsFileItem {
   @Prop() uploadingLabel: string = 'Uploading';
   @Prop() doneLabel: string = 'Uploaded';
   @Prop() errorLabel: string = 'Failed';
+  /** URL of a thumbnail drawn in place of the icon, such as an object URL of the picture. Decorative: the name says what it is. */
+  @Prop() preview?: string;
   /** Inline CSS styles applied to the root element. */
   @Prop() inlineStyles?: InlineStyles;
 
@@ -57,6 +65,13 @@ export class SsFileItem {
   /** What the live region says: set only when the status changes to done or error, never on first render. */
   @State() announcement = '';
   @State() hasIcon = false;
+  /** The current `preview` failed to load; the icon shows instead. */
+  @State() previewFailed = false;
+
+  @Watch('preview')
+  previewChanged() {
+    this.previewFailed = false;
+  }
 
   @Watch('status')
   announce(status: FileStatus, previous: FileStatus) {
@@ -95,20 +110,30 @@ export class SsFileItem {
     return null;
   }
 
+  private renderIcon() {
+    return (
+      <span class="ss-file-item__icon" aria-hidden="true">
+        <slot name="icon" onSlotchange={event => (this.hasIcon = slotHasContent(event))}>
+          <svg class="ss-file-item__file" viewBox="0 0 24 24">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+            <path d="M14 3v5h5" />
+          </svg>
+        </slot>
+      </span>
+    );
+  }
+
   render() {
     const size = formatBytes(this.size, this.locale);
     const visibleStatus = this.status === 'done' || this.status === 'error';
 
     return (
       <div id={this.xId} class={`ss-file-item ss-file-item--${this.status}`} style={resolveInlineStyles(this.inlineStyles)}>
-        <span class="ss-file-item__icon" aria-hidden="true">
-          <slot name="icon" onSlotchange={event => (this.hasIcon = slotHasContent(event))}>
-            <svg class="ss-file-item__file" viewBox="0 0 24 24">
-              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-              <path d="M14 3v5h5" />
-            </svg>
-          </slot>
-        </span>
+        {this.preview && !this.previewFailed ? (
+          <img class="ss-file-item__preview" src={this.preview} alt="" decoding="async" onError={() => (this.previewFailed = true)} />
+        ) : (
+          this.renderIcon()
+        )}
         <span class="ss-file-item__body">
           <span class="ss-file-item__line">
             <span class="ss-file-item__name" title={this.name}>

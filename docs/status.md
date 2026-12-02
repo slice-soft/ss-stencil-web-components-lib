@@ -96,9 +96,11 @@ browser coverage for interactive behavior.
 - **Next candidates, ranked by how often an app needs them.** The date
   picker shipped in phase 5 (row 23). Rich table cells shipped (see below). (2) A chart
   component with axes and tooltips, if the sparkline proves too small — it is
-  a different thing, not an option on it. (3) Image previews in
-  `ss-file-item` (a thumbnail slot exists in spirit as `icon`; generating the
-  preview is the shell's).
+  a different thing, not an option on it. Image previews in
+  `ss-file-item` are done: `preview` takes a URL (an object URL the shell
+  makes and revokes) and draws a `file-item.preview-size` thumbnail, fitted
+  with `object-fit: contain`, in place of the icon; decorative (`alt=""`), and
+  a picture that fails to load falls back to the icon until `preview` changes.
 - **Native per-style outputs.** Native apps get no per-style token outputs
   yet; glass's surface is a CSS `color-mix()` with no native equivalent (see the design
   system's `docs/superpowers/specs/2026-11-24-visual-styles-design.md`).

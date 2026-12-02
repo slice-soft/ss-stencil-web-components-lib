@@ -1428,6 +1428,11 @@ export namespace Components {
      * It only shows. The shell uploads, sets `status` and `progress` as it goes,
      * and removes the item when `ssRemove` asks to; it also renders the list
      * around the items (`<ul>` or `role="list"`).
+     * A picture can show itself: `preview` takes a URL the shell made (an object
+     * URL from `URL.createObjectURL(file)`, or the uploaded file's address) and
+     * draws it as a thumbnail in place of the icon. Generating it, and revoking an
+     * object URL once the item is gone, is the shell's. A preview that cannot load
+     * falls back to the icon.
      */
     interface SsFileItem {
         /**
@@ -1450,6 +1455,10 @@ export namespace Components {
           * The file name.
          */
         "name"?: string;
+        /**
+          * URL of a thumbnail drawn in place of the icon, such as an object URL of the picture. Decorative: the name says what it is.
+         */
+        "preview"?: string;
         /**
           * Upload progress from 0 to 100, while uploading. Absent: indeterminate.
          */
@@ -4025,6 +4034,11 @@ declare global {
      * It only shows. The shell uploads, sets `status` and `progress` as it goes,
      * and removes the item when `ssRemove` asks to; it also renders the list
      * around the items (`<ul>` or `role="list"`).
+     * A picture can show itself: `preview` takes a URL the shell made (an object
+     * URL from `URL.createObjectURL(file)`, or the uploaded file's address) and
+     * draws it as a thumbnail in place of the icon. Generating it, and revoking an
+     * object URL once the item is gone, is the shell's. A preview that cannot load
+     * falls back to the icon.
      */
     interface HTMLSsFileItemElement extends Components.SsFileItem, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSsFileItemElementEventMap>(type: K, listener: (this: HTMLSsFileItemElement, ev: SsFileItemCustomEvent<HTMLSsFileItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6209,6 +6223,11 @@ declare namespace LocalJSX {
      * It only shows. The shell uploads, sets `status` and `progress` as it goes,
      * and removes the item when `ssRemove` asks to; it also renders the list
      * around the items (`<ul>` or `role="list"`).
+     * A picture can show itself: `preview` takes a URL the shell made (an object
+     * URL from `URL.createObjectURL(file)`, or the uploaded file's address) and
+     * draws it as a thumbnail in place of the icon. Generating it, and revoking an
+     * object URL once the item is gone, is the shell's. A preview that cannot load
+     * falls back to the icon.
      */
     interface SsFileItem {
         /**
@@ -6235,6 +6254,10 @@ declare namespace LocalJSX {
           * Emitted when the remove button is pressed. The item stays until the shell removes it.
          */
         "onSsRemove"?: (event: SsFileItemCustomEvent<SsFileItemRemoveEvent>) => void;
+        /**
+          * URL of a thumbnail drawn in place of the icon, such as an object URL of the picture. Decorative: the name says what it is.
+         */
+        "preview"?: string;
         /**
           * Upload progress from 0 to 100, while uploading. Absent: indeterminate.
          */
@@ -8673,6 +8696,7 @@ declare namespace LocalJSX {
         "uploadingLabel": string;
         "doneLabel": string;
         "errorLabel": string;
+        "preview": string;
         "inlineStyles": InlineStyles;
     }
     interface SsIconAttributes {
@@ -9363,6 +9387,11 @@ declare module "@stencil/core" {
              * It only shows. The shell uploads, sets `status` and `progress` as it goes,
              * and removes the item when `ssRemove` asks to; it also renders the list
              * around the items (`<ul>` or `role="list"`).
+             * A picture can show itself: `preview` takes a URL the shell made (an object
+             * URL from `URL.createObjectURL(file)`, or the uploaded file's address) and
+             * draws it as a thumbnail in place of the icon. Generating it, and revoking an
+             * object URL once the item is gone, is the shell's. A preview that cannot load
+             * falls back to the icon.
              */
             "ss-file-item": LocalJSX.IntrinsicElements["ss-file-item"] & JSXBase.HTMLAttributes<HTMLSsFileItemElement>;
             "ss-icon": LocalJSX.IntrinsicElements["ss-icon"] & JSXBase.HTMLAttributes<HTMLSsIconElement>;

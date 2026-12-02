@@ -25,6 +25,16 @@
   color: c.t(file-item, icon-color);
 }
 
+/* A picture fitted whole inside a square, on a quiet ground for the margins. */
+.ss-file-item__preview {
+  flex: none;
+  inline-size: c.t(file-item, preview-size);
+  block-size: c.t(file-item, preview-size);
+  border-radius: c.t(file-item, preview-radius);
+  background: c.t(file-item, preview-background);
+  object-fit: contain;
+}
+
 .ss-file-item__file,
 .ss-file-item__glyph {
   inline-size: 100%;
