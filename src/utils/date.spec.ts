@@ -150,6 +150,12 @@ describe('parseTyped', () => {
     expect(iso(parseTyped(' 3 - 4 - 2026 ', 'es-CO'))).toBe('2026-04-03');
   });
 
+  it('reads a date written year first, as ISO, in any locale', () => {
+    expect(iso(parseTyped('2026-12-24', 'en-US'))).toBe('2026-12-24');
+    expect(iso(parseTyped('2026/4/3', 'es-CO'))).toBe('2026-04-03');
+    expect(parseTyped('2026-24-12', 'en-US')).toBeNull();
+  });
+
   it.each(['31/02/2026', 'hello', '', '1/2', '1/2/3/4', '00/01/2026'])('rejects %s', text => {
     expect(parseTyped(text, 'es-CO')).toBeNull();
   });

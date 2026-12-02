@@ -107,10 +107,13 @@ export class SsCalendar {
   private headingId = nextId('ss-calendar-heading');
   private focusPending = false;
 
-  /** Moves the tab stop to a day, shows its month and focuses it: the given day, else the selected one, else today. */
+  /**
+   * Moves the tab stop to a day, shows its month and focuses it: the given day,
+   * else the selected one, else the day nearest today that can be chosen.
+   */
   @Method()
   async focusDate(iso?: string): Promise<void> {
-    this.moveTo(parseIso(iso) ?? this.selected ?? this.todayDate);
+    this.moveTo(parseIso(iso) ?? this.selected ?? this.nearestEnabled(this.todayDate));
   }
 
   componentDidRender() {
@@ -158,6 +161,17 @@ export class SsCalendar {
     if (min && compare(date, min) < 0) return true;
     if (max && compare(date, max) > 0) return true;
     return !!this.isDateDisabled?.(toIso(date));
+  }
+
+  /** The day nearest `date`, inside min and max, that can be chosen; `date` itself when none is within a year. */
+  private nearestEnabled(date: PlainDate): PlainDate {
+    const start = clamp(date, parseIso(this.min), parseIso(this.max));
+    for (let distance = 0; distance <= 366; distance++) {
+      for (const candidate of distance ? [addDays(start, distance), addDays(start, -distance)] : [start]) {
+        if (!this.disabled(candidate)) return candidate;
+      }
+    }
+    return start;
   }
 
   /** The tab stop: what the person moved to, else the selection, else today, else the first day that can be chosen. */

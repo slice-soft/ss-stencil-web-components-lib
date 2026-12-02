@@ -176,12 +176,13 @@ export function placeholderFor(locale: string | undefined): string {
 
 /**
  * What a person typed, read in their locale's numeric order. Any run of
- * non-digits separates the parts; a two-digit year is 2000 + n. Anything that
- * is not a real date is null.
+ * non-digits separates the parts; a two-digit year is 2000 + n. A four-digit
+ * first part is a year, read year, month, day as ISO writes it, so a pasted
+ * `2026-12-24` works in every locale. Anything that is not a real date is null.
  */
 export function parseTyped(text: string, locale: string | undefined): PlainDate | null {
   const numbers = text.trim().split(/\D+/).filter(Boolean);
-  const order = numericOrder(locale);
+  const order: DatePart[] = numbers[0]?.length === 4 ? ['year', 'month', 'day'] : numericOrder(locale);
   if (numbers.length !== 3 || order.length !== 3) return null;
   const parts: Record<DatePart, number> = { day: 0, month: 0, year: 0 };
   order.forEach((part, index) => (parts[part] = Number(numbers[index])));
