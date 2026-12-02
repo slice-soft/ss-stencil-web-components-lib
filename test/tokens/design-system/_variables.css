@@ -845,9 +845,12 @@
   --ss-calendar-cell-hover-background: var(--ss-color-muted);
   --ss-calendar-selected-background: var(--ss-color-primary);
   --ss-calendar-selected-foreground: var(--ss-color-primary-foreground);
-  --ss-calendar-range-background: var(--ss-color-muted);
+  --ss-calendar-range-background: var(--ss-color-background); /** The surface the range tint is laid over: days between the ends of a range, and the range being previewed. */
+  --ss-calendar-range-tint-color: var(--ss-color-primary);
+  --ss-calendar-range-tint-opacity: var(--ss-control-hover-tint-opacity);
   --ss-calendar-range-foreground: var(--ss-color-foreground);
   --ss-calendar-today-ring-color: var(--ss-color-primary-text);
+  --ss-calendar-today-selected-ring-color: var(--ss-color-primary-foreground); /** Today's ring when today is also the chosen day, drawn inside the chosen fill. */
   --ss-calendar-today-ring-width: var(--ss-control-border-width);
   --ss-calendar-today-font-weight: var(--ss-type-weight-semibold);
   --ss-calendar-focus-ring-color: var(--ss-color-ring);
@@ -2350,9 +2353,12 @@
   --ss-calendar-cell-hover-background: var(--ss-color-muted);
   --ss-calendar-selected-background: var(--ss-color-primary);
   --ss-calendar-selected-foreground: var(--ss-color-primary-foreground);
-  --ss-calendar-range-background: var(--ss-color-muted);
+  --ss-calendar-range-background: var(--ss-color-background); /** The surface the range tint is laid over: days between the ends of a range, and the range being previewed. */
+  --ss-calendar-range-tint-color: var(--ss-color-primary);
+  --ss-calendar-range-tint-opacity: var(--ss-control-hover-tint-opacity);
   --ss-calendar-range-foreground: var(--ss-color-foreground);
   --ss-calendar-today-ring-color: var(--ss-color-primary-text);
+  --ss-calendar-today-selected-ring-color: var(--ss-color-primary-foreground); /** Today's ring when today is also the chosen day, drawn inside the chosen fill. */
   --ss-calendar-today-ring-width: var(--ss-control-border-width);
   --ss-calendar-today-font-weight: var(--ss-type-weight-semibold);
   --ss-calendar-focus-ring-color: var(--ss-color-ring);

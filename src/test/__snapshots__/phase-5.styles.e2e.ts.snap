@@ -69,7 +69,7 @@ exports[`phase 5 components computed styles (test-base dark) match the snapshot 
     "z-index": "auto",
   },
   "cal-range/inRange": {
-    "background-color": "rgb(31, 31, 31)",
+    "background-color": "color(srgb 0.0723137 0.0953726 0.160314)",
     "border-bottom-color": "rgb(245, 245, 245)",
     "border-bottom-right-radius": "8px",
     "border-bottom-width": "0px",
@@ -1559,7 +1559,7 @@ exports[`phase 5 components computed styles (test-base light) match the snapshot
     "z-index": "auto",
   },
   "cal-range/inRange": {
-    "background-color": "rgb(243, 244, 246)",
+    "background-color": "color(srgb 0.893647 0.916706 0.981647)",
     "border-bottom-color": "rgb(17, 24, 39)",
     "border-bottom-right-radius": "8px",
     "border-bottom-width": "0px",
