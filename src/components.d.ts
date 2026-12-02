@@ -59,8 +59,8 @@ import { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
 import { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
 import { AlertColor as AlertColor1 } from "./components/molecules/ss-alert/ss-alert";
 import { SsToastOpenChangeEvent } from "./components/organisms/ss-toast/ss-toast";
-import { ToasterPlacement, ToastHandle, ToastOptions, ToastShowCloseReason } from "./components/organisms/ss-toaster/ss-toaster";
-import { SsToastOpenChangeEvent as SsToastOpenChangeEvent1 } from "./components/organisms/ss-toast/ss-toast";
+import { SsToastCloseEvent, ToasterPlacement, ToastHandle, ToastOptions, ToastShowCloseReason } from "./components/organisms/ss-toaster/ss-toaster";
+import { Event } from "@stencil/core";
 import { SsTooltipOpenChangeEvent, TooltipPlacement, TooltipTrigger } from "./components/atoms/ss-tooltip/ss-tooltip";
 import { TypographyColor, TypographyFamily, TypographyLevel, TypographySize, TypographyTag } from "./components/atoms/ss-typography/ss-typography";
 import { FontWeight, LetterSpacing, LineHeight, TextAlign, TextTransform } from "./types/typography";
@@ -118,8 +118,8 @@ export { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
 export { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
 export { AlertColor as AlertColor1 } from "./components/molecules/ss-alert/ss-alert";
 export { SsToastOpenChangeEvent } from "./components/organisms/ss-toast/ss-toast";
-export { ToasterPlacement, ToastHandle, ToastOptions, ToastShowCloseReason } from "./components/organisms/ss-toaster/ss-toaster";
-export { SsToastOpenChangeEvent as SsToastOpenChangeEvent1 } from "./components/organisms/ss-toast/ss-toast";
+export { SsToastCloseEvent, ToasterPlacement, ToastHandle, ToastOptions, ToastShowCloseReason } from "./components/organisms/ss-toaster/ss-toaster";
+export { Event } from "@stencil/core";
 export { SsTooltipOpenChangeEvent, TooltipPlacement, TooltipTrigger } from "./components/atoms/ss-tooltip/ss-tooltip";
 export { TypographyColor, TypographyFamily, TypographyLevel, TypographySize, TypographyTag } from "./components/atoms/ss-typography/ss-typography";
 export { FontWeight, LetterSpacing, LineHeight, TextAlign, TextTransform } from "./types/typography";
@@ -590,8 +590,9 @@ export namespace Components {
         "xId"?: string;
     }
     /**
-     * Presents a set of related actions as one group: shared sizing and styling in
-     * one place, and an accessible name for the set.
+     * Presents a set of related actions as one group: a size, a color, `disabled`
+     * and `fullWidth` set once for every button, and an accessible name for the set.
+     * Each button keeps its own `appearance`.
      * With `attached`, the buttons become one segmented control. The seam is made
      * by telling each button which of its corners meet a neighbour, through `join`,
      * because `ss-button` renders into its own shadow root and no wrapper can reach
@@ -3485,6 +3486,10 @@ export interface SsToastCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSsToastElement;
 }
+export interface SsToasterCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSsToasterElement;
+}
 export interface SsTooltipCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSsTooltipElement;
@@ -3684,8 +3689,9 @@ declare global {
         new (): HTMLSsButtonElement;
     };
     /**
-     * Presents a set of related actions as one group: shared sizing and styling in
-     * one place, and an accessible name for the set.
+     * Presents a set of related actions as one group: a size, a color, `disabled`
+     * and `fullWidth` set once for every button, and an accessible name for the set.
+     * Each button keeps its own `appearance`.
      * With `attached`, the buttons become one segmented control. The seam is made
      * by telling each button which of its corners meet a neighbour, through `join`,
      * because `ss-button` renders into its own shadow root and no wrapper can reach
@@ -4635,6 +4641,9 @@ declare global {
         prototype: HTMLSsToastElement;
         new (): HTMLSsToastElement;
     };
+    interface HTMLSsToasterElementEventMap {
+        "ssToastClose": SsToastCloseEvent;
+    }
     /**
      * The corner of the screen toasts appear in.
      * It pins its toasts to one corner, above everything else, and stacks them in
@@ -4654,6 +4663,14 @@ declare global {
      * its exit. Toasts written in HTML are left as they are.
      */
     interface HTMLSsToasterElement extends Components.SsToaster, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSsToasterElementEventMap>(type: K, listener: (this: HTMLSsToasterElement, ev: SsToasterCustomEvent<HTMLSsToasterElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSsToasterElementEventMap>(type: K, listener: (this: HTMLSsToasterElement, ev: SsToasterCustomEvent<HTMLSsToasterElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSsToasterElement: {
         prototype: HTMLSsToasterElement;
@@ -5243,8 +5260,9 @@ declare namespace LocalJSX {
         "xId"?: string;
     }
     /**
-     * Presents a set of related actions as one group: shared sizing and styling in
-     * one place, and an accessible name for the set.
+     * Presents a set of related actions as one group: a size, a color, `disabled`
+     * and `fullWidth` set once for every button, and an accessible name for the set.
+     * Each button keeps its own `appearance`.
      * With `attached`, the buttons become one segmented control. The seam is made
      * by telling each button which of its corners meet a neighbour, through `join`,
      * because `ss-button` renders into its own shadow root and no wrapper can reach
@@ -8163,6 +8181,10 @@ declare namespace LocalJSX {
          */
         "max"?: number;
         /**
+          * Emitted once for each toast from `show()` as it closes, whatever closed it: its clock, the reader, its action, `max`, its handle, or its removal. `ss-toast`'s own `ssOpenChange` covers only the clock and the reader.
+         */
+        "onSsToastClose"?: (event: SsToasterCustomEvent<SsToastCloseEvent>) => void;
+        /**
           * Corner of the viewport the toasts are pinned to.
           * @default 'bottom-end'
          */
@@ -9140,8 +9162,9 @@ declare module "@stencil/core" {
             "ss-breadcrumb-item": LocalJSX.IntrinsicElements["ss-breadcrumb-item"] & JSXBase.HTMLAttributes<HTMLSsBreadcrumbItemElement>;
             "ss-button": LocalJSX.IntrinsicElements["ss-button"] & JSXBase.HTMLAttributes<HTMLSsButtonElement>;
             /**
-             * Presents a set of related actions as one group: shared sizing and styling in
-             * one place, and an accessible name for the set.
+             * Presents a set of related actions as one group: a size, a color, `disabled`
+             * and `fullWidth` set once for every button, and an accessible name for the set.
+             * Each button keeps its own `appearance`.
              * With `attached`, the buttons become one segmented control. The seam is made
              * by telling each button which of its corners meet a neighbour, through `join`,
              * because `ss-button` renders into its own shadow root and no wrapper can reach

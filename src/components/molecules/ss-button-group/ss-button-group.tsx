@@ -7,8 +7,9 @@ import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 export type ButtonGroupOrientation = 'horizontal' | 'vertical';
 
 /**
- * Presents a set of related actions as one group: shared sizing and styling in
- * one place, and an accessible name for the set.
+ * Presents a set of related actions as one group: a size, a color, `disabled`
+ * and `fullWidth` set once for every button, and an accessible name for the set.
+ * Each button keeps its own `appearance`.
  *
  * With `attached`, the buttons become one segmented control. The seam is made
  * by telling each button which of its corners meet a neighbour, through `join`,
