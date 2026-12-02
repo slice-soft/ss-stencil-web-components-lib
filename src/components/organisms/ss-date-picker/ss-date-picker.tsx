@@ -84,6 +84,16 @@ export class SsDatePicker {
   @Prop() unavailableMessage: string = 'This date is not available.';
   @Prop() previousMonthLabel: string = 'Previous month';
   @Prop() nextMonthLabel: string = 'Next month';
+  /** How many months the calendar shows side by side; two suits a range. */
+  @Prop() months: number = 1;
+  /** Said after the calendar's month heading, which opens the months of its year. */
+  @Prop() chooseMonthLabel: string = 'Choose month';
+  /** Said after the year heading, which opens a dozen years. */
+  @Prop() chooseYearLabel: string = 'Choose year';
+  @Prop() previousYearLabel: string = 'Previous year';
+  @Prop() nextYearLabel: string = 'Next year';
+  @Prop() previousYearsLabel: string = 'Previous years';
+  @Prop() nextYearsLabel: string = 'Next years';
   @Prop() inlineStyles?: InlineStyles;
 
   /** What each input shows; typed text stays until it is committed. */
@@ -318,8 +328,8 @@ export class SsDatePicker {
     this.releaseResize = onResize([this.fieldEl, this.popupEl], () => this.reposition());
     this.releaseDismiss = onDismiss(this.el, {
       onDismiss: reason => {
-        // The calendar takes this Escape to drop an unfinished range; the next one closes.
-        if (reason === 'escape' && this.calendarEl?.hasAttribute('data-pending')) return;
+        // The calendar takes this Escape to drop an unfinished range or leave its month and year grids; the next one closes.
+        if (reason === 'escape' && (this.calendarEl?.hasAttribute('data-pending') || this.calendarEl?.hasAttribute('data-view'))) return;
         this.setOpen(false, reason === 'escape' ? 'toggle' : undefined);
       },
     });
@@ -467,6 +477,13 @@ export class SsDatePicker {
               today={this.today}
               previousMonthLabel={this.previousMonthLabel}
               nextMonthLabel={this.nextMonthLabel}
+              months={this.months}
+              chooseMonthLabel={this.chooseMonthLabel}
+              chooseYearLabel={this.chooseYearLabel}
+              previousYearLabel={this.previousYearLabel}
+              nextYearLabel={this.nextYearLabel}
+              previousYearsLabel={this.previousYearsLabel}
+              nextYearsLabel={this.nextYearsLabel}
               onSsChange={this.handlePick}
               onSsMonthChange={this.stopMonthChange}
             />

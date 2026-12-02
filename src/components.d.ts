@@ -649,8 +649,23 @@ export namespace Components {
      * `max` and `isDateDisabled`, and `ssMonthChange` tells it which month to load.
      * Dates are ISO 8601 strings and never pass through local time, so no time
      * zone moves a day.
+     * The month heading is a button to a grid of the year's months, whose heading
+     * leads to a dozen years: a far date is a few presses away, not dozens of
+     * PageDowns. Escape goes back to the days. `months="2"` shows the next month
+     * beside the first, with one tab stop across both; the months move only when
+     * focus leaves what is shown.
      */
     interface SsCalendar {
+        /**
+          * Said after the month heading, which opens the months of its year.
+          * @default 'Choose month'
+         */
+        "chooseMonthLabel": string;
+        /**
+          * Said after the year heading, which opens a dozen years.
+          * @default 'Choose year'
+         */
+        "chooseYearLabel": string;
         /**
           * First day of the week, 0 = Sunday. The locale decides when unset.
          */
@@ -689,15 +704,36 @@ export namespace Components {
          */
         "month"?: string;
         /**
+          * How many months to show side by side, starting at `month`.
+          * @default 1
+         */
+        "months": number;
+        /**
           * Accessible name of the next-month button.
           * @default 'Next month'
          */
         "nextMonthLabel": string;
         /**
+          * @default 'Next year'
+         */
+        "nextYearLabel": string;
+        /**
+          * @default 'Next years'
+         */
+        "nextYearsLabel": string;
+        /**
           * Accessible name of the previous-month button.
           * @default 'Previous month'
          */
         "previousMonthLabel": string;
+        /**
+          * @default 'Previous year'
+         */
+        "previousYearLabel": string;
+        /**
+          * @default 'Previous years'
+         */
+        "previousYearsLabel": string;
         /**
           * Today, `YYYY-MM-DD`; the local clock when unset.
          */
@@ -1006,6 +1042,16 @@ export namespace Components {
          */
         "badInputMessage": string;
         /**
+          * Said after the calendar's month heading, which opens the months of its year.
+          * @default 'Choose month'
+         */
+        "chooseMonthLabel": string;
+        /**
+          * Said after the year heading, which opens a dozen years.
+          * @default 'Choose year'
+         */
+        "chooseYearLabel": string;
+        /**
           * @default 'primary'
          */
         "color": Variant;
@@ -1071,6 +1117,11 @@ export namespace Components {
          */
         "mode": CalendarMode1;
         /**
+          * How many months the calendar shows side by side; two suits a range.
+          * @default 1
+         */
+        "months": number;
+        /**
           * Name submitted with the surrounding form.
          */
         "name"?: string;
@@ -1078,6 +1129,14 @@ export namespace Components {
           * @default 'Next month'
          */
         "nextMonthLabel": string;
+        /**
+          * @default 'Next year'
+         */
+        "nextYearLabel": string;
+        /**
+          * @default 'Next years'
+         */
+        "nextYearsLabel": string;
         /**
           * Accessible name of the calendar button.
           * @default 'Choose date'
@@ -1091,6 +1150,14 @@ export namespace Components {
           * @default 'Previous month'
          */
         "previousMonthLabel": string;
+        /**
+          * @default 'Previous year'
+         */
+        "previousYearLabel": string;
+        /**
+          * @default 'Previous years'
+         */
+        "previousYearsLabel": string;
         /**
           * @default false
          */
@@ -3780,6 +3847,11 @@ declare global {
      * `max` and `isDateDisabled`, and `ssMonthChange` tells it which month to load.
      * Dates are ISO 8601 strings and never pass through local time, so no time
      * zone moves a day.
+     * The month heading is a button to a grid of the year's months, whose heading
+     * leads to a dozen years: a far date is a few presses away, not dozens of
+     * PageDowns. Escape goes back to the days. `months="2"` shows the next month
+     * beside the first, with one tab stop across both; the months move only when
+     * focus leaves what is shown.
      */
     interface HTMLSsCalendarElement extends Components.SsCalendar, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSsCalendarElementEventMap>(type: K, listener: (this: HTMLSsCalendarElement, ev: SsCalendarCustomEvent<HTMLSsCalendarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -5403,8 +5475,23 @@ declare namespace LocalJSX {
      * `max` and `isDateDisabled`, and `ssMonthChange` tells it which month to load.
      * Dates are ISO 8601 strings and never pass through local time, so no time
      * zone moves a day.
+     * The month heading is a button to a grid of the year's months, whose heading
+     * leads to a dozen years: a far date is a few presses away, not dozens of
+     * PageDowns. Escape goes back to the days. `months="2"` shows the next month
+     * beside the first, with one tab stop across both; the months move only when
+     * focus leaves what is shown.
      */
     interface SsCalendar {
+        /**
+          * Said after the month heading, which opens the months of its year.
+          * @default 'Choose month'
+         */
+        "chooseMonthLabel"?: string;
+        /**
+          * Said after the year heading, which opens a dozen years.
+          * @default 'Choose year'
+         */
+        "chooseYearLabel"?: string;
         /**
           * First day of the week, 0 = Sunday. The locale decides when unset.
          */
@@ -5439,10 +5526,23 @@ declare namespace LocalJSX {
          */
         "month"?: string;
         /**
+          * How many months to show side by side, starting at `month`.
+          * @default 1
+         */
+        "months"?: number;
+        /**
           * Accessible name of the next-month button.
           * @default 'Next month'
          */
         "nextMonthLabel"?: string;
+        /**
+          * @default 'Next year'
+         */
+        "nextYearLabel"?: string;
+        /**
+          * @default 'Next years'
+         */
+        "nextYearsLabel"?: string;
         /**
           * Emitted when a day is chosen.
          */
@@ -5456,6 +5556,14 @@ declare namespace LocalJSX {
           * @default 'Previous month'
          */
         "previousMonthLabel"?: string;
+        /**
+          * @default 'Previous year'
+         */
+        "previousYearLabel"?: string;
+        /**
+          * @default 'Previous years'
+         */
+        "previousYearsLabel"?: string;
         /**
           * Today, `YYYY-MM-DD`; the local clock when unset.
          */
@@ -5812,6 +5920,16 @@ declare namespace LocalJSX {
          */
         "badInputMessage"?: string;
         /**
+          * Said after the calendar's month heading, which opens the months of its year.
+          * @default 'Choose month'
+         */
+        "chooseMonthLabel"?: string;
+        /**
+          * Said after the year heading, which opens a dozen years.
+          * @default 'Choose year'
+         */
+        "chooseYearLabel"?: string;
+        /**
           * @default 'primary'
          */
         "color"?: Variant;
@@ -5877,6 +5995,11 @@ declare namespace LocalJSX {
          */
         "mode"?: CalendarMode1;
         /**
+          * How many months the calendar shows side by side; two suits a range.
+          * @default 1
+         */
+        "months"?: number;
+        /**
           * Name submitted with the surrounding form.
          */
         "name"?: string;
@@ -5884,6 +6007,14 @@ declare namespace LocalJSX {
           * @default 'Next month'
          */
         "nextMonthLabel"?: string;
+        /**
+          * @default 'Next year'
+         */
+        "nextYearLabel"?: string;
+        /**
+          * @default 'Next years'
+         */
+        "nextYearsLabel"?: string;
         /**
           * Emitted whenever the value changes, by typing or choosing. Text that is not a date empties it. In range mode `start` and `end` carry whichever ends exist; a complete, ordered range is what the field's validity checks.
          */
@@ -5901,6 +6032,14 @@ declare namespace LocalJSX {
           * @default 'Previous month'
          */
         "previousMonthLabel"?: string;
+        /**
+          * @default 'Previous year'
+         */
+        "previousYearLabel"?: string;
+        /**
+          * @default 'Previous years'
+         */
+        "previousYearsLabel"?: string;
         /**
           * @default false
          */
@@ -8583,6 +8722,13 @@ declare namespace LocalJSX {
         "today": string;
         "previousMonthLabel": string;
         "nextMonthLabel": string;
+        "months": number;
+        "chooseMonthLabel": string;
+        "chooseYearLabel": string;
+        "previousYearLabel": string;
+        "nextYearLabel": string;
+        "previousYearsLabel": string;
+        "nextYearsLabel": string;
         "inlineStyles": InlineStyles;
     }
     interface SsCardAttributes {
@@ -8676,6 +8822,13 @@ declare namespace LocalJSX {
         "unavailableMessage": string;
         "previousMonthLabel": string;
         "nextMonthLabel": string;
+        "months": number;
+        "chooseMonthLabel": string;
+        "chooseYearLabel": string;
+        "previousYearLabel": string;
+        "nextYearLabel": string;
+        "previousYearsLabel": string;
+        "nextYearsLabel": string;
         "inlineStyles": InlineStyles;
     }
     interface SsDividerAttributes {
@@ -9345,6 +9498,11 @@ declare module "@stencil/core" {
              * `max` and `isDateDisabled`, and `ssMonthChange` tells it which month to load.
              * Dates are ISO 8601 strings and never pass through local time, so no time
              * zone moves a day.
+             * The month heading is a button to a grid of the year's months, whose heading
+             * leads to a dozen years: a far date is a few presses away, not dozens of
+             * PageDowns. Escape goes back to the days. `months="2"` shows the next month
+             * beside the first, with one tab stop across both; the months move only when
+             * focus leaves what is shown.
              */
             "ss-calendar": LocalJSX.IntrinsicElements["ss-calendar"] & JSXBase.HTMLAttributes<HTMLSsCalendarElement>;
             /**
