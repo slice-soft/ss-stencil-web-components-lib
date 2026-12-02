@@ -6,6 +6,11 @@ This file lives at the repository root by explicit instruction, although archite
 
 > **This is a design record, not a status board.** It is written against `main @ 41e0eff` and is not updated as components are built.
 > For what exists today and what is next, read `docs/status.md`. For the conventions that came out of building it, `docs/conventions.md`.
+>
+> **Names changed in 0.8.** The tables below use the names of 0.2.2. Since 0.8.0 the semantic color prop is `color` everywhere
+> (`variant` is gone), the visual style prop is `appearance` (`xStyle` / `x-style` are gone), the types follow the prop
+> (`ButtonStyle` → `ButtonAppearance`, `InputStyle` → `InputAppearance`, `AlertVariant` → `AlertColor`, …), and `ssClick`
+> carries an object, not a bare string. The reasoning is in `docs/superpowers/specs/2026-12-01-api-consistency-0.8-design.md`.
 
 ## 1. Current structure
 

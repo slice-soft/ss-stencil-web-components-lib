@@ -1,5 +1,5 @@
 import { E2EPage } from '@stencil/core/testing';
-import { newTestPage, useTokens } from '../../../../test/utils';
+import { emulateFocus, newTestPage, useTokens } from '../../../../test/utils';
 
 async function toaster(html = '<ss-toaster></ss-toaster>') {
   const page = await newTestPage();
@@ -165,4 +165,56 @@ describe('ss-toaster show() exit', () => {
     await settle(3500);
     expect(await count(page)).toBe(0);
   }, 60_000);
+});
+
+describe('ss-toaster show() loose ends', () => {
+  it('settles its toasts when the toaster leaves the page', async () => {
+    const page = await toaster();
+    await show(page, 'a', { message: 'M', duration: 0 });
+    await page.evaluate(`document.querySelector('ss-toaster').remove()`);
+    expect(await closed(page, 'a')).toBe('dismiss');
+  });
+
+  it('keeps its toasts when the toaster is only moved', async () => {
+    const page = await toaster('<div id="a"><ss-toaster></ss-toaster></div><div id="b"></div>');
+    await show(page, 'a', { message: 'M', duration: 0 });
+    await page.evaluate(`document.getElementById('b').append(document.querySelector('ss-toaster'))`);
+    await settle(100);
+    expect(await page.evaluate(`Promise.race([window.a.closed, new Promise(r => setTimeout(() => r('open'), 100))])`)).toBe('open');
+  });
+
+  it('reports every close with ssToastClose, whoever closed it', async () => {
+    const page = await toaster('<ss-toaster max="1"></ss-toaster>');
+    const closes = await page.spyOnEvent('ssToastClose');
+    const a = await show(page, 'a', { message: 'a', duration: 0 });
+    const b = await show(page, 'b', { message: 'b', duration: 0 });
+    await page.evaluate(`window.b.dismiss()`);
+    await page.waitForChanges();
+    expect(closes.events.map(event => event.detail)).toEqual([
+      { id: a, reason: 'overflow' },
+      { id: b, reason: 'dismiss' },
+    ]);
+  });
+
+  it('closes the oldest at once when max is lowered', async () => {
+    const page = await toaster();
+    for (const name of ['a', 'b', 'c']) await show(page, name, { message: name, duration: 0 });
+    await page.evaluate(`document.querySelector('ss-toaster').max = 1`);
+    expect(await closed(page, 'a')).toBe('overflow');
+    expect(await closed(page, 'b')).toBe('overflow');
+  });
+
+  it('gives focus back to where it came from when the toast holding it closes', async () => {
+    const page = await toaster('<button id="before">before</button><ss-toaster></ss-toaster>');
+    await emulateFocus(page);
+    await show(page, 'a', { message: 'M', duration: 0, action: 'Undo' });
+    await page.waitForChanges();
+    await page.focus('#before');
+    await page.keyboard.press('Tab');
+    await page.waitForChanges();
+    await page.keyboard.press('Enter');
+    expect(await closed(page, 'a')).toBe('action');
+    await settle();
+    expect(await page.evaluate(`document.activeElement?.id`)).toBe('before');
+  });
 });

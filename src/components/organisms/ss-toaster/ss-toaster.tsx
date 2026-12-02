@@ -1,8 +1,7 @@
-import { Component, Element, h, Method, Prop } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, h, Method, Prop, Watch } from '@stencil/core';
 import { nextId } from '../../../utils/id';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 import type { AlertColor } from '../../molecules/ss-alert/ss-alert';
-import type { SsToastOpenChangeEvent } from '../ss-toast/ss-toast';
 
 export type ToasterPlacement = 'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end';
 
@@ -24,6 +23,16 @@ export type ToastOptions = {
 
 /** A toast shown from code: how it closed, and a way to close it. */
 export type ToastHandle = { id: string; closed: Promise<ToastShowCloseReason>; dismiss: () => void };
+
+/** A toast from `show()` closed: its handle's id, and why. */
+export type SsToastCloseEvent = { id: string; reason: ToastShowCloseReason };
+
+/**
+ * The detail of `ss-toast`'s `ssOpenChange`, restated: importing the type from
+ * ss-toast makes the generated components.d.ts import it twice, the second
+ * time as `SsToastOpenChangeEvent1`.
+ */
+type OpenChange = { open: boolean; reason: ToastShowCloseReason };
 
 type Entry = { el: HTMLSsToastElement; resolve: (reason: ToastShowCloseReason) => void; done: boolean };
 
@@ -91,9 +100,23 @@ export class SsToaster {
   /** Most toasts from `show()` open at once; the oldest closes with `overflow`. Below 1, no limit. */
   @Prop() max: number = 5;
 
+  /**
+   * Emitted once for each toast from `show()` as it closes, whatever closed it:
+   * its clock, the reader, its action, `max`, its handle, or its removal.
+   * `ss-toast`'s own `ssOpenChange` covers only the clock and the reader.
+   */
+  @Event() ssToastClose: EventEmitter<SsToastCloseEvent>;
+
   /** The toasts `show()` made and that have not finished, oldest first. */
   private entries = new Map<string, Entry>();
   private observer?: MutationObserver;
+  /** Where focus was before it entered the toaster, to give it back when the toast holding it closes. */
+  private focusOrigin?: HTMLElement;
+
+  @Watch('max')
+  maxChanged() {
+    this.enforceMax();
+  }
 
   /** Shows a toast built from `options` and returns a handle to it. */
   @Method()
@@ -124,7 +147,7 @@ export class SsToaster {
     const closed = new Promise<ToastShowCloseReason>(done => (resolve = done));
     this.entries.set(id, { el, resolve, done: false });
     el.addEventListener('ssOpenChange', (event: Event) => {
-      const { open, reason } = (event as CustomEvent<SsToastOpenChangeEvent>).detail;
+      const { open, reason } = (event as CustomEvent<OpenChange>).detail;
       if (!open) this.finish(id, reason);
     });
 
@@ -134,9 +157,45 @@ export class SsToaster {
     return { id, closed, dismiss: () => this.close(id, 'dismiss') };
   }
 
+  connectedCallback() {
+    this.el.addEventListener('focusin', this.handleFocusIn);
+    this.el.addEventListener('ssOpenChange', this.handleOpenChange);
+  }
+
+  /**
+   * Leaving the page settles every open toast as dismissed. A move (removed and
+   * added again in one task) is not leaving, so the check waits a microtask.
+   */
   disconnectedCallback() {
+    this.el.removeEventListener('focusin', this.handleFocusIn);
+    this.el.removeEventListener('ssOpenChange', this.handleOpenChange);
     this.observer?.disconnect();
     this.observer = undefined;
+    queueMicrotask(() => {
+      if (this.el.isConnected) {
+        if (this.entries.size) this.watchRemovals();
+        return;
+      }
+      Array.from(this.entries.keys()).forEach(id => this.finish(id, 'dismiss'));
+    });
+  }
+
+  private handleFocusIn = (event: FocusEvent) => {
+    const from = event.relatedTarget as HTMLElement | null;
+    if (from && !this.el.contains(from)) this.focusOrigin = from;
+  };
+
+  /** A toast written in HTML closing by itself also hands focus back. */
+  private handleOpenChange = (event: Event) => {
+    const { open } = (event as CustomEvent<OpenChange>).detail;
+    if (!open && event.target instanceof HTMLElement) this.returnFocus(event.target);
+  };
+
+  /** Focus inside a closing toast would fall to the body once it hides; it goes back where it came from. */
+  private returnFocus(toast: HTMLElement) {
+    if (!toast.matches(':focus-within')) return;
+    const origin = this.focusOrigin;
+    if (origin?.isConnected) origin.focus();
   }
 
   /** Closes a toast from the toaster's side; setting `open` emits nothing, so the entry is finished here. */
@@ -152,8 +211,10 @@ export class SsToaster {
     const entry = this.entries.get(id);
     if (!entry || entry.done) return;
     entry.done = true;
+    this.returnFocus(entry.el);
     entry.resolve(reason);
     this.entries.delete(id);
+    this.ssToastClose.emit({ id, reason });
     afterExit(entry.el).then(() => entry.el.remove());
   }
 
