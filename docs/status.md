@@ -94,8 +94,7 @@ browser coverage for interactive behavior.
 ## Open, and worth deciding before it is needed
 
 - **Next candidates, ranked by how often an app needs them.** The date
-  picker shipped in phase 5 (row 23). (1) Rich table cells (see "`ss-table`
-  cells are text"), worth designing against a real consumer. (2) A chart
+  picker shipped in phase 5 (row 23). Rich table cells shipped (see below). (2) A chart
   component with axes and tooltips, if the sparkline proves too small — it is
   a different thing, not an option on it. (3) Image previews in
   `ss-file-item` (a thumbnail slot exists in spirit as `icon`; generating the
@@ -110,11 +109,19 @@ browser coverage for interactive behavior.
   after render"). Left: `experimentalSlotFixes` is named experimental by
   Stencil; a Stencil upgrade should rerun `src/test/late-children.e2e.ts`
   first.
-- **`ss-table` cells are text.** A column's `format` shapes the text; there are
-  no rich cells, row selection or column resizing. A cell that renders markup
-  needs either a render-function prop, which ties the table to one framework's
-  idea of a render function, or a slot per cell, which a scoped component
-  cannot style. Worth designing against a real consumer.
+- **`ss-table` rich cells and selection: done.** A column's `render(value,
+  row)` returns a DOM node or text — framework-free, and a node from this
+  library brings its own styles, so the scoped-styling limit does not bite.
+  The table places the node by hand (outside the vdom) and keeps it per row
+  identity (`row-key`, else the row object) and column until the value
+  changes, so an element keeps its state across sorting; sorting uses the
+  value. `selectable` adds a checkbox per row (named "`select-row-label`
+  <first cell>") and a header one (`select-all-label`, mixed when some are
+  chosen); `selected` holds the keys (`row-key`, else position) and
+  `ssSelectionChange` reports them; the checkboxes' own `ssChange` stops at
+  the table. `ss-checkbox` gained `accessibility-label` for this. Not yet:
+  column resizing, and a selected row has no fill of its own (the checkbox
+  shows it; a fill needs a token).
 - **Tooltip repositioning after resize.** Tooltip follows scrolling and viewport
   resize. Popover and dropdown also observe changes to their anchor dimensions.
 - **A vertical segmented group.** `join` names inline sides (`start`/`end`).

@@ -19,7 +19,23 @@ export interface SsTableColumn {
   align?: TableAlign;
   /** Turns a cell's value into the text shown. The row is passed for cells built from several fields. */
   format?: (value: unknown, row: TableRow) => string;
+  /**
+   * Builds the cell's content: a DOM node (an `ss-badge`, an `ss-button`, any
+   * element) or text. Called again only when the value changes, so an element
+   * keeps its state across sorting. Wins over `format`; sorting still uses the
+   * value.
+   */
+  render?: (value: unknown, row: TableRow) => Node | string;
 }
+
+/** Emitted when the selection changes. */
+export interface SsTableSelectionEvent {
+  xId?: string;
+  /** The keys of the selected rows (their `row-key` property, else their position). */
+  selected: string[];
+}
+
+type Rendered = { value: unknown; out: Node | string };
 
 /** Emitted when a sortable header is pressed. */
 export interface SsTableSortEvent {
@@ -57,6 +73,15 @@ function compare(a: unknown, b: unknown): number {
  * sort order stated on the cell as `aria-sort`. Rows are sorted here unless
  * `manual-sort` is set, in which case the table only reports the request and
  * leaves the order to whoever fetched the rows.
+ *
+ * A column's `render` puts richer content in its cells — a node built by the
+ * caller, most usefully another component of this library, which brings its
+ * own styles, so the scoped-styling limit above does not bite. Nodes are built
+ * once per row and value and kept, so they survive sorting.
+ *
+ * With `selectable`, each row starts with a checkbox named after the row, and
+ * the header with one that selects every row shown; `selected` holds the keys
+ * and `ssSelectionChange` reports them.
  *
  * A table wider than its container scrolls sideways, and only then does its
  * scroll area become a focusable region named after the caption, so a keyboard
@@ -107,9 +132,23 @@ export class SsTable {
   @Prop() emptyText: string = 'No data';
   /** Inline CSS styles applied to the container. A max-height here makes the rows scroll. */
   @Prop() inlineStyles?: InlineStyles;
+  /** Adds a checkbox to each row, and one to the header that selects them all. */
+  @Prop() selectable: boolean = false;
+  /** Keys of the selected rows (`row-key`, else position). Updated on interaction. */
+  @Prop({ mutable: true }) selected: string[] = [];
+  /** First word of each row checkbox's name, before the row's first cell ("Select Ada"). Translate it. */
+  @Prop() selectRowLabel: string = 'Select';
+  /** Name of the header checkbox. Translate it. */
+  @Prop() selectAllLabel: string = 'Select all rows';
 
   /** Emitted when a sortable header is pressed; detail contains xId, the column key and the direction. */
   @Event() ssSort: EventEmitter<SsTableSortEvent>;
+  /** Emitted when the person changes the selection; detail contains xId and the selected keys. */
+  @Event() ssSelectionChange: EventEmitter<SsTableSelectionEvent>;
+
+  /** What each column's `render` built, per row identity and column key. */
+  private rendered = new Map<unknown, Map<string, Rendered>>();
+  private seen = new Set<unknown>();
 
   /**
    * The first measurement comes from the observer, which reports once as soon
@@ -123,6 +162,11 @@ export class SsTable {
 
   componentDidUpdate() {
     this.measure();
+  }
+
+  /** Rendered content of rows no longer shown is let go. */
+  componentDidRender() {
+    this.rendered.forEach((_, id) => !this.seen.has(id) && this.rendered.delete(id));
   }
 
   disconnectedCallback() {
@@ -170,6 +214,62 @@ export class SsTable {
     return isEmpty(value) ? '' : String(value);
   }
 
+  /** A row's identity: its `row-key` value, else the row object itself. */
+  private identity(row: TableRow): unknown {
+    return this.rowKey ? row[this.rowKey] : row;
+  }
+
+  /** A row's key for selection: its `row-key` value, else its position in `rows`. */
+  private keyOf(row: TableRow): string {
+    if (this.rowKey) return String(row[this.rowKey]);
+    return String((Array.isArray(this.rows) ? this.rows : []).indexOf(row));
+  }
+
+  /** The column's rendered content, built again only when the value changed. */
+  private renderedCell(column: SsTableColumn, row: TableRow): Node | string {
+    const id = this.identity(row);
+    this.seen.add(id);
+    const value = row[column.key];
+    const cells = this.rendered.get(id) ?? new Map<string, Rendered>();
+    this.rendered.set(id, cells);
+    const kept = cells.get(column.key);
+    if (kept && Object.is(kept.value, value)) return kept.out;
+    const out = column.render!(value, row);
+    cells.set(column.key, { value, out });
+    return out;
+  }
+
+  private renderCell(column: SsTableColumn, row: TableRow) {
+    const classes = { 'ss-table__cell': true, [this.alignClass(column)]: true };
+    if (!column.render) return <td class={classes}>{this.cell(column, row)}</td>;
+    const out = this.renderedCell(column, row);
+    if (typeof out === 'string') return <td class={classes}>{out}</td>;
+    // A node the caller built: placed by hand, outside the virtual DOM, and moved rather than rebuilt.
+    return <td class={{ ...classes, 'ss-table__cell--rendered': true }} ref={el => el && el.firstChild !== out && el.replaceChildren(out)} />;
+  }
+
+  private setSelected(selected: string[]) {
+    this.selected = selected;
+    this.ssSelectionChange.emit({ xId: this.xId, selected });
+  }
+
+  private toggleRow(key: string, checked: boolean) {
+    const others = (this.selected ?? []).filter(selected => selected !== key);
+    this.setSelected(checked ? [...others, key] : others);
+  }
+
+  private toggleAll(checked: boolean, rows: TableRow[]) {
+    const shown = rows.map(row => this.keyOf(row));
+    const others = (this.selected ?? []).filter(key => !shown.includes(key));
+    this.setSelected(checked ? [...others, ...shown] : others);
+  }
+
+  /** The checkbox's own ssChange stops here: the table reports the selection. */
+  private onCheck(event: CustomEvent<{ checked: boolean }>, apply: (checked: boolean) => void) {
+    event.stopPropagation();
+    apply(event.detail.checked);
+  }
+
   private alignClass(column: SsTableColumn) {
     return `ss-table__cell--${column.align ?? 'start'}`;
   }
@@ -197,6 +297,11 @@ export class SsTable {
     const columns = this.safeColumns;
     const rows = this.shownRows;
     const captionId = `${this.tableId}-caption`;
+    const selected = new Set(this.selected ?? []);
+    const selectedShown = rows.filter(row => selected.has(this.keyOf(row))).length;
+    const allSelected = rows.length > 0 && selectedShown === rows.length;
+    const someSelected = selectedShown > 0;
+    this.seen = new Set();
 
     return (
       <div
@@ -218,20 +323,44 @@ export class SsTable {
               </caption>
             )}
             <thead>
-              <tr>{columns.map(column => this.renderHeader(column))}</tr>
+              <tr>
+                {this.selectable && (
+                  <th scope="col" class="ss-table__header ss-table__select">
+                    <ss-checkbox
+                      accessibilityLabel={this.selectAllLabel}
+                      checked={allSelected}
+                      indeterminate={someSelected && !allSelected}
+                      disabled={!rows.length}
+                      onSsChange={event => this.onCheck(event, checked => this.toggleAll(checked, rows))}
+                    />
+                  </th>
+                )}
+                {columns.map(column => this.renderHeader(column))}
+              </tr>
             </thead>
             <tbody>
               {rows.length ? (
-                rows.map((row, index) => (
-                  <tr key={this.rowKey ? String(row[this.rowKey]) : index} class="ss-table__row">
-                    {columns.map(column => (
-                      <td class={{ 'ss-table__cell': true, [this.alignClass(column)]: true }}>{this.cell(column, row)}</td>
-                    ))}
-                  </tr>
-                ))
+                rows.map((row, index) => {
+                  const key = this.keyOf(row);
+                  const isSelected = selected.has(key);
+                  return (
+                    <tr key={this.rowKey ? String(row[this.rowKey]) : index} class={{ 'ss-table__row': true, 'ss-table__row--selected': this.selectable && isSelected }}>
+                      {this.selectable && (
+                        <td class="ss-table__cell ss-table__select">
+                          <ss-checkbox
+                            accessibilityLabel={`${this.selectRowLabel} ${columns[0] ? (columns[0].render ? String(row[columns[0].key] ?? '') : this.cell(columns[0], row)) : key}`.trim()}
+                            checked={isSelected}
+                            onSsChange={event => this.onCheck(event, checked => this.toggleRow(key, checked))}
+                          />
+                        </td>
+                      )}
+                      {columns.map(column => this.renderCell(column, row))}
+                    </tr>
+                  );
+                })
               ) : (
                 <tr>
-                  <td class="ss-table__empty" colSpan={Math.max(columns.length, 1)}>
+                  <td class="ss-table__empty" colSpan={Math.max(columns.length + (this.selectable ? 1 : 0), 1)}>
                     <slot name="empty">{this.emptyText}</slot>
                   </td>
                 </tr>

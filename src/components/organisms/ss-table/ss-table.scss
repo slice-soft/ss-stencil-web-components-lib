@@ -122,3 +122,9 @@
   color: c.t(table, empty-foreground);
   text-align: center;
 }
+
+/* The selection column: as narrow as its checkbox. */
+.ss-table__select {
+  inline-size: 1%;
+  white-space: nowrap;
+}

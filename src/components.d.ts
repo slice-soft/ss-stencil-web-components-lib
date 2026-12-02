@@ -53,7 +53,7 @@ import { StatSize } from "./components/molecules/ss-stat/ss-stat";
 import { StepState, StepStatus } from "./components/molecules/ss-step/ss-step";
 import { SsStepChangeEvent } from "./components/molecules/ss-stepper/ss-stepper";
 import { SwitchLabelPosition } from "./components/atoms/ss-switch/ss-switch";
-import { SsTableColumn, SsTableSortEvent, TableRow, TableSize, TableSortDirection } from "./components/organisms/ss-table/ss-table";
+import { SsTableColumn, SsTableSelectionEvent, SsTableSortEvent, TableRow, TableSize, TableSortDirection } from "./components/organisms/ss-table/ss-table";
 import { SsTabsChangeEvent, TabsActivation } from "./components/organisms/ss-tabs/ss-tabs";
 import { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
 import { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
@@ -112,7 +112,7 @@ export { StatSize } from "./components/molecules/ss-stat/ss-stat";
 export { StepState, StepStatus } from "./components/molecules/ss-step/ss-step";
 export { SsStepChangeEvent } from "./components/molecules/ss-stepper/ss-stepper";
 export { SwitchLabelPosition } from "./components/atoms/ss-switch/ss-switch";
-export { SsTableColumn, SsTableSortEvent, TableRow, TableSize, TableSortDirection } from "./components/organisms/ss-table/ss-table";
+export { SsTableColumn, SsTableSelectionEvent, SsTableSortEvent, TableRow, TableSize, TableSortDirection } from "./components/organisms/ss-table/ss-table";
 export { SsTabsChangeEvent, TabsActivation } from "./components/organisms/ss-tabs/ss-tabs";
 export { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
 export { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
@@ -769,6 +769,10 @@ export namespace Components {
         "xId"?: string;
     }
     interface SsCheckbox {
+        /**
+          * Accessible name when there is no visible label, such as a checkbox that selects a table row.
+         */
+        "accessibilityLabel"?: string;
         /**
           * Whether the checkbox is checked; updated on user interaction and reflected as an attribute.
           * @default false
@@ -2881,6 +2885,13 @@ export namespace Components {
      * sort order stated on the cell as `aria-sort`. Rows are sorted here unless
      * `manual-sort` is set, in which case the table only reports the request and
      * leaves the order to whoever fetched the rows.
+     * A column's `render` puts richer content in its cells — a node built by the
+     * caller, most usefully another component of this library, which brings its
+     * own styles, so the scoped-styling limit above does not bite. Nodes are built
+     * once per row and value and kept, so they survive sorting.
+     * With `selectable`, each row starts with a checkbox named after the row, and
+     * the header with one that selects every row shown; `selected` holds the keys
+     * and `ssSelectionChange` reports them.
      * A table wider than its container scrolls sideways, and only then does its
      * scroll area become a focusable region named after the caption, so a keyboard
      * user can scroll it. A table that fits adds no stop to the tab order.
@@ -2923,6 +2934,26 @@ export namespace Components {
           * @default []
          */
         "rows": TableRow[];
+        /**
+          * Name of the header checkbox. Translate it.
+          * @default 'Select all rows'
+         */
+        "selectAllLabel": string;
+        /**
+          * First word of each row checkbox's name, before the row's first cell ("Select Ada"). Translate it.
+          * @default 'Select'
+         */
+        "selectRowLabel": string;
+        /**
+          * Adds a checkbox to each row, and one to the header that selects them all.
+          * @default false
+         */
+        "selectable": boolean;
+        /**
+          * Keys of the selected rows (`row-key`, else position). Updated on interaction.
+          * @default []
+         */
+        "selected": string[];
         /**
           * Cell padding.
           * @default 'md'
@@ -4497,6 +4528,7 @@ declare global {
     };
     interface HTMLSsTableElementEventMap {
         "ssSort": SsTableSortEvent;
+        "ssSelectionChange": SsTableSelectionEvent;
     }
     /**
      * Rows of data under a row of headers.
@@ -4511,6 +4543,13 @@ declare global {
      * sort order stated on the cell as `aria-sort`. Rows are sorted here unless
      * `manual-sort` is set, in which case the table only reports the request and
      * leaves the order to whoever fetched the rows.
+     * A column's `render` puts richer content in its cells — a node built by the
+     * caller, most usefully another component of this library, which brings its
+     * own styles, so the scoped-styling limit above does not bite. Nodes are built
+     * once per row and value and kept, so they survive sorting.
+     * With `selectable`, each row starts with a checkbox named after the row, and
+     * the header with one that selects every row shown; `selected` holds the keys
+     * and `ssSelectionChange` reports them.
      * A table wider than its container scrolls sideways, and only then does its
      * scroll area become a focusable region named after the caption, so a keyboard
      * user can scroll it. A table that fits adds no stop to the tab order.
@@ -5430,6 +5469,10 @@ declare namespace LocalJSX {
         "xId"?: string;
     }
     interface SsCheckbox {
+        /**
+          * Accessible name when there is no visible label, such as a checkbox that selects a table row.
+         */
+        "accessibilityLabel"?: string;
         /**
           * Whether the checkbox is checked; updated on user interaction and reflected as an attribute.
           * @default false
@@ -7774,6 +7817,13 @@ declare namespace LocalJSX {
      * sort order stated on the cell as `aria-sort`. Rows are sorted here unless
      * `manual-sort` is set, in which case the table only reports the request and
      * leaves the order to whoever fetched the rows.
+     * A column's `render` puts richer content in its cells — a node built by the
+     * caller, most usefully another component of this library, which brings its
+     * own styles, so the scoped-styling limit above does not bite. Nodes are built
+     * once per row and value and kept, so they survive sorting.
+     * With `selectable`, each row starts with a checkbox named after the row, and
+     * the header with one that selects every row shown; `selected` holds the keys
+     * and `ssSelectionChange` reports them.
      * A table wider than its container scrolls sideways, and only then does its
      * scroll area become a focusable region named after the caption, so a keyboard
      * user can scroll it. A table that fits adds no stop to the tab order.
@@ -7808,6 +7858,10 @@ declare namespace LocalJSX {
          */
         "manualSort"?: boolean;
         /**
+          * Emitted when the person changes the selection; detail contains xId and the selected keys.
+         */
+        "onSsSelectionChange"?: (event: SsTableCustomEvent<SsTableSelectionEvent>) => void;
+        /**
           * Emitted when a sortable header is pressed; detail contains xId, the column key and the direction.
          */
         "onSsSort"?: (event: SsTableCustomEvent<SsTableSortEvent>) => void;
@@ -7820,6 +7874,26 @@ declare namespace LocalJSX {
           * @default []
          */
         "rows"?: TableRow[];
+        /**
+          * Name of the header checkbox. Translate it.
+          * @default 'Select all rows'
+         */
+        "selectAllLabel"?: string;
+        /**
+          * First word of each row checkbox's name, before the row's first cell ("Select Ada"). Translate it.
+          * @default 'Select'
+         */
+        "selectRowLabel"?: string;
+        /**
+          * Adds a checkbox to each row, and one to the header that selects them all.
+          * @default false
+         */
+        "selectable"?: boolean;
+        /**
+          * Keys of the selected rows (`row-key`, else position). Updated on interaction.
+          * @default []
+         */
+        "selected"?: string[];
         /**
           * Cell padding.
           * @default 'md'
@@ -8431,6 +8505,7 @@ declare namespace LocalJSX {
         "label": string;
         "size": Size;
         "describedBy": string;
+        "accessibilityLabel": string;
         "inlineStyles": InlineStyles;
     }
     interface SsCheckboxGroupAttributes {
@@ -8902,6 +8977,9 @@ declare namespace LocalJSX {
         "size": TableSize;
         "emptyText": string;
         "inlineStyles": InlineStyles;
+        "selectable": boolean;
+        "selectRowLabel": string;
+        "selectAllLabel": string;
     }
     interface SsTabsAttributes {
         "xId": string;
@@ -9456,6 +9534,13 @@ declare module "@stencil/core" {
              * sort order stated on the cell as `aria-sort`. Rows are sorted here unless
              * `manual-sort` is set, in which case the table only reports the request and
              * leaves the order to whoever fetched the rows.
+             * A column's `render` puts richer content in its cells — a node built by the
+             * caller, most usefully another component of this library, which brings its
+             * own styles, so the scoped-styling limit above does not bite. Nodes are built
+             * once per row and value and kept, so they survive sorting.
+             * With `selectable`, each row starts with a checkbox named after the row, and
+             * the header with one that selects every row shown; `selected` holds the keys
+             * and `ssSelectionChange` reports them.
              * A table wider than its container scrolls sideways, and only then does its
              * scroll area become a focusable region named after the caption, so a keyboard
              * user can scroll it. A table that fits adds no stop to the tab order.

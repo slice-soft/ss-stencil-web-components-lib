@@ -1,4 +1,4 @@
-import { newTestPage } from '../../../../test/utils';
+import { axNodeNamed, newTestPage } from '../../../../test/utils';
 
 describe('ss-checkbox browser behavior', () => {
   it('toggles through a real click and emits its public payload', async () => {
@@ -42,5 +42,12 @@ describe('ss-checkbox browser behavior', () => {
 
     expect(changeSpy).not.toHaveReceivedEvent();
     expect(await input.getProperty('checked')).toBe(true);
+  });
+
+  it('takes an accessible name with no visible label', async () => {
+    const page = await newTestPage();
+    await page.setContent('<ss-checkbox accessibility-label="Select Ada"></ss-checkbox>');
+    await page.waitForChanges();
+    expect(await axNodeNamed(page, 'checkbox', 'Select Ada')).not.toBeNull();
   });
 });
