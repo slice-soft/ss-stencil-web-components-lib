@@ -1,10 +1,11 @@
 import { E2EPage } from '@stencil/core/testing';
-import { axNodeByRole, newTestPage, useTokens } from '../../../../test/utils';
+import { axNodeByRole, emulateFocus, newTestPage, useTokens } from '../../../../test/utils';
 
 async function picker(attrs: string, wrap = (html: string) => html) {
   const page = await newTestPage();
   await page.setContent(`<meta charset="utf-8">${wrap(`<ss-date-picker today="2026-12-01" ${attrs}></ss-date-picker>`)}`);
   await useTokens(page);
+  await emulateFocus(page);
   await page.waitForChanges();
   return page;
 }
@@ -246,5 +247,55 @@ describe('ss-date-picker review fixes', () => {
     expect(await page.evaluate(`document.querySelector('ss-date-picker').value ?? null`)).toBeNull();
     expect(await text(page)).toBe('xx');
     expect(await flags(page)).toEqual(['badInput']);
+  });
+});
+
+describe('ss-date-picker unfinished work', () => {
+  const marked = (page: E2EPage) => shadowEval(page, `root.querySelector('.ss-date-picker').classList.contains('ss-date-picker--invalid')`);
+
+  it('waits for focus to leave before marking a range without an end', async () => {
+    const page = await picker('locale="es-CO" mode="range" name="d"', html => `${inForm(html)}<button id="after">after</button>`);
+    await type(page, '03/12/2026');
+    expect(await flags(page)).toEqual(['customError']);
+    expect(await marked(page)).toBe(false);
+    await (await page.find('#after')).focus();
+    await page.waitForChanges();
+    expect(await marked(page)).toBe(true);
+  });
+
+  it('stays open and keeps the month to itself when a key moves to another month', async () => {
+    const page = await picker('locale="es-CO"');
+    const months = await page.spyOnEvent('ssMonthChange');
+    await openCalendar(page);
+    await page.keyboard.press('PageDown');
+    await page.waitForChanges();
+    await new Promise(resolve => setTimeout(resolve, 50));
+    expect(await isOpen(page)).toBe(true);
+    expect(await focusedDay(page)).toBe('2027-01-01');
+    expect(months).not.toHaveReceivedEvent();
+  });
+
+  it('closes the calendar when its fieldset is disabled', async () => {
+    const page = await picker('locale="es-CO"', html => `<form><fieldset>${html}</fieldset></form>`);
+    await openCalendar(page);
+    await page.evaluate(`document.querySelector('fieldset').disabled = true`);
+    await page.waitForChanges();
+    expect(await isOpen(page)).toBe(false);
+  });
+
+  it('opens on the nearest day that can be chosen when today cannot', async () => {
+    const page = await picker('locale="es-CO"');
+    await page.evaluate(`document.querySelector('ss-date-picker').isDateDisabled = iso => iso <= '2026-12-02'`);
+    await page.waitForChanges();
+    await openCalendar(page);
+    expect(await focusedDay(page)).toBe('2026-12-03');
+  });
+
+  it('reads a date typed in ISO form whatever the locale', async () => {
+    const page = await picker('locale="en-US"');
+    const changes = await page.spyOnEvent('ssChange');
+    await type(page, '2026-12-24');
+    expect(changes).toHaveReceivedEventDetail({ value: '2026-12-24' });
+    expect(await text(page)).toBe('12/24/2026');
   });
 });

@@ -92,6 +92,8 @@ export class SsDatePicker {
   @State() bad: Record<End, boolean> = { start: false, end: false };
   @State() open = false;
   @State() ancestorDisabled = false;
+  /** Focus is inside the picker: a range still waiting for its end is not marked yet. */
+  @State() editing = false;
 
   /**
    * Emitted whenever the value changes, by typing or choosing. Text that is not
@@ -253,7 +255,7 @@ export class SsDatePicker {
   }
 
   /** The first thing wrong with the field, in the order a native date input reports it. */
-  private get problem(): { flag: keyof ValidityStateFlags; message: string } | null {
+  private get problem(): { flag: keyof ValidityStateFlags; message: string; unfinished?: boolean } | null {
     const { start, end } = this.ends;
     if (this.bad.start || this.bad.end) return { flag: 'badInput', message: this.badInputMessage };
     if (!start && !end) {
@@ -266,7 +268,7 @@ export class SsDatePicker {
       const flag = this.outOfBounds(date);
       if (flag) return { flag, message: this.boundsMessage(flag) };
     }
-    if (this.isRange && (!start || !end || compare(start, end) > 0)) return { flag: 'customError', message: this.incompleteRangeMessage };
+    if (this.isRange && (!start || !end || compare(start, end) > 0)) return { flag: 'customError', message: this.incompleteRangeMessage, unfinished: true };
     if ([start, end].some(date => date && this.isDateDisabled?.(toIso(date)))) return { flag: 'customError', message: this.unavailableMessage };
     return null;
   }
@@ -343,11 +345,31 @@ export class SsDatePicker {
     this.setOpen(false, 'input');
   };
 
+  private handleFocusIn = () => {
+    this.editing = true;
+  };
+
+  /**
+   * Focus going nowhere is often the calendar redrawing the day that held it,
+   * as a key moves to another month; the calendar focuses the new day straight
+   * after. So that case is judged a task later, by where focus ended up.
+   */
   private handleFocusOut = (event: FocusEvent) => {
     const to = event.relatedTarget as Node | null;
     if (to && (this.el.contains(to) || this.el.shadowRoot?.contains(to))) return;
-    this.setOpen(false);
+    if (to) return this.leave();
+    setTimeout(() => {
+      if (!this.el.matches(':focus-within')) this.leave();
+    });
   };
+
+  private leave() {
+    this.editing = false;
+    this.setOpen(false);
+  }
+
+  /** The calendar's month is its own business: the picker owns the month it shows. */
+  private stopMonthChange = (event: Event) => event.stopPropagation();
 
   private handleInputKeyDown(event: KeyboardEvent, end: End) {
     if (event.key === 'Enter') this.commit(end);
@@ -357,9 +379,12 @@ export class SsDatePicker {
     }
   }
 
+  /** Missing values wait for the form; a range still waiting for its end waits for focus to leave. */
   private get showsInvalid() {
     const problem = this.problem;
-    return this.invalid || (!!problem && problem.flag !== 'valueMissing');
+    if (this.invalid) return true;
+    if (!problem || problem.flag === 'valueMissing') return false;
+    return !(problem.unfinished && this.editing);
   }
 
   private getClasses() {
@@ -402,7 +427,7 @@ export class SsDatePicker {
 
   render() {
     return (
-      <div class={this.getClasses()} onFocusout={this.handleFocusOut}>
+      <div class={this.getClasses()} onFocusin={this.handleFocusIn} onFocusout={this.handleFocusOut}>
         <div class="ss-date-picker__field" ref={el => (this.fieldEl = el)} role={this.isRange ? 'group' : undefined} style={resolveInlineStyles(this.inlineStyles)}>
           {this.renderInput('start')}
           {this.isRange && (
@@ -443,6 +468,7 @@ export class SsDatePicker {
               previousMonthLabel={this.previousMonthLabel}
               nextMonthLabel={this.nextMonthLabel}
               onSsChange={this.handlePick}
+              onSsMonthChange={this.stopMonthChange}
             />
           )}
         </div>

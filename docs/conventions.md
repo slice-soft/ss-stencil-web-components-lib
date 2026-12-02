@@ -80,7 +80,16 @@ caller disabled.
   root fires its `ssChange` out of the picker's host too, and a listener on the
   picker would hear two changes, one of them in the calendar's shape. The
   picker calls `stopPropagation()` on the calendar's `ssChange` and emits its
-  own; `ssMonthChange`, which means the same thing at both levels, passes.
+  own. It stops `ssMonthChange` too: the month is the calendar's business, and
+  a picker event nobody documented is API nobody meant to keep.
+- **A focused node that is redrawn away fires `focusout` with no
+  `relatedTarget`.** When a key moves `ss-calendar` to another month, the day
+  holding focus leaves the DOM and the calendar focuses the new one in
+  `componentDidRender`. A wrapper that closes on `focusout` toward nowhere
+  closed the picker on every PageDown. `ss-date-picker` closes at once only
+  when focus went somewhere outside it; with no `relatedTarget` it checks
+  `:focus-within` a task later. Setting state in that `focusout` also trips
+  Stencil's "changed during rendering" warning, which the deferral avoids.
 
 - **Text a component builds goes in as a text node.** `ss-toaster.show()`
   appends `document.createTextNode(message)` rather than setting
