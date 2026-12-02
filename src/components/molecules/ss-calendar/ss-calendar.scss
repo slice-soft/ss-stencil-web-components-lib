@@ -121,9 +121,22 @@
 }
 
 // Inside a range the ends keep the selected fill and the days between take
-// the quieter range tint, so the span reads as one band between two marks.
+// a tint of the chosen color, so the span reads as one band between two marks
+// and never as the grey of a hovered day.
 .ss-calendar__day--in-range,
 .ss-calendar__day--preview {
-  background: c.t(calendar, range-background);
+  background: color-mix(
+    in srgb,
+    #{c.t(calendar, range-tint-color)} calc(#{c.t(calendar, range-tint-opacity)} * 100%),
+    #{c.t(calendar, range-background)}
+  );
   color: c.t(calendar, range-foreground);
+}
+
+// Today chosen: the fill would swallow the ring, so the ring moves inside it,
+// one ring-width in, in the fill's own foreground.
+.ss-calendar__day--today.ss-calendar__day--selected {
+  box-shadow:
+    inset 0 0 0 c.t(calendar, today-ring-width) c.t(calendar, selected-background),
+    inset 0 0 0 calc(#{c.t(calendar, today-ring-width)} * 2) c.t(calendar, today-selected-ring-color);
 }

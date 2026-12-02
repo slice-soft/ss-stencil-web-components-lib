@@ -181,6 +181,9 @@
   --ss-layout-bento-min-item-width: 240px;
   --ss-layout-empty-state-description-max-width: 420px;
   --ss-layout-sparkline-stroke-width: 1.5px;
+  --ss-layout-chart-height-sm: 160px;
+  --ss-layout-chart-height-md: 240px;
+  --ss-layout-chart-height-lg: 320px;
   --ss-ratios-square: 1;
   --ss-z-index-base: 0;
   --ss-z-index-dropdown: 1000;
@@ -463,6 +466,11 @@
   --ss-bento-min-item-width: var(--ss-layout-bento-min-item-width);
   --ss-button-shadow: var(--ss-control-shadow);
   --ss-card-backdrop-filter: var(--ss-material-backdrop-filter);
+  --ss-chart-stroke-width: var(--ss-layout-sparkline-stroke-width);
+  --ss-chart-tooltip-backdrop-filter: var(--ss-material-backdrop-filter);
+  --ss-chart-size-sm-height: var(--ss-layout-chart-height-sm);
+  --ss-chart-size-md-height: var(--ss-layout-chart-height-md);
+  --ss-chart-size-lg-height: var(--ss-layout-chart-height-lg);
   --ss-combobox-shadow: var(--ss-control-shadow);
   --ss-date-picker-shadow: var(--ss-control-shadow);
   --ss-date-picker-popup-backdrop-filter: var(--ss-material-backdrop-filter);
@@ -840,14 +848,18 @@
   --ss-calendar-weekday-font-weight: var(--ss-type-weight-medium);
   --ss-calendar-header-gap: var(--ss-space-2);
   --ss-calendar-gap: var(--ss-space-1);
+  --ss-calendar-months-gap: var(--ss-space-6); /** Between two months shown side by side. */
   --ss-calendar-cell-size: var(--ss-control-icon-only-size);
   --ss-calendar-cell-radius: var(--ss-shape-radius-control);
   --ss-calendar-cell-hover-background: var(--ss-color-muted);
   --ss-calendar-selected-background: var(--ss-color-primary);
   --ss-calendar-selected-foreground: var(--ss-color-primary-foreground);
-  --ss-calendar-range-background: var(--ss-color-muted);
+  --ss-calendar-range-background: var(--ss-color-background); /** The surface the range tint is laid over: days between the ends of a range, and the range being previewed. */
+  --ss-calendar-range-tint-color: var(--ss-color-primary);
+  --ss-calendar-range-tint-opacity: var(--ss-control-hover-tint-opacity);
   --ss-calendar-range-foreground: var(--ss-color-foreground);
   --ss-calendar-today-ring-color: var(--ss-color-primary-text);
+  --ss-calendar-today-selected-ring-color: var(--ss-color-primary-foreground); /** Today's ring when today is also the chosen day, drawn inside the chosen fill. */
   --ss-calendar-today-ring-width: var(--ss-control-border-width);
   --ss-calendar-today-font-weight: var(--ss-type-weight-semibold);
   --ss-calendar-focus-ring-color: var(--ss-color-ring);
@@ -874,6 +886,44 @@
   --ss-card-focus-ring-color: var(--ss-color-ring);
   --ss-card-transition-duration: var(--ss-motion-duration-fast);
   --ss-card-transition-easing: var(--ss-motion-easing-standard);
+  --ss-chart-font-family: var(--ss-type-family-sans);
+  --ss-chart-label-color: var(--ss-color-muted-foreground); /** Axis values and category names. */
+  --ss-chart-label-font-size: var(--ss-type-size-xs);
+  --ss-chart-axis-color: var(--ss-color-border);
+  --ss-chart-grid-color: var(--ss-color-border);
+  --ss-chart-cursor-color: var(--ss-color-muted-foreground); /** The line marking the point under the pointer or keyboard. */
+  --ss-chart-point-size: var(--ss-space-2);
+  --ss-chart-bar-radius: var(--ss-shape-radius-subtle);
+  --ss-chart-area-opacity: var(--ss-control-hover-tint-opacity-quiet);
+  --ss-chart-gap: var(--ss-space-3);
+  --ss-chart-legend-gap: var(--ss-space-4);
+  --ss-chart-legend-color: var(--ss-color-foreground);
+  --ss-chart-legend-font-size: var(--ss-type-size-xs);
+  --ss-chart-swatch-size: var(--ss-space-3);
+  --ss-chart-swatch-radius: var(--ss-shape-radius-subtle);
+  --ss-chart-tooltip-foreground: var(--ss-color-card-foreground);
+  --ss-chart-tooltip-border-width: var(--ss-control-border-width);
+  --ss-chart-tooltip-radius: var(--ss-shape-radius-menu);
+  --ss-chart-tooltip-padding: var(--ss-space-2);
+  --ss-chart-tooltip-font-size: var(--ss-type-size-xs);
+  --ss-chart-tooltip-gap: var(--ss-space-1);
+  --ss-chart-tooltip-z-index: var(--ss-layout-layer-popover);
+  --ss-chart-focus-ring-color: var(--ss-color-ring);
+  --ss-chart-focus-ring-width: var(--ss-control-focus-ring-width);
+  --ss-chart-radius: var(--ss-shape-radius-control);
+  --ss-chart-foreground-color: var(--ss-color-foreground);
+  --ss-chart-muted-color: var(--ss-color-muted-foreground);
+  --ss-chart-default-color: var(--ss-color-secondary-foreground);
+  --ss-chart-brand-color: var(--ss-color-primary);
+  --ss-chart-primary-color: var(--ss-color-primary);
+  --ss-chart-secondary-color: var(--ss-color-secondary-foreground);
+  --ss-chart-tertiary-color: var(--ss-color-primary);
+  --ss-chart-quaternary-color: var(--ss-color-secondary-foreground);
+  --ss-chart-success-color: var(--ss-color-success);
+  --ss-chart-warning-color: var(--ss-color-warning);
+  --ss-chart-error-color: var(--ss-color-error);
+  --ss-chart-destructive-color: var(--ss-color-destructive);
+  --ss-chart-info-color: var(--ss-color-info);
   --ss-checkbox-group-gap: var(--ss-space-1);
   --ss-checkbox-group-choices-gap: var(--ss-space-2);
   --ss-checkbox-group-horizontal-column-gap: var(--ss-space-4);
@@ -1130,6 +1180,9 @@
   --ss-file-item-meta-font-size: var(--ss-type-size-xs);
   --ss-file-item-icon-size: var(--ss-space-6);
   --ss-file-item-icon-color: var(--ss-color-muted-foreground);
+  --ss-file-item-preview-size: var(--ss-space-10); /** A picture's thumbnail, in place of the file icon. */
+  --ss-file-item-preview-radius: var(--ss-shape-radius-subtle);
+  --ss-file-item-preview-background: var(--ss-color-muted); /** Behind the thumbnail while it loads, and around one that does not fill the square. */
   --ss-file-item-queued-color: var(--ss-color-muted-foreground);
   --ss-file-item-uploading-color: var(--ss-color-muted-foreground);
   --ss-file-item-done-color: var(--ss-color-success-text);
@@ -1471,6 +1524,12 @@
   --ss-search-select-option-active-background: var(--ss-color-muted);
   --ss-search-select-option-selected-foreground: var(--ss-color-primary-text);
   --ss-search-select-option-disabled-opacity: var(--ss-control-disabled-opacity);
+  --ss-search-select-description-foreground: var(--ss-color-muted-foreground); /** An option's second line. */
+  --ss-search-select-description-font-size: var(--ss-type-size-xs);
+  --ss-search-select-group-label-foreground: var(--ss-color-muted-foreground); /** The heading over a group of options. */
+  --ss-search-select-group-label-font-size: var(--ss-type-size-xs);
+  --ss-search-select-group-label-font-weight: var(--ss-type-weight-semibold);
+  --ss-search-select-group-gap: var(--ss-space-1); /** Space above each group after the first. */
   --ss-search-select-status-foreground: var(--ss-color-muted-foreground);
   --ss-search-select-chip-background: var(--ss-color-muted);
   --ss-search-select-chip-foreground: var(--ss-color-foreground);
@@ -1926,6 +1985,9 @@
   --ss-card-elevated-shadow: var(--ss-elevation-card);
   --ss-card-border-color: var(--ss-material-border-color);
   --ss-card-interactive-hover-shadow: var(--ss-elevation-lg);
+  --ss-chart-tooltip-background: var(--ss-material-surface);
+  --ss-chart-tooltip-border-color: var(--ss-material-border-color);
+  --ss-chart-tooltip-shadow: var(--ss-elevation-md);
   --ss-combobox-size-xs-radius: var(--ss-field-size-xs-radius);
   --ss-combobox-size-sm-radius: var(--ss-field-size-sm-radius);
   --ss-combobox-size-md-radius: var(--ss-field-size-md-radius);
@@ -2030,6 +2092,11 @@
   --ss-bento-min-item-width: var(--ss-layout-bento-min-item-width);
   --ss-button-shadow: var(--ss-control-shadow);
   --ss-card-backdrop-filter: var(--ss-material-backdrop-filter);
+  --ss-chart-stroke-width: var(--ss-layout-sparkline-stroke-width);
+  --ss-chart-tooltip-backdrop-filter: var(--ss-material-backdrop-filter);
+  --ss-chart-size-sm-height: var(--ss-layout-chart-height-sm);
+  --ss-chart-size-md-height: var(--ss-layout-chart-height-md);
+  --ss-chart-size-lg-height: var(--ss-layout-chart-height-lg);
   --ss-combobox-shadow: var(--ss-control-shadow);
   --ss-date-picker-shadow: var(--ss-control-shadow);
   --ss-date-picker-popup-backdrop-filter: var(--ss-material-backdrop-filter);
@@ -2345,14 +2412,18 @@
   --ss-calendar-weekday-font-weight: var(--ss-type-weight-medium);
   --ss-calendar-header-gap: var(--ss-space-2);
   --ss-calendar-gap: var(--ss-space-1);
+  --ss-calendar-months-gap: var(--ss-space-6); /** Between two months shown side by side. */
   --ss-calendar-cell-size: var(--ss-control-icon-only-size);
   --ss-calendar-cell-radius: var(--ss-shape-radius-control);
   --ss-calendar-cell-hover-background: var(--ss-color-muted);
   --ss-calendar-selected-background: var(--ss-color-primary);
   --ss-calendar-selected-foreground: var(--ss-color-primary-foreground);
-  --ss-calendar-range-background: var(--ss-color-muted);
+  --ss-calendar-range-background: var(--ss-color-background); /** The surface the range tint is laid over: days between the ends of a range, and the range being previewed. */
+  --ss-calendar-range-tint-color: var(--ss-color-primary);
+  --ss-calendar-range-tint-opacity: var(--ss-control-hover-tint-opacity);
   --ss-calendar-range-foreground: var(--ss-color-foreground);
   --ss-calendar-today-ring-color: var(--ss-color-primary-text);
+  --ss-calendar-today-selected-ring-color: var(--ss-color-primary-foreground); /** Today's ring when today is also the chosen day, drawn inside the chosen fill. */
   --ss-calendar-today-ring-width: var(--ss-control-border-width);
   --ss-calendar-today-font-weight: var(--ss-type-weight-semibold);
   --ss-calendar-focus-ring-color: var(--ss-color-ring);
@@ -2379,6 +2450,44 @@
   --ss-card-focus-ring-color: var(--ss-color-ring);
   --ss-card-transition-duration: var(--ss-motion-duration-fast);
   --ss-card-transition-easing: var(--ss-motion-easing-standard);
+  --ss-chart-font-family: var(--ss-type-family-sans);
+  --ss-chart-label-color: var(--ss-color-muted-foreground); /** Axis values and category names. */
+  --ss-chart-label-font-size: var(--ss-type-size-xs);
+  --ss-chart-axis-color: var(--ss-color-border);
+  --ss-chart-grid-color: var(--ss-color-border);
+  --ss-chart-cursor-color: var(--ss-color-muted-foreground); /** The line marking the point under the pointer or keyboard. */
+  --ss-chart-point-size: var(--ss-space-2);
+  --ss-chart-bar-radius: var(--ss-shape-radius-subtle);
+  --ss-chart-area-opacity: var(--ss-control-hover-tint-opacity-quiet);
+  --ss-chart-gap: var(--ss-space-3);
+  --ss-chart-legend-gap: var(--ss-space-4);
+  --ss-chart-legend-color: var(--ss-color-foreground);
+  --ss-chart-legend-font-size: var(--ss-type-size-xs);
+  --ss-chart-swatch-size: var(--ss-space-3);
+  --ss-chart-swatch-radius: var(--ss-shape-radius-subtle);
+  --ss-chart-tooltip-foreground: var(--ss-color-card-foreground);
+  --ss-chart-tooltip-border-width: var(--ss-control-border-width);
+  --ss-chart-tooltip-radius: var(--ss-shape-radius-menu);
+  --ss-chart-tooltip-padding: var(--ss-space-2);
+  --ss-chart-tooltip-font-size: var(--ss-type-size-xs);
+  --ss-chart-tooltip-gap: var(--ss-space-1);
+  --ss-chart-tooltip-z-index: var(--ss-layout-layer-popover);
+  --ss-chart-focus-ring-color: var(--ss-color-ring);
+  --ss-chart-focus-ring-width: var(--ss-control-focus-ring-width);
+  --ss-chart-radius: var(--ss-shape-radius-control);
+  --ss-chart-foreground-color: var(--ss-color-foreground);
+  --ss-chart-muted-color: var(--ss-color-muted-foreground);
+  --ss-chart-default-color: var(--ss-color-secondary-foreground);
+  --ss-chart-brand-color: var(--ss-color-primary);
+  --ss-chart-primary-color: var(--ss-color-primary);
+  --ss-chart-secondary-color: var(--ss-color-secondary-foreground);
+  --ss-chart-tertiary-color: var(--ss-color-primary);
+  --ss-chart-quaternary-color: var(--ss-color-secondary-foreground);
+  --ss-chart-success-color: var(--ss-color-success);
+  --ss-chart-warning-color: var(--ss-color-warning);
+  --ss-chart-error-color: var(--ss-color-error);
+  --ss-chart-destructive-color: var(--ss-color-destructive);
+  --ss-chart-info-color: var(--ss-color-info);
   --ss-checkbox-group-gap: var(--ss-space-1);
   --ss-checkbox-group-choices-gap: var(--ss-space-2);
   --ss-checkbox-group-horizontal-column-gap: var(--ss-space-4);
@@ -2635,6 +2744,9 @@
   --ss-file-item-meta-font-size: var(--ss-type-size-xs);
   --ss-file-item-icon-size: var(--ss-space-6);
   --ss-file-item-icon-color: var(--ss-color-muted-foreground);
+  --ss-file-item-preview-size: var(--ss-space-10); /** A picture's thumbnail, in place of the file icon. */
+  --ss-file-item-preview-radius: var(--ss-shape-radius-subtle);
+  --ss-file-item-preview-background: var(--ss-color-muted); /** Behind the thumbnail while it loads, and around one that does not fill the square. */
   --ss-file-item-queued-color: var(--ss-color-muted-foreground);
   --ss-file-item-uploading-color: var(--ss-color-muted-foreground);
   --ss-file-item-done-color: var(--ss-color-success-text);
@@ -2976,6 +3088,12 @@
   --ss-search-select-option-active-background: var(--ss-color-muted);
   --ss-search-select-option-selected-foreground: var(--ss-color-primary-text);
   --ss-search-select-option-disabled-opacity: var(--ss-control-disabled-opacity);
+  --ss-search-select-description-foreground: var(--ss-color-muted-foreground); /** An option's second line. */
+  --ss-search-select-description-font-size: var(--ss-type-size-xs);
+  --ss-search-select-group-label-foreground: var(--ss-color-muted-foreground); /** The heading over a group of options. */
+  --ss-search-select-group-label-font-size: var(--ss-type-size-xs);
+  --ss-search-select-group-label-font-weight: var(--ss-type-weight-semibold);
+  --ss-search-select-group-gap: var(--ss-space-1); /** Space above each group after the first. */
   --ss-search-select-status-foreground: var(--ss-color-muted-foreground);
   --ss-search-select-chip-background: var(--ss-color-muted);
   --ss-search-select-chip-foreground: var(--ss-color-foreground);
@@ -3431,6 +3549,9 @@
   --ss-card-elevated-shadow: var(--ss-elevation-card);
   --ss-card-border-color: var(--ss-material-border-color);
   --ss-card-interactive-hover-shadow: var(--ss-elevation-lg);
+  --ss-chart-tooltip-background: var(--ss-material-surface);
+  --ss-chart-tooltip-border-color: var(--ss-material-border-color);
+  --ss-chart-tooltip-shadow: var(--ss-elevation-md);
   --ss-combobox-size-xs-radius: var(--ss-field-size-xs-radius);
   --ss-combobox-size-sm-radius: var(--ss-field-size-sm-radius);
   --ss-combobox-size-md-radius: var(--ss-field-size-md-radius);

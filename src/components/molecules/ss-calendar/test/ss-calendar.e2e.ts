@@ -1,4 +1,4 @@
-import { axNodeByRole, axNodeNamed, newTestPage } from '../../../../test/utils';
+import { axNodeByRole, axNodeNamed, newTestPage, useTokens } from '../../../../test/utils';
 
 const BASE = 'today="2026-12-01" locale="es-CO" first-day-of-week="1"';
 
@@ -149,5 +149,36 @@ describe('ss-calendar range by hand', () => {
     expect(await page.evaluate(`document.querySelector('ss-calendar').shadowRoot.querySelectorAll('[aria-selected="true"]').length`)).toBe(0);
     await press(page, 'Escape');
     expect(await page.evaluate(`window.escapes`)).toBe(1);
+  });
+});
+
+describe('ss-calendar colors', () => {
+  const dayStyle = (page: Awaited<ReturnType<typeof calendar>>, iso: string, property: string) =>
+    page.evaluate(`getComputedStyle(document.querySelector('ss-calendar').shadowRoot.querySelector('[data-date="${iso}"]')).${property}`);
+
+  it('tints a range so it never looks like a hovered day', async () => {
+    const page = await calendar('mode="range" value="2026-12-03/2026-12-07"');
+    await useTokens(page);
+    await page.waitForChanges();
+    const inRange = await dayStyle(page, '2026-12-05', 'backgroundColor');
+    await (await page.find('ss-calendar >>> [data-date="2026-12-20"]')).hover();
+    const hovered = await dayStyle(page, '2026-12-20', 'backgroundColor');
+    const background = await page.evaluate(
+      `(() => { const probe = document.createElement('i'); probe.style.color = 'var(--ss-color-background)'; document.body.append(probe); return getComputedStyle(probe).color; })()`,
+    );
+    expect(inRange).not.toBe(hovered);
+    expect(inRange).not.toBe(background);
+    expect(inRange).not.toBe('rgba(0, 0, 0, 0)');
+  });
+
+  it('keeps the ring of today inside the fill when today is chosen', async () => {
+    const page = await calendar('value="2026-12-01"');
+    await useTokens(page);
+    await page.waitForChanges();
+    const ring = await dayStyle(page, '2026-12-01', 'boxShadow');
+    const foreground = await page.evaluate(
+      `(() => { const probe = document.createElement('i'); probe.style.color = 'var(--ss-calendar-today-selected-ring-color)'; document.body.append(probe); return getComputedStyle(probe).color; })()`,
+    );
+    expect(ring).toContain(foreground);
   });
 });
