@@ -6,6 +6,7 @@
 ### Features
 
 * ./all and ./components/* entries for bundlers; fix CDN docs ([#104](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/104)) ([ce0a8df](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/ce0a8df07834d2a166ad7da363a91c935c818704)), closes [#97](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/97) [#100](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/100)
+* **button:** href renders a link styled as the button ([#105](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/105)) ([908cc89](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/908cc89c658994d8fd0ee3d0ab363e5ddf9e2417))
 
 
 ### Bug Fixes
