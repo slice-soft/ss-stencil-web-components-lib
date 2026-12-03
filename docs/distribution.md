@@ -29,39 +29,49 @@ Requires a `.npmrc` pointing to GitHub Packages:
 
 ### JavaScript / HTML (CDN)
 
+The CDN serves the lazy build: its entry registers every component and fetches each one's code the first time the page uses it.
+
 ```html
-<!-- Auto-registers all components, latest version -->
+<!-- Latest version (development, previews) -->
 <script type="module"
-  src="https://cdn.slicesoft.dev/web-components/latest/loader/cdn.js">
+  src="https://cdn.slicesoft.dev/web-components/latest/dist/ss-stencil-web-components-lib/ss-stencil-web-components-lib.esm.js">
 </script>
 
-<!-- Pinned version -->
+<!-- Pinned version (production): the folder is the full release tag -->
 <script type="module"
-  src="https://cdn.slicesoft.dev/web-components/v1.0.0/loader/cdn.js">
+  src="https://cdn.slicesoft.dev/web-components/ss-stencil-web-components-lib-vX.Y.Z/dist/ss-stencil-web-components-lib/ss-stencil-web-components-lib.esm.js">
 </script>
 
-<ss-button>Click me</ss-button>
+<ss-button label="Click me"></ss-button>
 ```
 
-### JavaScript / HTML (npm package)
+`loader/cdn.js` is not a browser entry: it is CommonJS (`require(...)`) and fails as `type="module"`. Pinned builds live under `ss-stencil-web-components-lib-vX.Y.Z/`, not `vX.Y.Z/`, as the design system's do under `ss-design-system-vX.Y.Z/`.
+
+### With a bundler (Vite, Astro, Next.js, webpack)
+
+Import the components themselves, not the loader:
 
 ```js
-import { defineCustomElements } from '@slice-soft/ss-stencil-web-components-lib/loader';
-defineCustomElements();
+// Every component
+import '@slice-soft/ss-stencil-web-components-lib/all';
+
+// Or only the ones the page uses (each module defines its tag and the tags it renders)
+import '@slice-soft/ss-stencil-web-components-lib/components/ss-button';
+import '@slice-soft/ss-stencil-web-components-lib/components/ss-tabs';
 ```
 
-### React (no wrapper yet — use loader directly)
+Both come from the `dist-custom-elements` output: plain modules with static imports, so the bundler emits, splits and tree-shakes them like any other code.
+
+**Do not use `./loader` with a bundler.** The lazy loader imports `./<bundle>.entry.js` from a path built at run time and marked `@vite-ignore`, so the bundler never emits those chunks: the page builds, then every component fails with `Failed to fetch dynamically imported module: …/ss-tabs.entry.js`. `./loader` is for pages served next to the package's own files, without a build step.
+
+### React (no wrapper yet)
 
 ```jsx
-import { useEffect } from 'react';
-import { defineCustomElements } from '@slice-soft/ss-stencil-web-components-lib/loader';
+// Once, at the app's entry point
+import '@slice-soft/ss-stencil-web-components-lib/all';
 
-// Call once at app entry point
-defineCustomElements();
-
-// Use components as HTML elements
 function App() {
-  return <ss-button>Click me</ss-button>;
+  return <ss-button label="Click me"></ss-button>;
 }
 ```
 
@@ -72,9 +82,7 @@ function App() {
 ```ts
 // app.module.ts
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
-import { defineCustomElements } from '@slice-soft/ss-stencil-web-components-lib/loader';
-
-defineCustomElements();
+import '@slice-soft/ss-stencil-web-components-lib/all';
 
 @NgModule({
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -104,41 +112,27 @@ export default defineConfig({
 
 ```ts
 // main.ts
-import { defineCustomElements } from '@slice-soft/ss-stencil-web-components-lib/loader';
-defineCustomElements();
+import '@slice-soft/ss-stencil-web-components-lib/all';
 ```
 
 ### Astro
 
 ```astro
----
-// No import needed — use script tag
----
-<script type="module" src="https://cdn.slicesoft.dev/web-components/latest/loader/cdn.js" />
+<ss-button label="Click me"></ss-button>
 
-<ss-button>Click me</ss-button>
-```
-
-Or from npm:
-
-```astro
 <script>
-  import { defineCustomElements } from '@slice-soft/ss-stencil-web-components-lib/loader';
-  defineCustomElements();
+  import '@slice-soft/ss-stencil-web-components-lib/all';
 </script>
 ```
 
+Or from the CDN, with no build step: the `<script type="module">` of [JavaScript / HTML (CDN)](#javascript--html-cdn), marked `is:inline`.
+
 ---
 
-## Tree-shaking / lazy loading
+## Lazy loading or bundled
 
-Stencil's `dist` output loads component chunks lazily by default. The loader only fetches the JS for components actually used on the page.
-
-For full tree-shaking at build time (no lazy loading), import from the `dist-custom-elements` output:
-
-```js
-import { SsButton } from '@slice-soft/ss-stencil-web-components-lib/dist/components';
-```
+- **CDN** (`…esm.js`): lazy. A component's code is fetched the first time the page uses it.
+- **Bundler** (`./all`, `./components/<tag>`): bundled. `./all` brings all 61 components; import single tags to ship only those. `dist/components/all.js` is written after `stencil build` by `scripts/write-all-entry.mjs`.
 
 ---
 
@@ -194,12 +188,10 @@ CDN structure per release:
 
 ```
 cdn.slicesoft.dev/web-components/
-  v1.2.3/          ← immutable, max-age=1year
+  ss-stencil-web-components-lib-v1.2.3/   ← immutable, max-age=1year
     loader/
-      cdn.js
-      index.js
-      ...
     dist/ss-stencil-web-components-lib/
+      ss-stencil-web-components-lib.esm.js   ← the browser entry
       ...chunks...
   latest/          ← max-age=1h, updated on each release
     loader/

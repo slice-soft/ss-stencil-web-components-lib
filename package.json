@@ -32,6 +32,14 @@
       "import": "./dist/*",
       "types": "./dist/*"
     },
+    "./all": {
+      "types": "./dist/components/all.d.ts",
+      "import": "./dist/components/all.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
     "./loader": {
       "import": "./loader/index.js",
       "require": "./loader/index.cjs.js",
@@ -47,7 +55,7 @@
     "loader/"
   ],
   "scripts": {
-    "build": "stencil build",
+    "build": "stencil build && node scripts/write-all-entry.mjs",
     "start": "stencil build --dev --watch --serve",
     "pretest": "puppeteer browsers install chrome-headless-shell",
     "test": "stencil test --spec --e2e --coverage --max-workers=1",
