@@ -2,7 +2,7 @@ import { AttachInternals, Component, Element, Event, EventEmitter, h, Listen, Pr
 import { applyDescribedBy, applyLabelledBy } from '../../../utils/a11y';
 import { onDismiss } from '../../../utils/dismiss';
 import { nextId } from '../../../utils/id';
-import { matches, readOptions, type SelectOption } from '../../../utils/options';
+import { groupOptions, matches, readOptions, sameLabel, type SelectOption } from '../../../utils/options';
 import { anchorTo, onResize } from '../../../utils/position';
 import { rovingIndex } from '../../../utils/roving';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
@@ -27,6 +27,16 @@ export interface SsSearchSelectOpenChangeEvent {
   open: boolean;
 }
 
+export interface SsSearchSelectCreateEvent {
+  xId?: string;
+  /** The value selected for it: the typed text, trimmed. */
+  value: string;
+  label: string;
+}
+
+/** An entry of the list: an option, or the offer to create one from the text. */
+type Entry = SelectOption & { create?: boolean };
+
 const OFFSET = 4;
 const EDGE_PADDING = 8;
 
@@ -45,6 +55,13 @@ const EDGE_PADDING = 8;
  * the active option share a tree and `aria-activedescendant` resolves. Every
  * selected option's label is remembered, so replacing `options` with new
  * search results never turns the field's text into a bare value.
+ *
+ * Options with a `group` are listed under its heading, each group where it
+ * first appears; a `description` is a second line, read as the option's
+ * description. With `creatable`, text that matches no label exactly is offered
+ * as a last entry, "Create “text”": choosing it selects the text as both value
+ * and label and reports `ssCreate`, so the host can add it to its options (and
+ * replace the value with its own id, if it has one).
  *
  * Keyboard: ArrowDown/ArrowUp open the list and move through it, skipping
  * disabled options; Enter chooses; Escape closes, and a second Escape clears
@@ -112,6 +129,10 @@ export class SsSearchSelect {
   @Prop() emptyLabel: string = 'No results';
   /** First word of each chip's remove name, before the option's label ("Remove Colombia"). */
   @Prop() removeLabel: string = 'Remove';
+  /** Offers to create an option from typed text that matches no label. */
+  @Prop() creatable: boolean = false;
+  /** Words before the quoted text in the create entry ("Create “Ecuador”"). Translate it. */
+  @Prop() createLabel: string = 'Create';
 
   /** Emitted on every change the person makes to the text; detail contains xId and the query. */
   @Event() ssSearch: EventEmitter<SsSearchSelectSearchEvent>;
@@ -119,6 +140,8 @@ export class SsSearchSelect {
   @Event() ssChange: EventEmitter<SsSearchSelectChangeEvent>;
   /** Emitted when the list opens or closes; detail contains xId and open. */
   @Event() ssOpenChange: EventEmitter<SsSearchSelectOpenChangeEvent>;
+  /** Emitted when the person creates an option from the text; detail contains xId, value and label. `ssChange` follows. */
+  @Event() ssCreate: EventEmitter<SsSearchSelectCreateEvent>;
   /** Emitted when the field gains focus. */
   @Event() ssFocus: EventEmitter<FocusEvent>;
   /** Emitted when the field loses focus. */
@@ -240,11 +263,16 @@ export class SsSearchSelect {
     return this.options ?? this.childOptions;
   }
 
-  /** The options the list shows now. */
-  private get shown(): SelectOption[] {
+  /** The entries the list shows now, gathered by group, and the create entry last when it applies. */
+  private get shown(): Entry[] {
     const all = this.allOptions;
-    if (this.filter === 'none' || !this.editing) return all;
-    return all.filter(option => matches(option.label, this.query));
+    const filtered = this.filter === 'none' || !this.editing ? all : all.filter(option => matches(option.label, this.query));
+    const entries: Entry[] = groupOptions(filtered);
+    const text = this.query.trim();
+    if (this.creatable && this.editing && text && !all.some(option => sameLabel(option.label, text))) {
+      entries.push({ value: text, label: text, create: true });
+    }
+    return entries;
   }
 
   private get values(): string[] {
@@ -341,9 +369,10 @@ export class SsSearchSelect {
     this.ssChange.emit({ xId: this.xId, value });
   }
 
-  private choose(option: SelectOption | undefined) {
+  private choose(option: Entry | undefined) {
     if (!option || option.disabled) return;
     this.labels.set(option.value, option.label);
+    if (option.create) this.ssCreate.emit({ xId: this.xId, value: option.value, label: option.label });
     this.editing = false;
     this.query = '';
     if (!this.multiple) {
@@ -351,8 +380,9 @@ export class SsSearchSelect {
       this.setOpen(false);
       return;
     }
-    // Several: a pick toggles the option, and the list stays open for the next.
+    // Several: a pick toggles the option, and the list stays open for the next. A created one is only added.
     const values = this.values;
+    if (option.create && values.includes(option.value)) return;
     this.commitValue(values.includes(option.value) ? values.filter(value => value !== option.value) : [...values, option.value]);
   }
 
@@ -491,8 +521,9 @@ export class SsSearchSelect {
     };
   }
 
-  private renderOption(option: SelectOption, index: number) {
-    const selected = this.values.includes(option.value);
+  private renderOption(option: Entry, index: number) {
+    const selected = !option.create && this.values.includes(option.value);
+    const descriptionId = option.description && !option.create ? `${this.optionId(index)}-description` : undefined;
     return (
       <li
         role="option"
@@ -502,14 +533,27 @@ export class SsSearchSelect {
           'ss-search-select__option--active': index === this.activeIndex,
           'ss-search-select__option--selected': selected,
           'ss-search-select__option--disabled': !!option.disabled,
+          'ss-search-select__option--create': !!option.create,
         }}
         aria-selected={String(selected)}
+        // With a second line, the content would name the option with both; the label alone names it.
+        aria-labelledby={descriptionId ? `${this.optionId(index)}-label` : undefined}
+        aria-describedby={descriptionId}
         aria-disabled={option.disabled ? 'true' : undefined}
         onPointerDown={event => event.preventDefault()}
         onClick={() => this.choose(option)}
         onMouseMove={() => !option.disabled && this.activeIndex !== index && (this.activeIndex = index)}
       >
-        <span class="ss-search-select__option-label">{option.label}</span>
+        <span class="ss-search-select__option-text">
+          <span class="ss-search-select__option-label" id={descriptionId ? `${this.optionId(index)}-label` : undefined}>
+            {option.create ? `${this.createLabel} “${option.label}”` : option.label}
+          </span>
+          {descriptionId && (
+            <span class="ss-search-select__option-description" id={descriptionId}>
+              {option.description}
+            </span>
+          )}
+        </span>
         {selected && (
           <svg class="ss-search-select__check" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <path d="M3.5 8.5l3 3 6-7" />
@@ -517,6 +561,37 @@ export class SsSearchSelect {
         )}
       </li>
     );
+  }
+
+  /**
+   * Options outside any group are drawn as they are; a group is a `group`
+   * named by its heading, as in the APG listbox with grouped options. The
+   * index stays the position in `shown`, which is what the active option and
+   * the ids follow.
+   */
+  private renderEntries(shown: Entry[]) {
+    const runs: { group?: string; items: { entry: Entry; index: number }[] }[] = [];
+    shown.forEach((entry, index) => {
+      const group = entry.create ? undefined : entry.group;
+      const last = runs[runs.length - 1];
+      if (last && last.group === group) last.items.push({ entry, index });
+      else runs.push({ group, items: [{ entry, index }] });
+    });
+    return runs.map((run, runIndex) => {
+      const options = run.items.map(({ entry, index }) => this.renderOption(entry, index));
+      if (run.group === undefined) return options;
+      const headingId = `${this.listId}-group-${runIndex}`;
+      return (
+        <li role="presentation" class="ss-search-select__group">
+          <ul role="group" class="ss-search-select__group-list" aria-labelledby={headingId}>
+            <li role="presentation" id={headingId} class="ss-search-select__group-label">
+              {run.group}
+            </li>
+            {options}
+          </ul>
+        </li>
+      );
+    });
   }
 
   render() {
@@ -592,7 +667,7 @@ export class SsSearchSelect {
 
         <div class="ss-search-select__popup" ref={el => (this.listEl = el)} hidden={!this.open}>
           <ul role="listbox" id={this.listId} class="ss-search-select__list" aria-label={this.accessibilityLabel} aria-multiselectable={this.multiple ? 'true' : undefined}>
-            {shown.map((option, index) => this.renderOption(option, index))}
+            {this.renderEntries(shown)}
           </ul>
           {status && (
             <div class="ss-search-select__status" aria-hidden="true">

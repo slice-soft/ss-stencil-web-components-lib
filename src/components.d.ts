@@ -43,7 +43,7 @@ import { SsPopoverOpenChangeEvent } from "./components/organisms/ss-popover/ss-p
 import { ProgressShape } from "./components/atoms/ss-progress/ss-progress";
 import { RadioGroupOrientation, SsRadioGroupChangeEvent, SsRadioGroupInvalidEvent } from "./components/molecules/ss-radio-group/ss-radio-group";
 import { SelectOption } from "./utils/options";
-import { SearchSelectFilter, SsSearchSelectChangeEvent, SsSearchSelectOpenChangeEvent, SsSearchSelectSearchEvent } from "./components/organisms/ss-search-select/ss-search-select";
+import { SearchSelectFilter, SsSearchSelectChangeEvent, SsSearchSelectCreateEvent, SsSearchSelectOpenChangeEvent, SsSearchSelectSearchEvent } from "./components/organisms/ss-search-select/ss-search-select";
 import { SelectAppearance, SsSelectChangeEvent } from "./components/atoms/ss-select/ss-select";
 import { SkeletonShape } from "./components/atoms/ss-skeleton/ss-skeleton";
 import { SsSliderValueEvent } from "./components/atoms/ss-slider/ss-slider";
@@ -102,7 +102,7 @@ export { SsPopoverOpenChangeEvent } from "./components/organisms/ss-popover/ss-p
 export { ProgressShape } from "./components/atoms/ss-progress/ss-progress";
 export { RadioGroupOrientation, SsRadioGroupChangeEvent, SsRadioGroupInvalidEvent } from "./components/molecules/ss-radio-group/ss-radio-group";
 export { SelectOption } from "./utils/options";
-export { SearchSelectFilter, SsSearchSelectChangeEvent, SsSearchSelectOpenChangeEvent, SsSearchSelectSearchEvent } from "./components/organisms/ss-search-select/ss-search-select";
+export { SearchSelectFilter, SsSearchSelectChangeEvent, SsSearchSelectCreateEvent, SsSearchSelectOpenChangeEvent, SsSearchSelectSearchEvent } from "./components/organisms/ss-search-select/ss-search-select";
 export { SelectAppearance, SsSelectChangeEvent } from "./components/atoms/ss-select/ss-select";
 export { SkeletonShape } from "./components/atoms/ss-skeleton/ss-skeleton";
 export { SsSliderValueEvent } from "./components/atoms/ss-slider/ss-slider";
@@ -1909,10 +1909,18 @@ export namespace Components {
      */
     interface SsOption {
         /**
+          * A second line under the label, read as the option's description.
+         */
+        "description"?: string;
+        /**
           * Whether the option can be chosen.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Heading of the group the select lists this option under.
+         */
+        "group"?: string;
         /**
           * Whether the option starts selected, as on a native option.
           * @default false
@@ -2234,6 +2242,12 @@ export namespace Components {
      * the active option share a tree and `aria-activedescendant` resolves. Every
      * selected option's label is remembered, so replacing `options` with new
      * search results never turns the field's text into a bare value.
+     * Options with a `group` are listed under its heading, each group where it
+     * first appears; a `description` is a second line, read as the option's
+     * description. With `creatable`, text that matches no label exactly is offered
+     * as a last entry, "Create “text”": choosing it selects the text as both value
+     * and label and reports `ssCreate`, so the host can add it to its options (and
+     * replace the value with its own id, if it has one).
      * Keyboard: ArrowDown/ArrowUp open the list and move through it, skipping
      * disabled options; Enter chooses; Escape closes, and a second Escape clears
      * the text; Tab closes and moves on. Leaving the field restores the selected
@@ -2264,6 +2278,16 @@ export namespace Components {
           * @default 'primary'
          */
         "color": Variant;
+        /**
+          * Offers to create an option from typed text that matches no label.
+          * @default false
+         */
+        "creatable": boolean;
+        /**
+          * Words before the quoted text in the create entry ("Create “Ecuador”"). Translate it.
+          * @default 'Create'
+         */
+        "createLabel": string;
         /**
           * Ids of elements, in the host's tree, that describe the field.
          */
@@ -4334,6 +4358,7 @@ declare global {
         "ssSearch": SsSearchSelectSearchEvent;
         "ssChange": SsSearchSelectChangeEvent;
         "ssOpenChange": SsSearchSelectOpenChangeEvent;
+        "ssCreate": SsSearchSelectCreateEvent;
         "ssFocus": FocusEvent;
         "ssBlur": FocusEvent;
     }
@@ -4350,6 +4375,12 @@ declare global {
      * the active option share a tree and `aria-activedescendant` resolves. Every
      * selected option's label is remembered, so replacing `options` with new
      * search results never turns the field's text into a bare value.
+     * Options with a `group` are listed under its heading, each group where it
+     * first appears; a `description` is a second line, read as the option's
+     * description. With `creatable`, text that matches no label exactly is offered
+     * as a last entry, "Create “text”": choosing it selects the text as both value
+     * and label and reports `ssCreate`, so the host can add it to its options (and
+     * replace the value with its own id, if it has one).
      * Keyboard: ArrowDown/ArrowUp open the list and move through it, skipping
      * disabled options; Enter chooses; Escape closes, and a second Escape clears
      * the text; Tab closes and moves on. Leaving the field restores the selected
@@ -6744,10 +6775,18 @@ declare namespace LocalJSX {
      */
     interface SsOption {
         /**
+          * A second line under the label, read as the option's description.
+         */
+        "description"?: string;
+        /**
           * Whether the option can be chosen.
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * Heading of the group the select lists this option under.
+         */
+        "group"?: string;
         /**
           * Internal: the option changed and its select should read the list again.
          */
@@ -7105,6 +7144,12 @@ declare namespace LocalJSX {
      * the active option share a tree and `aria-activedescendant` resolves. Every
      * selected option's label is remembered, so replacing `options` with new
      * search results never turns the field's text into a bare value.
+     * Options with a `group` are listed under its heading, each group where it
+     * first appears; a `description` is a second line, read as the option's
+     * description. With `creatable`, text that matches no label exactly is offered
+     * as a last entry, "Create “text”": choosing it selects the text as both value
+     * and label and reports `ssCreate`, so the host can add it to its options (and
+     * replace the value with its own id, if it has one).
      * Keyboard: ArrowDown/ArrowUp open the list and move through it, skipping
      * disabled options; Enter chooses; Escape closes, and a second Escape clears
      * the text; Tab closes and moves on. Leaving the field restores the selected
@@ -7135,6 +7180,16 @@ declare namespace LocalJSX {
           * @default 'primary'
          */
         "color"?: Variant;
+        /**
+          * Offers to create an option from typed text that matches no label.
+          * @default false
+         */
+        "creatable"?: boolean;
+        /**
+          * Words before the quoted text in the create entry ("Create “Ecuador”"). Translate it.
+          * @default 'Create'
+         */
+        "createLabel"?: string;
         /**
           * Ids of elements, in the host's tree, that describe the field.
          */
@@ -7203,6 +7258,10 @@ declare namespace LocalJSX {
           * Emitted when the selection changes; detail contains xId and the value (an array with `multiple`).
          */
         "onSsChange"?: (event: SsSearchSelectCustomEvent<SsSearchSelectChangeEvent>) => void;
+        /**
+          * Emitted when the person creates an option from the text; detail contains xId, value and label. `ssChange` follows.
+         */
+        "onSsCreate"?: (event: SsSearchSelectCustomEvent<SsSearchSelectCreateEvent>) => void;
         /**
           * Emitted when the field gains focus.
          */
@@ -8797,6 +8856,8 @@ declare namespace LocalJSX {
         "value": string;
         "disabled": boolean;
         "selected": boolean;
+        "group": string;
+        "description": string;
     }
     interface SsPaginationAttributes {
         "xId": string;
@@ -8887,6 +8948,8 @@ declare namespace LocalJSX {
         "loadingLabel": string;
         "emptyLabel": string;
         "removeLabel": string;
+        "creatable": boolean;
+        "createLabel": string;
     }
     interface SsSelectAttributes {
         "xId": string;
@@ -9506,6 +9569,12 @@ declare module "@stencil/core" {
              * the active option share a tree and `aria-activedescendant` resolves. Every
              * selected option's label is remembered, so replacing `options` with new
              * search results never turns the field's text into a bare value.
+             * Options with a `group` are listed under its heading, each group where it
+             * first appears; a `description` is a second line, read as the option's
+             * description. With `creatable`, text that matches no label exactly is offered
+             * as a last entry, "Create “text”": choosing it selects the text as both value
+             * and label and reports `ssCreate`, so the host can add it to its options (and
+             * replace the value with its own id, if it has one).
              * Keyboard: ArrowDown/ArrowUp open the list and move through it, skipping
              * disabled options; Enter chooses; Escape closes, and a second Escape clears
              * the text; Tab closes and moves on. Leaving the field restores the selected
