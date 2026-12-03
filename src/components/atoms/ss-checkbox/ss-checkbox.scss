@@ -73,6 +73,9 @@
 }
 
 .ss-checkbox--disabled .ss-checkbox__control {
+  // The disabled fill replaces the checked one, so the mark takes that
+  // fill's own foreground: the checked one would vanish into it.
+  color: c.t(checkbox, disabled-mark-color);
   background: c.t(checkbox, disabled-control-background);
   border-color: c.t(checkbox, disabled-border-color);
 }

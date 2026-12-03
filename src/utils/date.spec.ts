@@ -156,7 +156,8 @@ describe('parseTyped', () => {
     expect(parseTyped('2026-24-12', 'en-US')).toBeNull();
   });
 
-  it.each(['31/02/2026', 'hello', '', '1/2', '1/2/3/4', '00/01/2026'])('rejects %s', text => {
+  // '03/04/202' is what erasing '03/04/2026' leaves on the way: not year 202.
+  it.each(['31/02/2026', 'hello', '', '1/2', '1/2/3/4', '00/01/2026', '03/04/202', '03/04/2', '03/04/20266'])('rejects %s', text => {
     expect(parseTyped(text, 'es-CO')).toBeNull();
   });
 });

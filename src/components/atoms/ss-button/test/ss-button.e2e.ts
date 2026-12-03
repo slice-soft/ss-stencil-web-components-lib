@@ -50,3 +50,14 @@ describe('ss-button', () => {
     expect(icon).not.toBeNull();
   });
 });
+
+describe('ss-button label', () => {
+  // `capitalize` turned "Avisarme del lanzamiento" into "Avisarme Del
+  // Lanzamiento", and from outside the shadow root nobody could undo it.
+  it('renders the label as written', async () => {
+    const page = await newTestPage();
+    await page.setContent('<ss-button label="Avisarme del lanzamiento"></ss-button>');
+    const transform = await page.evaluate(`getComputedStyle(document.querySelector('ss-button').shadowRoot.querySelector('.ss-button')).textTransform`);
+    expect(transform).toBe('none');
+  });
+});

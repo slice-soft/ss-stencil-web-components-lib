@@ -958,6 +958,7 @@
   --ss-checkbox-checked-border-color: var(--ss-color-primary);
   --ss-checkbox-disabled-control-background: var(--ss-color-muted);
   --ss-checkbox-disabled-border-color: var(--ss-color-border);
+  --ss-checkbox-disabled-mark-color: var(--ss-color-muted-foreground); /** Check or dash of a disabled, checked box: the disabled fill replaces the checked one, so the mark takes the fill's own foreground to stay visible. */
   --ss-checkbox-invalid-border-color: var(--ss-color-error);
   --ss-checkbox-focus-ring-color: var(--ss-color-ring);
   --ss-checkbox-focus-ring-width: var(--ss-control-focus-ring-width);
@@ -2522,6 +2523,7 @@
   --ss-checkbox-checked-border-color: var(--ss-color-primary);
   --ss-checkbox-disabled-control-background: var(--ss-color-muted);
   --ss-checkbox-disabled-border-color: var(--ss-color-border);
+  --ss-checkbox-disabled-mark-color: var(--ss-color-muted-foreground); /** Check or dash of a disabled, checked box: the disabled fill replaces the checked one, so the mark takes the fill's own foreground to stay visible. */
   --ss-checkbox-invalid-border-color: var(--ss-color-error);
   --ss-checkbox-focus-ring-color: var(--ss-color-ring);
   --ss-checkbox-focus-ring-width: var(--ss-control-focus-ring-width);
