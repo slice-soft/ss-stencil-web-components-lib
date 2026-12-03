@@ -20,9 +20,9 @@ const flags = (page: E2EPage) => page.evaluate(`document.querySelector('ss-date-
 async function type(page: E2EPage, value: string, index = 0) {
   const input = (await page.findAll('ss-date-picker >>> .ss-date-picker__input'))[index];
   await input.focus();
-  await page.keyboard.down('Control');
-  await page.keyboard.press('a');
-  await page.keyboard.up('Control');
+  // Select the text in place, not with Ctrl+A: on macOS that moves the caret,
+  // and Backspace would erase one character instead of the whole text.
+  await page.evaluate(`document.querySelector('ss-date-picker').shadowRoot.querySelectorAll('.ss-date-picker__input')[${index}].select()`);
   await page.keyboard.press('Backspace');
   await input.type(value);
   await page.keyboard.press('Tab');

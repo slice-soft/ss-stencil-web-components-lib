@@ -186,6 +186,10 @@ export function parseTyped(text: string, locale: string | undefined): PlainDate 
   if (numbers.length !== 3 || order.length !== 3) return null;
   const parts: Record<DatePart, number> = { day: 0, month: 0, year: 0 };
   order.forEach((part, index) => (parts[part] = Number(numbers[index])));
-  if (numbers[order.indexOf('year')].length <= 2) parts.year += 2000;
+  // Two digits or four: a year of one, three or five is a year still being
+  // typed or erased (`03/04/202`), not year 202.
+  const yearDigits = numbers[order.indexOf('year')].length;
+  if (yearDigits !== 2 && yearDigits !== 4) return null;
+  if (yearDigits === 2) parts.year += 2000;
   return valid(parts.year, parts.month, parts.day);
 }

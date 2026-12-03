@@ -1,4 +1,4 @@
-import { axNodeNamed, newTestPage } from '../../../../test/utils';
+import { axNodeNamed, newTestPage, useTokens } from '../../../../test/utils';
 
 describe('ss-checkbox browser behavior', () => {
   it('toggles through a real click and emits its public payload', async () => {
@@ -49,5 +49,26 @@ describe('ss-checkbox browser behavior', () => {
     await page.setContent('<ss-checkbox accessibility-label="Select Ada"></ss-checkbox>');
     await page.waitForChanges();
     expect(await axNodeNamed(page, 'checkbox', 'Select Ada')).not.toBeNull();
+  });
+});
+
+describe('ss-checkbox checked and disabled', () => {
+  // The disabled fill replaces the checked one: a mark in the checked
+  // foreground (white on the primary) would vanish into it.
+  it.each(['light', 'dark'] as const)('shows its mark on the disabled fill (%s)', async theme => {
+    const page = await newTestPage();
+    await page.setContent('<ss-checkbox checked disabled label="Included"></ss-checkbox><ss-checkbox indeterminate disabled label="Some"></ss-checkbox>');
+    await useTokens(page, theme);
+    const colors = await page.evaluate(`[...document.querySelectorAll('ss-checkbox')].map(host => {
+      const root = host.shadowRoot || host;
+      return [getComputedStyle(root.querySelector('.ss-checkbox__mark')).backgroundColor, getComputedStyle(root.querySelector('.ss-checkbox__control')).backgroundColor];
+    })`);
+    const muted = await page.evaluate(`getComputedStyle(document.documentElement).getPropertyValue('--ss-color-muted-foreground').trim()`);
+    expect(muted).not.toBe('');
+    for (const [mark, fill] of colors as [string, string][]) expect(mark).not.toBe(fill);
+    const probe = await page.evaluate(
+      `(() => { const el = document.createElement('i'); el.style.color = 'var(--ss-color-muted-foreground)'; document.body.append(el); return getComputedStyle(el).color; })()`,
+    );
+    for (const [mark] of colors as [string, string][]) expect(mark).toBe(probe);
   });
 });
