@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.8.4](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.3...ss-stencil-web-components-lib-v0.8.4) (2026-12-03)
+
+
+### Features
+
+* **button-group:** attach a vertical group ([#90](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/90)) ([b991c7e](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/b991c7e5cfa88f8c81bff5fc7af666166367fb69))
+* **calendar:** month and year grids, and two months side by side ([#93](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/93)) ([40a0cf5](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/40a0cf520d712bbf761f08b4af7adfc5ea40e8c0))
+* **calendar:** tint the range and keep today's ring on the chosen day ([#89](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/89)) ([a60520a](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/a60520a373784d6208eb1e572f1386ce55f32494))
+* **chart:** ss-chart, lines or bars with axes ([#95](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/95)) ([752a141](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/752a14116309f277449dc4bdb55be05b07b48cc4))
+* **file-item:** show a picture's preview in place of the icon ([#91](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/91)) ([9eeb988](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/9eeb988546ae8b00a5a175528481723932ba42e7))
+* **search-select:** option groups, descriptions and creating from text ([#92](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/92)) ([b982f75](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/b982f756ddb38c1967c9fbc94e7298eb7f3ce2ef))
+* **table:** rendered cells and row selection ([#94](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/94)) ([48edf89](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/48edf891c54f893e9d5eebd56a62637453d87f9a))
+
+
+### Bug Fixes
+
+* **toaster:** close the loose ends of show() ([#88](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/88)) ([54b2a7e](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/54b2a7e43856f78a5f79c3c159f9850c2a83e253))
+
 ## [0.8.3](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.2...ss-stencil-web-components-lib-v0.8.3) (2026-12-02)
 
 
