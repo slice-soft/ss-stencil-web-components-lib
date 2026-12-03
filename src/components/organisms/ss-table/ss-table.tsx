@@ -1,4 +1,4 @@
-import { Component, Element, Event, EventEmitter, h, Prop, State } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, h, Prop, State, Watch } from '@stencil/core';
 import { nextId } from '../../../utils/id';
 import { onResize } from '../../../utils/position';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
@@ -26,7 +26,22 @@ export interface SsTableColumn {
    * value.
    */
   render?: (value: unknown, row: TableRow) => Node | string;
+  /** Starting width in pixels. Absent: as wide as its content needs. */
+  width?: number;
+  /** With the table's `resizable-columns`, whether this column can be resized. Defaults to true. */
+  resizable?: boolean;
 }
+
+/** Emitted when the person finishes resizing a column. */
+export interface SsTableColumnResizeEvent {
+  xId?: string;
+  key: string;
+  /** The column's new width, in pixels. */
+  width: number;
+}
+
+/** Pixels an arrow key moves a column's edge. */
+const RESIZE_STEP = 16;
 
 /** Emitted when the selection changes. */
 export interface SsTableSelectionEvent {
@@ -82,6 +97,12 @@ function compare(a: unknown, b: unknown): number {
  * With `selectable`, each row starts with a checkbox named after the row, and
  * the header with one that selects every row shown; `selected` holds the keys
  * and `ssSelectionChange` reports them.
+ *
+ * With `resizable-columns`, each column's edge in the header can be dragged,
+ * or focused and moved with the arrow keys: a separator named after the
+ * column ("Resize column Name"), stating its width. The first resize fixes
+ * every column at the width it had, so only the one being moved changes;
+ * `ssColumnResize` reports the width when the drag or key press ends.
  *
  * A table wider than its container scrolls sideways, and only then does its
  * scroll area become a focusable region named after the caption, so a keyboard
@@ -140,11 +161,27 @@ export class SsTable {
   @Prop() selectRowLabel: string = 'Select';
   /** Name of the header checkbox. Translate it. */
   @Prop() selectAllLabel: string = 'Select all rows';
+  /** Lets the person resize the columns by dragging the edge of their header, or with the arrow keys. */
+  @Prop() resizableColumns: boolean = false;
+  /** First words of each column edge's name, before the column's label ("Resize column Name"). Translate it. */
+  @Prop() resizeColumnLabel: string = 'Resize column';
+
+  /**
+   * Every column's width in pixels once one has been resized: the table is
+   * laid out fixed from then on, so moving one edge moves only that column.
+   * `select` is the selection column.
+   */
+  @State() widths?: Record<string, number>;
 
   /** Emitted when a sortable header is pressed; detail contains xId, the column key and the direction. */
   @Event() ssSort: EventEmitter<SsTableSortEvent>;
   /** Emitted when the person changes the selection; detail contains xId and the selected keys. */
   @Event() ssSelectionChange: EventEmitter<SsTableSelectionEvent>;
+  /** Emitted when the person finishes resizing a column; detail contains xId, the column key and its width in pixels. */
+  @Event() ssColumnResize: EventEmitter<SsTableColumnResizeEvent>;
+
+  private tableEl?: HTMLTableElement;
+  private drag?: { key: string; pointer: number; from: number; start: number; direction: 1 | -1 };
 
   /** What each column's `render` built, per row identity and column key. */
   private rendered = new Map<unknown, Map<string, Rendered>>();
@@ -164,9 +201,34 @@ export class SsTable {
     this.measure();
   }
 
+  /** New columns start again from their own widths. */
+  @Watch('columns')
+  @Watch('selectable')
+  columnsChanged() {
+    this.widths = undefined;
+  }
+
   /** Rendered content of rows no longer shown is let go. */
   componentDidRender() {
     this.rendered.forEach((_, id) => !this.seen.has(id) && this.rendered.delete(id));
+    this.describeEdges();
+  }
+
+  /**
+   * Before any resize the columns take the width the browser gives them, known
+   * only once laid out: each edge states it here, after the render, since a
+   * focusable separator has to say where it stands.
+   */
+  private describeEdges() {
+    if (!this.resizableColumns || !this.tableEl) return;
+    if (!this.minWidth) this.measureMinWidth();
+    const headers = Array.from(this.tableEl.querySelectorAll(':scope > thead > tr > th'));
+    headers.forEach(header => {
+      const edge = header.querySelector(':scope > .ss-table__resize');
+      if (!edge) return;
+      edge.setAttribute('aria-valuemin', String(Math.round(this.minWidth)));
+      if (!this.widths) edge.setAttribute('aria-valuenow', String(Math.round(header.getBoundingClientRect().width)));
+    });
   }
 
   disconnectedCallback() {
@@ -270,6 +332,85 @@ export class SsTable {
     apply(event.detail.checked);
   }
 
+  /** The `column-min-width` token in pixels, measured once the table is laid out. */
+  private minWidth = 0;
+
+  /** Measures the `column-min-width` token, whatever unit it is written in. */
+  private measureMinWidth() {
+    const host = this.scrollEl;
+    if (!host) return;
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position: absolute; visibility: hidden; inline-size: var(--ss-table-column-min-width)';
+    host.appendChild(probe);
+    this.minWidth = probe.getBoundingClientRect().width;
+    probe.remove();
+  }
+
+  /** Every column's width as laid out now: the first resize starts from these. */
+  private freeze(): Record<string, number> {
+    if (this.widths) return this.widths;
+    const headers = Array.from(this.tableEl?.querySelectorAll(':scope > thead > tr > th') ?? []) as HTMLElement[];
+    const keys = [...(this.selectable ? ['select'] : []), ...this.safeColumns.map(column => column.key)];
+    const widths: Record<string, number> = {};
+    keys.forEach((key, index) => (widths[key] = Math.round(headers[index]?.getBoundingClientRect().width ?? 0)));
+    return widths;
+  }
+
+  private resize(key: string, width: number) {
+    if (!this.minWidth) this.measureMinWidth();
+    const widths = this.freeze();
+    this.widths = { ...widths, [key]: Math.max(this.minWidth, Math.round(width)) };
+  }
+
+  private reportResize(key: string) {
+    const width = this.widths?.[key];
+    if (width !== undefined) this.ssColumnResize.emit({ xId: this.xId, key, width });
+  }
+
+  private canResize(column: SsTableColumn) {
+    return this.resizableColumns && column.resizable !== false;
+  }
+
+  /** Right-to-left tables grow a column by moving its edge to the left. */
+  private get direction(): 1 | -1 {
+    return getComputedStyle(this.el).direction === 'rtl' ? -1 : 1;
+  }
+
+  private onResizeKeyDown(event: KeyboardEvent, key: string) {
+    const step = { ArrowRight: RESIZE_STEP, ArrowLeft: -RESIZE_STEP }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    this.resize(key, this.freeze()[key] + step * this.direction);
+    this.reportResize(key);
+  }
+
+  private onResizePointerDown(event: PointerEvent, key: string) {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    const handle = event.currentTarget as HTMLElement;
+    handle.setPointerCapture?.(event.pointerId);
+    handle.focus();
+    this.drag = { key, pointer: event.pointerId, from: event.clientX, start: this.freeze()[key], direction: this.direction };
+  }
+
+  private onResizePointerMove = (event: PointerEvent) => {
+    const drag = this.drag;
+    if (!drag || event.pointerId !== drag.pointer) return;
+    this.resize(drag.key, drag.start + (event.clientX - drag.from) * drag.direction);
+  };
+
+  private onResizePointerUp = (event: PointerEvent) => {
+    const drag = this.drag;
+    if (!drag || event.pointerId !== drag.pointer) return;
+    this.drag = undefined;
+    this.reportResize(drag.key);
+  };
+
+  /** The width a column is drawn at: the resized one, else the one it starts with. */
+  private widthOf(key: string): number | undefined {
+    return this.widths?.[key] ?? this.safeColumns.find(column => column.key === key)?.width;
+  }
+
   private alignClass(column: SsTableColumn) {
     return `ss-table__cell--${column.align ?? 'start'}`;
   }
@@ -289,6 +430,21 @@ export class SsTable {
         ) : (
           column.label
         )}
+        {this.canResize(column) && (
+          <span
+            class="ss-table__resize"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label={`${this.resizeColumnLabel} ${column.label}`}
+            aria-valuenow={this.widths?.[column.key]}
+            tabindex={0}
+            onKeyDown={event => this.onResizeKeyDown(event, column.key)}
+            onPointerDown={event => this.onResizePointerDown(event, column.key)}
+            onPointerMove={this.onResizePointerMove}
+            onPointerUp={this.onResizePointerUp}
+            onPointerCancel={this.onResizePointerUp}
+          />
+        )}
       </th>
     );
   }
@@ -306,7 +462,13 @@ export class SsTable {
     return (
       <div
         id={this.xId}
-        class={{ 'ss-table': true, [`ss-table--${this.size}`]: true, 'ss-table--striped': this.striped, 'ss-table--sticky-header': this.stickyHeader }}
+        class={{
+          'ss-table': true,
+          [`ss-table--${this.size}`]: true,
+          'ss-table--striped': this.striped,
+          'ss-table--sticky-header': this.stickyHeader,
+          'ss-table--resizable': this.resizableColumns,
+        }}
         style={resolveInlineStyles(this.inlineStyles)}
       >
         <div
@@ -316,11 +478,24 @@ export class SsTable {
           role={this.overflowing ? 'region' : undefined}
           aria-labelledby={this.overflowing && this.caption ? captionId : undefined}
         >
-          <table class="ss-table__table">
+          <table
+            class={{ 'ss-table__table': true, 'ss-table__table--fixed': !!this.widths }}
+            ref={el => (this.tableEl = el)}
+            style={this.widths ? { inlineSize: `${Object.values(this.widths).reduce((sum, width) => sum + width, 0)}px` } : undefined}
+          >
             {this.caption && (
               <caption id={captionId} class={{ 'ss-table__caption': true, 'ss-table__caption--hidden': this.hideCaption }}>
                 {this.caption}
               </caption>
+            )}
+            {columns.some(column => this.widthOf(column.key) !== undefined) && (
+              <colgroup>
+                {this.selectable && <col style={this.widths ? { inlineSize: `${this.widths.select}px` } : undefined} />}
+                {columns.map(column => {
+                  const width = this.widthOf(column.key);
+                  return <col style={width !== undefined ? { inlineSize: `${width}px` } : undefined} />;
+                })}
+              </colgroup>
             )}
             <thead>
               <tr>

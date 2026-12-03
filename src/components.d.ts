@@ -54,7 +54,7 @@ import { StatSize } from "./components/molecules/ss-stat/ss-stat";
 import { StepState, StepStatus } from "./components/molecules/ss-step/ss-step";
 import { SsStepChangeEvent } from "./components/molecules/ss-stepper/ss-stepper";
 import { SwitchLabelPosition } from "./components/atoms/ss-switch/ss-switch";
-import { SsTableColumn, SsTableSelectionEvent, SsTableSortEvent, TableRow, TableSize, TableSortDirection } from "./components/organisms/ss-table/ss-table";
+import { SsTableColumn, SsTableColumnResizeEvent, SsTableSelectionEvent, SsTableSortEvent, TableRow, TableSize, TableSortDirection } from "./components/organisms/ss-table/ss-table";
 import { SsTabsChangeEvent, TabsActivation } from "./components/organisms/ss-tabs/ss-tabs";
 import { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
 import { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
@@ -114,7 +114,7 @@ export { StatSize } from "./components/molecules/ss-stat/ss-stat";
 export { StepState, StepStatus } from "./components/molecules/ss-step/ss-step";
 export { SsStepChangeEvent } from "./components/molecules/ss-stepper/ss-stepper";
 export { SwitchLabelPosition } from "./components/atoms/ss-switch/ss-switch";
-export { SsTableColumn, SsTableSelectionEvent, SsTableSortEvent, TableRow, TableSize, TableSortDirection } from "./components/organisms/ss-table/ss-table";
+export { SsTableColumn, SsTableColumnResizeEvent, SsTableSelectionEvent, SsTableSortEvent, TableRow, TableSize, TableSortDirection } from "./components/organisms/ss-table/ss-table";
 export { SsTabsChangeEvent, TabsActivation } from "./components/organisms/ss-tabs/ss-tabs";
 export { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
 export { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
@@ -3082,6 +3082,11 @@ export namespace Components {
      * With `selectable`, each row starts with a checkbox named after the row, and
      * the header with one that selects every row shown; `selected` holds the keys
      * and `ssSelectionChange` reports them.
+     * With `resizable-columns`, each column's edge in the header can be dragged,
+     * or focused and moved with the arrow keys: a separator named after the
+     * column ("Resize column Name"), stating its width. The first resize fixes
+     * every column at the width it had, so only the one being moved changes;
+     * `ssColumnResize` reports the width when the drag or key press ends.
      * A table wider than its container scrolls sideways, and only then does its
      * scroll area become a focusable region named after the caption, so a keyboard
      * user can scroll it. A table that fits adds no stop to the tab order.
@@ -3115,6 +3120,16 @@ export namespace Components {
           * @default false
          */
         "manualSort": boolean;
+        /**
+          * Lets the person resize the columns by dragging the edge of their header, or with the arrow keys.
+          * @default false
+         */
+        "resizableColumns": boolean;
+        /**
+          * First words of each column edge's name, before the column's label ("Resize column Name"). Translate it.
+          * @default 'Resize column'
+         */
+        "resizeColumnLabel": string;
         /**
           * Property holding each row's identity, so the rows keep their elements when the order changes. Defaults to position.
          */
@@ -4761,6 +4776,7 @@ declare global {
     interface HTMLSsTableElementEventMap {
         "ssSort": SsTableSortEvent;
         "ssSelectionChange": SsTableSelectionEvent;
+        "ssColumnResize": SsTableColumnResizeEvent;
     }
     /**
      * Rows of data under a row of headers.
@@ -4782,6 +4798,11 @@ declare global {
      * With `selectable`, each row starts with a checkbox named after the row, and
      * the header with one that selects every row shown; `selected` holds the keys
      * and `ssSelectionChange` reports them.
+     * With `resizable-columns`, each column's edge in the header can be dragged,
+     * or focused and moved with the arrow keys: a separator named after the
+     * column ("Resize column Name"), stating its width. The first resize fixes
+     * every column at the width it had, so only the one being moved changes;
+     * `ssColumnResize` reports the width when the drag or key press ends.
      * A table wider than its container scrolls sideways, and only then does its
      * scroll area become a focusable region named after the caption, so a keyboard
      * user can scroll it. A table that fits adds no stop to the tab order.
@@ -8260,6 +8281,11 @@ declare namespace LocalJSX {
      * With `selectable`, each row starts with a checkbox named after the row, and
      * the header with one that selects every row shown; `selected` holds the keys
      * and `ssSelectionChange` reports them.
+     * With `resizable-columns`, each column's edge in the header can be dragged,
+     * or focused and moved with the arrow keys: a separator named after the
+     * column ("Resize column Name"), stating its width. The first resize fixes
+     * every column at the width it had, so only the one being moved changes;
+     * `ssColumnResize` reports the width when the drag or key press ends.
      * A table wider than its container scrolls sideways, and only then does its
      * scroll area become a focusable region named after the caption, so a keyboard
      * user can scroll it. A table that fits adds no stop to the tab order.
@@ -8294,6 +8320,10 @@ declare namespace LocalJSX {
          */
         "manualSort"?: boolean;
         /**
+          * Emitted when the person finishes resizing a column; detail contains xId, the column key and its width in pixels.
+         */
+        "onSsColumnResize"?: (event: SsTableCustomEvent<SsTableColumnResizeEvent>) => void;
+        /**
           * Emitted when the person changes the selection; detail contains xId and the selected keys.
          */
         "onSsSelectionChange"?: (event: SsTableCustomEvent<SsTableSelectionEvent>) => void;
@@ -8301,6 +8331,16 @@ declare namespace LocalJSX {
           * Emitted when a sortable header is pressed; detail contains xId, the column key and the direction.
          */
         "onSsSort"?: (event: SsTableCustomEvent<SsTableSortEvent>) => void;
+        /**
+          * Lets the person resize the columns by dragging the edge of their header, or with the arrow keys.
+          * @default false
+         */
+        "resizableColumns"?: boolean;
+        /**
+          * First words of each column edge's name, before the column's label ("Resize column Name"). Translate it.
+          * @default 'Resize column'
+         */
+        "resizeColumnLabel"?: string;
         /**
           * Property holding each row's identity, so the rows keep their elements when the order changes. Defaults to position.
          */
@@ -9455,6 +9495,8 @@ declare namespace LocalJSX {
         "selectable": boolean;
         "selectRowLabel": string;
         "selectAllLabel": string;
+        "resizableColumns": boolean;
+        "resizeColumnLabel": string;
     }
     interface SsTabsAttributes {
         "xId": string;
@@ -10049,6 +10091,11 @@ declare module "@stencil/core" {
              * With `selectable`, each row starts with a checkbox named after the row, and
              * the header with one that selects every row shown; `selected` holds the keys
              * and `ssSelectionChange` reports them.
+             * With `resizable-columns`, each column's edge in the header can be dragged,
+             * or focused and moved with the arrow keys: a separator named after the
+             * column ("Resize column Name"), stating its width. The first resize fixes
+             * every column at the width it had, so only the one being moved changes;
+             * `ssColumnResize` reports the width when the drag or key press ends.
              * A table wider than its container scrolls sideways, and only then does its
              * scroll area become a focusable region named after the caption, so a keyboard
              * user can scroll it. A table that fits adds no stop to the tab order.
