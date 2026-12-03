@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.8.6](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.5...ss-stencil-web-components-lib-v0.8.6) (2026-12-03)
+
+
+### Features
+
+* **chart:** stacked bars, a second value axis, and a type per series ([#111](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/111)) ([cdcbf4c](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/cdcbf4cef6bb3488130c160070229dc1a374225e))
+* **date-picker:** time ([#114](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/114)) ([422eaf2](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/422eaf249590022b54a2da510619ce9b5ba449a9))
+* **search-select:** option icons ([#113](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/113)) ([46f6e9a](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/46f6e9af8efa6b1270018c4d4e6b0e766ff1cb14))
+* **table:** resizable columns and a tinted selected row ([#112](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/112)) ([4cdebfa](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/4cdebfa7176c23ad920a4829da32c7c86a34baf4))
+
+
+### Bug Fixes
+
+* **badge:** subtle and outline text legible on a card ([#109](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/109)) ([ebf44d7](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/ebf44d7535570741ee90b2101c419c874ef38166))
+
 ## [0.8.5](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.4...ss-stencil-web-components-lib-v0.8.5) (2026-12-03)
 
 
