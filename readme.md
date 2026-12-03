@@ -50,11 +50,19 @@ marca genérica de pruebas `test/brands/test-base/`.
 npm install @slice-soft/ss-stencil-web-components-lib
 ```
 
-```ts
-import { defineCustomElements } from '@slice-soft/ss-stencil-web-components-lib/loader';
+Con un bundler (Vite, Astro, Next.js, webpack), importa los componentes, no el
+loader: el loader arma la ruta de cada chunk en tiempo de ejecución y el bundler
+nunca los emite.
 
-defineCustomElements();
+```ts
+// Todos los componentes
+import '@slice-soft/ss-stencil-web-components-lib/all';
+
+// O solo los que usa la página
+import '@slice-soft/ss-stencil-web-components-lib/components/ss-button';
 ```
+
+Sin bundler, desde el CDN: ver [docs/distribution.md](docs/distribution.md).
 
 ## Desarrollo local
 
