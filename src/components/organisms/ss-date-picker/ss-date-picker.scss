@@ -85,6 +85,12 @@
   }
 }
 
+/* The time takes what its segments need; the date takes the rest. */
+.ss-date-picker__time {
+  flex: none;
+  width: auto;
+}
+
 .ss-date-picker__separator {
   color: c.t(date-picker, separator-color);
 }
