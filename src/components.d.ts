@@ -13,7 +13,7 @@ import { AvatarShape, AvatarSize, SsAvatarImageEvent } from "./components/atoms/
 import { AvatarShape as AvatarShape1, AvatarSize as AvatarSize1 } from "./components/atoms/ss-avatar/ss-avatar";
 import { Variant } from "./types/variant";
 import { BadgeAppearance, SsBadgeDismissEvent } from "./components/atoms/ss-badge/ss-badge";
-import { LinkSize } from "./components/atoms/ss-link/ss-link";
+import { LinkSize, LinkTarget } from "./components/atoms/ss-link/ss-link";
 import { BlockJoinSide, JoinSide } from "./types/join";
 import { PopupKind } from "./types/popup";
 import { ButtonAppearance, ButtonShape, ButtonStatus, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
@@ -35,7 +35,7 @@ import { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-fil
 import { FileStatus, SsFileItemRemoveEvent } from "./components/molecules/ss-file-item/ss-file-item";
 import { IconSize } from "./components/atoms/ss-icon/ss-icon";
 import { SsInputType } from "./components/atoms/ss-input/ss-input";
-import { LinkSize as LinkSize1, LinkTarget, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
+import { LinkSize as LinkSize1, LinkTarget as LinkTarget1, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
 import { SsModalOpenChangeEvent } from "./components/organisms/ss-modal/ss-modal";
 import { Orientation } from "./utils/roving";
 import { SsNavChangeEvent } from "./components/organisms/ss-nav/ss-nav";
@@ -73,7 +73,7 @@ export { AvatarShape, AvatarSize, SsAvatarImageEvent } from "./components/atoms/
 export { AvatarShape as AvatarShape1, AvatarSize as AvatarSize1 } from "./components/atoms/ss-avatar/ss-avatar";
 export { Variant } from "./types/variant";
 export { BadgeAppearance, SsBadgeDismissEvent } from "./components/atoms/ss-badge/ss-badge";
-export { LinkSize } from "./components/atoms/ss-link/ss-link";
+export { LinkSize, LinkTarget } from "./components/atoms/ss-link/ss-link";
 export { BlockJoinSide, JoinSide } from "./types/join";
 export { PopupKind } from "./types/popup";
 export { ButtonAppearance, ButtonShape, ButtonStatus, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
@@ -95,7 +95,7 @@ export { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-fil
 export { FileStatus, SsFileItemRemoveEvent } from "./components/molecules/ss-file-item/ss-file-item";
 export { IconSize } from "./components/atoms/ss-icon/ss-icon";
 export { SsInputType } from "./components/atoms/ss-input/ss-input";
-export { LinkSize as LinkSize1, LinkTarget, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
+export { LinkSize as LinkSize1, LinkTarget as LinkTarget1, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
 export { SsModalOpenChangeEvent } from "./components/organisms/ss-modal/ss-modal";
 export { Orientation } from "./utils/roving";
 export { SsNavChangeEvent } from "./components/organisms/ss-nav/ss-nav";
@@ -527,6 +527,10 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
+          * Link download file name, with `href`: prompts a download instead of navigating.
+         */
+        "download"?: string;
+        /**
           * Whether what the button controls is open, announced as aria-expanded. Set by whatever it opens.
          */
         "expanded"?: boolean;
@@ -535,6 +539,10 @@ export namespace Components {
           * @default false
          */
         "fullWidth": boolean;
+        /**
+          * Renders a link (`<a>`) styled as the button, for actions that navigate.
+         */
+        "href"?: string;
         /**
           * Position of the icon slot relative to the label: left, right or only (hides the label).
           * @default 'right'
@@ -567,6 +575,10 @@ export namespace Components {
          */
         "popup"?: PopupKind;
         /**
+          * Link rel, with `href`; defaults to `noopener noreferrer` when target is `_blank`.
+         */
+        "rel"?: string;
+        /**
           * Shape of the button: rounded, pill, circle or square.
           * @default 'rounded'
          */
@@ -581,6 +593,10 @@ export namespace Components {
           * @default 'active'
          */
         "status": ButtonStatus;
+        /**
+          * Link target, with `href`.
+         */
+        "target"?: LinkTarget;
         /**
           * Native button type: button, submit or reset.
           * @default 'button'
@@ -1895,7 +1911,7 @@ export namespace Components {
         /**
           * Where to open the link: _self, _blank, _parent or _top.
          */
-        "target"?: LinkTarget;
+        "target"?: LinkTarget1;
         /**
           * Underline behavior: none, hover or always.
           * @default 'hover'
@@ -5441,6 +5457,10 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * Link download file name, with `href`: prompts a download instead of navigating.
+         */
+        "download"?: string;
+        /**
           * Whether what the button controls is open, announced as aria-expanded. Set by whatever it opens.
          */
         "expanded"?: boolean;
@@ -5449,6 +5469,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "fullWidth"?: boolean;
+        /**
+          * Renders a link (`<a>`) styled as the button, for actions that navigate.
+         */
+        "href"?: string;
         /**
           * Position of the icon slot relative to the label: left, right or only (hides the label).
           * @default 'right'
@@ -5485,6 +5509,10 @@ declare namespace LocalJSX {
          */
         "popup"?: PopupKind;
         /**
+          * Link rel, with `href`; defaults to `noopener noreferrer` when target is `_blank`.
+         */
+        "rel"?: string;
+        /**
           * Shape of the button: rounded, pill, circle or square.
           * @default 'rounded'
          */
@@ -5499,6 +5527,10 @@ declare namespace LocalJSX {
           * @default 'active'
          */
         "status"?: ButtonStatus;
+        /**
+          * Link target, with `href`.
+         */
+        "target"?: LinkTarget;
         /**
           * Native button type: button, submit or reset.
           * @default 'button'
@@ -6917,7 +6949,7 @@ declare namespace LocalJSX {
         /**
           * Where to open the link: _self, _blank, _parent or _top.
          */
-        "target"?: LinkTarget;
+        "target"?: LinkTarget1;
         /**
           * Underline behavior: none, hover or always.
           * @default 'hover'
@@ -8844,6 +8876,10 @@ declare namespace LocalJSX {
     }
     interface SsButtonAttributes {
         "xId": string;
+        "href": string;
+        "target": LinkTarget;
+        "rel": string;
+        "download": string;
         "label": string;
         "accessibilityLabel": string;
         "join": JoinSide | BlockJoinSide;

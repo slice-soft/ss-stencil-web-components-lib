@@ -611,12 +611,20 @@
           "description": "Disables the button."
         },
         {
+          "name": "download",
+          "description": "Link download file name, with `href`: prompts a download instead of navigating."
+        },
+        {
           "name": "expanded",
           "description": "Whether what the button controls is open, announced as aria-expanded. Set by whatever it opens."
         },
         {
           "name": "full-width",
           "description": "Expands the button to the full width of its container."
+        },
+        {
+          "name": "href",
+          "description": "Renders a link (`<a>`) styled as the button, for actions that navigate."
         },
         {
           "name": "icon-position",
@@ -689,6 +697,10 @@
           ]
         },
         {
+          "name": "rel",
+          "description": "Link rel, with `href`; defaults to `noopener noreferrer` when target is `_blank`."
+        },
+        {
           "name": "shape",
           "description": "Shape of the button: rounded, pill, circle or square.",
           "values": [
@@ -745,6 +757,24 @@
             },
             {
               "name": "loading"
+            }
+          ]
+        },
+        {
+          "name": "target",
+          "description": "Link target, with `href`.",
+          "values": [
+            {
+              "name": "_blank"
+            },
+            {
+              "name": "_parent"
+            },
+            {
+              "name": "_self"
+            },
+            {
+              "name": "_top"
             }
           ]
         },

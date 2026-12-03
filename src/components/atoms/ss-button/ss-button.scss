@@ -7,6 +7,11 @@
   justify-content: center;
   text-align:     center;
   width:          fit-content;
+  // Rendered as <a> with `href`: what a <button> gets from the browser, so the
+  // link has the same box, line and color as the button.
+  text-decoration: none;
+  box-sizing:     border-box;
+  line-height:    normal;
   border:         c.t(button, border-width) solid transparent;
   cursor:         pointer;
   font-family:    c.t(button, font-family);
@@ -28,7 +33,7 @@
     transform        c.t(button, transition-duration) c.t(button, transition-easing);
 
   &:focus      { outline: none; }
-  &[disabled]  { cursor: not-allowed; }
+  &[aria-disabled="true"]  { cursor: not-allowed; }
 }
 
 // Sizes
@@ -50,10 +55,10 @@
     color:        c.t(button, #{$v}-foreground);
     border-color: transparent;
 
-    &:hover:not([disabled])  { filter: brightness(c.t(button, hover-brightness)); }
-    &:active:not([disabled]) { transform: scale(c.t(button, active-scale)); }
+    &:hover:not([aria-disabled="true"])  { filter: brightness(c.t(button, hover-brightness)); }
+    &:active:not([aria-disabled="true"]) { transform: scale(c.t(button, active-scale)); }
     &:focus-visible          { outline: $focus-ring; outline-offset: c.t(button, focus-ring-offset); }
-    &[disabled]              { opacity: c.t(button, disabled-opacity); }
+    &[aria-disabled="true"]              { opacity: c.t(button, disabled-opacity); }
   }
 
   &.ss-button--outline,
@@ -61,10 +66,10 @@
     background:   transparent;
     color:        c.t(button, #{$v}-text);
 
-    &:hover:not([disabled])  { background: color-mix(in srgb, #{c.t(button, #{$v}-border)} calc(#{c.t(button, hover-tint-opacity)} * 100%), transparent); }
-    &:active:not([disabled]) { transform: scale(c.t(button, active-scale)); }
+    &:hover:not([aria-disabled="true"])  { background: color-mix(in srgb, #{c.t(button, #{$v}-border)} calc(#{c.t(button, hover-tint-opacity)} * 100%), transparent); }
+    &:active:not([aria-disabled="true"]) { transform: scale(c.t(button, active-scale)); }
     &:focus-visible          { outline: $focus-ring; outline-offset: c.t(button, focus-ring-offset); }
-    &[disabled]              { opacity: c.t(button, disabled-opacity); }
+    &[aria-disabled="true"]              { opacity: c.t(button, disabled-opacity); }
   }
 
   &.ss-button--outline { border-color: c.t(button, #{$v}-border); }
@@ -76,7 +81,7 @@
 }
 
 // Primary has its own hover fill instead of the brightness filter.
-.ss-button--primary.ss-button--solid:hover:not([disabled]) {
+.ss-button--primary.ss-button--solid:hover:not([aria-disabled="true"]) {
   filter:     none;
   background: c.t(button, primary-background-hover);
 }
