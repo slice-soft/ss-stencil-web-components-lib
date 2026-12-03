@@ -35,6 +35,12 @@ describe('readOptions', () => {
     ]);
   });
 
+  it('reads an icon from the slot="icon" child, and leaves its text out of the label', () => {
+    const [option] = readOptions(host('<ss-option value="pe"><svg slot="icon"><title>flag</title></svg> Perú </ss-option>'));
+    expect(option.label).toBe('Perú');
+    expect((option.icon as Element).tagName.toLowerCase()).toBe('svg');
+  });
+
   it('reads direct children only', () => {
     expect(readOptions(host('<div><ss-option value="x">X</ss-option></div><ss-option value="y">Y</ss-option>')).map(o => o.value)).toEqual(['y']);
   });
