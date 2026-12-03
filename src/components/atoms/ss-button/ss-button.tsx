@@ -5,6 +5,7 @@ import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 import { BlockJoinSide, JoinSide } from '../../../types/join';
 import type { PopupKind } from '../../../types/popup';
 import { Size } from '../../../types/size';
+import type { LinkTarget } from '../ss-link/ss-link';
 
 export type SsButtonClickEvent = { xId?: string };
 export type ButtonAppearance = 'solid' | 'outline' | 'ghost';
@@ -24,10 +25,19 @@ export type IconPosition = 'left' | 'right' | 'only';
 export class SsButton {
   @Element() el!: HTMLElement;
 
-  private button?: HTMLButtonElement;
+  private button?: HTMLButtonElement | HTMLAnchorElement;
 
   /** Id applied to the button element; included in the ssClick detail. */
   @Prop() xId?: string;
+
+  /** Renders a link (`<a>`) styled as the button, for actions that navigate. */
+  @Prop() href?: string;
+  /** Link target, with `href`. */
+  @Prop() target?: LinkTarget;
+  /** Link rel, with `href`; defaults to `noopener noreferrer` when target is `_blank`. */
+  @Prop() rel?: string;
+  /** Link download file name, with `href`: prompts a download instead of navigating. */
+  @Prop() download?: string;
   /** Text rendered inside the button when no slot content is provided; also the aria-label fallback. */
   @Prop() label?: string;
   /** Accessible label for screen readers; falls back to label. */
@@ -110,6 +120,15 @@ export class SsButton {
     return !!this.popup || this.expanded !== undefined;
   }
 
+  private get isLink() {
+    return this.href !== undefined;
+  }
+
+  private get linkRel() {
+    if (this.rel) return this.rel;
+    return this.target === '_blank' ? 'noopener noreferrer' : undefined;
+  }
+
   private get isDisabled() {
     const status = this.currentStatus;
     return this.disabled || this.isTemporarilyDisabled || status === 'disabled' || status === 'loading';
@@ -154,7 +173,8 @@ export class SsButton {
       return;
     }
     this.ssClick.emit({ xId: this.xId });
-    if (this.isToggle) return;
+    // A link navigates: there is no repeated submit to guard against.
+    if (this.isToggle || this.isLink) return;
     if (this.oneClick) {
       this.scheduleTemporaryDisable();
     } else {
@@ -183,38 +203,65 @@ export class SsButton {
     const showRight = hasIcon && this.iconPosition === 'right';
     const showLabel = this.iconPosition !== 'only';
 
+    const content = [
+      showLeft && (
+        <span class="ss-button__icon ss-button__icon--left">
+          <slot name="icon" />
+        </span>
+      ),
+      showLabel && (
+        <span class="ss-button__label">
+          <slot>{this.label}</slot>
+        </span>
+      ),
+      showRight && (
+        <span class="ss-button__icon ss-button__icon--right">
+          <slot name="icon" />
+        </span>
+      ),
+    ];
+    const shared = {
+      'id': this.xId,
+      'class': this.getClasses(),
+      'style': resolveInlineStyles(this.inlineStyles),
+      'aria-busy': this.currentStatus === 'loading',
+      'aria-label': this.accessibilityLabel || this.label,
+      'aria-describedby': this.describedBy,
+      'onClick': this.ssClickHandler,
+    };
+
+    if (this.isLink) {
+      // A disabled link drops its href, so it neither navigates nor takes
+      // focus; role keeps it a link (an <a> without href has no role).
+      return (
+        <a
+          {...shared}
+          ref={el => (this.button = el)}
+          href={disabled ? undefined : this.href}
+          target={this.target}
+          rel={this.linkRel}
+          download={this.download}
+          role={disabled ? 'link' : undefined}
+          aria-disabled={disabled ? 'true' : undefined}
+          tabindex={disabled ? -1 : undefined}
+        >
+          {content}
+        </a>
+      );
+    }
+
     return (
       <button
+        {...shared}
         ref={el => (this.button = el)}
-        id={this.xId}
         type={this.type}
-        class={this.getClasses()}
-        style={resolveInlineStyles(this.inlineStyles)}
         disabled={disabled}
         aria-disabled={disabled.toString()}
-        aria-busy={this.currentStatus === 'loading'}
-        aria-label={this.accessibilityLabel || this.label}
-        aria-describedby={this.describedBy}
         aria-haspopup={this.popup}
         aria-expanded={this.expanded === undefined ? undefined : String(this.expanded)}
         tabindex={disabled ? -1 : 0}
-        onClick={this.ssClickHandler}
       >
-        {showLeft && (
-          <span class="ss-button__icon ss-button__icon--left">
-            <slot name="icon" />
-          </span>
-        )}
-        {showLabel && (
-          <span class="ss-button__label">
-            <slot>{this.label}</slot>
-          </span>
-        )}
-        {showRight && (
-          <span class="ss-button__icon ss-button__icon--right">
-            <slot name="icon" />
-          </span>
-        )}
+        {content}
       </button>
     );
   }
