@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.5](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.4...ss-stencil-web-components-lib-v0.8.5) (2026-12-03)
+
+
+### Features
+
+* ./all and ./components/* entries for bundlers; fix CDN docs ([#104](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/104)) ([ce0a8df](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/ce0a8df07834d2a166ad7da363a91c935c818704)), closes [#97](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/97) [#100](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/100)
+
+
+### Bug Fixes
+
+* button label as written, disabled checked checkbox, typed years ([#103](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/103)) ([4452d3a](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/4452d3a0f916f0d10fe9ee7c967224d6a1adc7c9))
+
 ## [0.8.4](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.3...ss-stencil-web-components-lib-v0.8.4) (2026-12-03)
 
 
