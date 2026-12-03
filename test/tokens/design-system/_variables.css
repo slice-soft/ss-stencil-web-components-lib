@@ -140,6 +140,7 @@
   --ss-opacity-focus-ring-muted: 0.15;
   --ss-opacity-hover-quiet: 0.07;
   --ss-opacity-hover-subtle: 0.12;
+  --ss-opacity-text-on-tint: 0.25;
   --ss-opacity-accent-border: 0.5;
   --ss-opacity-spinner-track: 0.24;
   --ss-opacity-link-hover: 0.82;
@@ -363,6 +364,7 @@
   --ss-control-active-scale: var(--ss-effects-scale-active);
   --ss-control-hover-tint-opacity: var(--ss-opacity-hover-subtle);
   --ss-control-hover-tint-opacity-quiet: var(--ss-opacity-hover-quiet);
+  --ss-control-text-on-tint-blend: var(--ss-opacity-text-on-tint); /** Share of the foreground mixed into a colored text set on a tint of its own color, so it keeps its contrast there: text roles are measured on the plain page. */
   --ss-control-accent-border-opacity: var(--ss-opacity-accent-border);
   --ss-control-icon-only-size: var(--ss-sizing-button-icon-only);
   --ss-control-spinner-size: var(--ss-sizing-icon);
@@ -673,6 +675,8 @@
   --ss-badge-pill-radius: var(--ss-shape-radius-pill);
   --ss-badge-subtle-tint-opacity: var(--ss-control-hover-tint-opacity);
   --ss-badge-subtle-base: var(--ss-color-background);
+  --ss-badge-subtle-text-blend: var(--ss-control-text-on-tint-blend);
+  --ss-badge-subtle-text-blend-color: var(--ss-color-foreground);
   --ss-badge-disabled-background: var(--ss-color-muted);
   --ss-badge-disabled-foreground: var(--ss-color-muted-foreground);
   --ss-badge-focus-ring-width: var(--ss-control-focus-ring-width);
@@ -707,26 +711,51 @@
   --ss-badge-size-3xl-font-size: var(--ss-type-size-xl);
   --ss-badge-default-accent: var(--ss-color-secondary);
   --ss-badge-default-accent-foreground: var(--ss-color-secondary-foreground);
+  --ss-badge-default-text: var(--ss-color-secondary-foreground); /** Text of a subtle or outline badge, on the page: the accent itself is a fill color, too light to read as text for the neutral variants. */
+  --ss-badge-default-border: var(--ss-color-border);
+  --ss-badge-default-subtle-background: var(--ss-color-secondary);
   --ss-badge-brand-accent: var(--ss-color-primary);
   --ss-badge-brand-accent-foreground: var(--ss-color-primary-foreground);
+  --ss-badge-brand-text: var(--ss-color-primary-text);
+  --ss-badge-brand-border: var(--ss-color-primary);
   --ss-badge-primary-accent: var(--ss-color-primary);
   --ss-badge-primary-accent-foreground: var(--ss-color-primary-foreground);
+  --ss-badge-primary-text: var(--ss-color-primary-text);
+  --ss-badge-primary-border: var(--ss-color-primary);
   --ss-badge-secondary-accent: var(--ss-color-secondary);
   --ss-badge-secondary-accent-foreground: var(--ss-color-secondary-foreground);
-  --ss-badge-tertiary-accent: var(--ss-color-primary);
-  --ss-badge-tertiary-accent-foreground: var(--ss-color-primary-foreground);
-  --ss-badge-quaternary-accent: var(--ss-color-secondary);
-  --ss-badge-quaternary-accent-foreground: var(--ss-color-secondary-foreground);
+  --ss-badge-secondary-text: var(--ss-color-secondary-foreground);
+  --ss-badge-secondary-border: var(--ss-color-border);
+  --ss-badge-secondary-subtle-background: var(--ss-color-secondary);
+  --ss-badge-tertiary-accent: var(--ss-color-tertiary);
+  --ss-badge-tertiary-accent-foreground: var(--ss-color-tertiary-foreground);
+  --ss-badge-tertiary-text: var(--ss-color-tertiary-text);
+  --ss-badge-tertiary-border: var(--ss-color-tertiary);
+  --ss-badge-quaternary-accent: var(--ss-color-quaternary);
+  --ss-badge-quaternary-accent-foreground: var(--ss-color-quaternary-foreground);
+  --ss-badge-quaternary-text: var(--ss-color-quaternary-foreground);
+  --ss-badge-quaternary-border: var(--ss-color-border);
+  --ss-badge-quaternary-subtle-background: var(--ss-color-quaternary);
   --ss-badge-success-accent: var(--ss-color-success);
   --ss-badge-success-accent-foreground: var(--ss-color-success-foreground);
+  --ss-badge-success-text: var(--ss-color-success-text);
+  --ss-badge-success-border: var(--ss-color-success);
   --ss-badge-warning-accent: var(--ss-color-warning);
   --ss-badge-warning-accent-foreground: var(--ss-color-warning-foreground);
+  --ss-badge-warning-text: var(--ss-color-warning-text);
+  --ss-badge-warning-border: var(--ss-color-warning);
   --ss-badge-error-accent: var(--ss-color-error);
   --ss-badge-error-accent-foreground: var(--ss-color-error-foreground);
+  --ss-badge-error-text: var(--ss-color-error-text);
+  --ss-badge-error-border: var(--ss-color-error);
   --ss-badge-destructive-accent: var(--ss-color-destructive);
   --ss-badge-destructive-accent-foreground: var(--ss-color-destructive-foreground);
+  --ss-badge-destructive-text: var(--ss-color-destructive-text);
+  --ss-badge-destructive-border: var(--ss-color-destructive);
   --ss-badge-info-accent: var(--ss-color-info);
   --ss-badge-info-accent-foreground: var(--ss-color-info-foreground);
+  --ss-badge-info-text: var(--ss-color-info-text);
+  --ss-badge-info-border: var(--ss-color-info);
   --ss-bento-gap: var(--ss-space-4);
   --ss-breadcrumb-item-gap: var(--ss-space-2);
   --ss-breadcrumb-item-font-family: var(--ss-type-family-sans);
@@ -1544,6 +1573,8 @@
   --ss-search-select-enter-scale: var(--ss-motion-scale-menu);
   --ss-search-select-list-z-index: var(--ss-layout-layer-dropdown);
   --ss-search-select-list-max-width-offset: var(--ss-space-4);
+  --ss-search-select-option-icon-size: var(--ss-control-icon-size);
+  --ss-search-select-option-icon-gap: var(--ss-space-2);
   --ss-select-font-family: var(--ss-control-font-family);
   --ss-select-font-size: var(--ss-control-size-sm-font-size);
   --ss-select-foreground: var(--ss-color-foreground);
@@ -1816,6 +1847,13 @@
   --ss-table-sort-icon-opacity: var(--ss-control-muted-opacity);
   --ss-table-empty-padding-y: var(--ss-space-6);
   --ss-table-empty-foreground: var(--ss-color-muted-foreground);
+  --ss-table-row-selected-tint-color: var(--ss-color-primary);
+  --ss-table-row-selected-tint-opacity: var(--ss-control-hover-tint-opacity); /** Share of the tint color in a selected row's background, mixed with the page. */
+  --ss-table-resize-handle-width: var(--ss-space-2); /** Width of the area a column's edge can be dragged by. */
+  --ss-table-resize-line-width: var(--ss-control-border-width);
+  --ss-table-resize-line-color: var(--ss-color-border);
+  --ss-table-resize-line-active-color: var(--ss-color-ring);
+  --ss-table-column-min-width: var(--ss-space-12); /** Narrowest a column can be resized to. */
   --ss-tabs-font-family: var(--ss-type-family-sans);
   --ss-tabs-list-gap: var(--ss-space-1);
   --ss-tabs-border-width: var(--ss-control-border-width);
@@ -2238,6 +2276,8 @@
   --ss-badge-pill-radius: var(--ss-shape-radius-pill);
   --ss-badge-subtle-tint-opacity: var(--ss-control-hover-tint-opacity);
   --ss-badge-subtle-base: var(--ss-color-background);
+  --ss-badge-subtle-text-blend: var(--ss-control-text-on-tint-blend);
+  --ss-badge-subtle-text-blend-color: var(--ss-color-foreground);
   --ss-badge-disabled-background: var(--ss-color-muted);
   --ss-badge-disabled-foreground: var(--ss-color-muted-foreground);
   --ss-badge-focus-ring-width: var(--ss-control-focus-ring-width);
@@ -2272,26 +2312,51 @@
   --ss-badge-size-3xl-font-size: var(--ss-type-size-xl);
   --ss-badge-default-accent: var(--ss-color-secondary);
   --ss-badge-default-accent-foreground: var(--ss-color-secondary-foreground);
+  --ss-badge-default-text: var(--ss-color-secondary-foreground); /** Text of a subtle or outline badge, on the page: the accent itself is a fill color, too light to read as text for the neutral variants. */
+  --ss-badge-default-border: var(--ss-color-border);
+  --ss-badge-default-subtle-background: var(--ss-color-secondary);
   --ss-badge-brand-accent: var(--ss-color-primary);
   --ss-badge-brand-accent-foreground: var(--ss-color-primary-foreground);
+  --ss-badge-brand-text: var(--ss-color-primary-text);
+  --ss-badge-brand-border: var(--ss-color-primary);
   --ss-badge-primary-accent: var(--ss-color-primary);
   --ss-badge-primary-accent-foreground: var(--ss-color-primary-foreground);
+  --ss-badge-primary-text: var(--ss-color-primary-text);
+  --ss-badge-primary-border: var(--ss-color-primary);
   --ss-badge-secondary-accent: var(--ss-color-secondary);
   --ss-badge-secondary-accent-foreground: var(--ss-color-secondary-foreground);
-  --ss-badge-tertiary-accent: var(--ss-color-primary);
-  --ss-badge-tertiary-accent-foreground: var(--ss-color-primary-foreground);
-  --ss-badge-quaternary-accent: var(--ss-color-secondary);
-  --ss-badge-quaternary-accent-foreground: var(--ss-color-secondary-foreground);
+  --ss-badge-secondary-text: var(--ss-color-secondary-foreground);
+  --ss-badge-secondary-border: var(--ss-color-border);
+  --ss-badge-secondary-subtle-background: var(--ss-color-secondary);
+  --ss-badge-tertiary-accent: var(--ss-color-tertiary);
+  --ss-badge-tertiary-accent-foreground: var(--ss-color-tertiary-foreground);
+  --ss-badge-tertiary-text: var(--ss-color-tertiary-text);
+  --ss-badge-tertiary-border: var(--ss-color-tertiary);
+  --ss-badge-quaternary-accent: var(--ss-color-quaternary);
+  --ss-badge-quaternary-accent-foreground: var(--ss-color-quaternary-foreground);
+  --ss-badge-quaternary-text: var(--ss-color-quaternary-foreground);
+  --ss-badge-quaternary-border: var(--ss-color-border);
+  --ss-badge-quaternary-subtle-background: var(--ss-color-quaternary);
   --ss-badge-success-accent: var(--ss-color-success);
   --ss-badge-success-accent-foreground: var(--ss-color-success-foreground);
+  --ss-badge-success-text: var(--ss-color-success-text);
+  --ss-badge-success-border: var(--ss-color-success);
   --ss-badge-warning-accent: var(--ss-color-warning);
   --ss-badge-warning-accent-foreground: var(--ss-color-warning-foreground);
+  --ss-badge-warning-text: var(--ss-color-warning-text);
+  --ss-badge-warning-border: var(--ss-color-warning);
   --ss-badge-error-accent: var(--ss-color-error);
   --ss-badge-error-accent-foreground: var(--ss-color-error-foreground);
+  --ss-badge-error-text: var(--ss-color-error-text);
+  --ss-badge-error-border: var(--ss-color-error);
   --ss-badge-destructive-accent: var(--ss-color-destructive);
   --ss-badge-destructive-accent-foreground: var(--ss-color-destructive-foreground);
+  --ss-badge-destructive-text: var(--ss-color-destructive-text);
+  --ss-badge-destructive-border: var(--ss-color-destructive);
   --ss-badge-info-accent: var(--ss-color-info);
   --ss-badge-info-accent-foreground: var(--ss-color-info-foreground);
+  --ss-badge-info-text: var(--ss-color-info-text);
+  --ss-badge-info-border: var(--ss-color-info);
   --ss-bento-gap: var(--ss-space-4);
   --ss-breadcrumb-item-gap: var(--ss-space-2);
   --ss-breadcrumb-item-font-family: var(--ss-type-family-sans);
@@ -3109,6 +3174,8 @@
   --ss-search-select-enter-scale: var(--ss-motion-scale-menu);
   --ss-search-select-list-z-index: var(--ss-layout-layer-dropdown);
   --ss-search-select-list-max-width-offset: var(--ss-space-4);
+  --ss-search-select-option-icon-size: var(--ss-control-icon-size);
+  --ss-search-select-option-icon-gap: var(--ss-space-2);
   --ss-select-font-family: var(--ss-control-font-family);
   --ss-select-font-size: var(--ss-control-size-sm-font-size);
   --ss-select-foreground: var(--ss-color-foreground);
@@ -3381,6 +3448,13 @@
   --ss-table-sort-icon-opacity: var(--ss-control-muted-opacity);
   --ss-table-empty-padding-y: var(--ss-space-6);
   --ss-table-empty-foreground: var(--ss-color-muted-foreground);
+  --ss-table-row-selected-tint-color: var(--ss-color-primary);
+  --ss-table-row-selected-tint-opacity: var(--ss-control-hover-tint-opacity); /** Share of the tint color in a selected row's background, mixed with the page. */
+  --ss-table-resize-handle-width: var(--ss-space-2); /** Width of the area a column's edge can be dragged by. */
+  --ss-table-resize-line-width: var(--ss-control-border-width);
+  --ss-table-resize-line-color: var(--ss-color-border);
+  --ss-table-resize-line-active-color: var(--ss-color-ring);
+  --ss-table-column-min-width: var(--ss-space-12); /** Narrowest a column can be resized to. */
   --ss-tabs-font-family: var(--ss-type-family-sans);
   --ss-tabs-list-gap: var(--ss-space-1);
   --ss-tabs-border-width: var(--ss-control-border-width);
