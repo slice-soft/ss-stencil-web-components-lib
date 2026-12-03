@@ -39,6 +39,13 @@ its exit. Toasts written in HTML are left as they are.
 | `xId`                | `x-id`                | Id applied to the region.                                                                     | `string`                                                                                        | `undefined`       |
 
 
+## Events
+
+| Event          | Description                                                                                                                                                                                                             | Type                                                         |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `ssToastClose` | Emitted once for each toast from `show()` as it closes, whatever closed it: its clock, the reader, its action, `max`, its handle, or its removal. `ss-toast`'s own `ssOpenChange` covers only the clock and the reader. | `CustomEvent<{ id: string; reason: ToastShowCloseReason; }>` |
+
+
 ## Methods
 
 ### `show(options?: ToastOptions) => Promise<ToastHandle>`

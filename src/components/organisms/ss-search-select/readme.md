@@ -22,6 +22,13 @@ the active option share a tree and `aria-activedescendant` resolves. Every
 selected option's label is remembered, so replacing `options` with new
 search results never turns the field's text into a bare value.
 
+Options with a `group` are listed under its heading, each group where it
+first appears; a `description` is a second line, read as the option's
+description. With `creatable`, text that matches no label exactly is offered
+as a last entry, "Create “text”": choosing it selects the text as both value
+and label and reports `ssCreate`, so the host can add it to its options (and
+replace the value with its own id, if it has one).
+
 Keyboard: ArrowDown/ArrowUp open the list and move through it, skipping
 disabled options; Enter chooses; Escape closes, and a second Escape clears
 the text; Tab closes and moves on. Leaving the field restores the selected
@@ -36,6 +43,8 @@ label, or clears the selection when the text was emptied.
 | `clearLabel`         | `clear-label`         | Accessible name of the clear button.                                                     | `string`                                                                                                                                         | `'Clear'`      |
 | `clearable`          | `clearable`           | Shows a button that empties the text and the selection.                                  | `boolean`                                                                                                                                        | `false`        |
 | `color`              | `color`               | Color of the field.                                                                      | `"brand" \| "default" \| "destructive" \| "error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning"` | `'primary'`    |
+| `creatable`          | `creatable`           | Offers to create an option from typed text that matches no label.                        | `boolean`                                                                                                                                        | `false`        |
+| `createLabel`        | `create-label`        | Words before the quoted text in the create entry ("Create “Ecuador”"). Translate it.     | `string`                                                                                                                                         | `'Create'`     |
 | `describedBy`        | `described-by`        | Ids of elements, in the host's tree, that describe the field.                            | `string`                                                                                                                                         | `undefined`    |
 | `disabled`           | `disabled`            | Disables the field.                                                                      | `boolean`                                                                                                                                        | `false`        |
 | `emptyLabel`         | `empty-label`         | Text shown and announced when no option matches.                                         | `string`                                                                                                                                         | `'No results'` |
@@ -59,13 +68,14 @@ label, or clears the selection when the text was emptied.
 
 ## Events
 
-| Event          | Description                                                                                       | Type                                         |
-| -------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| `ssBlur`       | Emitted when the field loses focus.                                                               | `CustomEvent<FocusEvent>`                    |
-| `ssChange`     | Emitted when the selection changes; detail contains xId and the value (an array with `multiple`). | `CustomEvent<SsSearchSelectChangeEvent>`     |
-| `ssFocus`      | Emitted when the field gains focus.                                                               | `CustomEvent<FocusEvent>`                    |
-| `ssOpenChange` | Emitted when the list opens or closes; detail contains xId and open.                              | `CustomEvent<SsSearchSelectOpenChangeEvent>` |
-| `ssSearch`     | Emitted on every change the person makes to the text; detail contains xId and the query.          | `CustomEvent<SsSearchSelectSearchEvent>`     |
+| Event          | Description                                                                                                        | Type                                         |
+| -------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------- |
+| `ssBlur`       | Emitted when the field loses focus.                                                                                | `CustomEvent<FocusEvent>`                    |
+| `ssChange`     | Emitted when the selection changes; detail contains xId and the value (an array with `multiple`).                  | `CustomEvent<SsSearchSelectChangeEvent>`     |
+| `ssCreate`     | Emitted when the person creates an option from the text; detail contains xId, value and label. `ssChange` follows. | `CustomEvent<SsSearchSelectCreateEvent>`     |
+| `ssFocus`      | Emitted when the field gains focus.                                                                                | `CustomEvent<FocusEvent>`                    |
+| `ssOpenChange` | Emitted when the list opens or closes; detail contains xId and open.                                               | `CustomEvent<SsSearchSelectOpenChangeEvent>` |
+| `ssSearch`     | Emitted on every change the person makes to the text; detail contains xId and the query.                           | `CustomEvent<SsSearchSelectSearchEvent>`     |
 
 
 ## Slots
