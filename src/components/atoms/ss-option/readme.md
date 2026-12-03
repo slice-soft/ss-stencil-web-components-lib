@@ -17,11 +17,13 @@ When anything about it changes, it tells the select to read the list again.
 
 ## Properties
 
-| Property   | Attribute  | Description                                                                 | Type      | Default     |
-| ---------- | ---------- | --------------------------------------------------------------------------- | --------- | ----------- |
-| `disabled` | `disabled` | Whether the option can be chosen.                                           | `boolean` | `false`     |
-| `selected` | `selected` | Whether the option starts selected, as on a native option.                  | `boolean` | `false`     |
-| `value`    | `value`    | Value the select reports when this option is chosen. Defaults to the label. | `string`  | `undefined` |
+| Property      | Attribute     | Description                                                                 | Type      | Default     |
+| ------------- | ------------- | --------------------------------------------------------------------------- | --------- | ----------- |
+| `description` | `description` | A second line under the label, read as the option's description.            | `string`  | `undefined` |
+| `disabled`    | `disabled`    | Whether the option can be chosen.                                           | `boolean` | `false`     |
+| `group`       | `group`       | Heading of the group the select lists this option under.                    | `string`  | `undefined` |
+| `selected`    | `selected`    | Whether the option starts selected, as on a native option.                  | `boolean` | `false`     |
+| `value`       | `value`       | Value the select reports when this option is chosen. Defaults to the label. | `string`  | `undefined` |
 
 
 ## Events

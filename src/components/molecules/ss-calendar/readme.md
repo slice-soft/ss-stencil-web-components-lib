@@ -17,10 +17,18 @@ does, and is reported in `ssChange`; a shell that must refuse it sets
 Dates are ISO 8601 strings and never pass through local time, so no time
 zone moves a day.
 
+The month heading is a button to a grid of the year's months, whose heading
+leads to a dozen years: a far date is a few presses away, not dozens of
+PageDowns. Escape goes back to the days. `months="2"` shows the next month
+beside the first, with one tab stop across both; the months move only when
+focus leaves what is shown.
+
 ## Properties
 
 | Property             | Attribute              | Description                                                              | Type                       | Default            |
 | -------------------- | ---------------------- | ------------------------------------------------------------------------ | -------------------------- | ------------------ |
+| `chooseMonthLabel`   | `choose-month-label`   | Said after the month heading, which opens the months of its year.        | `string`                   | `'Choose month'`   |
+| `chooseYearLabel`    | `choose-year-label`    | Said after the year heading, which opens a dozen years.                  | `string`                   | `'Choose year'`    |
 | `firstDayOfWeek`     | `first-day-of-week`    | First day of the week, 0 = Sunday. The locale decides when unset.        | `number`                   | `undefined`        |
 | `inlineStyles`       | `inline-styles`        | Custom inline styles for the root element.                               | `string`                   | `undefined`        |
 | `isDateDisabled`     | --                     | Days the shell rules out, asked once per day shown.                      | `(iso: string) => boolean` | `undefined`        |
@@ -29,8 +37,13 @@ zone moves a day.
 | `min`                | `min`                  | The earliest day that can be chosen, `YYYY-MM-DD`.                       | `string`                   | `undefined`        |
 | `mode`               | `mode`                 | One date, or a range written `start/end`.                                | `"range" \| "single"`      | `'single'`         |
 | `month`              | `month`                | The month shown, `YYYY-MM`. Defaults to the value's month, else today's. | `string`                   | `undefined`        |
+| `months`             | `months`               | How many months to show side by side, starting at `month`.               | `number`                   | `1`                |
 | `nextMonthLabel`     | `next-month-label`     | Accessible name of the next-month button.                                | `string`                   | `'Next month'`     |
+| `nextYearLabel`      | `next-year-label`      |                                                                          | `string`                   | `'Next year'`      |
+| `nextYearsLabel`     | `next-years-label`     |                                                                          | `string`                   | `'Next years'`     |
 | `previousMonthLabel` | `previous-month-label` | Accessible name of the previous-month button.                            | `string`                   | `'Previous month'` |
+| `previousYearLabel`  | `previous-year-label`  |                                                                          | `string`                   | `'Previous year'`  |
+| `previousYearsLabel` | `previous-years-label` |                                                                          | `string`                   | `'Previous years'` |
 | `today`              | `today`                | Today, `YYYY-MM-DD`; the local clock when unset.                         | `string`                   | `undefined`        |
 | `value`              | `value`                | The chosen date, `YYYY-MM-DD`.                                           | `string`                   | `undefined`        |
 | `xId`                | `x-id`                 | Id included in every event's detail.                                     | `string`                   | `undefined`        |

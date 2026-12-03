@@ -639,8 +639,17 @@
         },
         {
           "name": "join",
-          "description": "Flattens the corners on the side that meets a neighbour, so a group can\npresent several controls as one segmented unit. A wrapper sets this rather\nthan reaching into the shadow root, which nothing outside it can style.",
+          "description": "Flattens the corners on the side that meets a neighbour, so a group can\npresent several controls as one segmented unit. A wrapper sets this rather\nthan reaching into the shadow root, which nothing outside it can style.\n`block-*` sides do the same for a stacked group.",
           "values": [
+            {
+              "name": "block-both"
+            },
+            {
+              "name": "block-end"
+            },
+            {
+              "name": "block-start"
+            },
             {
               "name": "both"
             },
@@ -764,7 +773,7 @@
       "name": "ss-button-group",
       "description": {
         "kind": "markdown",
-        "value": "Presents a set of related actions as one group: shared sizing and styling in\none place, and an accessible name for the set.\n\nWith `attached`, the buttons become one segmented control. The seam is made\nby telling each button which of its corners meet a neighbour, through `join`,\nbecause `ss-button` renders into its own shadow root and no wrapper can reach\na border radius in there. Attaching applies to a horizontal row: a vertical\ngroup would need to flatten block corners, which `join` does not describe."
+        "value": "Presents a set of related actions as one group: a size, a color, `disabled`\nand `fullWidth` set once for every button, and an accessible name for the set.\nEach button keeps its own `appearance`.\n\nWith `attached`, the buttons become one segmented control. The seam is made\nby telling each button which of its corners meet a neighbour, through `join`,\nbecause `ss-button` renders into its own shadow root and no wrapper can reach\na border radius in there. A row joins on inline sides (`start`/`end`), a\nvertical group on block sides (`block-start`/`block-end`)."
       },
       "attributes": [
         {
@@ -773,7 +782,7 @@
         },
         {
           "name": "attached",
-          "description": "Joins the buttons into one segmented control. Horizontal groups only."
+          "description": "Joins the buttons into one segmented control, in a row or a column."
         },
         {
           "name": "color",
@@ -875,9 +884,17 @@
       "name": "ss-calendar",
       "description": {
         "kind": "markdown",
-        "value": "A month grid to choose a date from: the WAI-ARIA date picker grid.\n\nIt only shows. A choice updates `value` at once, the way a native control\ndoes, and is reported in `ssChange`; a shell that must refuse it sets\n`value` back. Which days can be chosen is the shell's to say, through `min`,\n`max` and `isDateDisabled`, and `ssMonthChange` tells it which month to load.\n\nDates are ISO 8601 strings and never pass through local time, so no time\nzone moves a day."
+        "value": "A month grid to choose a date from: the WAI-ARIA date picker grid.\n\nIt only shows. A choice updates `value` at once, the way a native control\ndoes, and is reported in `ssChange`; a shell that must refuse it sets\n`value` back. Which days can be chosen is the shell's to say, through `min`,\n`max` and `isDateDisabled`, and `ssMonthChange` tells it which month to load.\n\nDates are ISO 8601 strings and never pass through local time, so no time\nzone moves a day.\n\nThe month heading is a button to a grid of the year's months, whose heading\nleads to a dozen years: a far date is a few presses away, not dozens of\nPageDowns. Escape goes back to the days. `months=\"2\"` shows the next month\nbeside the first, with one tab stop across both; the months move only when\nfocus leaves what is shown."
       },
       "attributes": [
+        {
+          "name": "choose-month-label",
+          "description": "Said after the month heading, which opens the months of its year."
+        },
+        {
+          "name": "choose-year-label",
+          "description": "Said after the year heading, which opens a dozen years."
+        },
         {
           "name": "first-day-of-week",
           "description": "First day of the week, 0 = Sunday. The locale decides when unset."
@@ -915,12 +932,32 @@
           "description": "The month shown, `YYYY-MM`. Defaults to the value's month, else today's."
         },
         {
+          "name": "months",
+          "description": "How many months to show side by side, starting at `month`."
+        },
+        {
           "name": "next-month-label",
           "description": "Accessible name of the next-month button."
         },
         {
+          "name": "next-year-label",
+          "description": ""
+        },
+        {
+          "name": "next-years-label",
+          "description": ""
+        },
+        {
           "name": "previous-month-label",
           "description": "Accessible name of the previous-month button."
+        },
+        {
+          "name": "previous-year-label",
+          "description": ""
+        },
+        {
+          "name": "previous-years-label",
+          "description": ""
         },
         {
           "name": "today",
@@ -1081,6 +1118,10 @@
         "value": ""
       },
       "attributes": [
+        {
+          "name": "accessibility-label",
+          "description": "Accessible name when there is no visible label, such as a checkbox that selects a table row."
+        },
         {
           "name": "checked",
           "description": "Whether the checkbox is checked; updated on user interaction and reflected as an attribute."
@@ -1427,6 +1468,14 @@
           "description": "Message for text that is not a date."
         },
         {
+          "name": "choose-month-label",
+          "description": "Said after the calendar's month heading, which opens the months of its year."
+        },
+        {
+          "name": "choose-year-label",
+          "description": "Said after the year heading, which opens a dozen years."
+        },
+        {
           "name": "color",
           "description": "",
           "values": [
@@ -1526,11 +1575,23 @@
           ]
         },
         {
+          "name": "months",
+          "description": "How many months the calendar shows side by side; two suits a range."
+        },
+        {
           "name": "name",
           "description": "Name submitted with the surrounding form."
         },
         {
           "name": "next-month-label",
+          "description": ""
+        },
+        {
+          "name": "next-year-label",
+          "description": ""
+        },
+        {
+          "name": "next-years-label",
           "description": ""
         },
         {
@@ -1543,6 +1604,14 @@
         },
         {
           "name": "previous-month-label",
+          "description": ""
+        },
+        {
+          "name": "previous-year-label",
+          "description": ""
+        },
+        {
+          "name": "previous-years-label",
           "description": ""
         },
         {
@@ -2003,7 +2072,7 @@
       "name": "ss-file-item",
       "description": {
         "kind": "markdown",
-        "value": "One file in a list: its name and size, how its upload is going, and a way\nto take it out.\n\nIt only shows. The shell uploads, sets `status` and `progress` as it goes,\nand removes the item when `ssRemove` asks to; it also renders the list\naround the items (`<ul>` or `role=\"list\"`)."
+        "value": "One file in a list: its name and size, how its upload is going, and a way\nto take it out.\n\nIt only shows. The shell uploads, sets `status` and `progress` as it goes,\nand removes the item when `ssRemove` asks to; it also renders the list\naround the items (`<ul>` or `role=\"list\"`).\n\nA picture can show itself: `preview` takes a URL the shell made (an object\nURL from `URL.createObjectURL(file)`, or the uploaded file's address) and\ndraws it as a thumbnail in place of the icon. Generating it, and revoking an\nobject URL once the item is gone, is the shell's. A preview that cannot load\nfalls back to the icon."
       },
       "attributes": [
         {
@@ -2025,6 +2094,10 @@
         {
           "name": "name",
           "description": "The file name."
+        },
+        {
+          "name": "preview",
+          "description": "URL of a thumbnail drawn in place of the icon, such as an object URL of the picture. Decorative: the name says what it is."
         },
         {
           "name": "progress",
@@ -2816,8 +2889,16 @@
       },
       "attributes": [
         {
+          "name": "description",
+          "description": "A second line under the label, read as the option's description."
+        },
+        {
           "name": "disabled",
           "description": "Whether the option can be chosen."
+        },
+        {
+          "name": "group",
+          "description": "Heading of the group the select lists this option under."
         },
         {
           "name": "selected",
@@ -3272,7 +3353,7 @@
       "name": "ss-search-select",
       "description": {
         "kind": "markdown",
-        "value": "A select you type into to filter: a WAI-ARIA combobox over a listbox.\n\nIt only shows. The options come from `ss-option` children or from the\n`options` property (which wins when set), wherever the caller got them. By\ndefault it filters what it holds, ignoring case and accents; with\n`filter=\"none\"` it shows `options` exactly as given, for a host that searches\nelsewhere. It reports every change the person makes to the text as\n`ssSearch`, never debounced — waiting, fetching, cancelling and errors are\nthe host's — and shows `loading` when told to.\n\nThe list is drawn here from that data rather than slotted, so the field and\nthe active option share a tree and `aria-activedescendant` resolves. Every\nselected option's label is remembered, so replacing `options` with new\nsearch results never turns the field's text into a bare value.\n\nKeyboard: ArrowDown/ArrowUp open the list and move through it, skipping\ndisabled options; Enter chooses; Escape closes, and a second Escape clears\nthe text; Tab closes and moves on. Leaving the field restores the selected\nlabel, or clears the selection when the text was emptied."
+        "value": "A select you type into to filter: a WAI-ARIA combobox over a listbox.\n\nIt only shows. The options come from `ss-option` children or from the\n`options` property (which wins when set), wherever the caller got them. By\ndefault it filters what it holds, ignoring case and accents; with\n`filter=\"none\"` it shows `options` exactly as given, for a host that searches\nelsewhere. It reports every change the person makes to the text as\n`ssSearch`, never debounced — waiting, fetching, cancelling and errors are\nthe host's — and shows `loading` when told to.\n\nThe list is drawn here from that data rather than slotted, so the field and\nthe active option share a tree and `aria-activedescendant` resolves. Every\nselected option's label is remembered, so replacing `options` with new\nsearch results never turns the field's text into a bare value.\n\nOptions with a `group` are listed under its heading, each group where it\nfirst appears; a `description` is a second line, read as the option's\ndescription. With `creatable`, text that matches no label exactly is offered\nas a last entry, \"Create “text”\": choosing it selects the text as both value\nand label and reports `ssCreate`, so the host can add it to its options (and\nreplace the value with its own id, if it has one).\n\nKeyboard: ArrowDown/ArrowUp open the list and move through it, skipping\ndisabled options; Enter chooses; Escape closes, and a second Escape clears\nthe text; Tab closes and moves on. Leaving the field restores the selected\nlabel, or clears the selection when the text was emptied."
       },
       "attributes": [
         {
@@ -3340,6 +3421,14 @@
               "name": "warning"
             }
           ]
+        },
+        {
+          "name": "creatable",
+          "description": "Offers to create an option from typed text that matches no label."
+        },
+        {
+          "name": "create-label",
+          "description": "Words before the quoted text in the create entry (\"Create “Ecuador”\"). Translate it."
         },
         {
           "name": "described-by",
@@ -4242,7 +4331,7 @@
       "name": "ss-table",
       "description": {
         "kind": "markdown",
-        "value": "Rows of data under a row of headers.\n\nIt is driven by data rather than markup — `columns` and `rows` are set as\nproperties, like `ss-checkbox-group`'s value — because a table's cells are\nthe caller's content, and a scoped component cannot style content slotted\ninto it. Drawing the cells itself is what lets the table look like the rest\nof the library. The trade is that a cell is text, shaped by a column's\n`format`.\n\nIt is a real `<table>`: the caption names it, every header is a column\nheader, and a sortable header is a button inside the header cell, with the\nsort order stated on the cell as `aria-sort`. Rows are sorted here unless\n`manual-sort` is set, in which case the table only reports the request and\nleaves the order to whoever fetched the rows.\n\nA table wider than its container scrolls sideways, and only then does its\nscroll area become a focusable region named after the caption, so a keyboard\nuser can scroll it. A table that fits adds no stop to the tab order."
+        "value": "Rows of data under a row of headers.\n\nIt is driven by data rather than markup — `columns` and `rows` are set as\nproperties, like `ss-checkbox-group`'s value — because a table's cells are\nthe caller's content, and a scoped component cannot style content slotted\ninto it. Drawing the cells itself is what lets the table look like the rest\nof the library. The trade is that a cell is text, shaped by a column's\n`format`.\n\nIt is a real `<table>`: the caption names it, every header is a column\nheader, and a sortable header is a button inside the header cell, with the\nsort order stated on the cell as `aria-sort`. Rows are sorted here unless\n`manual-sort` is set, in which case the table only reports the request and\nleaves the order to whoever fetched the rows.\n\nA column's `render` puts richer content in its cells — a node built by the\ncaller, most usefully another component of this library, which brings its\nown styles, so the scoped-styling limit above does not bite. Nodes are built\nonce per row and value and kept, so they survive sorting.\n\nWith `selectable`, each row starts with a checkbox named after the row, and\nthe header with one that selects every row shown; `selected` holds the keys\nand `ssSelectionChange` reports them.\n\nA table wider than its container scrolls sideways, and only then does its\nscroll area become a focusable region named after the caption, so a keyboard\nuser can scroll it. A table that fits adds no stop to the tab order."
       },
       "attributes": [
         {
@@ -4268,6 +4357,18 @@
         {
           "name": "row-key",
           "description": "Property holding each row's identity, so the rows keep their elements when the order changes. Defaults to position."
+        },
+        {
+          "name": "select-all-label",
+          "description": "Name of the header checkbox. Translate it."
+        },
+        {
+          "name": "select-row-label",
+          "description": "First word of each row checkbox's name, before the row's first cell (\"Select Ada\"). Translate it."
+        },
+        {
+          "name": "selectable",
+          "description": "Adds a checkbox to each row, and one to the header that selects them all."
         },
         {
           "name": "size",
