@@ -47,3 +47,38 @@ describe('outline and ghost buttons are legible on the page in every test brand'
     }
   }
 });
+
+// The subtle and outline badges sit on cards as often as on the page. Their
+// text was the accent, a fill color: gray-100 on white for the neutrals.
+describe('subtle and outline badges are legible on a card in every test brand', () => {
+  for (const brand of TEST_BRANDS) {
+    for (const theme of ['light', 'dark'] as const) {
+      it(`${brand} / ${theme}`, async () => {
+        const page = await newTestPage();
+        const badges = VARIANTS.flatMap(v => ['subtle', 'outline'].map(a => `<ss-badge color="${v}" appearance="${a}" label="${v}"></ss-badge>`)).join('');
+        await page.setContent(`<div style="background: var(--ss-color-card)">${badges}</div>`);
+        await useTokens(page, theme, brand);
+        const measured = (await page.evaluate(`(() => {
+          // Any CSS color (color-mix included) as the rgb() a pixel gets.
+          const context = document.createElement('canvas').getContext('2d');
+          const rgb = color => {
+            context.clearRect(0, 0, 1, 1);
+            context.fillStyle = color;
+            context.fillRect(0, 0, 1, 1);
+            const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+            return 'rgb(' + r + ', ' + g + ', ' + b + ')';
+          };
+          const card = rgb(getComputedStyle(document.querySelector('div')).backgroundColor);
+          return [...document.querySelectorAll('ss-badge')].map(host => {
+            const style = getComputedStyle(host.shadowRoot.querySelector('.ss-badge'));
+            const outline = host.getAttribute('appearance') === 'outline';
+            return { name: host.getAttribute('color') + ' ' + host.getAttribute('appearance'), fg: rgb(style.color), bg: outline ? card : rgb(style.backgroundColor) };
+          });
+        })()`)) as { name: string; fg: string; bg: string }[];
+        expect(measured).toHaveLength(VARIANTS.length * 2);
+        const failing = measured.filter(({ fg, bg }) => contrast(fg, bg) < 4.5).map(({ name, fg, bg }) => `${name}: ${fg} on ${bg} = ${contrast(fg, bg).toFixed(2)}`);
+        expect(failing).toEqual([]);
+      });
+    }
+  }
+});

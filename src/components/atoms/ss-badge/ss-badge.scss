@@ -11,7 +11,11 @@
   line-height: c.t(badge, line-height);
   border: c.t(badge, border-width) solid transparent;
   border-radius: c.t(badge, radius);
-  color: var(--atom-accent);
+  // Subtle and outline draw their text on the page or a card: the variant's
+  // text role, not the accent, which is a fill color (gray-100 for the neutrals).
+  // On the tint of its own color a text role loses contrast (they are
+  // measured on the plain page): a share of the foreground brings it back.
+  color: color-mix(in srgb, var(--atom-text), #{c.t(badge, subtle-text-blend-color)} calc(#{c.t(badge, subtle-text-blend)} * 100%));
   background: color-mix(in srgb, var(--atom-accent) calc(#{c.t(badge, subtle-tint-opacity)} * 100%), #{c.t(badge, subtle-base)});
 }
 
@@ -19,6 +23,15 @@
   .ss-badge--#{$variant} {
     --atom-accent: #{c.t(badge, #{$variant}-accent)};
     --atom-accent-foreground: #{c.t(badge, #{$variant}-accent-foreground)};
+    --atom-text: #{c.t(badge, #{$variant}-text)};
+    --atom-border: #{c.t(badge, #{$variant}-border)};
+  }
+}
+
+// A tint of a fill as light as the neutrals' is no fill at all: they take it whole.
+@each $variant in default, secondary, quaternary {
+  .ss-badge--#{$variant}.ss-badge--subtle {
+    background: c.t(badge, #{$variant}-subtle-background);
   }
 }
 
@@ -37,9 +50,9 @@
 }
 
 .ss-badge--outline {
-  color: var(--atom-accent);
+  color: var(--atom-text);
   background: transparent;
-  border-color: var(--atom-accent);
+  border-color: var(--atom-border);
 }
 
 .ss-badge--pill {
