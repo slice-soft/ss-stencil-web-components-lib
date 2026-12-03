@@ -9,6 +9,7 @@ import { Variant } from '../../../types/variant';
 export type ChartType = 'line' | 'bar';
 export type ChartSize = 'sm' | 'md' | 'lg';
 export type ChartColor = Variant | 'foreground' | 'muted';
+export type ChartAxis = 'start' | 'end';
 
 /** One series: a name for the legend and the tooltip, and a value per label; `null` for none. */
 export interface ChartSeries {
@@ -16,7 +17,13 @@ export interface ChartSeries {
   values: (number | null)[];
   /** The series' color. Absent: the next in primary, info, success, warning, error, secondary, tertiary, quaternary. */
   color?: ChartColor;
+  /** The value axis it is read against: `end` is a second axis on the right, with its own scale. Default `start`. */
+  axis?: ChartAxis;
+  /** Draws this series as a line or as bars, whatever the chart's `type`: bars with a line over them. */
+  type?: ChartType;
 }
+
+const isValue = (value: number | null | undefined): value is number => typeof value === 'number' && Number.isFinite(value);
 
 const ORDER: ChartColor[] = ['primary', 'info', 'success', 'warning', 'error', 'secondary', 'tertiary', 'quaternary'];
 
@@ -44,6 +51,11 @@ const MISSING = '–';
  * the drawing. The pointer over a category, or the arrow keys once the chart
  * has focus (Home and End to the ends), show its values in a tooltip; the
  * keyboard's are also said in a live region.
+ *
+ * `stacked` piles bars on one another, one bar per category (values below
+ * zero pile downward), and the axis rounds to the totals. A series with
+ * `axis: 'end'` is read against a second axis on the right, with its own
+ * scale and `formatEndValue`; a series' own `type` mixes bars and lines.
  *
  * Its width is its container's, followed as it changes; its height is `size`.
  */
@@ -77,6 +89,14 @@ export class SsChart {
   @Prop() locale?: string;
   /** Writes a value for the axis, the tooltip and the table. Absent: the locale's number format. */
   @Prop() formatValue?: (value: number) => string;
+  /** Piles the bars of each category on one another instead of side by side. */
+  @Prop() stacked: boolean = false;
+  /** Bottom of the second (end) axis. Absent: zero, or its lowest value when below zero. */
+  @Prop() endMin?: number;
+  /** Top of the second (end) axis. Absent: its highest value, rounded up. */
+  @Prop() endMax?: number;
+  /** Writes a value of a series on the end axis. Absent: `formatValue`, else the locale's number format. */
+  @Prop() formatEndValue?: (value: number) => string;
   /** Hides the legend, shown when there are several series. */
   @Prop() hideLegend: boolean = false;
   @Prop() inlineStyles?: InlineStyles;
@@ -121,8 +141,9 @@ export class SsChart {
     return series.color ?? ORDER[index % ORDER.length];
   }
 
-  private format(value: number | null | undefined): string {
+  private format(value: number | null | undefined, axis: ChartAxis = 'start'): string {
     if (value === null || value === undefined || !Number.isFinite(value)) return MISSING;
+    if (axis === 'end' && this.formatEndValue) return this.formatEndValue(value);
     if (this.formatValue) return this.formatValue(value);
     try {
       return new Intl.NumberFormat(resolveLocale(this.el, this.locale)).format(value);
@@ -131,10 +152,60 @@ export class SsChart {
     }
   }
 
-  private get scale() {
-    const values = this.safeSeries.flatMap(series => series.values.filter((value): value is number => typeof value === 'number' && Number.isFinite(value)));
-    const low = Number.isFinite(this.min) ? (this.min as number) : Math.min(0, ...values);
-    const high = Number.isFinite(this.max) ? (this.max as number) : Math.max(0, ...values);
+  private axisOf(series: ChartSeries): ChartAxis {
+    return series.axis === 'end' ? 'end' : 'start';
+  }
+
+  private typeOf(series: ChartSeries): ChartType {
+    return series.type ?? this.type;
+  }
+
+  private get hasEndAxis() {
+    return this.safeSeries.some(series => this.axisOf(series) === 'end');
+  }
+
+  /**
+   * Where each bar of a stacked series starts and ends, per category: the bars
+   * of one axis pile up from zero, values below zero downward.
+   */
+  private get stacks(): Map<ChartSeries, { from: number; to: number }[]> {
+    const stacks = new Map<ChartSeries, { from: number; to: number }[]>();
+    if (!this.stacked) return stacks;
+    const tops = { start: { up: [] as number[], down: [] as number[] }, end: { up: [] as number[], down: [] as number[] } };
+    this.safeSeries
+      .filter(series => this.typeOf(series) === 'bar')
+      .forEach(series => {
+        const pile = tops[this.axisOf(series)];
+        stacks.set(
+          series,
+          series.values.map((value, index) => {
+            if (!isValue(value)) return { from: 0, to: 0 };
+            const side = value < 0 ? pile.down : pile.up;
+            const from = side[index] ?? 0;
+            side[index] = from + value;
+            return { from, to: from + value };
+          }),
+        );
+      });
+    return stacks;
+  }
+
+  /** The values an axis has to reach: the stacked ends of piled bars, else each value. */
+  private extentValues(axis: ChartAxis, stacks: Map<ChartSeries, { from: number; to: number }[]>): number[] {
+    return this.safeSeries
+      .filter(series => this.axisOf(series) === axis)
+      .flatMap(series => {
+        const stack = stacks.get(series);
+        if (stack) return stack.filter((_, index) => isValue(series.values[index])).map(bar => bar.to);
+        return series.values.filter(isValue);
+      });
+  }
+
+  private scaleFor(axis: ChartAxis, stacks = this.stacks) {
+    const values = this.extentValues(axis, stacks);
+    const [min, max] = axis === 'end' ? [this.endMin, this.endMax] : [this.min, this.max];
+    const low = Number.isFinite(min) ? (min as number) : Math.min(0, ...values);
+    const high = Number.isFinite(max) ? (max as number) : Math.max(0, ...values);
     return niceScale(low, high);
   }
 
@@ -187,7 +258,7 @@ export class SsChart {
 
   /** "Apr: Sales 2,100, Costs 1,000" */
   private describe(index: number): string {
-    const values = this.safeSeries.map(series => `${series.name} ${this.format(series.values[index])}`).join(', ');
+    const values = this.safeSeries.map(series => `${series.name} ${this.format(series.values[index], this.axisOf(series))}`).join(', ');
     return `${this.safeLabels[index] ?? ''}: ${values}`;
   }
 
@@ -250,7 +321,7 @@ export class SsChart {
                 {series.name}
               </span>
               <span class="ss-chart__tooltip-value" data-text>
-                {this.format(series.values[index])}
+                {this.format(series.values[index], this.axisOf(series))}
               </span>
             </div>
           )),
@@ -277,7 +348,7 @@ export class SsChart {
             <tr>
               <th scope="row">{category}</th>
               {series.map(item => (
-                <td>{this.format(item.values[index])}</td>
+                <td>{this.format(item.values[index], this.axisOf(item))}</td>
               ))}
             </tr>
           ))}
@@ -292,22 +363,40 @@ export class SsChart {
     const series = this.safeSeries;
     if (!width || !height) return null;
 
-    const scale = this.scale;
+    const stacks = this.stacks;
+    const scale = this.scaleFor('start', stacks);
+    const endScale = this.hasEndAxis ? this.scaleFor('end', stacks) : null;
     const tickTexts = scale.ticks.map(tick => this.format(tick));
+    const endTickTexts = endScale ? endScale.ticks.map(tick => this.format(tick, 'end')) : [];
     const fontSize = parseFloat(this.frameEl ? getComputedStyle(this.frameEl).fontSize : '12') || 12;
     const left = Math.ceil(this.textWidth(tickTexts)) + LABEL_GAP;
+    const right = endScale ? Math.ceil(this.textWidth(endTickTexts)) + LABEL_GAP : PAD_RIGHT;
     const bottom = Math.ceil(fontSize * 1.5) + LABEL_GAP;
-    const plotWidth = Math.max(1, width - left - PAD_RIGHT);
+    const plotWidth = Math.max(1, width - left - right);
     const plotHeight = Math.max(1, height - PAD_TOP - bottom);
     const band = labels.length ? plotWidth / labels.length : plotWidth;
     const x = (index: number) => left + band * (index + 0.5);
-    const y = (value: number) => PAD_TOP + plotHeight - ((value - scale.min) / (scale.max - scale.min || 1)) * plotHeight;
-    const base = y(Math.min(Math.max(0, scale.min), scale.max));
+    const yOn = (axis: { min: number; max: number }) => (value: number) => PAD_TOP + plotHeight - ((value - axis.min) / (axis.max - axis.min || 1)) * plotHeight;
+    const y = yOn(scale);
+    const yEnd = endScale ? yOn(endScale) : y;
+    const yOf = (item: ChartSeries) => (this.axisOf(item) === 'end' ? yEnd : y);
+    const baseOf = (item: ChartSeries) => {
+      const axis = this.axisOf(item) === 'end' && endScale ? endScale : scale;
+      return yOf(item)(Math.min(Math.max(0, axis.min), axis.max));
+    };
+
+    // Bars share a category's band: one slot per series, or, stacked, one per axis.
+    const barSeries = series.filter(item => this.typeOf(item) === 'bar');
+    const slotKeys = this.stacked ? Array.from(new Set(barSeries.map(item => this.axisOf(item)))) : barSeries;
+    const slotOf = (item: ChartSeries) => slotKeys.indexOf((this.stacked ? this.axisOf(item) : item) as never);
+    const barWidth = (band * BAR_SHARE) / Math.max(1, slotKeys.length);
 
     // Every k-th category name, so neighbours never overlap.
     const widest = this.textWidth(labels) + LABEL_GAP;
     const every = Math.max(1, Math.ceil(widest / band));
     const active = this.active;
+    const hasBars = barSeries.length > 0;
+    const hasLines = series.some(item => this.typeOf(item) === 'line');
 
     return (
       <svg
@@ -328,6 +417,11 @@ export class SsChart {
             </text>
           </g>
         ))}
+        {endScale?.ticks.map((tick, i) => (
+          <text class="ss-chart__tick-label ss-chart__tick-label--end" x={left + plotWidth + LABEL_GAP} y={yEnd(tick)} text-anchor="start" dominant-baseline="middle">
+            {endTickTexts[i]}
+          </text>
+        ))}
         {labels.map((category, index) =>
           index % every === 0 ? (
             <text class="ss-chart__category" x={x(index)} y={PAD_TOP + plotHeight + LABEL_GAP} text-anchor="middle" dominant-baseline="hanging">
@@ -335,39 +429,43 @@ export class SsChart {
             </text>
           ) : null,
         )}
-        {active >= 0 && this.type === 'bar' && <rect class="ss-chart__band" x={left + band * active} y={PAD_TOP} width={band} height={plotHeight} />}
-        {active >= 0 && this.type === 'line' && <line class="ss-chart__cursor" x1={x(active)} x2={x(active)} y1={PAD_TOP} y2={PAD_TOP + plotHeight} />}
-        {this.type === 'bar'
-          ? series.map((item, s) => {
-              const barWidth = (band * BAR_SHARE) / Math.max(1, series.length);
-              return (
-                <g class={`ss-chart__series ss-chart__series--${this.colorOf(item, s)}`}>
-                  {item.values.slice(0, labels.length).map((value, index) => {
-                    if (typeof value !== 'number' || !Number.isFinite(value)) return null;
-                    const top = Math.min(y(value), base);
-                    return (
-                      <rect
-                        class="ss-chart__bar"
-                        x={left + band * index + (band * (1 - BAR_SHARE)) / 2 + barWidth * s}
-                        y={top}
-                        width={Math.max(1, barWidth - 1)}
-                        height={Math.max(1, Math.abs(base - y(value)))}
-                      />
-                    );
-                  })}
-                </g>
-              );
-            })
-          : series.map((item, s) => (
-              <g class={`ss-chart__series ss-chart__series--${this.colorOf(item, s)}`}>
-                {this.area && <path class="ss-chart__area" d={this.areaPath(item.values, x, y, base)} />}
-                <path class="ss-chart__line" d={this.linePath(item.values, x, y)} />
-                {this.lonePoints(item.values).map(index => (
-                  <circle class="ss-chart__point ss-chart__point--lone" cx={x(index)} cy={y(item.values[index] as number)} />
-                ))}
-                {active >= 0 && typeof item.values[active] === 'number' && <circle class="ss-chart__point" cx={x(active)} cy={y(item.values[active] as number)} />}
-              </g>
-            ))}
+        {active >= 0 && hasBars && <rect class="ss-chart__band" x={left + band * active} y={PAD_TOP} width={band} height={plotHeight} />}
+        {active >= 0 && !hasBars && hasLines && <line class="ss-chart__cursor" x1={x(active)} x2={x(active)} y1={PAD_TOP} y2={PAD_TOP + plotHeight} />}
+        {barSeries.map(item => {
+          const s = series.indexOf(item);
+          const yItem = yOf(item);
+          const base = baseOf(item);
+          const stack = stacks.get(item);
+          return (
+            <g class={`ss-chart__series ss-chart__series--${this.colorOf(item, s)}`}>
+              {item.values.slice(0, labels.length).map((value, index) => {
+                if (!isValue(value)) return null;
+                const [from, to] = stack ? [yItem(stack[index].from), yItem(stack[index].to)] : [base, yItem(value)];
+                return (
+                  <rect
+                    class="ss-chart__bar"
+                    x={left + band * index + (band * (1 - BAR_SHARE)) / 2 + barWidth * slotOf(item)}
+                    y={Math.min(from, to)}
+                    width={Math.max(1, barWidth - 1)}
+                    height={Math.max(1, Math.abs(from - to))}
+                  />
+                );
+              })}
+            </g>
+          );
+        })}
+        {series.map((item, s) =>
+          this.typeOf(item) !== 'line' ? null : (
+            <g class={`ss-chart__series ss-chart__series--${this.colorOf(item, s)}`}>
+              {this.area && <path class="ss-chart__area" d={this.areaPath(item.values, x, yOf(item), baseOf(item))} />}
+              <path class="ss-chart__line" d={this.linePath(item.values, x, yOf(item))} />
+              {this.lonePoints(item.values).map(index => (
+                <circle class="ss-chart__point ss-chart__point--lone" cx={x(index)} cy={yOf(item)(item.values[index] as number)} />
+              ))}
+              {active >= 0 && isValue(item.values[active]) && <circle class="ss-chart__point" cx={x(active)} cy={yOf(item)(item.values[active] as number)} />}
+            </g>
+          ),
+        )}
         <rect class="ss-chart__plot" ref={el => (this.plotEl = el as SVGRectElement)} x={left} y={PAD_TOP} width={plotWidth} height={plotHeight} />
       </svg>
     );

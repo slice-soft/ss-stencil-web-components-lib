@@ -835,6 +835,10 @@ export namespace Components {
      * the drawing. The pointer over a category, or the arrow keys once the chart
      * has focus (Home and End to the ends), show its values in a tooltip; the
      * keyboard's are also said in a live region.
+     * `stacked` piles bars on one another, one bar per category (values below
+     * zero pile downward), and the axis rounds to the totals. A series with
+     * `axis: 'end'` is read against a second axis on the right, with its own
+     * scale and `formatEndValue`; a series' own `type` mixes bars and lines.
      * Its width is its container's, followed as it changes; its height is `size`.
      */
     interface SsChart {
@@ -843,6 +847,18 @@ export namespace Components {
           * @default false
          */
         "area": boolean;
+        /**
+          * Top of the second (end) axis. Absent: its highest value, rounded up.
+         */
+        "endMax"?: number;
+        /**
+          * Bottom of the second (end) axis. Absent: zero, or its lowest value when below zero.
+         */
+        "endMin"?: number;
+        /**
+          * Writes a value of a series on the end axis. Absent: `formatValue`, else the locale's number format.
+         */
+        "formatEndValue"?: (value: number) => string;
         /**
           * Writes a value for the axis, the tooltip and the table. Absent: the locale's number format.
          */
@@ -884,6 +900,11 @@ export namespace Components {
           * @default 'md'
          */
         "size": ChartSize;
+        /**
+          * Piles the bars of each category on one another instead of side by side.
+          * @default false
+         */
+        "stacked": boolean;
         /**
           * Lines, or bars.
           * @default 'line'
@@ -4002,6 +4023,10 @@ declare global {
      * the drawing. The pointer over a category, or the arrow keys once the chart
      * has focus (Home and End to the ends), show its values in a tooltip; the
      * keyboard's are also said in a live region.
+     * `stacked` piles bars on one another, one bar per category (values below
+     * zero pile downward), and the axis rounds to the totals. A series with
+     * `axis: 'end'` is read against a second axis on the right, with its own
+     * scale and `formatEndValue`; a series' own `type` mixes bars and lines.
      * Its width is its container's, followed as it changes; its height is `size`.
      */
     interface HTMLSsChartElement extends Components.SsChart, HTMLStencilElement {
@@ -5777,6 +5802,10 @@ declare namespace LocalJSX {
      * the drawing. The pointer over a category, or the arrow keys once the chart
      * has focus (Home and End to the ends), show its values in a tooltip; the
      * keyboard's are also said in a live region.
+     * `stacked` piles bars on one another, one bar per category (values below
+     * zero pile downward), and the axis rounds to the totals. A series with
+     * `axis: 'end'` is read against a second axis on the right, with its own
+     * scale and `formatEndValue`; a series' own `type` mixes bars and lines.
      * Its width is its container's, followed as it changes; its height is `size`.
      */
     interface SsChart {
@@ -5785,6 +5814,18 @@ declare namespace LocalJSX {
           * @default false
          */
         "area"?: boolean;
+        /**
+          * Top of the second (end) axis. Absent: its highest value, rounded up.
+         */
+        "endMax"?: number;
+        /**
+          * Bottom of the second (end) axis. Absent: zero, or its lowest value when below zero.
+         */
+        "endMin"?: number;
+        /**
+          * Writes a value of a series on the end axis. Absent: `formatValue`, else the locale's number format.
+         */
+        "formatEndValue"?: (value: number) => string;
         /**
           * Writes a value for the axis, the tooltip and the table. Absent: the locale's number format.
          */
@@ -5826,6 +5867,11 @@ declare namespace LocalJSX {
           * @default 'md'
          */
         "size"?: ChartSize;
+        /**
+          * Piles the bars of each category on one another instead of side by side.
+          * @default false
+         */
+        "stacked"?: boolean;
         /**
           * Lines, or bars.
           * @default 'line'
@@ -8952,6 +8998,9 @@ declare namespace LocalJSX {
         "size": ChartSize;
         "label": string;
         "locale": string;
+        "stacked": boolean;
+        "endMin": number;
+        "endMax": number;
         "hideLegend": boolean;
         "inlineStyles": InlineStyles;
     }
@@ -9749,6 +9798,10 @@ declare module "@stencil/core" {
              * the drawing. The pointer over a category, or the arrow keys once the chart
              * has focus (Home and End to the ends), show its values in a tooltip; the
              * keyboard's are also said in a live region.
+             * `stacked` piles bars on one another, one bar per category (values below
+             * zero pile downward), and the axis rounds to the totals. A series with
+             * `axis: 'end'` is read against a second axis on the right, with its own
+             * scale and `formatEndValue`; a series' own `type` mixes bars and lines.
              * Its width is its container's, followed as it changes; its height is `size`.
              */
             "ss-chart": LocalJSX.IntrinsicElements["ss-chart"] & JSXBase.HTMLAttributes<HTMLSsChartElement>;
