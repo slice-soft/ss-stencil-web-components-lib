@@ -299,3 +299,34 @@ describe('ss-date-picker unfinished work', () => {
     expect(await text(page)).toBe('12/24/2026');
   });
 });
+
+describe('ss-date-picker calendar views', () => {
+  const headings = (page: E2EPage) =>
+    shadowEval(page, `[...root.querySelector('ss-calendar').shadowRoot.querySelectorAll('.ss-calendar__heading')].map(h => h.textContent.trim())`);
+
+  it('shows two months when asked', async () => {
+    const page = await picker('locale="es-CO" mode="range" months="2"');
+    await openCalendar(page);
+    expect(await headings(page)).toEqual(['diciembre de 2026', 'enero de 2027']);
+  });
+
+  it('stays open when Escape leaves the months grid', async () => {
+    const page = await picker('locale="es-CO"');
+    await openCalendar(page);
+    await (await page.find('ss-date-picker >>> ss-calendar >>> .ss-calendar__heading')).click();
+    await page.waitForChanges();
+    expect(await headings(page)).toEqual(['2026']);
+    await page.keyboard.press('Escape');
+    await page.waitForChanges();
+    expect(await isOpen(page)).toBe(true);
+    expect(await headings(page)).toEqual(['diciembre de 2026']);
+  });
+
+  it('passes its labels for the grids on', async () => {
+    const page = await picker('locale="es-CO" choose-month-label="Elegir mes"');
+    await openCalendar(page);
+    expect(await shadowEval(page, `root.querySelector('ss-calendar').shadowRoot.querySelector('.ss-calendar__heading').getAttribute('aria-label')`)).toBe(
+      'diciembre de 2026, Elegir mes',
+    );
+  });
+});

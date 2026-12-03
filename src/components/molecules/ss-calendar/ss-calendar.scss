@@ -9,8 +9,23 @@
 
 .ss-calendar {
   display: inline-flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: c.t(calendar, months-gap);
+}
+
+/* One month, or the month and year grids: as wide as a week of days, so the
+   calendar keeps its width when it changes grid. */
+.ss-calendar__month {
+  display: flex;
   flex-direction: column;
   gap: c.t(calendar, header-gap);
+  min-inline-size: calc(#{c.t(calendar, cell-size)} * 7);
+}
+
+.ss-calendar__nav-space {
+  flex: none;
+  inline-size: c.t(calendar, nav-size);
 }
 
 .ss-calendar__header {
@@ -25,6 +40,63 @@
   text-align: center;
   font-size: c.t(calendar, heading-font-size);
   font-weight: c.t(calendar, heading-font-weight);
+}
+
+.ss-calendar__heading--button {
+  padding: 0;
+  border: 0;
+  border-radius: c.t(calendar, nav-radius);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  transition: background-color c.t(calendar, transition-duration) c.t(calendar, transition-easing);
+
+  &:hover {
+    background: c.t(calendar, nav-hover-background);
+  }
+
+  &:focus-visible {
+    outline: c.t(calendar, focus-ring-width) solid c.t(calendar, focus-ring-color);
+    outline-offset: c.t(calendar, focus-ring-offset);
+  }
+}
+
+/* The month and year grids: three to a row, across the width of the days. */
+.ss-calendar__grid--pick {
+  inline-size: 100%;
+  table-layout: fixed;
+}
+
+.ss-calendar__pick {
+  block-size: c.t(calendar, cell-size);
+  padding: 0;
+  border-radius: c.t(calendar, cell-radius);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color c.t(calendar, transition-duration) c.t(calendar, transition-easing),
+    color c.t(calendar, transition-duration) c.t(calendar, transition-easing);
+
+  &:hover:not(.ss-calendar__pick--disabled):not(.ss-calendar__pick--selected) {
+    background: c.t(calendar, cell-hover-background);
+  }
+
+  &:focus-visible {
+    outline: c.t(calendar, focus-ring-width) solid c.t(calendar, focus-ring-color);
+    outline-offset: c.t(calendar, focus-ring-offset);
+  }
+}
+
+.ss-calendar__pick--selected {
+  background: c.t(calendar, selected-background);
+  color: c.t(calendar, selected-foreground);
+}
+
+.ss-calendar__pick--disabled {
+  opacity: c.t(calendar, disabled-opacity);
+  cursor: default;
 }
 
 .ss-calendar__nav {

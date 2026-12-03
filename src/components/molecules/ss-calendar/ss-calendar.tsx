@@ -25,6 +25,8 @@ import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 export type CalendarMode = 'single' | 'range';
 export type SsCalendarChangeEvent = { xId?: string; value: string; start?: string; end?: string };
 export type SsCalendarMonthEvent = { xId?: string; month: string };
+/** What the grid shows: days, the months of a year, or a dozen years. */
+export type CalendarView = 'days' | 'months' | 'years';
 
 /** A Sunday, from which every weekday header is counted. */
 const SUNDAY: PlainDate = { year: 2026, month: 12, day: 6 };
@@ -41,6 +43,12 @@ const sameMonth = (date: PlainDate | null, month: PlainMonth) => !!date && date.
  *
  * Dates are ISO 8601 strings and never pass through local time, so no time
  * zone moves a day.
+ *
+ * The month heading is a button to a grid of the year's months, whose heading
+ * leads to a dozen years: a far date is a few presses away, not dozens of
+ * PageDowns. Escape goes back to the days. `months="2"` shows the next month
+ * beside the first, with one tab stop across both; the months move only when
+ * focus leaves what is shown.
  */
 @Component({
   tag: 'ss-calendar',
@@ -86,6 +94,20 @@ export class SsCalendar {
   /** Accessible name of the next-month button. */
   @Prop() nextMonthLabel: string = 'Next month';
 
+  /** How many months to show side by side, starting at `month`. */
+  @Prop() months: number = 1;
+
+  /** Said after the month heading, which opens the months of its year. */
+  @Prop() chooseMonthLabel: string = 'Choose month';
+
+  /** Said after the year heading, which opens a dozen years. */
+  @Prop() chooseYearLabel: string = 'Choose year';
+
+  @Prop() previousYearLabel: string = 'Previous year';
+  @Prop() nextYearLabel: string = 'Next year';
+  @Prop() previousYearsLabel: string = 'Previous years';
+  @Prop() nextYearsLabel: string = 'Next years';
+
   /** Custom inline styles for the root element. */
   @Prop() inlineStyles?: InlineStyles;
 
@@ -97,6 +119,17 @@ export class SsCalendar {
 
   /** The day under the pointer, which previews a pending range. */
   @State() hovered?: PlainDate;
+
+  @State() view: CalendarView = 'days';
+
+  /** In the month and year grids: the month (1–12) or the year that holds the tab stop. */
+  @State() pick = 0;
+
+  /** In the month grid, the year it shows. */
+  @State() pickYear = 0;
+
+  /** The month the grids were opened from, marked as chosen in them. */
+  @State() viewFrom?: PlainMonth;
 
   /** Emitted when a day is chosen. */
   @Event() ssChange: EventEmitter<SsCalendarChangeEvent>;
@@ -119,7 +152,7 @@ export class SsCalendar {
   componentDidRender() {
     if (!this.focusPending) return;
     this.focusPending = false;
-    this.el.shadowRoot?.querySelector<HTMLElement>('[tabindex="0"][data-date]')?.focus();
+    this.el.shadowRoot?.querySelector<HTMLElement>('[tabindex="0"][data-date], [tabindex="0"][data-pick]')?.focus();
   }
 
   private get localeName() {
@@ -150,6 +183,12 @@ export class SsCalendar {
     return parseIsoMonth(this.month) ?? this.selected ?? this.todayDate;
   }
 
+  /** The months on screen, the shown one first. */
+  private get visible(): PlainMonth[] {
+    const count = Math.max(1, Math.floor(this.months) || 1);
+    return Array.from({ length: count }, (_, i) => addMonths({ ...this.shown, day: 1 }, i));
+  }
+
   private get weekStart(): number {
     const explicit = this.firstDayOfWeek;
     return Number.isInteger(explicit) && explicit >= 0 && explicit <= 6 ? explicit : firstDayOfWeek(this.localeName);
@@ -174,11 +213,12 @@ export class SsCalendar {
     return start;
   }
 
-  /** The tab stop: what the person moved to, else the selection, else today, else the first day that can be chosen. */
-  private tabStop(month: PlainMonth): PlainDate {
+  /** The tab stop, one across every month shown: what the person moved to, else the selection, else today, else the first day that can be chosen. */
+  private tabStop(months: PlainMonth[]): PlainDate {
     for (const candidate of [this.active, this.selected, this.todayDate]) {
-      if (candidate && sameMonth(candidate, month)) return candidate;
+      if (candidate && months.some(month => sameMonth(candidate, month))) return candidate;
     }
+    const month = months[0];
     const days = Array.from({ length: daysInMonth(month.year, month.month) }, (_, i) => ({ ...month, day: i + 1 }));
     return days.find(day => !this.disabled(day)) ?? days[0];
   }
@@ -196,11 +236,101 @@ export class SsCalendar {
     this.showMonth({ year: Math.floor(index / 12), month: (index % 12) + 1 });
   }
 
+  /** Moves the tab stop to a day; the months move only when the day is not on screen. */
   private moveTo(date: PlainDate) {
     const target = clamp(date, parseIso(this.min), parseIso(this.max));
     this.active = target;
     this.focusPending = true;
-    this.showMonth(target);
+    const visible = this.visible;
+    if (visible.some(month => sameMonth(target, month))) return;
+    const before = compare(target, { ...visible[0], day: 1 }) < 0;
+    this.showMonth(before ? target : addMonths({ ...target, day: 1 }, 1 - visible.length));
+  }
+
+  /** Whether no day of a span can be chosen for being outside min and max. */
+  private outside(first: PlainDate, last: PlainDate): boolean {
+    const min = parseIso(this.min);
+    const max = parseIso(this.max);
+    return (!!min && compare(last, min) < 0) || (!!max && compare(first, max) > 0);
+  }
+
+  private openMonths(from: PlainMonth) {
+    this.viewFrom = from;
+    this.pickYear = from.year;
+    this.pick = from.month;
+    this.view = 'months';
+    this.focusPending = true;
+  }
+
+  private openYears() {
+    this.pick = this.pickYear;
+    this.view = 'years';
+    this.focusPending = true;
+  }
+
+  private chooseMonth(month: number) {
+    if (this.outside({ year: this.pickYear, month, day: 1 }, { year: this.pickYear, month, day: daysInMonth(this.pickYear, month) })) return;
+    const from = this.active ?? this.selected ?? this.todayDate;
+    this.view = 'days';
+    this.showMonth({ year: this.pickYear, month });
+    this.moveTo({ year: this.pickYear, month, day: Math.min(from.day, daysInMonth(this.pickYear, month)) });
+  }
+
+  private chooseYear(year: number) {
+    if (this.outside({ year, month: 1, day: 1 }, { year, month: 12, day: 31 })) return;
+    this.pickYear = year;
+    this.pick = this.viewFrom?.month ?? 1;
+    this.view = 'months';
+    this.focusPending = true;
+  }
+
+  private closeViews() {
+    this.view = 'days';
+    this.moveTo(this.tabStop(this.visible));
+  }
+
+  /** Arrows move by one and by a row of three; Home and End to the row's ends; PageUp and PageDown by a year, or a dozen. */
+  private onPickKeyDown = (event: KeyboardEvent) => {
+    const months = this.view === 'months';
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      this.closeViews();
+      return;
+    }
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      if (months) this.chooseMonth(this.pick);
+      else this.chooseYear(this.pick);
+      return;
+    }
+    const column = months ? (this.pick - 1) % 3 : (((this.pick % 12) + 12) % 12) % 3;
+    const moves: Record<string, number> = {
+      ArrowRight: 1,
+      ArrowLeft: -1,
+      ArrowDown: 3,
+      ArrowUp: -3,
+      Home: -column,
+      End: 2 - column,
+      PageUp: -12,
+      PageDown: 12,
+    };
+    const delta = moves[event.key];
+    if (delta === undefined) return;
+    event.preventDefault();
+    this.stepPick(delta);
+  };
+
+  /** Moves the tab stop in the month or year grid; months past either end carry into the next year. */
+  private stepPick(delta: number) {
+    this.focusPending = true;
+    if (this.view === 'years') {
+      this.pick += delta;
+      return;
+    }
+    const index = this.pickYear * 12 + this.pick - 1 + delta;
+    this.pickYear = Math.floor(index / 12);
+    this.pick = index - this.pickYear * 12 + 1;
   }
 
   private onKeyDown = (event: KeyboardEvent) => {
@@ -210,7 +340,7 @@ export class SsCalendar {
       this.pending = undefined;
       return;
     }
-    const current = this.tabStop(this.shown);
+    const current = this.tabStop(this.visible);
     const back = (weekday(current) - this.weekStart + 7) % 7;
     const years = event.shiftKey ? 12 : 1;
     const moves: Record<string, () => PlainDate> = {
@@ -311,56 +441,140 @@ export class SsCalendar {
     );
   }
 
-  render() {
-    const locale = this.localeName;
-    const month = this.shown;
+  private renderNav(direction: 'previous' | 'next', label: string, disabled: boolean, onClick: () => void) {
+    return (
+      <button type="button" class={`ss-calendar__nav ss-calendar__nav--${direction}`} aria-label={label} disabled={disabled} onClick={onClick}>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d={direction === 'previous' ? 'M10 3 5 8l5 5' : 'm6 3 5 5-5 5'} />
+        </svg>
+      </button>
+    );
+  }
+
+  /** A heading that opens the next grid up: its text names the grid, the button adds what it does. */
+  private renderHeading(id: string, text: string, hint?: string, onClick?: () => void) {
+    if (!onClick) {
+      return (
+        <div class="ss-calendar__heading" id={id} aria-live="polite">
+          {text}
+        </div>
+      );
+    }
+    return (
+      <button type="button" class="ss-calendar__heading ss-calendar__heading--button" aria-label={`${text}, ${hint}`} onClick={onClick}>
+        <span id={id} aria-live="polite">
+          {text}
+        </span>
+      </button>
+    );
+  }
+
+  private renderMonth(month: PlainMonth, index: number, count: number, locale: string | undefined, stop: PlainDate) {
     const first: PlainDate = { ...month, day: 1 };
     const last: PlainDate = { ...month, day: daysInMonth(month.year, month.month) };
     const min = parseIso(this.min);
     const max = parseIso(this.max);
-    const stop = this.tabStop(month);
+    const headingId = `${this.headingId}-${index}`;
+    return (
+      <div class="ss-calendar__month">
+        <div class="ss-calendar__header">
+          {index === 0 ? this.renderNav('previous', this.previousMonthLabel, !!min && compare(min, first) >= 0, () => this.step(-1)) : <span class="ss-calendar__nav-space" />}
+          {this.renderHeading(headingId, formatDate(first, locale, { month: 'long', year: 'numeric' }), this.chooseMonthLabel, () => this.openMonths(month))}
+          {index === count - 1 ? this.renderNav('next', this.nextMonthLabel, !!max && compare(max, last) <= 0, () => this.step(1)) : <span class="ss-calendar__nav-space" />}
+        </div>
+        <table class="ss-calendar__grid" role="grid" aria-labelledby={headingId} onKeyDown={this.onKeyDown} onMouseLeave={() => (this.hovered = undefined)}>
+          <thead>
+            <tr>{this.renderWeekdays(locale)}</tr>
+          </thead>
+          <tbody>
+            {monthGrid(month.year, month.month, this.weekStart).map(week => (
+              <tr>{week.map(date => this.renderDay(date, stop, locale))}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
+  /** The months of a year, or a dozen years, in rows of three. */
+  private renderPicker(locale: string | undefined) {
+    const months = this.view === 'months';
+    const headingId = `${this.headingId}-pick`;
+    const start = months ? 1 : this.pick - (((this.pick % 12) + 12) % 12);
+    const cells = Array.from({ length: 12 }, (_, i) => {
+      if (months) {
+        const month = i + 1;
+        const first: PlainDate = { year: this.pickYear, month, day: 1 };
+        return {
+          value: month,
+          key: toIsoMonth(first),
+          text: formatDate(first, locale, { month: 'short' }),
+          label: formatDate(first, locale, { month: 'long', year: 'numeric' }),
+          selected: this.viewFrom?.year === this.pickYear && this.viewFrom.month === month,
+          disabled: this.outside(first, { ...first, day: daysInMonth(this.pickYear, month) }),
+        };
+      }
+      const year = start + i;
+      return {
+        value: year,
+        key: String(year),
+        text: String(year),
+        label: String(year),
+        selected: this.viewFrom?.year === year,
+        disabled: this.outside({ year, month: 1, day: 1 }, { year, month: 12, day: 31 }),
+      };
+    });
+    const heading = months ? String(this.pickYear) : `${start} – ${start + 11}`;
+    const rows = [0, 3, 6, 9].map(row => cells.slice(row, row + 3));
+    return (
+      <div class="ss-calendar__month">
+        <div class="ss-calendar__header">
+          {this.renderNav('previous', months ? this.previousYearLabel : this.previousYearsLabel, false, () => this.stepPick(-12))}
+          {this.renderHeading(headingId, heading, this.chooseYearLabel, months ? () => this.openYears() : undefined)}
+          {this.renderNav('next', months ? this.nextYearLabel : this.nextYearsLabel, false, () => this.stepPick(12))}
+        </div>
+        <table class="ss-calendar__grid ss-calendar__grid--pick" role="grid" aria-labelledby={headingId} onKeyDown={this.onPickKeyDown}>
+          <tbody>
+            {rows.map(row => (
+              <tr>
+                {row.map(cell => (
+                  <td
+                    class={{
+                      'ss-calendar__cell': true,
+                      'ss-calendar__pick': true,
+                      'ss-calendar__pick--selected': cell.selected,
+                      'ss-calendar__pick--disabled': cell.disabled,
+                    }}
+                    role="gridcell"
+                    data-pick={cell.key}
+                    tabindex={cell.value === this.pick ? 0 : -1}
+                    aria-label={cell.label}
+                    aria-selected={cell.selected ? 'true' : 'false'}
+                    aria-disabled={cell.disabled ? 'true' : undefined}
+                    onClick={() => (months ? this.chooseMonth(cell.value) : this.chooseYear(cell.value))}
+                  >
+                    {cell.text}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
+  render() {
+    const locale = this.localeName;
+    const visible = this.visible;
+    const stop = this.tabStop(visible);
 
     return (
-      // `data-pending` tells a popup holding the calendar that Escape belongs to the unfinished range.
-      <Host data-pending={this.pending ? '' : undefined}>
-        <div class="ss-calendar" style={resolveInlineStyles(this.inlineStyles)}>
-          <div class="ss-calendar__header">
-            <button
-              type="button"
-              class="ss-calendar__nav ss-calendar__nav--previous"
-              aria-label={this.previousMonthLabel}
-              disabled={!!min && compare(min, first) >= 0}
-              onClick={() => this.step(-1)}
-            >
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M10 3 5 8l5 5" />
-              </svg>
-            </button>
-            <div class="ss-calendar__heading" id={this.headingId} aria-live="polite">
-              {formatDate(first, locale, { month: 'long', year: 'numeric' })}
-            </div>
-            <button
-              type="button"
-              class="ss-calendar__nav ss-calendar__nav--next"
-              aria-label={this.nextMonthLabel}
-              disabled={!!max && compare(max, last) <= 0}
-              onClick={() => this.step(1)}
-            >
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="m6 3 5 5-5 5" />
-              </svg>
-            </button>
-          </div>
-          <table class="ss-calendar__grid" role="grid" aria-labelledby={this.headingId} onKeyDown={this.onKeyDown} onMouseLeave={() => (this.hovered = undefined)}>
-            <thead>
-              <tr>{this.renderWeekdays(locale)}</tr>
-            </thead>
-            <tbody>
-              {monthGrid(month.year, month.month, this.weekStart).map(week => (
-                <tr>{week.map(date => this.renderDay(date, stop, locale))}</tr>
-              ))}
-            </tbody>
-          </table>
+      // `data-pending` and `data-view` tell a popup holding the calendar that Escape is the calendar's:
+      // it drops the unfinished range, or goes back from the month and year grids to the days.
+      <Host data-pending={this.pending ? '' : undefined} data-view={this.view === 'days' ? undefined : this.view}>
+        <div class={{ 'ss-calendar': true, 'ss-calendar--several': visible.length > 1 }} style={resolveInlineStyles(this.inlineStyles)}>
+          {this.view === 'days' ? visible.map((month, index) => this.renderMonth(month, index, visible.length, locale, stop)) : this.renderPicker(locale)}
         </div>
       </Host>
     );
