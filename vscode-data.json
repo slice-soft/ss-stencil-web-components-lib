@@ -1487,7 +1487,7 @@
       "name": "ss-date-picker",
       "description": {
         "kind": "markdown",
-        "value": "A date field: type the date in the page's own order, or choose it from a\ncalendar. One date, or a range in two inputs.\n\nForm-associated: a single date submits `YYYY-MM-DD`, like\n`<input type=\"date\">`; a range submits two entries under `name`, start then\nend. Validity is reported through the form as a native field's would be."
+        "value": "A date field: type the date in the page's own order, or choose it from a\ncalendar. One date, or a range in two inputs.\n\nForm-associated: a single date submits `YYYY-MM-DD`, like\n`<input type=\"date\">`; a range submits two entries under `name`, start then\nend. Validity is reported through the form as a native field's would be.\n\nWith `time` (one date only), a time input follows the date and the value\nis `YYYY-MM-DDTHH:mm`, like `<input type=\"datetime-local\">`: empty until\nboth are given, the missing one reported as unfinished. Choosing a day in\nthe calendar keeps the time, and moves on to it when there is none yet.\n`min` and `max` bound the date."
       },
       "attributes": [
         {
@@ -1579,6 +1579,10 @@
         {
           "name": "incomplete-range-message",
           "description": "Message for a range missing an end, or ending before it starts."
+        },
+        {
+          "name": "incomplete-time-message",
+          "description": "Message for a date without a time, or a time without a date."
         },
         {
           "name": "inline-styles",
@@ -1696,6 +1700,18 @@
           "description": "Accessible name of the first input in range mode."
         },
         {
+          "name": "time",
+          "description": "Adds a time input after the date (one date only): the value becomes `YYYY-MM-DDTHH:mm`."
+        },
+        {
+          "name": "time-label",
+          "description": "Accessible name of the time input."
+        },
+        {
+          "name": "time-step",
+          "description": "Granularity of the time in seconds, as the native `step`: 60 for minutes, 1 to add seconds."
+        },
+        {
           "name": "today",
           "description": "Today, `YYYY-MM-DD`; the local clock when unset."
         },
@@ -1705,7 +1721,7 @@
         },
         {
           "name": "value",
-          "description": "The date, `YYYY-MM-DD`; in range mode `start/end`."
+          "description": "The date, `YYYY-MM-DD`; in range mode `start/end`; with `time`, `YYYY-MM-DDTHH:mm`."
         },
         {
           "name": "x-id",

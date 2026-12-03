@@ -1139,6 +1139,11 @@ export namespace Components {
      * Form-associated: a single date submits `YYYY-MM-DD`, like
      * `<input type="date">`; a range submits two entries under `name`, start then
      * end. Validity is reported through the form as a native field's would be.
+     * With `time` (one date only), a time input follows the date and the value
+     * is `YYYY-MM-DDTHH:mm`, like `<input type="datetime-local">`: empty until
+     * both are given, the missing one reported as unfinished. Choosing a day in
+     * the calendar keeps the time, and moves on to it when there is none yet.
+     * `min` and `max` bound the date.
      */
     interface SsDatePicker {
         /**
@@ -1195,6 +1200,11 @@ export namespace Components {
           * @default 'Enter a start and an end, the start first.'
          */
         "incompleteRangeMessage": string;
+        /**
+          * Message for a date without a time, or a time without a date.
+          * @default 'Enter a date and a time.'
+         */
+        "incompleteTimeMessage": string;
         "inlineStyles"?: InlineStyles;
         /**
           * Marks the field invalid regardless of its own checks.
@@ -1287,6 +1297,20 @@ export namespace Components {
          */
         "startLabel": string;
         /**
+          * Adds a time input after the date (one date only): the value becomes `YYYY-MM-DDTHH:mm`.
+          * @default false
+         */
+        "time": boolean;
+        /**
+          * Accessible name of the time input.
+          * @default 'Time'
+         */
+        "timeLabel": string;
+        /**
+          * Granularity of the time in seconds, as the native `step`: 60 for minutes, 1 to add seconds.
+         */
+        "timeStep"?: number;
+        /**
           * Today, `YYYY-MM-DD`; the local clock when unset.
          */
         "today"?: string;
@@ -1296,7 +1320,7 @@ export namespace Components {
          */
         "unavailableMessage": string;
         /**
-          * The date, `YYYY-MM-DD`; in range mode `start/end`.
+          * The date, `YYYY-MM-DD`; in range mode `start/end`; with `time`, `YYYY-MM-DDTHH:mm`.
          */
         "value"?: string;
         /**
@@ -4125,6 +4149,11 @@ declare global {
      * Form-associated: a single date submits `YYYY-MM-DD`, like
      * `<input type="date">`; a range submits two entries under `name`, start then
      * end. Validity is reported through the form as a native field's would be.
+     * With `time` (one date only), a time input follows the date and the value
+     * is `YYYY-MM-DDTHH:mm`, like `<input type="datetime-local">`: empty until
+     * both are given, the missing one reported as unfinished. Choosing a day in
+     * the calendar keeps the time, and moves on to it when there is none yet.
+     * `min` and `max` bound the date.
      */
     interface HTMLSsDatePickerElement extends Components.SsDatePicker, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSsDatePickerElementEventMap>(type: K, listener: (this: HTMLSsDatePickerElement, ev: SsDatePickerCustomEvent<HTMLSsDatePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6171,6 +6200,11 @@ declare namespace LocalJSX {
      * Form-associated: a single date submits `YYYY-MM-DD`, like
      * `<input type="date">`; a range submits two entries under `name`, start then
      * end. Validity is reported through the form as a native field's would be.
+     * With `time` (one date only), a time input follows the date and the value
+     * is `YYYY-MM-DDTHH:mm`, like `<input type="datetime-local">`: empty until
+     * both are given, the missing one reported as unfinished. Choosing a day in
+     * the calendar keeps the time, and moves on to it when there is none yet.
+     * `min` and `max` bound the date.
      */
     interface SsDatePicker {
         /**
@@ -6227,6 +6261,11 @@ declare namespace LocalJSX {
           * @default 'Enter a start and an end, the start first.'
          */
         "incompleteRangeMessage"?: string;
+        /**
+          * Message for a date without a time, or a time without a date.
+          * @default 'Enter a date and a time.'
+         */
+        "incompleteTimeMessage"?: string;
         "inlineStyles"?: InlineStyles;
         /**
           * Marks the field invalid regardless of its own checks.
@@ -6323,6 +6362,20 @@ declare namespace LocalJSX {
          */
         "startLabel"?: string;
         /**
+          * Adds a time input after the date (one date only): the value becomes `YYYY-MM-DDTHH:mm`.
+          * @default false
+         */
+        "time"?: boolean;
+        /**
+          * Accessible name of the time input.
+          * @default 'Time'
+         */
+        "timeLabel"?: string;
+        /**
+          * Granularity of the time in seconds, as the native `step`: 60 for minutes, 1 to add seconds.
+         */
+        "timeStep"?: number;
+        /**
           * Today, `YYYY-MM-DD`; the local clock when unset.
          */
         "today"?: string;
@@ -6332,7 +6385,7 @@ declare namespace LocalJSX {
          */
         "unavailableMessage"?: string;
         /**
-          * The date, `YYYY-MM-DD`; in range mode `start/end`.
+          * The date, `YYYY-MM-DD`; in range mode `start/end`; with `time`, `YYYY-MM-DDTHH:mm`.
          */
         "value"?: string;
         /**
@@ -9131,6 +9184,10 @@ declare namespace LocalJSX {
         "nextYearLabel": string;
         "previousYearsLabel": string;
         "nextYearsLabel": string;
+        "time": boolean;
+        "timeLabel": string;
+        "timeStep": number;
+        "incompleteTimeMessage": string;
         "inlineStyles": InlineStyles;
     }
     interface SsDividerAttributes {
@@ -9863,6 +9920,11 @@ declare module "@stencil/core" {
              * Form-associated: a single date submits `YYYY-MM-DD`, like
              * `<input type="date">`; a range submits two entries under `name`, start then
              * end. Validity is reported through the form as a native field's would be.
+             * With `time` (one date only), a time input follows the date and the value
+             * is `YYYY-MM-DDTHH:mm`, like `<input type="datetime-local">`: empty until
+             * both are given, the missing one reported as unfinished. Choosing a day in
+             * the calendar keeps the time, and moves on to it when there is none yet.
+             * `min` and `max` bound the date.
              */
             "ss-date-picker": LocalJSX.IntrinsicElements["ss-date-picker"] & JSXBase.HTMLAttributes<HTMLSsDatePickerElement>;
             "ss-divider": LocalJSX.IntrinsicElements["ss-divider"] & JSXBase.HTMLAttributes<HTMLSsDividerElement>;

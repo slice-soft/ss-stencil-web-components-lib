@@ -11,6 +11,9 @@ import type { CalendarMode, SsCalendarChangeEvent } from '../../molecules/ss-cal
 
 type End = 'start' | 'end';
 
+/** `HH:mm`, or `HH:mm:ss` with a step under a minute: what `<input type="time">` gives. */
+const TIME = /^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?$/;
+
 const OFFSET = 4;
 const EDGE_PADDING = 8;
 
@@ -21,6 +24,12 @@ const EDGE_PADDING = 8;
  * Form-associated: a single date submits `YYYY-MM-DD`, like
  * `<input type="date">`; a range submits two entries under `name`, start then
  * end. Validity is reported through the form as a native field's would be.
+ *
+ * With `time` (one date only), a time input follows the date and the value
+ * is `YYYY-MM-DDTHH:mm`, like `<input type="datetime-local">`: empty until
+ * both are given, the missing one reported as unfinished. Choosing a day in
+ * the calendar keeps the time, and moves on to it when there is none yet.
+ * `min` and `max` bound the date.
  */
 @Component({
   tag: 'ss-date-picker',
@@ -37,7 +46,7 @@ export class SsDatePicker {
   @Prop() xId?: string;
   /** Name submitted with the surrounding form. */
   @Prop() name?: string;
-  /** The date, `YYYY-MM-DD`; in range mode `start/end`. */
+  /** The date, `YYYY-MM-DD`; in range mode `start/end`; with `time`, `YYYY-MM-DDTHH:mm`. */
   @Prop({ mutable: true, reflect: true }) value?: string;
   /** One date, or a range. */
   @Prop() mode: CalendarMode = 'single';
@@ -94,7 +103,20 @@ export class SsDatePicker {
   @Prop() nextYearLabel: string = 'Next year';
   @Prop() previousYearsLabel: string = 'Previous years';
   @Prop() nextYearsLabel: string = 'Next years';
+  /** Adds a time input after the date (one date only): the value becomes `YYYY-MM-DDTHH:mm`. */
+  @Prop() time: boolean = false;
+  /** Accessible name of the time input. */
+  @Prop() timeLabel: string = 'Time';
+  /** Granularity of the time in seconds, as the native `step`: 60 for minutes, 1 to add seconds. */
+  @Prop() timeStep?: number;
+  /** Message for a date without a time, or a time without a date. */
+  @Prop() incompleteTimeMessage: string = 'Enter a date and a time.';
   @Prop() inlineStyles?: InlineStyles;
+
+  /** With `time`: the date given so far, kept while the value waits for the time. */
+  @State() pendingDate: PlainDate | null = null;
+  /** With `time`: what the time input holds, `HH:mm`. */
+  @State() timeText = '';
 
   /** What each input shows; typed text stays until it is committed. */
   @State() text: Record<End, string> = { start: '', end: '' };
@@ -114,6 +136,7 @@ export class SsDatePicker {
 
   private initialValue?: string;
   private inputs: Partial<Record<End, HTMLInputElement>> = {};
+  private timeEl?: HTMLInputElement;
   private fieldEl?: HTMLElement;
   private popupEl?: HTMLElement;
   private toggleEl?: HTMLButtonElement;
@@ -198,12 +221,23 @@ export class SsDatePicker {
     return this.mode === 'range';
   }
 
+  /** A time goes with one date; a range ignores `time`. */
+  private get hasTime() {
+    return this.time && !this.isRange;
+  }
+
+  /** The date and the time as one value, or nothing until both are there. */
+  private compose(date: PlainDate | null, time: string): string | undefined {
+    return date && TIME.test(time) ? `${toIso(date)}T${time}` : undefined;
+  }
+
   private get localeName() {
     return resolveLocale(this.el, this.locale);
   }
 
   private get ends(): Record<End, PlainDate | null> {
     if (this.isRange) return parseRange(this.value);
+    if (this.hasTime) return { start: this.pendingDate, end: null };
     return { start: parseIso(this.value), end: null };
   }
 
@@ -215,6 +249,11 @@ export class SsDatePicker {
 
   /** Shows the value in the locale's numeric form and forgets any unfinished typing. */
   private showValue() {
+    if (this.hasTime) {
+      const [date, time] = (this.value ?? '').split('T');
+      this.pendingDate = parseIso(date);
+      this.timeText = this.pendingDate && time && TIME.test(time) ? time : '';
+    }
     const { start, end } = this.ends;
     const locale = this.localeName;
     this.text = { start: start ? formatNumeric(start, locale) : '', end: end ? formatNumeric(end, locale) : '' };
@@ -249,6 +288,9 @@ export class SsDatePicker {
     if (this.isRange) {
       const both = ends.start || ends.end ? `${ends.start ? toIso(ends.start) : ''}/${ends.end ? toIso(ends.end) : ''}` : undefined;
       this.setValue(both);
+    } else if (this.hasTime) {
+      this.pendingDate = date;
+      this.setValue(this.compose(date, this.timeText));
     } else {
       this.setValue(date ? toIso(date) : undefined);
     }
@@ -274,6 +316,7 @@ export class SsDatePicker {
       probe.required = true;
       return { flag: 'valueMissing', message: probe.validationMessage };
     }
+    if (this.hasTime && !!start !== !!this.timeText) return { flag: 'customError', message: this.incompleteTimeMessage, unfinished: true };
     for (const date of [start, end]) {
       const flag = this.outOfBounds(date);
       if (flag) return { flag, message: this.boundsMessage(flag) };
@@ -304,6 +347,8 @@ export class SsDatePicker {
       const data = new FormData();
       if (this.name) [start, end].forEach(date => date && data.append(this.name!, toIso(date)));
       this.internals.setFormValue(start || end ? data : null);
+    } else if (this.hasTime) {
+      this.internals.setFormValue(this.compose(start, this.timeText) ?? '');
     } else {
       this.internals.setFormValue(start ? toIso(start) : '');
     }
@@ -350,9 +395,25 @@ export class SsDatePicker {
   /** The calendar's choice becomes the field's: its own event stops here, and the picker reports the change. */
   private handlePick = (event: CustomEvent<SsCalendarChangeEvent>) => {
     event.stopPropagation();
+    if (this.hasTime) {
+      // The day changes; the time stays, and is asked for next when missing.
+      const date = parseIso(event.detail.value);
+      this.pendingDate = date;
+      this.bad = { start: false, end: false };
+      this.text = { ...this.text, start: date ? formatNumeric(date, this.localeName) : '' };
+      this.setValue(this.compose(date, this.timeText));
+      this.setOpen(false);
+      (this.timeText ? this.inputs.start : this.timeEl)?.focus();
+      return;
+    }
     this.setValue(event.detail.value);
     this.showValue();
     this.setOpen(false, 'input');
+  };
+
+  private handleTime = (event: Event) => {
+    this.timeText = (event.target as HTMLInputElement).value;
+    this.setValue(this.compose(this.pendingDate, this.timeText));
   };
 
   private handleFocusIn = () => {
@@ -446,6 +507,22 @@ export class SsDatePicker {
             </span>
           )}
           {this.isRange && this.renderInput('end')}
+          {this.hasTime && (
+            <input
+              ref={el => (this.timeEl = el)}
+              class="ss-date-picker__input ss-date-picker__time"
+              type="time"
+              step={this.timeStep}
+              value={this.timeText}
+              aria-label={this.timeLabel}
+              aria-invalid={this.showsInvalid ? 'true' : undefined}
+              aria-required={this.required ? 'true' : undefined}
+              disabled={this.isDisabled}
+              readOnly={this.readonly}
+              onInput={this.handleTime}
+              onChange={this.handleTime}
+            />
+          )}
           <button
             type="button"
             ref={el => (this.toggleEl = el)}
@@ -467,7 +544,7 @@ export class SsDatePicker {
           {this.open && (
             <ss-calendar
               ref={el => (this.calendarEl = el)}
-              value={this.value}
+              value={this.hasTime ? (this.pendingDate ? toIso(this.pendingDate) : undefined) : this.value}
               mode={this.mode}
               min={this.min}
               max={this.max}
