@@ -35,9 +35,10 @@ When anything about it changes, it tells the select to read the list again.
 
 ## Slots
 
-| Slot | Description                  |
-| ---- | ---------------------------- |
-|      | The option's label, as text. |
+| Slot     | Description                                                                                                                                  |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+|          | The option's label, as text.                                                                                                                 |
+| `"icon"` | Drawn before the label, hidden from assistive technology: a flag, an avatar, an icon (an `svg` or `img`). Its text is not part of the label. |
 
 
 ----------------------------------------------

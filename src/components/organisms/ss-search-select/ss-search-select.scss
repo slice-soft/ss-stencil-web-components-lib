@@ -229,6 +229,35 @@
   min-width: 0;
 }
 
+/* An option's icon, the chosen one's in the field, and a chip's: a box of
+   the icon size the caller's node fills. */
+.ss-search-select__option-icon,
+.ss-search-select__field-icon,
+.ss-search-select__chip-icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: c.t(search-select, option-icon-size);
+  block-size: c.t(search-select, option-icon-size);
+
+  > * {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+/* With an icon the text follows it, and the check stays at the end. */
+.ss-search-select__option-icon {
+  margin-inline-end: calc(#{c.t(search-select, option-icon-gap)} - #{c.t(search-select, chip-gap)});
+
+  + .ss-search-select__option-text {
+    flex: 1;
+  }
+}
+
+.ss-search-select__field-icon {
+  margin-inline-end: calc(#{c.t(search-select, option-icon-gap)} - #{c.t(search-select, chip-gap)});
+}
+
 .ss-search-select__option-description {
   color: c.t(search-select, description-foreground);
   font-size: c.t(search-select, description-font-size);

@@ -10,6 +10,7 @@ import { Component, Element, Event, EventEmitter, Host, h, Prop, Watch } from '@
  * When anything about it changes, it tells the select to read the list again.
  *
  * @slot - The option's label, as text.
+ * @slot icon - Drawn before the label, hidden from assistive technology: a flag, an avatar, an icon (an `svg` or `img`). Its text is not part of the label.
  */
 @Component({
   tag: 'ss-option',

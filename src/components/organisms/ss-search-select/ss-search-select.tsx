@@ -160,6 +160,9 @@ export class SsSearchSelect {
   private optionPrefix = nextId('ss-search-select-option');
   /** Every label seen, by value: selected options keep theirs when `options` changes. */
   private labels = new Map<string, string>();
+  private icons = new Map<string, Node>();
+  /** The node each icon box last copied, so it copies again only when the icon changes. */
+  private placed = new WeakMap<Element, Node>();
   private initialValue?: string | string[];
   private input?: HTMLInputElement;
   private fieldEl?: HTMLElement;
@@ -291,7 +294,11 @@ export class SsSearchSelect {
   }
 
   private remember(options?: SelectOption[]) {
-    options?.forEach(option => this.labels.set(option.value, option.label));
+    options?.forEach(option => {
+      this.labels.set(option.value, option.label);
+      if (option.icon) this.icons.set(option.value, option.icon);
+      else this.icons.delete(option.value);
+    });
   }
 
   /** Keeps the active option on an option that exists and can be chosen. */
@@ -521,6 +528,26 @@ export class SsSearchSelect {
     };
   }
 
+  /**
+   * An icon box: a copy of the caller's node, placed outside the virtual DOM
+   * (like a table's rendered cell) and hidden from assistive technology, since
+   * the label names the option.
+   */
+  private renderIcon(icon: Node | undefined, className: string) {
+    if (!icon) return null;
+    return (
+      <span
+        class={className}
+        aria-hidden="true"
+        ref={el => {
+          if (!el || this.placed.get(el) === icon) return;
+          this.placed.set(el, icon);
+          el.replaceChildren(icon.cloneNode(true));
+        }}
+      />
+    );
+  }
+
   private renderOption(option: Entry, index: number) {
     const selected = !option.create && this.values.includes(option.value);
     const descriptionId = option.description && !option.create ? `${this.optionId(index)}-description` : undefined;
@@ -544,6 +571,7 @@ export class SsSearchSelect {
         onClick={() => this.choose(option)}
         onMouseMove={() => !option.disabled && this.activeIndex !== index && (this.activeIndex = index)}
       >
+        {!option.create && this.renderIcon(option.icon, 'ss-search-select__option-icon')}
         <span class="ss-search-select__option-text">
           <span class="ss-search-select__option-label" id={descriptionId ? `${this.optionId(index)}-label` : undefined}>
             {option.create ? `${this.createLabel} “${option.label}”` : option.label}
@@ -606,6 +634,7 @@ export class SsSearchSelect {
             {this.multiple &&
               this.values.map(value => (
                 <span class="ss-search-select__chip">
+                  {this.renderIcon(this.icons.get(value), 'ss-search-select__chip-icon')}
                   <span class="ss-search-select__chip-label">{this.labelOf(value)}</span>
                   {!this.isDisabled && (
                     // A span, not a button: no element before the input may take focus,
@@ -628,6 +657,7 @@ export class SsSearchSelect {
                   )}
                 </span>
               ))}
+            {!this.multiple && !this.editing && this.values[0] !== undefined && this.renderIcon(this.icons.get(this.values[0]), 'ss-search-select__field-icon')}
             <input
               ref={el => (this.input = el)}
               id={this.xId}
