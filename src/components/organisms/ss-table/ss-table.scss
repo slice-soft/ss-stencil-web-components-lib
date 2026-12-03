@@ -26,6 +26,11 @@
   border-collapse: collapse;
 }
 
+/* Once a column is resized, every column keeps the width it was given. */
+.ss-table__table--fixed {
+  table-layout: fixed;
+}
+
 .ss-table__caption {
   padding: c.t(table, caption-padding-y) c.t(table, caption-padding-x);
   caption-side: top;
@@ -82,6 +87,13 @@
   background: c.t(table, striped-background);
 }
 
+// A tint of the selection color, translucent so a striped row keeps its
+// stripe under it.
+.ss-table__row--selected,
+.ss-table--striped .ss-table__row--selected:nth-child(even) {
+  background: color-mix(in srgb, #{c.t(table, row-selected-tint-color)} calc(#{c.t(table, row-selected-tint-opacity)} * 100%), transparent);
+}
+
 .ss-table--sticky-header .ss-table__header {
   position: sticky;
   top: 0;
@@ -127,4 +139,44 @@
 .ss-table__select {
   inline-size: 1%;
   white-space: nowrap;
+}
+
+/* The header holds its column's edge. (A sticky header is positioned already.) */
+.ss-table--resizable:not(.ss-table--sticky-header) .ss-table__header {
+  position: relative;
+}
+
+/* A column's edge: a strip straddling the header's end, drawn as a line. */
+.ss-table__resize {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc(#{c.t(table, resize-handle-width)} / -2);
+  z-index: 1;
+  inline-size: c.t(table, resize-handle-width);
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(50% - #{c.t(table, resize-line-width)} / 2);
+    inline-size: c.t(table, resize-line-width);
+    background: c.t(table, resize-line-color);
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    background: c.t(table, resize-line-active-color);
+  }
+
+  &:focus-visible {
+    @include c.focus-outline(table, c.t(table, focus-ring-color));
+  }
+}
+
+/* The last column's edge is the table's own: it stays inside it. */
+.ss-table__header:last-child .ss-table__resize {
+  inset-inline-end: 0;
 }
