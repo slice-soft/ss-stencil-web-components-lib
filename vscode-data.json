@@ -1077,12 +1077,20 @@
       "name": "ss-chart",
       "description": {
         "kind": "markdown",
-        "value": "A chart of one or more series over categories, with axes: lines, or bars\nside by side.\n\nIt only shows: `labels` name the categories along the bottom, `series`\nhold a value for each (or `null`), and the value axis is rounded to steps a\nperson reads at a glance, from zero unless the values go below it. Numbers\nare written in the page's language, or by `formatValue`.\n\nReading it: the chart is an image named by `label`, and the same numbers\nsit in a table only assistive technology sees, so nothing depends on seeing\nthe drawing. The pointer over a category, or the arrow keys once the chart\nhas focus (Home and End to the ends), show its values in a tooltip; the\nkeyboard's are also said in a live region.\n\nIts width is its container's, followed as it changes; its height is `size`."
+        "value": "A chart of one or more series over categories, with axes: lines, or bars\nside by side.\n\nIt only shows: `labels` name the categories along the bottom, `series`\nhold a value for each (or `null`), and the value axis is rounded to steps a\nperson reads at a glance, from zero unless the values go below it. Numbers\nare written in the page's language, or by `formatValue`.\n\nReading it: the chart is an image named by `label`, and the same numbers\nsit in a table only assistive technology sees, so nothing depends on seeing\nthe drawing. The pointer over a category, or the arrow keys once the chart\nhas focus (Home and End to the ends), show its values in a tooltip; the\nkeyboard's are also said in a live region.\n\n`stacked` piles bars on one another, one bar per category (values below\nzero pile downward), and the axis rounds to the totals. A series with\n`axis: 'end'` is read against a second axis on the right, with its own\nscale and `formatEndValue`; a series' own `type` mixes bars and lines.\n\nIts width is its container's, followed as it changes; its height is `size`."
       },
       "attributes": [
         {
           "name": "area",
           "description": "Fills the area under each line."
+        },
+        {
+          "name": "end-max",
+          "description": "Top of the second (end) axis. Absent: its highest value, rounded up."
+        },
+        {
+          "name": "end-min",
+          "description": "Bottom of the second (end) axis. Absent: zero, or its lowest value when below zero."
         },
         {
           "name": "hide-legend",
@@ -1122,6 +1130,10 @@
               "name": "sm"
             }
           ]
+        },
+        {
+          "name": "stacked",
+          "description": "Piles the bars of each category on one another instead of side by side."
         },
         {
           "name": "type",
