@@ -9,7 +9,7 @@ permissions:
   contents: write
   pull-requests: write
   packages: write
-  id-token: write # npm provenance and trusted publishing
+  id-token: write # npm provenance and trusted publishing (no token: npm authenticates the run)
 
 jobs:
   release:
@@ -23,4 +23,3 @@ jobs:
       R2_ENDPOINT:          ${{ secrets.R2_ENDPOINT }}
       R2_BUCKET:            ${{ secrets.R2_BUCKET }}
       CDN_BASE_URL:         ${{ secrets.CDN_BASE_URL }}
-      NPM_TOKEN:            ${{ secrets.NPM_TOKEN }}

@@ -182,7 +182,7 @@ release-please (create-release.yml@v0)
               │
               ├── publish (matrix: github, npm) → publish-node-ghpkg.yml@v0
               │     ├── GitHub Packages
-              │     └── npmjs.com (provenance; NPM_TOKEN or trusted publishing)
+              │     └── npmjs.com (provenance; trusted publishing, no token)
               └── deploy-cdn → deploy-cdn-cloudflare.yml@v0 → cdn.slicesoft.dev/web-components/
 ```
 
