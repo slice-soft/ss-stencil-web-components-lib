@@ -2,11 +2,12 @@
 
 ## What is published today
 
-The package base (`@slice-soft/ss-stencil-web-components-lib`) ships two outputs:
+The package base (`@slice-soft/ss-stencil-web-components-lib`) ships three outputs:
 
 | Output | Where | Contents |
 |--------|-------|----------|
-| **GitHub Packages** | npm registry | `dist/` + `loader/` |
+| **npm** | registry.npmjs.org, public | `dist/` + `loader/` |
+| **GitHub Packages** | npm.pkg.github.com (needs a token) | `dist/` + `loader/` |
 | **CDN (Cloudflare R2)** | `cdn.slicesoft.dev/web-components/` | `loader/` + `dist/ss-stencil-web-components-lib/` |
 
 Framework-specific wrappers (React, Angular, Vue) are **not generated yet**. See [Framework integrations](#framework-integrations) below.
@@ -15,17 +16,16 @@ Framework-specific wrappers (React, Angular, Vue) are **not generated yet**. See
 
 ## Consuming the base package
 
-### From npm / GitHub Packages
+### From npm
 
 ```
 npm install @slice-soft/ss-stencil-web-components-lib
 ```
 
-Requires a `.npmrc` pointing to GitHub Packages:
-
-```
-@slice-soft:registry=https://npm.pkg.github.com
-```
+No `.npmrc` and no token: the package is public on npmjs.com, published with
+provenance. The same versions also go to GitHub Packages; installing from there
+needs a `.npmrc` with `@slice-soft:registry=https://npm.pkg.github.com` and a
+token with `read:packages`, even though the package is public.
 
 ### JavaScript / HTML (CDN)
 
@@ -180,7 +180,9 @@ release-please (create-release.yml@v0)
         ├── artifact: npm-dist  (dist/ + loader/)
         └── artifact: cdn-dist  (loader/ + dist/ss-stencil-web-components-lib/)
               │
-              ├── publish → publish-node-ghpkg.yml@v0 → GitHub Packages
+              ├── publish (matrix: github, npm) → publish-node-ghpkg.yml@v0
+              │     ├── GitHub Packages
+              │     └── npmjs.com (provenance; NPM_TOKEN or trusted publishing)
               └── deploy-cdn → deploy-cdn-cloudflare.yml@v0 → cdn.slicesoft.dev/web-components/
 ```
 
