@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.8](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.7...ss-stencil-web-components-lib-v0.8.8) (2026-12-04)
+
+
+### Continuous Integration
+
+* **release:** publish to npm through trusted publishing, without NPM_TOKEN ([#117](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/117)) ([6af87df](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/6af87df44c9efe5ffd82efc0eb3a785a2f04ba8f))
+
 ## [0.8.7](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.6...ss-stencil-web-components-lib-v0.8.7) (2026-12-04)
 
 
