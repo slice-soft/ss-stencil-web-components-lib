@@ -84,6 +84,24 @@ describe('ss-bento', () => {
     expect(card).toBe(tile);
   });
 
+  it('wide content scrolls inside its tile instead of widening it', async () => {
+    // #119: the tile's own grid track was `auto`, sized to the widest
+    // unbreakable line of what it holds, so a card with a <pre> grew past its
+    // column and over the next tile.
+    const line = 'x'.repeat(120);
+    const page = await setup(
+      `<ss-bento columns="3"><ss-bento-item><ss-card><pre id="pre" style="overflow-x:auto;margin:0">${line}</pre></ss-card></ss-bento-item>${TILES(['', ''])}</ss-bento>`,
+      1000,
+    );
+    const [tile, card, pre] = (await page.evaluate(
+      `[document.querySelector('ss-bento-item'), document.querySelector('ss-card').shadowRoot.querySelector('.ss-card'), document.getElementById('pre')].map(e => ({ width: e.getBoundingClientRect().width, scroll: e.scrollWidth, client: e.clientWidth }))`,
+    )) as { width: number; scroll: number; client: number }[];
+    const b = await boxes(page);
+    expect(b[1].left - b[0].left).toBeGreaterThan(tile.width);
+    expect(card.width).toBe(tile.width);
+    expect(pre.scroll).toBeGreaterThan(pre.client);
+  });
+
   it('dense fills the gaps large tiles leave', async () => {
     // 4 columns: a 1-wide, then a 4-wide that must start a new row, then a
     // 1-wide. Without dense the last follows the wide one; with dense it fills

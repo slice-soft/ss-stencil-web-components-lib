@@ -1,7 +1,11 @@
 /* A grid of one, so what is inside stretches to fill the cell. `!important`
    is load-bearing: reset.css sets `:defined { display: revert }` in the
-   document, which outranks a :host rule (see ss-avatar-group.scss). */
+   document, which outranks a :host rule (see ss-avatar-group.scss).
+   The one track is `minmax(0, 1fr)`, as ss-bento's columns are: an implicit
+   track is `auto`, which grows to the widest unbreakable line inside, and
+   `min-width: 0` on the host does not reach it (#119). */
 :host {
   display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
 }

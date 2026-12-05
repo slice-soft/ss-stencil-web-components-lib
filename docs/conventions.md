@@ -232,6 +232,12 @@ instead — the `has` trap is not instrumented.
   only in CI.
   Padding, font size and the declared tokens already pin a component; record
   `width` only for parts the stylesheet sizes (`sized` in `computedParts`).
+- **A native control with no `color` keeps the browser's, which is per
+  platform.** `<input type="range">` with no `color` drew Chrome's built-in
+  `#9d968e` on Linux and black on macOS, and its border and outline followed
+  as `currentColor`: the slider snapshot, written on Linux, failed only on a
+  Mac (#101). Give every native control the stylesheet renders a `color` (a
+  token, or `inherit` from a root that reads one).
 - **A snapshot records only what one run decides.** Several open modals on one
   page each pull focus into themselves, so which one holds it — and draws the
   browser's focus outline — changes from run to run; `wave-5.styles.e2e.ts`

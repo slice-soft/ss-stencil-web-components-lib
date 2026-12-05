@@ -15,6 +15,10 @@
   width: c.t(slider, track-width);
   min-width: c.t(slider, track-min-width);
   accent-color: var(--atom-accent, #{c.t(slider, accent)});
+  // Without a color the range input keeps the browser's own, which differs by
+  // platform (#9d968e on Linux, black on macOS), and its border and outline
+  // follow it as currentColor (#101).
+  color: inherit;
   cursor: pointer;
 }
 
