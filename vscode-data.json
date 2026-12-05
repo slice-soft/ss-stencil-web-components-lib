@@ -2602,6 +2602,50 @@
       ]
     },
     {
+      "name": "ss-kbd",
+      "description": {
+        "kind": "markdown",
+        "value": "A key, or a shortcut of several keys, drawn as key caps.\n\nThe text comes from the default slot, or from `keys`, which draws one cap per\nkey with `separator` between them. It renders `<kbd>` elements: a shortcut is\na `<kbd>` holding one `<kbd>` per key, as HTML describes key combinations, so\nthe semantics stay native. The separator is text, so a screen reader reads\n\"Ctrl plus K\".\n\n`pressed` draws the cap pushed down, for live demos."
+      },
+      "attributes": [
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the root."
+        },
+        {
+          "name": "keys",
+          "description": "A shortcut such as `Ctrl+K`, drawn as one cap per key. When set, slotted text is ignored."
+        },
+        {
+          "name": "pressed",
+          "description": "Draws the caps pushed down."
+        },
+        {
+          "name": "separator",
+          "description": "Text drawn between the keys of a shortcut."
+        },
+        {
+          "name": "size",
+          "description": "Size of the caps: sm, md or lg.",
+          "values": [
+            {
+              "name": "lg"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "sm"
+            }
+          ]
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the rendered root."
+        }
+      ]
+    },
+    {
       "name": "ss-label",
       "description": {
         "kind": "markdown",

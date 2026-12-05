@@ -1,0 +1,76 @@
+@use '../../../global/styles/control' as c;
+
+:host {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.ss-kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: c.t(kbd, gap);
+  font-family: c.t(kbd, font-family);
+  font-weight: c.t(kbd, font-weight);
+  line-height: c.t(kbd, line-height);
+  color: c.t(kbd, foreground);
+}
+
+/* The cap: a thicker bottom border is its depth (edge-width). Pressed, it
+   drops to the side border and moves down by the difference, so the top of
+   the cap moves and its base stays put. Its height is fixed (a cap holds one
+   line), so the drop is exact; a min-height would absorb part of it. Moved
+   with an offset, not a transform. */
+.ss-kbd__key {
+  position: relative;
+  inset-block-start: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  background: c.t(kbd, background);
+  border: c.t(kbd, border-width) solid c.t(kbd, border-color);
+  border-block-end-width: c.t(kbd, edge-width);
+  border-radius: c.t(kbd, radius);
+  box-shadow: c.t(kbd, shadow);
+  white-space: nowrap;
+  transition:
+    inset-block-start c.t(kbd, transition-duration) c.t(kbd, transition-easing),
+    border-block-end-width c.t(kbd, transition-duration) c.t(kbd, transition-easing),
+    background-color c.t(kbd, transition-duration) c.t(kbd, transition-easing);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@each $size in sm, md, lg {
+  .ss-kbd--#{$size} {
+    font-size: c.t(kbd, size-#{$size}-font-size);
+
+    .ss-kbd__key {
+      min-inline-size: c.t(kbd, size-#{$size}-min-size);
+      block-size: c.t(kbd, size-#{$size}-min-size);
+      padding: 0 c.t(kbd, size-#{$size}-padding-x);
+    }
+
+    &.ss-kbd--pressed .ss-kbd__key {
+      block-size: calc(#{c.t(kbd, size-#{$size}-min-size)} - #{c.t(kbd, edge-width)} + #{c.t(kbd, border-width)});
+    }
+  }
+}
+
+.ss-kbd--pressed .ss-kbd__key {
+  inset-block-start: calc(#{c.t(kbd, edge-width)} - #{c.t(kbd, border-width)});
+  border-block-end-width: c.t(kbd, border-width);
+  background: c.t(kbd, pressed-background);
+}
+
+.ss-kbd__separator {
+  color: c.t(kbd, separator-color);
+}

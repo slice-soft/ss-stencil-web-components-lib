@@ -7,8 +7,8 @@ Last updated: 2026-11-24 · 87 test suites, 709 tests.
 
 ## What exists
 
-**Atoms (22)** — avatar, badge, button, checkbox, combobox, divider, icon, input,
-label, link, option, progress, radio, select, skeleton, slider, sparkline,
+**Atoms (23)** — avatar, badge, button, checkbox, combobox, divider, icon, input,
+kbd, label, link, option, progress, radio, select, skeleton, slider, sparkline,
 spinner, switch, textarea, tooltip, typography.
 
 **Molecules (22)** — alert, avatar-group, bento, bento-item, breadcrumb,
@@ -21,7 +21,7 @@ dropdown, dropdown-item, modal, nav, nav-item, popover, search-select, tab,
 table, tabs, toast, toaster.
 
 **Shared helpers** — `utils/`: a11y, bytes, children, dismiss, files, focus,
-date, grid, id, options, popup, position, range, roving, scale, series, slot,
+date, grid, id, keys, options, popup, position, range, roving, scale, series, slot,
 style, trend. `types/`: control-events, join, popup, size, typography,
 variant.
 
@@ -83,6 +83,7 @@ variant.
 | 32 | Date picker with time | `time` (single only): a native `<input type="time">` after the date; value `YYYY-MM-DDTHH:mm` like `datetime-local`, empty until both parts exist (the date is kept in `pendingDate` meanwhile), the missing part reported as `customError` unfinished (`incomplete-time-message`). Picking a day keeps the time and focuses the time input when it is empty. `min`/`max` bound the date. Chrome exposes the input as role `InputTime` with spinbutton segments; tests set its value and dispatch input/change, since the segments follow the locale's clock |
 | 33 | Bento tile width, slider color | Issue #119: `ss-bento-item` is a grid of one whose implicit track was `auto`, so a `<pre>` or a long unbroken line sized the tile past its column and over the next one; the track is now `minmax(0, 1fr)`, like `ss-bento`'s columns. Issue #101: the slider's range input set no `color`, so it kept Chrome's built-in one, which is platform-dependent (`#9d968e` on Linux, black on macOS); its border and outline follow as `currentColor`, which is why the slider snapshot failed only on macOS. It inherits the slider's foreground now, and the snapshot holds that |
 | 34 | Card: rel default, lift, spotlight | Issue #121. Most of it already existed (`href`, `target`, `rel`, `ssNavigate`, the hover tint and the focus ring on the card's radius). Added: `rel` defaults to `noopener noreferrer` with `_blank`, as on `ss-button` and `ss-link`; a card with an `href` rises by `card.interactive-hover-lift` (2px) on hover, with `inset-block-start` rather than a transform, since a transformed card would be the containing block of a fixed panel inside it (a dropdown in the footer), and not at all under reduced motion; `spotlight` draws a `card.spotlight-color` highlight (`spotlight-opacity`, `spotlight-size`) that follows the pointer. The highlight is its own `aria-hidden` element, not `::before`, which is the backdrop layer; the pointer position is written to the element (private `--_spotlight-x/y`, not tokens) without a render. Tokens from DS 2.23.0 |
+| 35 | Kbd | Issue #123. `ss-kbd` (atom, shadow): a key from the default slot, or `keys="Ctrl+K"`, one cap per key with `separator` (default `+`) between them. `utils/keys` `parseKeys` splits on `+`; a `+` key is the last part (`Ctrl++`). Renders native `<kbd>`: a shortcut is one `<kbd>` holding a `<kbd>` per key, and the separator is text, so it reads "Ctrl plus K". `size` sm/md/lg, `pressed`. The cap's depth is a thicker bottom border (`kbd.edge-width`). Pressed, the cap drops to `border-width` and moves down by the difference with an offset, not a transform, so its base stays put. Its height is fixed per size (`size-*-min-size`), because a min-height absorbed part of the drop. Snapshot in `src/test/kbd.styles.e2e.ts`. Tokens from DS 2.23.0 |
 
 ## Playground and release readiness
 
