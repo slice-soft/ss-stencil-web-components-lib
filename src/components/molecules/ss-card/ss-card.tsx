@@ -28,6 +28,13 @@ export interface SsCardNavigateEvent {
  * content. A client-side router listens for `ssNavigate` and calls
  * `preventDefault()`; a press with a modifier key is left to the browser.
  *
+ * A card with an `href` rises by `card.interactive-hover-lift` on hover. It
+ * moves with a relative offset, never a transform: a transformed card would
+ * become the containing block of a fixed panel inside it, such as a dropdown
+ * in its footer. Under reduced motion it does not move.
+ *
+ * `spotlight` draws a soft highlight that follows the pointer across the card.
+ *
  * Each region collapses when nothing is slotted into it, so an unused header
  * leaves no gap and draws no divider.
  *
@@ -58,15 +65,18 @@ export class SsCard {
   @Prop() href?: string;
   /** Where the link opens, as on an anchor. */
   @Prop() target?: string;
-  /** Relationship of the linked page, as on an anchor. */
+  /** Relationship of the linked page, as on an anchor; defaults to `noopener noreferrer` when target is `_blank`. */
   @Prop() rel?: string;
   /** Accessible name of the link; by default the header names it, or else the content. */
   @Prop() accessibilityLabel?: string;
+  /** Draws a highlight that follows the pointer across the card. */
+  @Prop() spotlight: boolean = false;
 
   /** Emitted on a plain press of a card with an `href`; cancelable — `preventDefault()` keeps the browser from following the link. */
   @Event({ cancelable: true }) ssNavigate: EventEmitter<SsCardNavigateEvent>;
 
   private link?: HTMLAnchorElement;
+  private container?: HTMLDivElement;
 
   /** Which optional regions currently hold content, tracked through slotchange. */
   @State() filled: Record<string, boolean> = { media: false, header: false, footer: false };
@@ -125,6 +135,23 @@ export class SsCard {
     if (navigate.defaultPrevented) event.preventDefault();
   };
 
+  private get resolvedRel(): string | undefined {
+    if (this.rel) return this.rel;
+    return this.target === '_blank' ? 'noopener noreferrer' : undefined;
+  }
+
+  /**
+   * Written straight to the element rather than through state, so following
+   * the pointer costs no render. Private properties (`--_*`), not tokens:
+   * they are positions, not design decisions.
+   */
+  private handlePointerMove = (event: PointerEvent) => {
+    if (!this.spotlight || !this.container) return;
+    const box = this.container.getBoundingClientRect();
+    this.container.style.setProperty('--_spotlight-x', `${Math.round(event.clientX - box.left)}px`);
+    this.container.style.setProperty('--_spotlight-y', `${Math.round(event.clientY - box.top)}px`);
+  };
+
   private getClasses() {
     const b = 'ss-card';
     return {
@@ -136,19 +163,27 @@ export class SsCard {
       [`${b}--has-header`]: this.filled.header,
       [`${b}--has-footer`]: this.filled.footer,
       [`${b}--interactive`]: !!this.href,
+      [`${b}--spotlight`]: this.spotlight,
     };
   }
 
   render() {
     return (
-      <div id={this.xId} class={this.getClasses()} style={resolveInlineStyles(this.inlineStyles)}>
+      <div
+        ref={el => (this.container = el)}
+        id={this.xId}
+        class={this.getClasses()}
+        style={resolveInlineStyles(this.inlineStyles)}
+        onPointerMove={this.spotlight ? this.handlePointerMove : undefined}
+      >
+        {this.spotlight && <span class="ss-card__spotlight" aria-hidden="true" />}
         {this.href && (
           <a
             ref={el => (this.link = el)}
             class="ss-card__link"
             href={this.href}
             target={this.target}
-            rel={this.rel}
+            rel={this.resolvedRel}
             aria-label={this.accessibilityLabel}
             onClick={this.handleClick}
           />

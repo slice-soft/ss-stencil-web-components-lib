@@ -779,6 +779,11 @@ export namespace Components {
      * The link is named by `accessibility-label`, else by the header, else by the
      * content. A client-side router listens for `ssNavigate` and calls
      * `preventDefault()`; a press with a modifier key is left to the browser.
+     * A card with an `href` rises by `card.interactive-hover-lift` on hover. It
+     * moves with a relative offset, never a transform: a transformed card would
+     * become the containing block of a fixed panel inside it, such as a dropdown
+     * in its footer. Under reduced motion it does not move.
+     * `spotlight` draws a soft highlight that follows the pointer across the card.
      * Each region collapses when nothing is slotted into it, so an unused header
      * leaves no gap and draws no divider.
      */
@@ -811,9 +816,14 @@ export namespace Components {
          */
         "padding": CardPadding;
         /**
-          * Relationship of the linked page, as on an anchor.
+          * Relationship of the linked page, as on an anchor; defaults to `noopener noreferrer` when target is `_blank`.
          */
         "rel"?: string;
+        /**
+          * Draws a highlight that follows the pointer across the card.
+          * @default false
+         */
+        "spotlight": boolean;
         /**
           * Where the link opens, as on an anchor.
          */
@@ -4033,6 +4043,11 @@ declare global {
      * The link is named by `accessibility-label`, else by the header, else by the
      * content. A client-side router listens for `ssNavigate` and calls
      * `preventDefault()`; a press with a modifier key is left to the browser.
+     * A card with an `href` rises by `card.interactive-hover-lift` on hover. It
+     * moves with a relative offset, never a transform: a transformed card would
+     * become the containing block of a fixed panel inside it, such as a dropdown
+     * in its footer. Under reduced motion it does not move.
+     * `spotlight` draws a soft highlight that follows the pointer across the card.
      * Each region collapses when nothing is slotted into it, so an unused header
      * leaves no gap and draws no divider.
      */
@@ -5792,6 +5807,11 @@ declare namespace LocalJSX {
      * The link is named by `accessibility-label`, else by the header, else by the
      * content. A client-side router listens for `ssNavigate` and calls
      * `preventDefault()`; a press with a modifier key is left to the browser.
+     * A card with an `href` rises by `card.interactive-hover-lift` on hover. It
+     * moves with a relative offset, never a transform: a transformed card would
+     * become the containing block of a fixed panel inside it, such as a dropdown
+     * in its footer. Under reduced motion it does not move.
+     * `spotlight` draws a soft highlight that follows the pointer across the card.
      * Each region collapses when nothing is slotted into it, so an unused header
      * leaves no gap and draws no divider.
      */
@@ -5828,9 +5848,14 @@ declare namespace LocalJSX {
          */
         "padding"?: CardPadding;
         /**
-          * Relationship of the linked page, as on an anchor.
+          * Relationship of the linked page, as on an anchor; defaults to `noopener noreferrer` when target is `_blank`.
          */
         "rel"?: string;
+        /**
+          * Draws a highlight that follows the pointer across the card.
+          * @default false
+         */
+        "spotlight"?: boolean;
         /**
           * Where the link opens, as on an anchor.
          */
@@ -9081,6 +9106,7 @@ declare namespace LocalJSX {
         "target": string;
         "rel": string;
         "accessibilityLabel": string;
+        "spotlight": boolean;
     }
     interface SsChartAttributes {
         "xId": string;
@@ -9881,6 +9907,11 @@ declare module "@stencil/core" {
              * The link is named by `accessibility-label`, else by the header, else by the
              * content. A client-side router listens for `ssNavigate` and calls
              * `preventDefault()`; a press with a modifier key is left to the browser.
+             * A card with an `href` rises by `card.interactive-hover-lift` on hover. It
+             * moves with a relative offset, never a transform: a transformed card would
+             * become the containing block of a fixed panel inside it, such as a dropdown
+             * in its footer. Under reduced motion it does not move.
+             * `spotlight` draws a soft highlight that follows the pointer across the card.
              * Each region collapses when nothing is slotted into it, so an unused header
              * leaves no gap and draws no divider.
              */

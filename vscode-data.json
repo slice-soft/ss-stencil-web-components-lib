@@ -1007,7 +1007,7 @@
       "name": "ss-card",
       "description": {
         "kind": "markdown",
-        "value": "A surface that groups related content, with optional media, header and footer\nregions around it.\n\nIt is layout only, unless it has an `href`: then the whole card is one link.\nThe role stays on a real `<a>`, never on the container: the card renders one\nlink and stretches its hit area over itself, so a press anywhere follows it,\nwhile buttons and links inside (`ss-button`, `ss-link`, `ss-dropdown`,\n`ss-popover`, `a`, `button`, or any element marked `data-card-action`) are\nlifted above it and keep doing their own thing. Only elements slotted\ndirectly can be lifted: an action nested in a slotted wrapper needs\n`data-card-action` on the wrapper.\n\nThe link is named by `accessibility-label`, else by the header, else by the\ncontent. A client-side router listens for `ssNavigate` and calls\n`preventDefault()`; a press with a modifier key is left to the browser.\n\nEach region collapses when nothing is slotted into it, so an unused header\nleaves no gap and draws no divider."
+        "value": "A surface that groups related content, with optional media, header and footer\nregions around it.\n\nIt is layout only, unless it has an `href`: then the whole card is one link.\nThe role stays on a real `<a>`, never on the container: the card renders one\nlink and stretches its hit area over itself, so a press anywhere follows it,\nwhile buttons and links inside (`ss-button`, `ss-link`, `ss-dropdown`,\n`ss-popover`, `a`, `button`, or any element marked `data-card-action`) are\nlifted above it and keep doing their own thing. Only elements slotted\ndirectly can be lifted: an action nested in a slotted wrapper needs\n`data-card-action` on the wrapper.\n\nThe link is named by `accessibility-label`, else by the header, else by the\ncontent. A client-side router listens for `ssNavigate` and calls\n`preventDefault()`; a press with a modifier key is left to the browser.\n\nA card with an `href` rises by `card.interactive-hover-lift` on hover. It\nmoves with a relative offset, never a transform: a transformed card would\nbecome the containing block of a fixed panel inside it, such as a dropdown\nin its footer. Under reduced motion it does not move.\n\n`spotlight` draws a soft highlight that follows the pointer across the card.\n\nEach region collapses when nothing is slotted into it, so an unused header\nleaves no gap and draws no divider."
       },
       "attributes": [
         {
@@ -1061,7 +1061,11 @@
         },
         {
           "name": "rel",
-          "description": "Relationship of the linked page, as on an anchor."
+          "description": "Relationship of the linked page, as on an anchor; defaults to `noopener noreferrer` when target is `_blank`."
+        },
+        {
+          "name": "spotlight",
+          "description": "Draws a highlight that follows the pointer across the card."
         },
         {
           "name": "target",

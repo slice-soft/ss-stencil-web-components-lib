@@ -114,14 +114,20 @@
 .ss-card--interactive {
   transition:
     box-shadow c.t(card, transition-duration) c.t(card, transition-easing),
-    border-color c.t(card, transition-duration) c.t(card, transition-easing);
+    border-color c.t(card, transition-duration) c.t(card, transition-easing),
+    inset-block-start c.t(card, transition-duration) c.t(card, transition-easing);
 
   ::slotted(:is(ss-button, ss-link, ss-dropdown, ss-popover, a, button, [data-card-action])) {
     position: relative;
     z-index: 2;
   }
 
+  /* Rises with a relative offset, not a transform: a transformed card would
+     be the containing block of a fixed panel inside it (a footer dropdown). */
+  inset-block-start: 0;
+
   &:hover {
+    inset-block-start: calc(-1 * #{c.t(card, interactive-hover-lift)});
     box-shadow: c.t(card, interactive-hover-shadow);
     border-color: c.t(card, interactive-hover-border-color);
   }
@@ -133,5 +139,33 @@
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+
+    &:hover {
+      inset-block-start: 0;
+    }
   }
+}
+
+/* A highlight that follows the pointer (spotlight). The position comes from
+   the component, written on the element as it moves; before the first move it
+   sits in the middle. It never takes a press. Its own element, not a
+   pseudo-element: ::before is the backdrop layer (backdrop-layer). */
+.ss-card__spotlight {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle c.t(card, spotlight-size) at var(--_spotlight-x, 50%) var(--_spotlight-y, 50%),
+    color-mix(in srgb, #{c.t(card, spotlight-color)} calc(#{c.t(card, spotlight-opacity)} * 100%), transparent),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity c.t(card, transition-duration) c.t(card, transition-easing);
+}
+
+.ss-card--spotlight:hover .ss-card__spotlight {
+  opacity: 1;
 }

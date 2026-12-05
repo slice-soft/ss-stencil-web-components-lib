@@ -250,6 +250,8 @@
   --ss-control-track-width-wide: 176px;
   --ss-control-shadow: none;
   --ss-material-backdrop-filter: none;
+  --ss-card-interactive-hover-lift: 2px; /** How far a card with an href rises on hover. Drawn with relative offset, not transform, so a floating panel inside keeps the viewport as its containing block. */
+  --ss-card-spotlight-size: 320px; /** Radius of the spotlight highlight. */
   --ss-brand-secondary-dark: #0f172a;
   --ss-brand-surface: #111827;
   --ss-brand-surface-alt: #1f2937;
@@ -495,6 +497,7 @@
   --ss-dropdown-backdrop-filter: var(--ss-material-backdrop-filter);
   --ss-empty-state-description-max-width: var(--ss-layout-empty-state-description-max-width);
   --ss-input-shadow: var(--ss-control-shadow);
+  --ss-kbd-shadow: var(--ss-control-shadow);
   --ss-modal-size-xs-max-width: var(--ss-layout-overlay-width-xs);
   --ss-modal-size-sm-max-width: var(--ss-layout-overlay-width-sm);
   --ss-modal-size-md-max-width: var(--ss-layout-overlay-width-md);
@@ -915,6 +918,8 @@
   --ss-card-focus-ring-color: var(--ss-color-ring);
   --ss-card-transition-duration: var(--ss-motion-duration-fast);
   --ss-card-transition-easing: var(--ss-motion-easing-standard);
+  --ss-card-spotlight-color: var(--ss-color-primary); /** Color of the highlight that follows the pointer on a card with spotlight. */
+  --ss-card-spotlight-opacity: var(--ss-control-hover-tint-opacity);
   --ss-chart-font-family: var(--ss-type-family-sans);
   --ss-chart-label-color: var(--ss-color-muted-foreground); /** Axis values and category names. */
   --ss-chart-label-font-size: var(--ss-type-size-xs);
@@ -998,6 +1003,41 @@
   --ss-checkbox-mark-color: var(--ss-color-primary-foreground);
   --ss-checkbox-checked-background: var(--ss-color-primary);
   --ss-checkbox-checkmark-shape: var(--ss-choice-checkmark-shape);
+  --ss-code-background: var(--ss-color-surface);
+  --ss-code-foreground: var(--ss-color-foreground);
+  --ss-code-border-color: var(--ss-color-border);
+  --ss-code-border-width: var(--ss-control-border-width);
+  --ss-code-radius: var(--ss-shape-radius-surface);
+  --ss-code-font-family: var(--ss-type-family-mono);
+  --ss-code-font-size: var(--ss-type-size-sm);
+  --ss-code-line-height: var(--ss-type-line-height-relaxed);
+  --ss-code-padding-x: var(--ss-space-4);
+  --ss-code-padding-y: var(--ss-space-3);
+  --ss-code-header-background: var(--ss-color-surface);
+  --ss-code-header-foreground: var(--ss-color-muted-foreground);
+  --ss-code-header-border-color: var(--ss-color-border);
+  --ss-code-header-font-family: var(--ss-type-family-mono);
+  --ss-code-header-font-size: var(--ss-type-size-xs);
+  --ss-code-header-padding-x: var(--ss-space-4);
+  --ss-code-header-padding-y: var(--ss-space-2);
+  --ss-code-line-number-color: var(--ss-color-muted-foreground);
+  --ss-code-line-number-gap: var(--ss-space-4);
+  --ss-code-highlight-color: var(--ss-color-primary); /** Tint behind a highlighted line, mixed at highlight-opacity. */
+  --ss-code-highlight-opacity: var(--ss-control-hover-tint-opacity);
+  --ss-code-copy-foreground: var(--ss-color-muted-foreground);
+  --ss-code-copy-hover-foreground: var(--ss-color-foreground);
+  --ss-code-copy-hover-background: var(--ss-color-secondary);
+  --ss-code-copy-font-size: var(--ss-type-size-xs);
+  --ss-code-copy-padding-x: var(--ss-space-2);
+  --ss-code-copy-padding-y: var(--ss-space-1);
+  --ss-code-copy-radius: var(--ss-shape-radius-subtle);
+  --ss-code-copy-gap: var(--ss-space-1);
+  --ss-code-copy-icon-size: var(--ss-control-icon-size);
+  --ss-code-focus-ring-width: var(--ss-control-focus-ring-width);
+  --ss-code-focus-ring-offset: var(--ss-control-focus-ring-offset);
+  --ss-code-focus-ring-color: var(--ss-color-ring);
+  --ss-code-transition-duration: var(--ss-motion-duration-fast);
+  --ss-code-transition-easing: var(--ss-motion-easing-standard);
   --ss-combobox-font-family: var(--ss-control-font-family);
   --ss-combobox-font-size: var(--ss-control-size-sm-font-size);
   --ss-combobox-foreground: var(--ss-color-foreground);
@@ -1317,6 +1357,29 @@
   --ss-input-clear-color: var(--ss-color-muted-foreground);
   --ss-input-clear-hover-color: var(--ss-color-foreground);
   --ss-input-clear-size: var(--ss-control-icon-size);
+  --ss-kbd-font-family: var(--ss-type-family-mono);
+  --ss-kbd-font-weight: var(--ss-type-weight-medium);
+  --ss-kbd-line-height: var(--ss-type-line-height-none);
+  --ss-kbd-foreground: var(--ss-color-foreground);
+  --ss-kbd-background: var(--ss-color-surface);
+  --ss-kbd-border-color: var(--ss-color-border);
+  --ss-kbd-border-width: var(--ss-control-border-width);
+  --ss-kbd-edge-width: var(--ss-space-1); /** Bottom border of a key at rest, the depth of the cap. A pressed key drops to border-width. */
+  --ss-kbd-radius: var(--ss-shape-radius-subtle);
+  --ss-kbd-pressed-background: var(--ss-color-muted);
+  --ss-kbd-separator-color: var(--ss-color-muted-foreground);
+  --ss-kbd-gap: var(--ss-space-1);
+  --ss-kbd-transition-duration: var(--ss-motion-duration-fast);
+  --ss-kbd-transition-easing: var(--ss-motion-easing-standard);
+  --ss-kbd-size-sm-font-size: var(--ss-type-size-xs);
+  --ss-kbd-size-sm-min-size: var(--ss-space-5);
+  --ss-kbd-size-sm-padding-x: var(--ss-space-1);
+  --ss-kbd-size-md-font-size: var(--ss-type-size-sm);
+  --ss-kbd-size-md-min-size: var(--ss-space-6);
+  --ss-kbd-size-md-padding-x: var(--ss-space-2);
+  --ss-kbd-size-lg-font-size: var(--ss-type-size-base);
+  --ss-kbd-size-lg-min-size: var(--ss-space-8);
+  --ss-kbd-size-lg-padding-x: var(--ss-space-2);
   --ss-label-font-family: var(--ss-control-font-family);
   --ss-label-font-size: var(--ss-choice-size-md-font-size);
   --ss-label-line-height: var(--ss-control-line-height);
@@ -1357,6 +1420,8 @@
   --ss-link-error-accent: var(--ss-color-error);
   --ss-link-destructive-accent: var(--ss-color-destructive);
   --ss-link-info-accent: var(--ss-color-info);
+  --ss-marquee-gap: var(--ss-space-8); /** Space between items, and between the end of the strip and its repeat. */
+  --ss-marquee-fade-width: var(--ss-space-12); /** Width of the masked fade at each edge; zero for hard edges. */
   --ss-modal-backdrop-z-index: var(--ss-layout-layer-overlay);
   --ss-modal-backdrop-color: var(--ss-color-foreground);
   --ss-modal-backdrop-opacity: var(--ss-layout-overlay-backdrop-opacity);
@@ -2127,6 +2192,8 @@
 
 :where([data-theme], [data-style]) {
   --ss-material-backdrop-filter: none;
+  --ss-card-interactive-hover-lift: 2px; /** How far a card with an href rises on hover. Drawn with relative offset, not transform, so a floating panel inside keeps the viewport as its containing block. */
+  --ss-card-spotlight-size: 320px; /** Radius of the spotlight highlight. */
   --ss-bento-row-min-height: var(--ss-layout-bento-row-min-height);
   --ss-bento-min-item-width: var(--ss-layout-bento-min-item-width);
   --ss-button-shadow: var(--ss-control-shadow);
@@ -2158,6 +2225,7 @@
   --ss-dropdown-backdrop-filter: var(--ss-material-backdrop-filter);
   --ss-empty-state-description-max-width: var(--ss-layout-empty-state-description-max-width);
   --ss-input-shadow: var(--ss-control-shadow);
+  --ss-kbd-shadow: var(--ss-control-shadow);
   --ss-modal-size-xs-max-width: var(--ss-layout-overlay-width-xs);
   --ss-modal-size-sm-max-width: var(--ss-layout-overlay-width-sm);
   --ss-modal-size-md-max-width: var(--ss-layout-overlay-width-md);
@@ -2516,6 +2584,8 @@
   --ss-card-focus-ring-color: var(--ss-color-ring);
   --ss-card-transition-duration: var(--ss-motion-duration-fast);
   --ss-card-transition-easing: var(--ss-motion-easing-standard);
+  --ss-card-spotlight-color: var(--ss-color-primary); /** Color of the highlight that follows the pointer on a card with spotlight. */
+  --ss-card-spotlight-opacity: var(--ss-control-hover-tint-opacity);
   --ss-chart-font-family: var(--ss-type-family-sans);
   --ss-chart-label-color: var(--ss-color-muted-foreground); /** Axis values and category names. */
   --ss-chart-label-font-size: var(--ss-type-size-xs);
@@ -2599,6 +2669,41 @@
   --ss-checkbox-mark-color: var(--ss-color-primary-foreground);
   --ss-checkbox-checked-background: var(--ss-color-primary);
   --ss-checkbox-checkmark-shape: var(--ss-choice-checkmark-shape);
+  --ss-code-background: var(--ss-color-surface);
+  --ss-code-foreground: var(--ss-color-foreground);
+  --ss-code-border-color: var(--ss-color-border);
+  --ss-code-border-width: var(--ss-control-border-width);
+  --ss-code-radius: var(--ss-shape-radius-surface);
+  --ss-code-font-family: var(--ss-type-family-mono);
+  --ss-code-font-size: var(--ss-type-size-sm);
+  --ss-code-line-height: var(--ss-type-line-height-relaxed);
+  --ss-code-padding-x: var(--ss-space-4);
+  --ss-code-padding-y: var(--ss-space-3);
+  --ss-code-header-background: var(--ss-color-surface);
+  --ss-code-header-foreground: var(--ss-color-muted-foreground);
+  --ss-code-header-border-color: var(--ss-color-border);
+  --ss-code-header-font-family: var(--ss-type-family-mono);
+  --ss-code-header-font-size: var(--ss-type-size-xs);
+  --ss-code-header-padding-x: var(--ss-space-4);
+  --ss-code-header-padding-y: var(--ss-space-2);
+  --ss-code-line-number-color: var(--ss-color-muted-foreground);
+  --ss-code-line-number-gap: var(--ss-space-4);
+  --ss-code-highlight-color: var(--ss-color-primary); /** Tint behind a highlighted line, mixed at highlight-opacity. */
+  --ss-code-highlight-opacity: var(--ss-control-hover-tint-opacity);
+  --ss-code-copy-foreground: var(--ss-color-muted-foreground);
+  --ss-code-copy-hover-foreground: var(--ss-color-foreground);
+  --ss-code-copy-hover-background: var(--ss-color-secondary);
+  --ss-code-copy-font-size: var(--ss-type-size-xs);
+  --ss-code-copy-padding-x: var(--ss-space-2);
+  --ss-code-copy-padding-y: var(--ss-space-1);
+  --ss-code-copy-radius: var(--ss-shape-radius-subtle);
+  --ss-code-copy-gap: var(--ss-space-1);
+  --ss-code-copy-icon-size: var(--ss-control-icon-size);
+  --ss-code-focus-ring-width: var(--ss-control-focus-ring-width);
+  --ss-code-focus-ring-offset: var(--ss-control-focus-ring-offset);
+  --ss-code-focus-ring-color: var(--ss-color-ring);
+  --ss-code-transition-duration: var(--ss-motion-duration-fast);
+  --ss-code-transition-easing: var(--ss-motion-easing-standard);
   --ss-combobox-font-family: var(--ss-control-font-family);
   --ss-combobox-font-size: var(--ss-control-size-sm-font-size);
   --ss-combobox-foreground: var(--ss-color-foreground);
@@ -2918,6 +3023,29 @@
   --ss-input-clear-color: var(--ss-color-muted-foreground);
   --ss-input-clear-hover-color: var(--ss-color-foreground);
   --ss-input-clear-size: var(--ss-control-icon-size);
+  --ss-kbd-font-family: var(--ss-type-family-mono);
+  --ss-kbd-font-weight: var(--ss-type-weight-medium);
+  --ss-kbd-line-height: var(--ss-type-line-height-none);
+  --ss-kbd-foreground: var(--ss-color-foreground);
+  --ss-kbd-background: var(--ss-color-surface);
+  --ss-kbd-border-color: var(--ss-color-border);
+  --ss-kbd-border-width: var(--ss-control-border-width);
+  --ss-kbd-edge-width: var(--ss-space-1); /** Bottom border of a key at rest, the depth of the cap. A pressed key drops to border-width. */
+  --ss-kbd-radius: var(--ss-shape-radius-subtle);
+  --ss-kbd-pressed-background: var(--ss-color-muted);
+  --ss-kbd-separator-color: var(--ss-color-muted-foreground);
+  --ss-kbd-gap: var(--ss-space-1);
+  --ss-kbd-transition-duration: var(--ss-motion-duration-fast);
+  --ss-kbd-transition-easing: var(--ss-motion-easing-standard);
+  --ss-kbd-size-sm-font-size: var(--ss-type-size-xs);
+  --ss-kbd-size-sm-min-size: var(--ss-space-5);
+  --ss-kbd-size-sm-padding-x: var(--ss-space-1);
+  --ss-kbd-size-md-font-size: var(--ss-type-size-sm);
+  --ss-kbd-size-md-min-size: var(--ss-space-6);
+  --ss-kbd-size-md-padding-x: var(--ss-space-2);
+  --ss-kbd-size-lg-font-size: var(--ss-type-size-base);
+  --ss-kbd-size-lg-min-size: var(--ss-space-8);
+  --ss-kbd-size-lg-padding-x: var(--ss-space-2);
   --ss-label-font-family: var(--ss-control-font-family);
   --ss-label-font-size: var(--ss-choice-size-md-font-size);
   --ss-label-line-height: var(--ss-control-line-height);
@@ -2958,6 +3086,8 @@
   --ss-link-error-accent: var(--ss-color-error);
   --ss-link-destructive-accent: var(--ss-color-destructive);
   --ss-link-info-accent: var(--ss-color-info);
+  --ss-marquee-gap: var(--ss-space-8); /** Space between items, and between the end of the strip and its repeat. */
+  --ss-marquee-fade-width: var(--ss-space-12); /** Width of the masked fade at each edge; zero for hard edges. */
   --ss-modal-backdrop-z-index: var(--ss-layout-layer-overlay);
   --ss-modal-backdrop-color: var(--ss-color-foreground);
   --ss-modal-backdrop-opacity: var(--ss-layout-overlay-backdrop-opacity);
