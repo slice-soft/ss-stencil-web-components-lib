@@ -35,6 +35,7 @@ import { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-fil
 import { FileStatus, SsFileItemRemoveEvent } from "./components/molecules/ss-file-item/ss-file-item";
 import { IconSize } from "./components/atoms/ss-icon/ss-icon";
 import { SsInputType } from "./components/atoms/ss-input/ss-input";
+import { KbdSize } from "./components/atoms/ss-kbd/ss-kbd";
 import { LinkSize as LinkSize1, LinkTarget as LinkTarget1, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
 import { SsModalOpenChangeEvent } from "./components/organisms/ss-modal/ss-modal";
 import { Orientation } from "./utils/roving";
@@ -95,6 +96,7 @@ export { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-fil
 export { FileStatus, SsFileItemRemoveEvent } from "./components/molecules/ss-file-item/ss-file-item";
 export { IconSize } from "./components/atoms/ss-icon/ss-icon";
 export { SsInputType } from "./components/atoms/ss-input/ss-input";
+export { KbdSize } from "./components/atoms/ss-kbd/ss-kbd";
 export { LinkSize as LinkSize1, LinkTarget as LinkTarget1, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
 export { SsModalOpenChangeEvent } from "./components/organisms/ss-modal/ss-modal";
 export { Orientation } from "./utils/roving";
@@ -1883,6 +1885,44 @@ export namespace Components {
         "size": Size;
         /**
           * Id applied to the rendered container.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A key, or a shortcut of several keys, drawn as key caps.
+     * The text comes from the default slot, or from `keys`, which draws one cap per
+     * key with `separator` between them. It renders `<kbd>` elements: a shortcut is
+     * a `<kbd>` holding one `<kbd>` per key, as HTML describes key combinations, so
+     * the semantics stay native. The separator is text, so a screen reader reads
+     * "Ctrl plus K".
+     * `pressed` draws the cap pushed down, for live demos.
+     */
+    interface SsKbd {
+        /**
+          * Inline CSS styles applied to the root.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * A shortcut such as `Ctrl+K`, drawn as one cap per key. When set, slotted text is ignored.
+         */
+        "keys"?: string;
+        /**
+          * Draws the caps pushed down.
+          * @default false
+         */
+        "pressed": boolean;
+        /**
+          * Text drawn between the keys of a shortcut.
+          * @default '+'
+         */
+        "separator": string;
+        /**
+          * Size of the caps: sm, md or lg.
+          * @default 'md'
+         */
+        "size": KbdSize;
+        /**
+          * Id applied to the rendered root.
          */
         "xId"?: string;
     }
@@ -4384,6 +4424,21 @@ declare global {
         prototype: HTMLSsInputGroupElement;
         new (): HTMLSsInputGroupElement;
     };
+    /**
+     * A key, or a shortcut of several keys, drawn as key caps.
+     * The text comes from the default slot, or from `keys`, which draws one cap per
+     * key with `separator` between them. It renders `<kbd>` elements: a shortcut is
+     * a `<kbd>` holding one `<kbd>` per key, as HTML describes key combinations, so
+     * the semantics stay native. The separator is text, so a screen reader reads
+     * "Ctrl plus K".
+     * `pressed` draws the cap pushed down, for live demos.
+     */
+    interface HTMLSsKbdElement extends Components.SsKbd, HTMLStencilElement {
+    }
+    var HTMLSsKbdElement: {
+        prototype: HTMLSsKbdElement;
+        new (): HTMLSsKbdElement;
+    };
     interface HTMLSsLabelElement extends Components.SsLabel, HTMLStencilElement {
     }
     var HTMLSsLabelElement: {
@@ -5092,6 +5147,7 @@ declare global {
         "ss-icon": HTMLSsIconElement;
         "ss-input": HTMLSsInputElement;
         "ss-input-group": HTMLSsInputGroupElement;
+        "ss-kbd": HTMLSsKbdElement;
         "ss-label": HTMLSsLabelElement;
         "ss-link": HTMLSsLinkElement;
         "ss-modal": HTMLSsModalElement;
@@ -7007,6 +7063,44 @@ declare namespace LocalJSX {
         "size"?: Size;
         /**
           * Id applied to the rendered container.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A key, or a shortcut of several keys, drawn as key caps.
+     * The text comes from the default slot, or from `keys`, which draws one cap per
+     * key with `separator` between them. It renders `<kbd>` elements: a shortcut is
+     * a `<kbd>` holding one `<kbd>` per key, as HTML describes key combinations, so
+     * the semantics stay native. The separator is text, so a screen reader reads
+     * "Ctrl plus K".
+     * `pressed` draws the cap pushed down, for live demos.
+     */
+    interface SsKbd {
+        /**
+          * Inline CSS styles applied to the root.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * A shortcut such as `Ctrl+K`, drawn as one cap per key. When set, slotted text is ignored.
+         */
+        "keys"?: string;
+        /**
+          * Draws the caps pushed down.
+          * @default false
+         */
+        "pressed"?: boolean;
+        /**
+          * Text drawn between the keys of a shortcut.
+          * @default '+'
+         */
+        "separator"?: string;
+        /**
+          * Size of the caps: sm, md or lg.
+          * @default 'md'
+         */
+        "size"?: KbdSize;
+        /**
+          * Id applied to the rendered root.
          */
         "xId"?: string;
     }
@@ -9339,6 +9433,14 @@ declare namespace LocalJSX {
         "fullWidth": boolean;
         "inlineStyles": InlineStyles;
     }
+    interface SsKbdAttributes {
+        "xId": string;
+        "keys": string;
+        "separator": string;
+        "size": KbdSize;
+        "pressed": boolean;
+        "inlineStyles": InlineStyles;
+    }
     interface SsLabelAttributes {
         "xId": string;
         "htmlFor": string;
@@ -9748,6 +9850,7 @@ declare namespace LocalJSX {
         "ss-icon": Omit<SsIcon, keyof SsIconAttributes> & { [K in keyof SsIcon & keyof SsIconAttributes]?: SsIcon[K] } & { [K in keyof SsIcon & keyof SsIconAttributes as `attr:${K}`]?: SsIconAttributes[K] } & { [K in keyof SsIcon & keyof SsIconAttributes as `prop:${K}`]?: SsIcon[K] };
         "ss-input": Omit<SsInput, keyof SsInputAttributes> & { [K in keyof SsInput & keyof SsInputAttributes]?: SsInput[K] } & { [K in keyof SsInput & keyof SsInputAttributes as `attr:${K}`]?: SsInputAttributes[K] } & { [K in keyof SsInput & keyof SsInputAttributes as `prop:${K}`]?: SsInput[K] };
         "ss-input-group": Omit<SsInputGroup, keyof SsInputGroupAttributes> & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes]?: SsInputGroup[K] } & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes as `attr:${K}`]?: SsInputGroupAttributes[K] } & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes as `prop:${K}`]?: SsInputGroup[K] };
+        "ss-kbd": Omit<SsKbd, keyof SsKbdAttributes> & { [K in keyof SsKbd & keyof SsKbdAttributes]?: SsKbd[K] } & { [K in keyof SsKbd & keyof SsKbdAttributes as `attr:${K}`]?: SsKbdAttributes[K] } & { [K in keyof SsKbd & keyof SsKbdAttributes as `prop:${K}`]?: SsKbd[K] };
         "ss-label": Omit<SsLabel, keyof SsLabelAttributes> & { [K in keyof SsLabel & keyof SsLabelAttributes]?: SsLabel[K] } & { [K in keyof SsLabel & keyof SsLabelAttributes as `attr:${K}`]?: SsLabelAttributes[K] } & { [K in keyof SsLabel & keyof SsLabelAttributes as `prop:${K}`]?: SsLabel[K] };
         "ss-link": Omit<SsLink, keyof SsLinkAttributes> & { [K in keyof SsLink & keyof SsLinkAttributes]?: SsLink[K] } & { [K in keyof SsLink & keyof SsLinkAttributes as `attr:${K}`]?: SsLinkAttributes[K] } & { [K in keyof SsLink & keyof SsLinkAttributes as `prop:${K}`]?: SsLink[K] };
         "ss-modal": Omit<SsModal, keyof SsModalAttributes> & { [K in keyof SsModal & keyof SsModalAttributes]?: SsModal[K] } & { [K in keyof SsModal & keyof SsModalAttributes as `attr:${K}`]?: SsModalAttributes[K] } & { [K in keyof SsModal & keyof SsModalAttributes as `prop:${K}`]?: SsModal[K] };
@@ -10043,6 +10146,16 @@ declare module "@stencil/core" {
              * is also why the addon, not the control, is what this component draws.
              */
             "ss-input-group": LocalJSX.IntrinsicElements["ss-input-group"] & JSXBase.HTMLAttributes<HTMLSsInputGroupElement>;
+            /**
+             * A key, or a shortcut of several keys, drawn as key caps.
+             * The text comes from the default slot, or from `keys`, which draws one cap per
+             * key with `separator` between them. It renders `<kbd>` elements: a shortcut is
+             * a `<kbd>` holding one `<kbd>` per key, as HTML describes key combinations, so
+             * the semantics stay native. The separator is text, so a screen reader reads
+             * "Ctrl plus K".
+             * `pressed` draws the cap pushed down, for live demos.
+             */
+            "ss-kbd": LocalJSX.IntrinsicElements["ss-kbd"] & JSXBase.HTMLAttributes<HTMLSsKbdElement>;
             "ss-label": LocalJSX.IntrinsicElements["ss-label"] & JSXBase.HTMLAttributes<HTMLSsLabelElement>;
             "ss-link": LocalJSX.IntrinsicElements["ss-link"] & JSXBase.HTMLAttributes<HTMLSsLinkElement>;
             /**
