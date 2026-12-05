@@ -335,6 +335,16 @@ instead — the `has` trap is not instrumented.
   made that way passes or fails on a page nobody will see — the modal's
   centring transform was itself invalid without tokens, so the damage it did to
   fixed descendants never showed. Call `useTokens(page)` before measuring.
+- **The test browser cannot hover, as media queries see it.**
+  chrome-headless-shell matches `(hover: none)` and not `(hover: hover)` or
+  `(any-hover: hover)`, and `emulateMediaFeatures` rejects `hover`
+  ("Unsupported media feature"). `page.hover()` still sets `:hover`. A rule
+  gated on a hover-capable device is never exercised in e2e: test the
+  `(hover: none)` branch, and keep the hover-only branch small enough to read.
+- **A module with `@Component` exports only the class.** Stencil refuses to
+  build a component file with any other value export ("modules using
+  @Component() can only have a single export"); types are fine. A helper the
+  spec also tests goes in `utils/` (`utils/keys`, `utils/code`).
 - **`axNodeByRole` takes the first node with the role.** On a page with several
   buttons that is whichever comes first, not the one under test. Use
   `axNodeNamed` to pick by accessible name.

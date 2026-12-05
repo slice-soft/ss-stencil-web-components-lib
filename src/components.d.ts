@@ -23,6 +23,7 @@ import { CardAppearance, CardPadding, SsCardNavigateEvent } from "./components/m
 import { ChartSeries, ChartSize, ChartType } from "./components/organisms/ss-chart/ss-chart";
 import { InputAppearance, SsCheckedChangeEvent, SsInputValueEvent } from "./types/control-events";
 import { CheckboxGroupOrientation, SsCheckboxGroupChangeEvent } from "./components/molecules/ss-checkbox-group/ss-checkbox-group";
+import { SsCodeCopyEvent } from "./components/molecules/ss-code/ss-code";
 import { CalendarMode as CalendarMode1, SsCalendarChangeEvent as SsCalendarChangeEvent1 } from "./components/molecules/ss-calendar/ss-calendar";
 import { DividerOrientation, DividerSpacing } from "./components/atoms/ss-divider/ss-divider";
 import { DrawerPlacement, SsDrawerOpenChangeEvent } from "./components/organisms/ss-drawer/ss-drawer";
@@ -84,6 +85,7 @@ export { CardAppearance, CardPadding, SsCardNavigateEvent } from "./components/m
 export { ChartSeries, ChartSize, ChartType } from "./components/organisms/ss-chart/ss-chart";
 export { InputAppearance, SsCheckedChangeEvent, SsInputValueEvent } from "./types/control-events";
 export { CheckboxGroupOrientation, SsCheckboxGroupChangeEvent } from "./components/molecules/ss-checkbox-group/ss-checkbox-group";
+export { SsCodeCopyEvent } from "./components/molecules/ss-code/ss-code";
 export { CalendarMode as CalendarMode1, SsCalendarChangeEvent as SsCalendarChangeEvent1 } from "./components/molecules/ss-calendar/ss-calendar";
 export { DividerOrientation, DividerSpacing } from "./components/atoms/ss-divider/ss-divider";
 export { DrawerPlacement, SsDrawerOpenChangeEvent } from "./components/organisms/ss-drawer/ss-drawer";
@@ -1056,6 +1058,80 @@ export namespace Components {
         "value": string[];
         /**
           * Id of the container; also the seed for the generated message ids.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A block of code, with an optional header (file name or language), a copy
+     * button, line numbers and highlighted lines.
+     * The code comes from `code`, or from the default slot. Plain text, from
+     * either, is drawn by the component one line at a time: the blank lines
+     * around it and the indentation every line shares are removed, line numbers
+     * and highlights follow each line even when `wrap` breaks it, and a
+     * highlighted line is marked for assistive technology.
+     * There is no syntax highlighting here. A page that highlights code passes
+     * the highlighted markup (spans with classes) in the default slot; it stays
+     * in the page, so the page's own stylesheet colors it, and it is shown as
+     * given, so write it without leading blank lines. Line numbers and highlights
+     * are then drawn beside and behind it, one per line height: with `wrap` a
+     * long line takes more than one, and they no longer line up.
+     * The copy button copies the text as shown (without line numbers), emits
+     * `ssCopy` and says `copied-label` for two seconds. With no header it sits
+     * over the code's top corner and shows while the block is hovered or holds
+     * focus (always, on a device that cannot hover).
+     */
+    interface SsCode {
+        /**
+          * Accessible name of the scrollable code region; by default the file name, else the language, else "Code".
+         */
+        "accessibilityLabel"?: string;
+        /**
+          * The code, as text. When set, slotted content is ignored.
+         */
+        "code"?: string;
+        /**
+          * Text of the copy button after a copy, and what is announced.
+          * @default 'Copied'
+         */
+        "copiedLabel": string;
+        /**
+          * Text of the copy button.
+          * @default 'Copy'
+         */
+        "copyLabel": string;
+        /**
+          * Shows a button that copies the code.
+          * @default true
+         */
+        "copyable": boolean;
+        /**
+          * File name shown in the header, in place of the language.
+         */
+        "filename"?: string;
+        /**
+          * Lines to highlight, such as `2,4-5`.
+         */
+        "highlightLines"?: string;
+        /**
+          * Inline CSS styles applied to the root.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Language label shown in the header, such as `gdscript`, `cfg` or `sh`.
+         */
+        "language"?: string;
+        /**
+          * Numbers the lines.
+          * @default false
+         */
+        "lineNumbers": boolean;
+        /**
+          * Wraps long lines instead of scrolling sideways.
+          * @default false
+         */
+        "wrap": boolean;
+        /**
+          * Id applied to the rendered root.
          */
         "xId"?: string;
     }
@@ -3716,6 +3792,10 @@ export interface SsCheckboxGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSsCheckboxGroupElement;
 }
+export interface SsCodeCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSsCodeElement;
+}
 export interface SsComboboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSsComboboxElement;
@@ -4173,6 +4253,42 @@ declare global {
     var HTMLSsCheckboxGroupElement: {
         prototype: HTMLSsCheckboxGroupElement;
         new (): HTMLSsCheckboxGroupElement;
+    };
+    interface HTMLSsCodeElementEventMap {
+        "ssCopy": SsCodeCopyEvent;
+    }
+    /**
+     * A block of code, with an optional header (file name or language), a copy
+     * button, line numbers and highlighted lines.
+     * The code comes from `code`, or from the default slot. Plain text, from
+     * either, is drawn by the component one line at a time: the blank lines
+     * around it and the indentation every line shares are removed, line numbers
+     * and highlights follow each line even when `wrap` breaks it, and a
+     * highlighted line is marked for assistive technology.
+     * There is no syntax highlighting here. A page that highlights code passes
+     * the highlighted markup (spans with classes) in the default slot; it stays
+     * in the page, so the page's own stylesheet colors it, and it is shown as
+     * given, so write it without leading blank lines. Line numbers and highlights
+     * are then drawn beside and behind it, one per line height: with `wrap` a
+     * long line takes more than one, and they no longer line up.
+     * The copy button copies the text as shown (without line numbers), emits
+     * `ssCopy` and says `copied-label` for two seconds. With no header it sits
+     * over the code's top corner and shows while the block is hovered or holds
+     * focus (always, on a device that cannot hover).
+     */
+    interface HTMLSsCodeElement extends Components.SsCode, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSsCodeElementEventMap>(type: K, listener: (this: HTMLSsCodeElement, ev: SsCodeCustomEvent<HTMLSsCodeElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSsCodeElementEventMap>(type: K, listener: (this: HTMLSsCodeElement, ev: SsCodeCustomEvent<HTMLSsCodeElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSsCodeElement: {
+        prototype: HTMLSsCodeElement;
+        new (): HTMLSsCodeElement;
     };
     interface HTMLSsComboboxElementEventMap {
         "ssInput": SsInputValueEvent;
@@ -5134,6 +5250,7 @@ declare global {
         "ss-chart": HTMLSsChartElement;
         "ss-checkbox": HTMLSsCheckboxElement;
         "ss-checkbox-group": HTMLSsCheckboxGroupElement;
+        "ss-code": HTMLSsCodeElement;
         "ss-combobox": HTMLSsComboboxElement;
         "ss-date-picker": HTMLSsDatePickerElement;
         "ss-divider": HTMLSsDividerElement;
@@ -6166,6 +6283,84 @@ declare namespace LocalJSX {
         "value"?: string[];
         /**
           * Id of the container; also the seed for the generated message ids.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A block of code, with an optional header (file name or language), a copy
+     * button, line numbers and highlighted lines.
+     * The code comes from `code`, or from the default slot. Plain text, from
+     * either, is drawn by the component one line at a time: the blank lines
+     * around it and the indentation every line shares are removed, line numbers
+     * and highlights follow each line even when `wrap` breaks it, and a
+     * highlighted line is marked for assistive technology.
+     * There is no syntax highlighting here. A page that highlights code passes
+     * the highlighted markup (spans with classes) in the default slot; it stays
+     * in the page, so the page's own stylesheet colors it, and it is shown as
+     * given, so write it without leading blank lines. Line numbers and highlights
+     * are then drawn beside and behind it, one per line height: with `wrap` a
+     * long line takes more than one, and they no longer line up.
+     * The copy button copies the text as shown (without line numbers), emits
+     * `ssCopy` and says `copied-label` for two seconds. With no header it sits
+     * over the code's top corner and shows while the block is hovered or holds
+     * focus (always, on a device that cannot hover).
+     */
+    interface SsCode {
+        /**
+          * Accessible name of the scrollable code region; by default the file name, else the language, else "Code".
+         */
+        "accessibilityLabel"?: string;
+        /**
+          * The code, as text. When set, slotted content is ignored.
+         */
+        "code"?: string;
+        /**
+          * Text of the copy button after a copy, and what is announced.
+          * @default 'Copied'
+         */
+        "copiedLabel"?: string;
+        /**
+          * Text of the copy button.
+          * @default 'Copy'
+         */
+        "copyLabel"?: string;
+        /**
+          * Shows a button that copies the code.
+          * @default true
+         */
+        "copyable"?: boolean;
+        /**
+          * File name shown in the header, in place of the language.
+         */
+        "filename"?: string;
+        /**
+          * Lines to highlight, such as `2,4-5`.
+         */
+        "highlightLines"?: string;
+        /**
+          * Inline CSS styles applied to the root.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Language label shown in the header, such as `gdscript`, `cfg` or `sh`.
+         */
+        "language"?: string;
+        /**
+          * Numbers the lines.
+          * @default false
+         */
+        "lineNumbers"?: boolean;
+        /**
+          * Emitted after the code was copied to the clipboard.
+         */
+        "onSsCopy"?: (event: SsCodeCustomEvent<SsCodeCopyEvent>) => void;
+        /**
+          * Wraps long lines instead of scrolling sideways.
+          * @default false
+         */
+        "wrap"?: boolean;
+        /**
+          * Id applied to the rendered root.
          */
         "xId"?: string;
     }
@@ -9247,6 +9442,20 @@ declare namespace LocalJSX {
         "selectAllLabel": string;
         "inlineStyles": InlineStyles;
     }
+    interface SsCodeAttributes {
+        "xId": string;
+        "code": string;
+        "language": string;
+        "filename": string;
+        "copyable": boolean;
+        "copyLabel": string;
+        "copiedLabel": string;
+        "wrap": boolean;
+        "lineNumbers": boolean;
+        "highlightLines": string;
+        "accessibilityLabel": string;
+        "inlineStyles": InlineStyles;
+    }
     interface SsComboboxAttributes {
         "xId": string;
         "name": string;
@@ -9837,6 +10046,7 @@ declare namespace LocalJSX {
         "ss-chart": Omit<SsChart, keyof SsChartAttributes> & { [K in keyof SsChart & keyof SsChartAttributes]?: SsChart[K] } & { [K in keyof SsChart & keyof SsChartAttributes as `attr:${K}`]?: SsChartAttributes[K] } & { [K in keyof SsChart & keyof SsChartAttributes as `prop:${K}`]?: SsChart[K] };
         "ss-checkbox": Omit<SsCheckbox, keyof SsCheckboxAttributes> & { [K in keyof SsCheckbox & keyof SsCheckboxAttributes]?: SsCheckbox[K] } & { [K in keyof SsCheckbox & keyof SsCheckboxAttributes as `attr:${K}`]?: SsCheckboxAttributes[K] } & { [K in keyof SsCheckbox & keyof SsCheckboxAttributes as `prop:${K}`]?: SsCheckbox[K] };
         "ss-checkbox-group": Omit<SsCheckboxGroup, keyof SsCheckboxGroupAttributes> & { [K in keyof SsCheckboxGroup & keyof SsCheckboxGroupAttributes]?: SsCheckboxGroup[K] } & { [K in keyof SsCheckboxGroup & keyof SsCheckboxGroupAttributes as `attr:${K}`]?: SsCheckboxGroupAttributes[K] } & { [K in keyof SsCheckboxGroup & keyof SsCheckboxGroupAttributes as `prop:${K}`]?: SsCheckboxGroup[K] };
+        "ss-code": Omit<SsCode, keyof SsCodeAttributes> & { [K in keyof SsCode & keyof SsCodeAttributes]?: SsCode[K] } & { [K in keyof SsCode & keyof SsCodeAttributes as `attr:${K}`]?: SsCodeAttributes[K] } & { [K in keyof SsCode & keyof SsCodeAttributes as `prop:${K}`]?: SsCode[K] };
         "ss-combobox": Omit<SsCombobox, keyof SsComboboxAttributes> & { [K in keyof SsCombobox & keyof SsComboboxAttributes]?: SsCombobox[K] } & { [K in keyof SsCombobox & keyof SsComboboxAttributes as `attr:${K}`]?: SsComboboxAttributes[K] } & { [K in keyof SsCombobox & keyof SsComboboxAttributes as `prop:${K}`]?: SsCombobox[K] };
         "ss-date-picker": Omit<SsDatePicker, keyof SsDatePickerAttributes> & { [K in keyof SsDatePicker & keyof SsDatePickerAttributes]?: SsDatePicker[K] } & { [K in keyof SsDatePicker & keyof SsDatePickerAttributes as `attr:${K}`]?: SsDatePickerAttributes[K] } & { [K in keyof SsDatePicker & keyof SsDatePickerAttributes as `prop:${K}`]?: SsDatePicker[K] };
         "ss-divider": Omit<SsDivider, keyof SsDividerAttributes> & { [K in keyof SsDivider & keyof SsDividerAttributes]?: SsDivider[K] } & { [K in keyof SsDivider & keyof SsDividerAttributes as `attr:${K}`]?: SsDividerAttributes[K] } & { [K in keyof SsDivider & keyof SsDividerAttributes as `prop:${K}`]?: SsDivider[K] };
@@ -10047,6 +10257,26 @@ declare module "@stencil/core" {
              * because the aggregate holds values rather than element identities.
              */
             "ss-checkbox-group": LocalJSX.IntrinsicElements["ss-checkbox-group"] & JSXBase.HTMLAttributes<HTMLSsCheckboxGroupElement>;
+            /**
+             * A block of code, with an optional header (file name or language), a copy
+             * button, line numbers and highlighted lines.
+             * The code comes from `code`, or from the default slot. Plain text, from
+             * either, is drawn by the component one line at a time: the blank lines
+             * around it and the indentation every line shares are removed, line numbers
+             * and highlights follow each line even when `wrap` breaks it, and a
+             * highlighted line is marked for assistive technology.
+             * There is no syntax highlighting here. A page that highlights code passes
+             * the highlighted markup (spans with classes) in the default slot; it stays
+             * in the page, so the page's own stylesheet colors it, and it is shown as
+             * given, so write it without leading blank lines. Line numbers and highlights
+             * are then drawn beside and behind it, one per line height: with `wrap` a
+             * long line takes more than one, and they no longer line up.
+             * The copy button copies the text as shown (without line numbers), emits
+             * `ssCopy` and says `copied-label` for two seconds. With no header it sits
+             * over the code's top corner and shows while the block is hovered or holds
+             * focus (always, on a device that cannot hover).
+             */
+            "ss-code": LocalJSX.IntrinsicElements["ss-code"] & JSXBase.HTMLAttributes<HTMLSsCodeElement>;
             "ss-combobox": LocalJSX.IntrinsicElements["ss-combobox"] & JSXBase.HTMLAttributes<HTMLSsComboboxElement>;
             /**
              * A date field: type the date in the page's own order, or choose it from a
