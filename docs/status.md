@@ -3,7 +3,7 @@
 Where the component layers stand. Update this when you finish a piece of work;
 it is what a session with no memory of the last one reads first.
 
-Last updated: 2026-11-24 · 87 test suites, 709 tests.
+Last updated: 2026-12-05 · 155 test suites, 1379 tests.
 
 ## What exists
 
@@ -11,9 +11,9 @@ Last updated: 2026-11-24 · 87 test suites, 709 tests.
 kbd, label, link, option, progress, radio, select, skeleton, slider, sparkline,
 spinner, switch, textarea, tooltip, typography.
 
-**Molecules (23)** — alert, avatar-group, bento, bento-item, breadcrumb,
+**Molecules (24)** — alert, avatar-group, bento, bento-item, breadcrumb,
 breadcrumb-item, button-group, calendar, card, checkbox-group, code, empty-state, field,
-file-drop, file-item, input-group, pagination, radio-group, stat, step,
+file-drop, file-item, input-group, marquee, pagination, radio-group, stat, step,
 stepper, timeline, timeline-item.
 
 **Organisms (17)** — accordion, accordion-item, chart, date-picker, drawer,
@@ -85,6 +85,7 @@ variant.
 | 34 | Card: rel default, lift, spotlight | Issue #121. Most of it already existed (`href`, `target`, `rel`, `ssNavigate`, the hover tint and the focus ring on the card's radius). Added: `rel` defaults to `noopener noreferrer` with `_blank`, as on `ss-button` and `ss-link`; a card with an `href` rises by `card.interactive-hover-lift` (2px) on hover, with `inset-block-start` rather than a transform, since a transformed card would be the containing block of a fixed panel inside it (a dropdown in the footer), and not at all under reduced motion; `spotlight` draws a `card.spotlight-color` highlight (`spotlight-opacity`, `spotlight-size`) that follows the pointer. The highlight is its own `aria-hidden` element, not `::before`, which is the backdrop layer; the pointer position is written to the element (private `--_spotlight-x/y`, not tokens) without a render. Tokens from DS 2.23.0 |
 | 35 | Kbd | Issue #123. `ss-kbd` (atom, shadow): a key from the default slot, or `keys="Ctrl+K"`, one cap per key with `separator` (default `+`) between them. `utils/keys` `parseKeys` splits on `+`; a `+` key is the last part (`Ctrl++`). Renders native `<kbd>`: a shortcut is one `<kbd>` holding a `<kbd>` per key, and the separator is text, so it reads "Ctrl plus K". `size` sm/md/lg, `pressed`. The cap's depth is a thicker bottom border (`kbd.edge-width`). Pressed, the cap drops to `border-width` and moves down by the difference with an offset, not a transform, so its base stays put. Its height is fixed per size (`size-*-min-size`), because a min-height absorbed part of the drop. Snapshot in `src/test/kbd.styles.e2e.ts`. Tokens from DS 2.23.0 |
 | 36 | Code | Issue #120. `ss-code` (molecule, shadow): `code` prop or the default slot; `language` / `filename` (the file name wins) in a header; `copyable` (default true) copies the text as shown, without line numbers. Writes with `navigator.clipboard`, falling back to a selection + `execCommand('copy')` on an insecure page; emits `ssCopy` `{ xId, text }` and shows `copied-label` for 2s, announced through a polite live region; labels are props. `wrap`, `line-numbers`, `highlight-lines="2,4-5"` (`utils/code` `parseLineRanges`). Two ways of drawing: plain text, from the prop or the slot, is normalized (`normalizeCode`: surrounding blank lines and shared indentation dropped) and drawn one block per line, so numbers and the highlight tint follow wrapped lines, and a highlighted line is a `<mark>`. Slotted markup (a highlighter's spans) stays in the page, so the page's stylesheet colors it, and is shown as given; numbers go in a gutter beside it and tints in bands behind it, one `1lh` apart, so with `wrap` they stop lining up. The slot is watched with a MutationObserver, since rewriting a slotted text node fires no `slotchange`. The scroll area is a named `region` with `tabindex=0` (unless `wrap`), so it can be scrolled from the keyboard. With no header the copy button sits over the top corner and shows on hover or focus, and always under `(hover: none)`. Not done: `typing` (the issue's optional later item). Snapshot in `src/test/code.styles.e2e.ts`. Tokens from DS 2.23.0 |
+| 37 | Marquee | Issue #122. `ss-marquee` (molecule, shadow): items from the default slot, run sideways in a loop at `speed` px/s towards `direction` (`left`/`right`); stops on hover (`pause-on-hover`, default true), on focus within, with `paused` (for a page's own pause button), off screen (IntersectionObserver), and under reduced motion. The copies that make the loop seamless are made in the page, not the shadow root, so the page's styles reach them: one `span[data-ss-marquee-clone]` (`slot="clone"`, `display: contents`, `aria-hidden`, `inert`, ids stripped) appended after the items, holding as many runs as cover the strip (at most 20). A MutationObserver rebuilds it when the items change, ignoring its own writes and the host's attributes. One loop moves one run plus the gap (`--_distance`, measured with a ResizeObserver); duration is that over `speed`. The track moves with `translate`, so a marquee must not hold a floating panel. Under reduced motion the copies are hidden and the strip scrolls by hand. Edges fade over `marquee.fade-width` with a mask. Tokens `marquee.gap`, `marquee.fade-width` from DS 2.23.0 |
 
 ## Playground and release readiness
 

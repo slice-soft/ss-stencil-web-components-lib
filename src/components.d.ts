@@ -38,6 +38,7 @@ import { IconSize } from "./components/atoms/ss-icon/ss-icon";
 import { SsInputType } from "./components/atoms/ss-input/ss-input";
 import { KbdSize } from "./components/atoms/ss-kbd/ss-kbd";
 import { LinkSize as LinkSize1, LinkTarget as LinkTarget1, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
+import { MarqueeDirection } from "./components/molecules/ss-marquee/ss-marquee";
 import { SsModalOpenChangeEvent } from "./components/organisms/ss-modal/ss-modal";
 import { Orientation } from "./utils/roving";
 import { SsNavChangeEvent } from "./components/organisms/ss-nav/ss-nav";
@@ -100,6 +101,7 @@ export { IconSize } from "./components/atoms/ss-icon/ss-icon";
 export { SsInputType } from "./components/atoms/ss-input/ss-input";
 export { KbdSize } from "./components/atoms/ss-kbd/ss-kbd";
 export { LinkSize as LinkSize1, LinkTarget as LinkTarget1, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
+export { MarqueeDirection } from "./components/molecules/ss-marquee/ss-marquee";
 export { SsModalOpenChangeEvent } from "./components/organisms/ss-modal/ss-modal";
 export { Orientation } from "./utils/roving";
 export { SsNavChangeEvent } from "./components/organisms/ss-nav/ss-nav";
@@ -2090,6 +2092,55 @@ export namespace Components {
         "underline": LinkUnderline;
         /**
           * Id applied to the anchor element; also included in the ssClick detail.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A strip of items that runs sideways in a loop, such as a row of names and
+     * versions.
+     * The items come from the default slot. For a seamless loop the strip repeats
+     * them: the copies are made in the page, in one element the component adds
+     * after the items (`data-ss-marquee-clone`), so the page's own styles reach
+     * them as they reach the items. That element is `aria-hidden` and `inert`, so
+     * the items are read and focused once, and its copies carry no `id`. It is
+     * rebuilt when the items change, and is never something to edit.
+     * It runs at `speed` pixels a second towards `direction`, and stops:
+     * - while hovered (`pause-on-hover`, on by default) or while it holds focus;
+     * - while `paused` is set, for a page that offers its own pause button;
+     * - while it is off screen;
+     * - under `prefers-reduced-motion`, where the copies are hidden and the
+     *   strip scrolls by hand instead.
+     * The edges fade over `marquee.fade-width`. It moves with `translate`, so it
+     * must not hold a floating panel (a dropdown or a popover): the moving strip
+     * would become the panel's containing block.
+     */
+    interface SsMarquee {
+        /**
+          * Which way the items move.
+          * @default 'left'
+         */
+        "direction": MarqueeDirection;
+        /**
+          * Inline CSS styles applied to the root.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Stops the strip while the pointer is over it.
+          * @default true
+         */
+        "pauseOnHover": boolean;
+        /**
+          * Stops the strip, for a page that offers its own pause control.
+          * @default false
+         */
+        "paused": boolean;
+        /**
+          * Speed in pixels per second.
+          * @default 50
+         */
+        "speed": number;
+        /**
+          * Id applied to the rendered root.
          */
         "xId"?: string;
     }
@@ -4578,6 +4629,31 @@ declare global {
         prototype: HTMLSsLinkElement;
         new (): HTMLSsLinkElement;
     };
+    /**
+     * A strip of items that runs sideways in a loop, such as a row of names and
+     * versions.
+     * The items come from the default slot. For a seamless loop the strip repeats
+     * them: the copies are made in the page, in one element the component adds
+     * after the items (`data-ss-marquee-clone`), so the page's own styles reach
+     * them as they reach the items. That element is `aria-hidden` and `inert`, so
+     * the items are read and focused once, and its copies carry no `id`. It is
+     * rebuilt when the items change, and is never something to edit.
+     * It runs at `speed` pixels a second towards `direction`, and stops:
+     * - while hovered (`pause-on-hover`, on by default) or while it holds focus;
+     * - while `paused` is set, for a page that offers its own pause button;
+     * - while it is off screen;
+     * - under `prefers-reduced-motion`, where the copies are hidden and the
+     *   strip scrolls by hand instead.
+     * The edges fade over `marquee.fade-width`. It moves with `translate`, so it
+     * must not hold a floating panel (a dropdown or a popover): the moving strip
+     * would become the panel's containing block.
+     */
+    interface HTMLSsMarqueeElement extends Components.SsMarquee, HTMLStencilElement {
+    }
+    var HTMLSsMarqueeElement: {
+        prototype: HTMLSsMarqueeElement;
+        new (): HTMLSsMarqueeElement;
+    };
     interface HTMLSsModalElementEventMap {
         "ssOpenChange": SsModalOpenChangeEvent;
     }
@@ -5267,6 +5343,7 @@ declare global {
         "ss-kbd": HTMLSsKbdElement;
         "ss-label": HTMLSsLabelElement;
         "ss-link": HTMLSsLinkElement;
+        "ss-marquee": HTMLSsMarqueeElement;
         "ss-modal": HTMLSsModalElement;
         "ss-nav": HTMLSsNavElement;
         "ss-nav-item": HTMLSsNavItemElement;
@@ -7391,6 +7468,55 @@ declare namespace LocalJSX {
         "underline"?: LinkUnderline;
         /**
           * Id applied to the anchor element; also included in the ssClick detail.
+         */
+        "xId"?: string;
+    }
+    /**
+     * A strip of items that runs sideways in a loop, such as a row of names and
+     * versions.
+     * The items come from the default slot. For a seamless loop the strip repeats
+     * them: the copies are made in the page, in one element the component adds
+     * after the items (`data-ss-marquee-clone`), so the page's own styles reach
+     * them as they reach the items. That element is `aria-hidden` and `inert`, so
+     * the items are read and focused once, and its copies carry no `id`. It is
+     * rebuilt when the items change, and is never something to edit.
+     * It runs at `speed` pixels a second towards `direction`, and stops:
+     * - while hovered (`pause-on-hover`, on by default) or while it holds focus;
+     * - while `paused` is set, for a page that offers its own pause button;
+     * - while it is off screen;
+     * - under `prefers-reduced-motion`, where the copies are hidden and the
+     *   strip scrolls by hand instead.
+     * The edges fade over `marquee.fade-width`. It moves with `translate`, so it
+     * must not hold a floating panel (a dropdown or a popover): the moving strip
+     * would become the panel's containing block.
+     */
+    interface SsMarquee {
+        /**
+          * Which way the items move.
+          * @default 'left'
+         */
+        "direction"?: MarqueeDirection;
+        /**
+          * Inline CSS styles applied to the root.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Stops the strip while the pointer is over it.
+          * @default true
+         */
+        "pauseOnHover"?: boolean;
+        /**
+          * Stops the strip, for a page that offers its own pause control.
+          * @default false
+         */
+        "paused"?: boolean;
+        /**
+          * Speed in pixels per second.
+          * @default 50
+         */
+        "speed"?: number;
+        /**
+          * Id applied to the rendered root.
          */
         "xId"?: string;
     }
@@ -9674,6 +9800,14 @@ declare namespace LocalJSX {
         "current": string;
         "inlineStyles": InlineStyles;
     }
+    interface SsMarqueeAttributes {
+        "xId": string;
+        "speed": number;
+        "direction": MarqueeDirection;
+        "pauseOnHover": boolean;
+        "paused": boolean;
+        "inlineStyles": InlineStyles;
+    }
     interface SsModalAttributes {
         "xId": string;
         "open": boolean;
@@ -10063,6 +10197,7 @@ declare namespace LocalJSX {
         "ss-kbd": Omit<SsKbd, keyof SsKbdAttributes> & { [K in keyof SsKbd & keyof SsKbdAttributes]?: SsKbd[K] } & { [K in keyof SsKbd & keyof SsKbdAttributes as `attr:${K}`]?: SsKbdAttributes[K] } & { [K in keyof SsKbd & keyof SsKbdAttributes as `prop:${K}`]?: SsKbd[K] };
         "ss-label": Omit<SsLabel, keyof SsLabelAttributes> & { [K in keyof SsLabel & keyof SsLabelAttributes]?: SsLabel[K] } & { [K in keyof SsLabel & keyof SsLabelAttributes as `attr:${K}`]?: SsLabelAttributes[K] } & { [K in keyof SsLabel & keyof SsLabelAttributes as `prop:${K}`]?: SsLabel[K] };
         "ss-link": Omit<SsLink, keyof SsLinkAttributes> & { [K in keyof SsLink & keyof SsLinkAttributes]?: SsLink[K] } & { [K in keyof SsLink & keyof SsLinkAttributes as `attr:${K}`]?: SsLinkAttributes[K] } & { [K in keyof SsLink & keyof SsLinkAttributes as `prop:${K}`]?: SsLink[K] };
+        "ss-marquee": Omit<SsMarquee, keyof SsMarqueeAttributes> & { [K in keyof SsMarquee & keyof SsMarqueeAttributes]?: SsMarquee[K] } & { [K in keyof SsMarquee & keyof SsMarqueeAttributes as `attr:${K}`]?: SsMarqueeAttributes[K] } & { [K in keyof SsMarquee & keyof SsMarqueeAttributes as `prop:${K}`]?: SsMarquee[K] };
         "ss-modal": Omit<SsModal, keyof SsModalAttributes> & { [K in keyof SsModal & keyof SsModalAttributes]?: SsModal[K] } & { [K in keyof SsModal & keyof SsModalAttributes as `attr:${K}`]?: SsModalAttributes[K] } & { [K in keyof SsModal & keyof SsModalAttributes as `prop:${K}`]?: SsModal[K] };
         "ss-nav": Omit<SsNav, keyof SsNavAttributes> & { [K in keyof SsNav & keyof SsNavAttributes]?: SsNav[K] } & { [K in keyof SsNav & keyof SsNavAttributes as `attr:${K}`]?: SsNavAttributes[K] } & { [K in keyof SsNav & keyof SsNavAttributes as `prop:${K}`]?: SsNav[K] };
         "ss-nav-item": Omit<SsNavItem, keyof SsNavItemAttributes> & { [K in keyof SsNavItem & keyof SsNavItemAttributes]?: SsNavItem[K] } & { [K in keyof SsNavItem & keyof SsNavItemAttributes as `attr:${K}`]?: SsNavItemAttributes[K] } & { [K in keyof SsNavItem & keyof SsNavItemAttributes as `prop:${K}`]?: SsNavItem[K] };
@@ -10388,6 +10523,26 @@ declare module "@stencil/core" {
             "ss-kbd": LocalJSX.IntrinsicElements["ss-kbd"] & JSXBase.HTMLAttributes<HTMLSsKbdElement>;
             "ss-label": LocalJSX.IntrinsicElements["ss-label"] & JSXBase.HTMLAttributes<HTMLSsLabelElement>;
             "ss-link": LocalJSX.IntrinsicElements["ss-link"] & JSXBase.HTMLAttributes<HTMLSsLinkElement>;
+            /**
+             * A strip of items that runs sideways in a loop, such as a row of names and
+             * versions.
+             * The items come from the default slot. For a seamless loop the strip repeats
+             * them: the copies are made in the page, in one element the component adds
+             * after the items (`data-ss-marquee-clone`), so the page's own styles reach
+             * them as they reach the items. That element is `aria-hidden` and `inert`, so
+             * the items are read and focused once, and its copies carry no `id`. It is
+             * rebuilt when the items change, and is never something to edit.
+             * It runs at `speed` pixels a second towards `direction`, and stops:
+             * - while hovered (`pause-on-hover`, on by default) or while it holds focus;
+             * - while `paused` is set, for a page that offers its own pause button;
+             * - while it is off screen;
+             * - under `prefers-reduced-motion`, where the copies are hidden and the
+             *   strip scrolls by hand instead.
+             * The edges fade over `marquee.fade-width`. It moves with `translate`, so it
+             * must not hold a floating panel (a dropdown or a popover): the moving strip
+             * would become the panel's containing block.
+             */
+            "ss-marquee": LocalJSX.IntrinsicElements["ss-marquee"] & JSXBase.HTMLAttributes<HTMLSsMarqueeElement>;
             /**
              * A dialog that takes over the page until it is answered.
              * It is the first consumer of the overlay utilities, and it is what proves
