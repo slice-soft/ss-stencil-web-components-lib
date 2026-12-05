@@ -1,0 +1,68 @@
+@use '../../../global/styles/control' as c;
+
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+/* The edges fade into the page (fade-width) through a mask, whatever sits
+   behind the strip. #000 is the mask's opaque value, not a color. */
+.ss-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 c.t(marquee, fade-width), #000 calc(100% - #{c.t(marquee, fade-width)}), transparent);
+}
+
+.ss-marquee__track {
+  display: flex;
+  gap: c.t(marquee, gap);
+  inline-size: max-content;
+}
+
+.ss-marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: c.t(marquee, gap);
+}
+
+@keyframes ss-marquee-run {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: calc(-1 * var(--_distance)) 0;
+  }
+}
+
+.ss-marquee--running .ss-marquee__track {
+  animation: ss-marquee-run var(--_duration) linear infinite;
+}
+
+.ss-marquee--right .ss-marquee__track {
+  animation-direction: reverse;
+}
+
+.ss-marquee--paused .ss-marquee__track,
+.ss-marquee--pause-on-hover:hover .ss-marquee__track,
+.ss-marquee:focus-within .ss-marquee__track {
+  animation-play-state: paused;
+}
+
+/* No motion: the copies go, and the items scroll by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .ss-marquee {
+    overflow-x: auto;
+  }
+
+  .ss-marquee .ss-marquee__track {
+    animation: none;
+  }
+
+  .ss-marquee__group--clone {
+    display: none;
+  }
+}
