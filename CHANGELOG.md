@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.8.9](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.8...ss-stencil-web-components-lib-v0.8.9) (2026-12-05)
+
+
+### Features
+
+* **card:** rel default for _blank, hover lift and pointer spotlight ([#125](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/125)) ([5c2e8e0](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/5c2e8e07b9efe89ae18c0237c850701c9602339a)), closes [#121](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/121)
+* **code:** ss-code block with copy, language and filename ([#127](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/127)) ([31e8ac9](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/31e8ac9885491d4cedba4b9b8d8c1e0774566368)), closes [#120](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/120)
+* **kbd:** ss-kbd for keys and shortcuts ([#126](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/126)) ([d1c4913](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/d1c4913ea4f57f2e94ddb36ba5dd303ccadf895c)), closes [#123](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/123)
+* **marquee:** ss-marquee for running strips ([#128](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/128)) ([4e53b8d](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/4e53b8d931a4ad149fddfbfe37441897c5922069)), closes [#122](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/122)
+
+
+### Bug Fixes
+
+* bento tile keeps its column width, slider input takes its own color ([#124](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/124)) ([9f39966](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/9f3996650e6ca8c5463a8acb76f60afb7093925a)), closes [#119](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/119) [#101](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/101)
+
 ## [0.8.8](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.7...ss-stencil-web-components-lib-v0.8.8) (2026-12-04)
 
 
