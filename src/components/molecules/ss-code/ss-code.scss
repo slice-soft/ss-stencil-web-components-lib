@@ -1,0 +1,223 @@
+@use '../../../global/styles/control' as c;
+
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.ss-code {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: c.t(code, foreground);
+  background: c.t(code, background);
+  border: c.t(code, border-width) solid c.t(code, border-color);
+  border-radius: c.t(code, radius);
+}
+
+.ss-code__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: c.t(code, copy-gap);
+  padding: c.t(code, header-padding-y) c.t(code, header-padding-x);
+  color: c.t(code, header-foreground);
+  background: c.t(code, header-background);
+  border-block-end: c.t(code, border-width) solid c.t(code, header-border-color);
+  font-family: c.t(code, header-font-family);
+  font-size: c.t(code, header-font-size);
+}
+
+.ss-code__title {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* With no header the button sits in the top corner, over the code, so it
+   shows only while the block is hovered or holds focus, or just copied. A
+   device that cannot hover always shows it. */
+.ss-code__floating {
+  position: absolute;
+  inset-block-start: c.t(code, copy-padding-y);
+  inset-inline-end: c.t(code, copy-padding-y);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity c.t(code, transition-duration) c.t(code, transition-easing);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.ss-code:hover .ss-code__floating,
+.ss-code:focus-within .ss-code__floating,
+.ss-code--copied .ss-code__floating {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .ss-code__floating {
+    opacity: 1;
+  }
+}
+
+.ss-code__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: c.t(code, copy-gap);
+  margin: 0;
+  padding: c.t(code, copy-padding-y) c.t(code, copy-padding-x);
+  font: inherit;
+  font-family: c.t(code, header-font-family);
+  font-size: c.t(code, copy-font-size);
+  color: c.t(code, copy-foreground);
+  background: c.t(code, header-background);
+  border: 0;
+  border-radius: c.t(code, copy-radius);
+  cursor: pointer;
+  transition:
+    color c.t(code, transition-duration) c.t(code, transition-easing),
+    background-color c.t(code, transition-duration) c.t(code, transition-easing);
+
+  &:hover {
+    color: c.t(code, copy-hover-foreground);
+    background: c.t(code, copy-hover-background);
+  }
+
+  &:focus-visible {
+    outline: c.t(code, focus-ring-width) solid c.t(code, focus-ring-color);
+    outline-offset: c.t(code, focus-ring-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.ss-code__copy-icon {
+  inline-size: c.t(code, copy-icon-size);
+  block-size: c.t(code, copy-icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ss-code__scroll {
+  overflow-x: auto;
+  outline: none;
+
+  &:focus-visible {
+    outline: c.t(code, focus-ring-width) solid c.t(code, focus-ring-color);
+    outline-offset: calc(-1 * #{c.t(code, focus-ring-width)});
+  }
+}
+
+/* As wide as the longest line, and never narrower than the block, so a
+   highlighted line's tint spans the whole scrolled width. */
+.ss-code__lines {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: max-content;
+  min-inline-size: 100%;
+  padding: c.t(code, padding-y) c.t(code, padding-x);
+  font-family: c.t(code, font-family);
+  font-size: c.t(code, font-size);
+  line-height: c.t(code, line-height);
+}
+
+.ss-code--wrap .ss-code__lines {
+  inline-size: auto;
+}
+
+.ss-code__pre {
+  margin: 0;
+  font: inherit;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.ss-code--wrap .ss-code__pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ss-code__code {
+  font: inherit;
+}
+
+/* Plain text: one block per line, so numbers and tints follow wrapped lines.
+   An empty line keeps its height. The tint bleeds into the padding. */
+.ss-code__line {
+  display: block;
+  min-block-size: 1lh;
+  margin-inline: calc(-1 * #{c.t(code, padding-x)});
+  padding-inline: c.t(code, padding-x);
+}
+
+.ss-code--numbered .ss-code__line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: c.t(code, line-number-gap);
+}
+
+.ss-code__number,
+.ss-code__gutter {
+  min-inline-size: calc(var(--_digits, 1) * 1ch);
+  color: c.t(code, line-number-color);
+  text-align: end;
+  user-select: none;
+}
+
+.ss-code__line--highlighted {
+  background: color-mix(in srgb, #{c.t(code, highlight-color)} calc(#{c.t(code, highlight-opacity)} * 100%), transparent);
+}
+
+mark.ss-code__text {
+  color: inherit;
+  background: transparent;
+}
+
+/* Slotted markup: a column of numbers beside it and a tint behind each
+   highlighted line, placed one line height apart. */
+.ss-code--markup.ss-code--numbered .ss-code__lines {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: c.t(code, line-number-gap);
+}
+
+.ss-code__gutter {
+  white-space: pre;
+}
+
+.ss-code__band {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(#{c.t(code, padding-y)} + var(--_line, 0) * 1lh);
+  block-size: 1lh;
+  background: color-mix(in srgb, #{c.t(code, highlight-color)} calc(#{c.t(code, highlight-opacity)} * 100%), transparent);
+  pointer-events: none;
+}
+
+/* Out of view, still read: the usual visually-hidden box, not a design value. */
+.ss-code__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Positioned after the bands, so the text paints over its tint. */
+.ss-code--markup .ss-code__pre,
+.ss-code--markup .ss-code__gutter {
+  position: relative;
+}

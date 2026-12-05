@@ -1334,6 +1334,63 @@
       ]
     },
     {
+      "name": "ss-code",
+      "description": {
+        "kind": "markdown",
+        "value": "A block of code, with an optional header (file name or language), a copy\nbutton, line numbers and highlighted lines.\n\nThe code comes from `code`, or from the default slot. Plain text, from\neither, is drawn by the component one line at a time: the blank lines\naround it and the indentation every line shares are removed, line numbers\nand highlights follow each line even when `wrap` breaks it, and a\nhighlighted line is marked for assistive technology.\n\nThere is no syntax highlighting here. A page that highlights code passes\nthe highlighted markup (spans with classes) in the default slot; it stays\nin the page, so the page's own stylesheet colors it, and it is shown as\ngiven, so write it without leading blank lines. Line numbers and highlights\nare then drawn beside and behind it, one per line height: with `wrap` a\nlong line takes more than one, and they no longer line up.\n\nThe copy button copies the text as shown (without line numbers), emits\n`ssCopy` and says `copied-label` for two seconds. With no header it sits\nover the code's top corner and shows while the block is hovered or holds\nfocus (always, on a device that cannot hover)."
+      },
+      "attributes": [
+        {
+          "name": "accessibility-label",
+          "description": "Accessible name of the scrollable code region; by default the file name, else the language, else \"Code\"."
+        },
+        {
+          "name": "code",
+          "description": "The code, as text. When set, slotted content is ignored."
+        },
+        {
+          "name": "copied-label",
+          "description": "Text of the copy button after a copy, and what is announced."
+        },
+        {
+          "name": "copy-label",
+          "description": "Text of the copy button."
+        },
+        {
+          "name": "copyable",
+          "description": "Shows a button that copies the code."
+        },
+        {
+          "name": "filename",
+          "description": "File name shown in the header, in place of the language."
+        },
+        {
+          "name": "highlight-lines",
+          "description": "Lines to highlight, such as `2,4-5`."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the root."
+        },
+        {
+          "name": "language",
+          "description": "Language label shown in the header, such as `gdscript`, `cfg` or `sh`."
+        },
+        {
+          "name": "line-numbers",
+          "description": "Numbers the lines."
+        },
+        {
+          "name": "wrap",
+          "description": "Wraps long lines instead of scrolling sideways."
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the rendered root."
+        }
+      ]
+    },
+    {
       "name": "ss-combobox",
       "description": {
         "kind": "markdown",
