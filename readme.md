@@ -119,3 +119,9 @@ npm run lint
 - `www`: demo local de Stencil.
 
 La fuente de verdad de tokens es `@slice-soft/ss-design-system`; los tokens legacy locales fueron retirados del codigo fuente.
+
+## Comunidad
+
+- 💬 **Preguntas y conversación:** [SliceSoft Discord](https://discord.gg/JTTXyX5cEQ), canal `#help-libs`
+- 🐛 **Bugs, ideas y propuestas:** [abre un issue](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/new/choose)
+- 📜 **Gobernanza:** las reglas de todos los proyectos de SliceSoft viven en [ss-community](https://github.com/slice-soft/ss-community)
