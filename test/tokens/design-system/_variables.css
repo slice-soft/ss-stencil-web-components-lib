@@ -509,7 +509,7 @@
   --ss-dropdown-min-width: var(--ss-layout-overlay-menu-min-width);
   --ss-dropdown-backdrop-filter: var(--ss-material-backdrop-filter);
   --ss-empty-state-description-max-width: var(--ss-layout-empty-state-description-max-width);
-  --ss-footer-group-min-width: var(--ss-layout-footer-group-min-width);
+  --ss-footer-column-min-width: var(--ss-layout-footer-group-min-width);
   --ss-footer-brand-max-width: var(--ss-layout-footer-brand-max-width);
   --ss-header-collapse-at: var(--ss-layout-breakpoint-md); /** Below this width the navigation moves into a drawer opened by a menu button. */
   --ss-input-shadow: var(--ss-control-shadow);
@@ -2338,7 +2338,7 @@
   --ss-dropdown-min-width: var(--ss-layout-overlay-menu-min-width);
   --ss-dropdown-backdrop-filter: var(--ss-material-backdrop-filter);
   --ss-empty-state-description-max-width: var(--ss-layout-empty-state-description-max-width);
-  --ss-footer-group-min-width: var(--ss-layout-footer-group-min-width);
+  --ss-footer-column-min-width: var(--ss-layout-footer-group-min-width);
   --ss-footer-brand-max-width: var(--ss-layout-footer-brand-max-width);
   --ss-header-collapse-at: var(--ss-layout-breakpoint-md); /** Below this width the navigation moves into a drawer opened by a menu button. */
   --ss-input-shadow: var(--ss-control-shadow);
