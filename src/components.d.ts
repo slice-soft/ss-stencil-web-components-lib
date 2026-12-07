@@ -16,7 +16,7 @@ import { BadgeAppearance, SsBadgeDismissEvent } from "./components/atoms/ss-badg
 import { LinkSize, LinkTarget } from "./components/atoms/ss-link/ss-link";
 import { BlockJoinSide, JoinSide } from "./types/join";
 import { PopupKind } from "./types/popup";
-import { ButtonAppearance, ButtonShape, ButtonStatus, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
+import { ButtonAppearance, ButtonColor, ButtonShape, ButtonStatus, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
 import { ButtonGroupOrientation } from "./components/molecules/ss-button-group/ss-button-group";
 import { CalendarMode, SsCalendarChangeEvent, SsCalendarMonthEvent } from "./components/molecules/ss-calendar/ss-calendar";
 import { CardAppearance, CardPadding, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
@@ -80,7 +80,7 @@ export { BadgeAppearance, SsBadgeDismissEvent } from "./components/atoms/ss-badg
 export { LinkSize, LinkTarget } from "./components/atoms/ss-link/ss-link";
 export { BlockJoinSide, JoinSide } from "./types/join";
 export { PopupKind } from "./types/popup";
-export { ButtonAppearance, ButtonShape, ButtonStatus, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
+export { ButtonAppearance, ButtonColor, ButtonShape, ButtonStatus, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
 export { ButtonGroupOrientation } from "./components/molecules/ss-button-group/ss-button-group";
 export { CalendarMode, SsCalendarChangeEvent, SsCalendarMonthEvent } from "./components/molecules/ss-calendar/ss-calendar";
 export { CardAppearance, CardPadding, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
@@ -511,15 +511,15 @@ export namespace Components {
          */
         "accessibilityLabel"?: string;
         /**
-          * Appearance: solid, outline or ghost.
+          * Appearance: solid, outline, ghost or soft (a tint of the color, with a faint border).
           * @default 'solid'
          */
         "appearance": ButtonAppearance;
         /**
-          * Color of the button.
+          * Color of the button: a variant, or `contrast` (the page's foreground color).
           * @default 'primary'
          */
-        "color": Variant;
+        "color": ButtonColor;
         /**
           * Id of the element that describes the button, set as aria-describedby.
          */
@@ -5865,15 +5865,15 @@ declare namespace LocalJSX {
          */
         "accessibilityLabel"?: string;
         /**
-          * Appearance: solid, outline or ghost.
+          * Appearance: solid, outline, ghost or soft (a tint of the color, with a faint border).
           * @default 'solid'
          */
         "appearance"?: ButtonAppearance;
         /**
-          * Color of the button.
+          * Color of the button: a variant, or `contrast` (the page's foreground color).
           * @default 'primary'
          */
-        "color"?: Variant;
+        "color"?: ButtonColor;
         /**
           * Id of the element that describes the button, set as aria-describedby.
          */
@@ -9611,7 +9611,7 @@ declare namespace LocalJSX {
         "oneClick": boolean;
         "disableDuration": number;
         "size": Size;
-        "color": Variant;
+        "color": ButtonColor;
         "appearance": ButtonAppearance;
         "inlineStyles": InlineStyles;
         "shape": ButtonShape;
