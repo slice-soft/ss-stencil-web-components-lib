@@ -4994,6 +4994,31 @@
       ]
     },
     {
+      "name": "ss-theme-toggle",
+      "description": {
+        "kind": "markdown",
+        "value": "Switches the page between the light and dark themes: it sets `data-theme`\non `<html>`, the attribute the design system's dark tokens read, and\nremembers the choice in localStorage under `storage-key`.\n\nWith nothing stored, it keeps the theme the page already set, or else\nfollows the system's `prefers-color-scheme`, and keeps following it until\nsomeone chooses. Several toggles on a page stay in step: each one watches\nthe attribute.\n\nIt is announced as a toggle button, pressed when the theme is dark.\n\nThe toggle runs once the components load, which is after the first paint.\nTo paint the right theme from the start, put this in the `<head>`, before\nany stylesheet, with the same storage key:\n\n```html\n<script>\n  (function () {\n    var key = 'ss-theme', theme;\n    try { theme = localStorage.getItem(key); } catch (e) {}\n    if (theme !== 'light' && theme !== 'dark') theme = document.documentElement.getAttribute('data-theme');\n    if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';\n    document.documentElement.setAttribute('data-theme', theme);\n  })();\n</script>\n```"
+      },
+      "attributes": [
+        {
+          "name": "accessibility-label",
+          "description": "Accessible name of the toggle; it is pressed when the theme is dark."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the button."
+        },
+        {
+          "name": "storage-key",
+          "description": "localStorage key the choice is kept under."
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the button; included in the ssThemeChange detail."
+        }
+      ]
+    },
+    {
       "name": "ss-timeline",
       "description": {
         "kind": "markdown",
