@@ -3627,6 +3627,46 @@
       ]
     },
     {
+      "name": "ss-reveal",
+      "description": {
+        "kind": "markdown",
+        "value": "Shows its content with a little movement the first time it scrolls into\nview: `fade-up` rises and fades in, `fade` only fades, and `words` lifts the\nwords of a heading one after another.\n\nNothing is hidden until the component has loaded, so the content stays\nvisible if the script never runs, and nothing moves or hides under\n`prefers-reduced-motion: reduce`. One IntersectionObserver serves every\n`ss-reveal` on the page. Duration, curve and distance come from the\n`reveal.*` tokens.\n\n`words` wraps each word of the slotted text in a `span[data-ss-word]` (in\nthe page, so the page's styles still apply to it); elements inside the text,\nsuch as an `<em>` or a link, keep their place."
+      },
+      "attributes": [
+        {
+          "name": "delay",
+          "description": "Milliseconds to wait, once in view, before the content starts to appear."
+        },
+        {
+          "name": "effect",
+          "description": "How the content appears.",
+          "values": [
+            {
+              "name": "fade"
+            },
+            {
+              "name": "fade-up"
+            },
+            {
+              "name": "words"
+            }
+          ]
+        },
+        {
+          "name": "once",
+          "description": "Reveals only the first time; otherwise the content hides again when it leaves the view."
+        },
+        {
+          "name": "stagger",
+          "description": "With `words`, milliseconds between one word and the next."
+        },
+        {
+          "name": "threshold",
+          "description": "Share of the content (0–1) that must be in view before it appears."
+        }
+      ]
+    },
+    {
       "name": "ss-search-select",
       "description": {
         "kind": "markdown",
