@@ -142,6 +142,7 @@
   --ss-opacity-hover-subtle: 0.12;
   --ss-opacity-text-on-tint: 0.25;
   --ss-opacity-tint-border: 0.25;
+  --ss-opacity-translucent-bar: 0.8;
   --ss-opacity-accent-border: 0.5;
   --ss-opacity-spinner-track: 0.24;
   --ss-opacity-link-hover: 0.82;
@@ -254,6 +255,7 @@
   --ss-control-track-width-wide: 176px;
   --ss-control-shadow: none;
   --ss-material-backdrop-filter: none;
+  --ss-material-bar-saturation: 1.5; /** Color boost of what shows through a translucent bar. */
   --ss-card-interactive-hover-lift: 2px; /** How far a card with an href rises on hover. Drawn with relative offset, not transform, so a floating panel inside keeps the viewport as its containing block. */
   --ss-card-spotlight-size: 320px; /** Radius of the spotlight highlight. */
   --ss-section-header-eyebrow-text-transform: uppercase; /** How the eyebrow is cased; none to keep it as written. */
@@ -408,6 +410,8 @@
   --ss-field-size-3xl-padding-y: var(--ss-dimensions-8);
   --ss-field-size-3xl-padding-x: var(--ss-dimensions-10);
   --ss-field-size-3xl-font-size: var(--ss-text-sizes-2xl);
+  --ss-material-bar-opacity: var(--ss-opacity-translucent-bar); /** Opacity of a bar that stays over scrolling content, such as a sticky header. */
+  --ss-material-bar-blur: var(--ss-dimensions-3); /** Blur of what shows through a translucent bar. */
   --ss-motion-duration-fast: var(--ss-transitions-durations-short);
   --ss-motion-duration-base: var(--ss-transitions-durations-medium);
   --ss-motion-duration-slow: var(--ss-transitions-durations-long);
@@ -507,6 +511,7 @@
   --ss-empty-state-description-max-width: var(--ss-layout-empty-state-description-max-width);
   --ss-footer-group-min-width: var(--ss-layout-footer-group-min-width);
   --ss-footer-brand-max-width: var(--ss-layout-footer-brand-max-width);
+  --ss-header-collapse-at: var(--ss-layout-breakpoint-md); /** Below this width the navigation moves into a drawer opened by a menu button. */
   --ss-input-shadow: var(--ss-control-shadow);
   --ss-kbd-shadow: var(--ss-control-shadow);
   --ss-modal-size-xs-max-width: var(--ss-layout-overlay-width-xs);
@@ -600,6 +605,7 @@
   --ss-field-disabled-opacity: var(--ss-control-disabled-opacity);
   --ss-material-surface: var(--ss-color-card);
   --ss-material-border-color: var(--ss-color-border);
+  --ss-material-bar-backdrop-filter: blur(var(--ss-material-bar-blur)) saturate(var(--ss-material-bar-saturation)); /** What shows through a translucent bar. */
   --ss-accordion-item-border-width: var(--ss-control-border-width);
   --ss-accordion-item-border-color: var(--ss-color-border);
   --ss-accordion-item-font-family: var(--ss-type-family-sans);
@@ -1302,6 +1308,25 @@
   --ss-footer-font-size: var(--ss-type-size-sm);
   --ss-footer-bottom-padding-top: var(--ss-space-6);
   --ss-footer-bottom-gap: var(--ss-space-4);
+  --ss-header-foreground: var(--ss-color-foreground);
+  --ss-header-background: var(--ss-color-background); /** The surface once solid; drawn at background-opacity. */
+  --ss-header-background-opacity: var(--ss-material-bar-opacity);
+  --ss-header-border-color: var(--ss-color-border);
+  --ss-header-border-width: var(--ss-control-border-width);
+  --ss-header-min-height: var(--ss-space-16);
+  --ss-header-max-width: var(--ss-layout-container-max-width);
+  --ss-header-gap: var(--ss-space-6);
+  --ss-header-actions-gap: var(--ss-space-2);
+  --ss-header-z-index: var(--ss-layout-layer-sticky);
+  --ss-header-transition-duration: var(--ss-motion-duration-base);
+  --ss-header-transition-easing: var(--ss-motion-easing-standard);
+  --ss-header-menu-button-size: var(--ss-control-icon-only-size);
+  --ss-header-menu-button-icon-size: var(--ss-control-icon-size);
+  --ss-header-menu-button-radius: var(--ss-shape-radius-control);
+  --ss-header-menu-button-hover-background: var(--ss-color-muted);
+  --ss-header-focus-ring-width: var(--ss-control-focus-ring-width);
+  --ss-header-focus-ring-offset: var(--ss-control-focus-ring-offset);
+  --ss-header-focus-ring-color: var(--ss-color-ring);
   --ss-icon-box-size: var(--ss-control-icon-size);
   --ss-icon-size-xs-font-size: var(--ss-type-size-xs);
   --ss-icon-size-sm-font-size: var(--ss-type-size-sm);
@@ -2196,6 +2221,8 @@
   --ss-dropdown-background: var(--ss-material-surface);
   --ss-dropdown-shadow: var(--ss-elevation-md);
   --ss-footer-padding-x: var(--ss-layout-container-padding-x);
+  --ss-header-backdrop-filter: var(--ss-material-bar-backdrop-filter);
+  --ss-header-padding-x: var(--ss-layout-container-padding-x);
   --ss-input-border-color: var(--ss-input-border);
   --ss-input-radius: var(--ss-input-border-radius);
   --ss-input-focus-border-color: var(--ss-input-border-focus);
@@ -2274,10 +2301,13 @@
 
 :where([data-theme], [data-style]) {
   --ss-material-backdrop-filter: none;
+  --ss-material-bar-saturation: 1.5; /** Color boost of what shows through a translucent bar. */
   --ss-card-interactive-hover-lift: 2px; /** How far a card with an href rises on hover. Drawn with relative offset, not transform, so a floating panel inside keeps the viewport as its containing block. */
   --ss-card-spotlight-size: 320px; /** Radius of the spotlight highlight. */
   --ss-section-header-eyebrow-text-transform: uppercase; /** How the eyebrow is cased; none to keep it as written. */
   --ss-section-header-accent-font-style: normal; /** An accent is a color, not italics. */
+  --ss-material-bar-opacity: var(--ss-opacity-translucent-bar); /** Opacity of a bar that stays over scrolling content, such as a sticky header. */
+  --ss-material-bar-blur: var(--ss-dimensions-3); /** Blur of what shows through a translucent bar. */
   --ss-bento-row-min-height: var(--ss-layout-bento-row-min-height);
   --ss-bento-min-item-width: var(--ss-layout-bento-min-item-width);
   --ss-button-shadow: var(--ss-control-shadow);
@@ -2310,6 +2340,7 @@
   --ss-empty-state-description-max-width: var(--ss-layout-empty-state-description-max-width);
   --ss-footer-group-min-width: var(--ss-layout-footer-group-min-width);
   --ss-footer-brand-max-width: var(--ss-layout-footer-brand-max-width);
+  --ss-header-collapse-at: var(--ss-layout-breakpoint-md); /** Below this width the navigation moves into a drawer opened by a menu button. */
   --ss-input-shadow: var(--ss-control-shadow);
   --ss-kbd-shadow: var(--ss-control-shadow);
   --ss-modal-size-xs-max-width: var(--ss-layout-overlay-width-xs);
@@ -2340,6 +2371,7 @@
   --ss-field-disabled-opacity: var(--ss-control-disabled-opacity);
   --ss-material-surface: var(--ss-color-card);
   --ss-material-border-color: var(--ss-color-border);
+  --ss-material-bar-backdrop-filter: blur(var(--ss-material-bar-blur)) saturate(var(--ss-material-bar-saturation)); /** What shows through a translucent bar. */
   --ss-accordion-item-border-width: var(--ss-control-border-width);
   --ss-accordion-item-border-color: var(--ss-color-border);
   --ss-accordion-item-font-family: var(--ss-type-family-sans);
@@ -3042,6 +3074,25 @@
   --ss-footer-font-size: var(--ss-type-size-sm);
   --ss-footer-bottom-padding-top: var(--ss-space-6);
   --ss-footer-bottom-gap: var(--ss-space-4);
+  --ss-header-foreground: var(--ss-color-foreground);
+  --ss-header-background: var(--ss-color-background); /** The surface once solid; drawn at background-opacity. */
+  --ss-header-background-opacity: var(--ss-material-bar-opacity);
+  --ss-header-border-color: var(--ss-color-border);
+  --ss-header-border-width: var(--ss-control-border-width);
+  --ss-header-min-height: var(--ss-space-16);
+  --ss-header-max-width: var(--ss-layout-container-max-width);
+  --ss-header-gap: var(--ss-space-6);
+  --ss-header-actions-gap: var(--ss-space-2);
+  --ss-header-z-index: var(--ss-layout-layer-sticky);
+  --ss-header-transition-duration: var(--ss-motion-duration-base);
+  --ss-header-transition-easing: var(--ss-motion-easing-standard);
+  --ss-header-menu-button-size: var(--ss-control-icon-only-size);
+  --ss-header-menu-button-icon-size: var(--ss-control-icon-size);
+  --ss-header-menu-button-radius: var(--ss-shape-radius-control);
+  --ss-header-menu-button-hover-background: var(--ss-color-muted);
+  --ss-header-focus-ring-width: var(--ss-control-focus-ring-width);
+  --ss-header-focus-ring-offset: var(--ss-control-focus-ring-offset);
+  --ss-header-focus-ring-color: var(--ss-color-ring);
   --ss-icon-box-size: var(--ss-control-icon-size);
   --ss-icon-size-xs-font-size: var(--ss-type-size-xs);
   --ss-icon-size-sm-font-size: var(--ss-type-size-sm);
@@ -3936,6 +3987,8 @@
   --ss-dropdown-background: var(--ss-material-surface);
   --ss-dropdown-shadow: var(--ss-elevation-md);
   --ss-footer-padding-x: var(--ss-layout-container-padding-x);
+  --ss-header-backdrop-filter: var(--ss-material-bar-backdrop-filter);
+  --ss-header-padding-x: var(--ss-layout-container-padding-x);
   --ss-input-border-color: var(--ss-input-border);
   --ss-input-radius: var(--ss-input-border-radius);
   --ss-input-focus-border-color: var(--ss-input-border-focus);
