@@ -114,3 +114,39 @@ describe('ss-button-group attached', () => {
     expect(hosts(page).map(button => button.join)).toEqual([undefined, undefined, undefined]);
   });
 });
+
+describe('ss-button-group value', () => {
+  const LOCALES = `
+    <ss-button href="/en" value="en" label="EN"></ss-button>
+    <ss-button href="/es" value="es" label="ES"></ss-button>
+  `;
+
+  it('marks the button whose value matches as current', async () => {
+    const page = await group(`<ss-button-group value="es">${LOCALES}</ss-button-group>`);
+    expect(hosts(page).map(b => b.current)).toEqual([false, true]);
+  });
+
+  it('follows a change of value', async () => {
+    const page = await group(`<ss-button-group value="es">${LOCALES}</ss-button-group>`);
+    getRoot(page).setAttribute('value', 'en');
+    await page.waitForChanges();
+    expect(hosts(page).map(b => b.current)).toEqual([true, false]);
+  });
+
+  it('clears only the marks it set when the value goes away', async () => {
+    const page = await group(`<ss-button-group value="es">${LOCALES}</ss-button-group>`);
+    (getRoot(page) as unknown as Record<string, unknown>).value = undefined;
+    await page.waitForChanges();
+    expect(hosts(page).map(b => b.current)).toEqual([undefined, undefined]);
+  });
+
+  it('leaves current alone without a value', async () => {
+    const page = await group(`<ss-button-group><ss-button current label="Day"></ss-button></ss-button-group>`);
+    expect(hosts(page)[0].current).toBe(true);
+  });
+
+  it('shares its appearance with every button', async () => {
+    const page = await group(`<ss-button-group appearance="outline">${LOCALES}</ss-button-group>`);
+    expect(hosts(page).map(b => b.appearance)).toEqual(['outline', 'outline']);
+  });
+});

@@ -1,4 +1,4 @@
-import { newTestPage } from '../../../../test/utils';
+import { axNodeNamed, newTestPage, useTokens } from '../../../../test/utils';
 
 const GROUP = `
   <ss-button-group accessibility-label="Text actions" size="lg">
@@ -107,5 +107,59 @@ describe('ss-button-group attached', () => {
     await page.waitForChanges();
 
     expect(clicked).toHaveReceivedEvent();
+  });
+});
+
+describe('ss-button-group current', () => {
+  it('announces the current link as the page, and only that one', async () => {
+    const page = await newTestPage();
+    await page.setContent(`
+      <ss-button-group attached size="xs" appearance="ghost" value="es" accessibility-label="Language">
+        <ss-button href="/en" value="en" label="EN"></ss-button>
+        <ss-button href="/es" value="es" label="ES"></ss-button>
+      </ss-button-group>
+    `);
+    await page.waitForChanges();
+    const current = await page.evaluate(`[...document.querySelectorAll('ss-button')].map(b => b.shadowRoot.querySelector('a').getAttribute('aria-current'))`);
+    expect(current).toEqual([null, 'page']);
+  });
+
+  it('announces a view toggle as pressed buttons', async () => {
+    const page = await newTestPage();
+    await page.setContent(`
+      <ss-button-group attached appearance="outline" value="week">
+        <ss-button value="day" label="Day"></ss-button>
+        <ss-button value="week" label="Week"></ss-button>
+      </ss-button-group>
+    `);
+    expect((await axNodeNamed(page, 'button', 'Week'))?.pressed).toBe(true);
+    expect((await axNodeNamed(page, 'button', 'Day'))?.pressed).toBe(false);
+  });
+
+  it('draws the current one filled whatever the appearance, and keeps it on hover', async () => {
+    const page = await newTestPage();
+    await page.setContent(`
+      <ss-button-group attached appearance="outline" value="es">
+        <ss-button href="/en" value="en" label="EN"></ss-button>
+        <ss-button href="/es" value="es" label="ES"></ss-button>
+      </ss-button-group>
+    `);
+    await useTokens(page);
+    const fill = `(() => {
+      const [en, es] = [...document.querySelectorAll('ss-button')].map(b => getComputedStyle(b.shadowRoot.querySelector('a')).backgroundColor);
+      const primary = getComputedStyle(document.documentElement).getPropertyValue('--ss-button-primary-background').trim();
+      const probe = document.createElement('div');
+      probe.style.color = primary;
+      document.body.append(probe);
+      const expected = getComputedStyle(probe).color;
+      probe.remove();
+      return { en, es, expected };
+    })()`;
+    const before = (await page.evaluate(fill)) as { en: string; es: string; expected: string };
+    expect(before.es).toBe(before.expected);
+    expect(before.en).not.toBe(before.expected);
+    await (await page.find('ss-button[value="es"] >>> a')).hover();
+    const after = (await page.evaluate(fill)) as { es: string; expected: string };
+    expect(after.es).toBe(after.expected);
   });
 });
