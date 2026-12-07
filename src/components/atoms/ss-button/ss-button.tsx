@@ -61,6 +61,14 @@ export class SsButton {
   @Prop() popup?: PopupKind;
   /** Whether what the button controls is open, announced as aria-expanded. Set by whatever it opens. */
   @Prop() expanded?: boolean;
+  /**
+   * Marks the button as the current one of a set, drawn filled in its color
+   * whatever its appearance. A link announces it as `aria-current="page"`, a
+   * button as `aria-pressed`. Set by `ss-button-group` from its `value`.
+   */
+  @Prop() current?: boolean;
+  /** Value matched against `ss-button-group`'s `value`; also the native button's value. */
+  @Prop() value?: string;
   /** Native button type: button, submit or reset. */
   @Prop() type: ButtonType = 'button';
   /** Disables the button. */
@@ -192,6 +200,7 @@ export class SsButton {
       [`${b}--${this.shape}`]: true,
       [`${b}--join-${this.join}`]: !!this.join,
       [`${b}--full-width`]: this.fullWidth,
+      [`${b}--current`]: !!this.current,
       [`${b}--status-${this.currentStatus}`]: true,
     };
   }
@@ -242,6 +251,7 @@ export class SsButton {
           rel={this.linkRel}
           download={this.download}
           role={disabled ? 'link' : undefined}
+          aria-current={this.current ? 'page' : undefined}
           aria-disabled={disabled ? 'true' : undefined}
           tabindex={disabled ? -1 : undefined}
         >
@@ -255,8 +265,10 @@ export class SsButton {
         {...shared}
         ref={el => (this.button = el)}
         type={this.type}
+        value={this.value}
         disabled={disabled}
         aria-disabled={disabled.toString()}
+        aria-pressed={this.current === undefined ? undefined : String(this.current)}
         aria-haspopup={this.popup}
         aria-expanded={this.expanded === undefined ? undefined : String(this.expanded)}
         tabindex={disabled ? -1 : 0}
