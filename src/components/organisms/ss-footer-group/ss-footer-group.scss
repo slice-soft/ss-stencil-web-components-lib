@@ -1,0 +1,26 @@
+@use '../../../global/styles/control' as c;
+
+:host {
+  display: block !important;
+}
+
+.ss-footer-group {
+  display: flex;
+  flex-direction: column;
+  gap: c.t(footer-group, gap);
+}
+
+.ss-footer-group__label {
+  margin: 0;
+  color: c.t(footer-group, label-color);
+  font-family: c.t(footer-group, label-font-family);
+  font-size: c.t(footer-group, label-font-size);
+  font-weight: c.t(footer-group, label-font-weight);
+}
+
+.ss-footer-group__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: c.t(footer-group, link-gap);
+}

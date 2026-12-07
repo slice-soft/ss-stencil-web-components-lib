@@ -25,14 +25,27 @@
 
 @include c.accent-variants('ss-link', link);
 
-@each $size in sm, md, lg {
-  .ss-link--#{$size} { font-size: c.t(link, size-#{$size}-font-size); }
+// Quiet links (a footer column): the muted text, darkening on hover.
+.ss-link--muted {
+  --atom-accent: #{c.t(link, muted-accent)};
 }
 
-.ss-link--underline-none { text-decoration: none; }
-.ss-link--underline-hover { text-decoration: none; }
+@each $size in sm, md, lg {
+  .ss-link--#{$size} {
+    font-size: c.t(link, size-#{$size}-font-size);
+  }
+}
+
+.ss-link--underline-none {
+  text-decoration: none;
+}
+.ss-link--underline-hover {
+  text-decoration: none;
+}
 .ss-link--underline-hover:hover:not(.ss-link--disabled),
-.ss-link--underline-always { text-decoration: underline; }
+.ss-link--underline-always {
+  text-decoration: underline;
+}
 
 .ss-link--disabled {
   color: c.t(link, disabled-foreground);
