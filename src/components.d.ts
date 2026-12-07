@@ -39,7 +39,7 @@ import { HeaderSolid } from "./components/organisms/ss-header/ss-header";
 import { IconSize } from "./components/atoms/ss-icon/ss-icon";
 import { SsInputType } from "./components/atoms/ss-input/ss-input";
 import { KbdSize } from "./components/atoms/ss-kbd/ss-kbd";
-import { LinkSize as LinkSize1, LinkTarget as LinkTarget1, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
+import { LinkColor, LinkSize as LinkSize1, LinkTarget as LinkTarget1, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
 import { MarqueeDirection } from "./components/molecules/ss-marquee/ss-marquee";
 import { SsModalOpenChangeEvent } from "./components/organisms/ss-modal/ss-modal";
 import { Orientation } from "./utils/roving";
@@ -108,7 +108,7 @@ export { HeaderSolid } from "./components/organisms/ss-header/ss-header";
 export { IconSize } from "./components/atoms/ss-icon/ss-icon";
 export { SsInputType } from "./components/atoms/ss-input/ss-input";
 export { KbdSize } from "./components/atoms/ss-kbd/ss-kbd";
-export { LinkSize as LinkSize1, LinkTarget as LinkTarget1, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
+export { LinkColor, LinkSize as LinkSize1, LinkTarget as LinkTarget1, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
 export { MarqueeDirection } from "./components/molecules/ss-marquee/ss-marquee";
 export { SsModalOpenChangeEvent } from "./components/organisms/ss-modal/ss-modal";
 export { Orientation } from "./utils/roving";
@@ -1819,6 +1819,40 @@ export namespace Components {
         "xId"?: string;
     }
     /**
+     * The end of a page: the brand with a line about it, columns of links
+     * (`ss-footer-group`), and a bottom line for the copyright and credits.
+     * The columns wrap as the page narrows and stack on a phone, each at least
+     * `layout.footer.group-min-width` wide. The content runs as wide as
+     * `layout.container.max-width`, centered, like the header.
+     * Rendered as a `<footer>`, the page's `contentinfo` landmark when it is not
+     * inside an article, aside, main, nav or section.
+     */
+    interface SsFooter {
+        /**
+          * Accessible name for the landmark, when the page has more than one.
+         */
+        "accessibilityLabel"?: string;
+        /**
+          * Inline CSS styles applied to the footer element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Id applied to the footer element.
+         */
+        "xId"?: string;
+    }
+    /**
+     * One column of footer links under a label: "Product", "Company", "Legal".
+     * Announced as a group named by its label. The `ss-link` children stack, and
+     * take the quiet `muted` color and the small size unless they set their own.
+     */
+    interface SsFooterGroup {
+        /**
+          * The column's label, shown above the links; also the group's accessible name.
+         */
+        "label"?: string;
+    }
+    /**
      * A site's header: the brand, the navigation and a few actions (a language
      * switch, a theme toggle, a call to action), in one bar.
      * Below `collapse-at` the navigation moves into an `ss-drawer` opened by a
@@ -2126,10 +2160,10 @@ export namespace Components {
          */
         "accessibilityLabel"?: string;
         /**
-          * Color of the link.
+          * Color of the link: a variant, or `muted` for quiet links.
           * @default 'primary'
          */
-        "color": Variant;
+        "color": LinkColor;
         /**
           * Value for aria-current, for example page.
          */
@@ -4767,6 +4801,32 @@ declare global {
         new (): HTMLSsFileItemElement;
     };
     /**
+     * The end of a page: the brand with a line about it, columns of links
+     * (`ss-footer-group`), and a bottom line for the copyright and credits.
+     * The columns wrap as the page narrows and stack on a phone, each at least
+     * `layout.footer.group-min-width` wide. The content runs as wide as
+     * `layout.container.max-width`, centered, like the header.
+     * Rendered as a `<footer>`, the page's `contentinfo` landmark when it is not
+     * inside an article, aside, main, nav or section.
+     */
+    interface HTMLSsFooterElement extends Components.SsFooter, HTMLStencilElement {
+    }
+    var HTMLSsFooterElement: {
+        prototype: HTMLSsFooterElement;
+        new (): HTMLSsFooterElement;
+    };
+    /**
+     * One column of footer links under a label: "Product", "Company", "Legal".
+     * Announced as a group named by its label. The `ss-link` children stack, and
+     * take the quiet `muted` color and the small size unless they set their own.
+     */
+    interface HTMLSsFooterGroupElement extends Components.SsFooterGroup, HTMLStencilElement {
+    }
+    var HTMLSsFooterGroupElement: {
+        prototype: HTMLSsFooterGroupElement;
+        new (): HTMLSsFooterGroupElement;
+    };
+    /**
      * A site's header: the brand, the navigation and a few actions (a language
      * switch, a theme toggle, a call to action), in one bar.
      * Below `collapse-at` the navigation moves into an `ss-drawer` opened by a
@@ -5648,6 +5708,8 @@ declare global {
         "ss-field": HTMLSsFieldElement;
         "ss-file-drop": HTMLSsFileDropElement;
         "ss-file-item": HTMLSsFileItemElement;
+        "ss-footer": HTMLSsFooterElement;
+        "ss-footer-group": HTMLSsFooterGroupElement;
         "ss-header": HTMLSsHeaderElement;
         "ss-icon": HTMLSsIconElement;
         "ss-input": HTMLSsInputElement;
@@ -7470,6 +7532,40 @@ declare namespace LocalJSX {
         "xId"?: string;
     }
     /**
+     * The end of a page: the brand with a line about it, columns of links
+     * (`ss-footer-group`), and a bottom line for the copyright and credits.
+     * The columns wrap as the page narrows and stack on a phone, each at least
+     * `layout.footer.group-min-width` wide. The content runs as wide as
+     * `layout.container.max-width`, centered, like the header.
+     * Rendered as a `<footer>`, the page's `contentinfo` landmark when it is not
+     * inside an article, aside, main, nav or section.
+     */
+    interface SsFooter {
+        /**
+          * Accessible name for the landmark, when the page has more than one.
+         */
+        "accessibilityLabel"?: string;
+        /**
+          * Inline CSS styles applied to the footer element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Id applied to the footer element.
+         */
+        "xId"?: string;
+    }
+    /**
+     * One column of footer links under a label: "Product", "Company", "Legal".
+     * Announced as a group named by its label. The `ss-link` children stack, and
+     * take the quiet `muted` color and the small size unless they set their own.
+     */
+    interface SsFooterGroup {
+        /**
+          * The column's label, shown above the links; also the group's accessible name.
+         */
+        "label"?: string;
+    }
+    /**
      * A site's header: the brand, the navigation and a few actions (a language
      * switch, a theme toggle, a call to action), in one bar.
      * Below `collapse-at` the navigation moves into an `ss-drawer` opened by a
@@ -7801,10 +7897,10 @@ declare namespace LocalJSX {
          */
         "accessibilityLabel"?: string;
         /**
-          * Color of the link.
+          * Color of the link: a variant, or `muted` for quiet links.
           * @default 'primary'
          */
-        "color"?: Variant;
+        "color"?: LinkColor;
         /**
           * Value for aria-current, for example page.
          */
@@ -10245,6 +10341,14 @@ declare namespace LocalJSX {
         "preview": string;
         "inlineStyles": InlineStyles;
     }
+    interface SsFooterAttributes {
+        "xId": string;
+        "accessibilityLabel": string;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsFooterGroupAttributes {
+        "label": string;
+    }
     interface SsHeaderAttributes {
         "xId": string;
         "accessibilityLabel": string;
@@ -10322,7 +10426,7 @@ declare namespace LocalJSX {
         "target": LinkTarget;
         "rel": string;
         "download": string;
-        "color": Variant;
+        "color": LinkColor;
         "size": LinkSize;
         "underline": LinkUnderline;
         "disabled": boolean;
@@ -10743,6 +10847,8 @@ declare namespace LocalJSX {
         "ss-field": Omit<SsField, keyof SsFieldAttributes> & { [K in keyof SsField & keyof SsFieldAttributes]?: SsField[K] } & { [K in keyof SsField & keyof SsFieldAttributes as `attr:${K}`]?: SsFieldAttributes[K] } & { [K in keyof SsField & keyof SsFieldAttributes as `prop:${K}`]?: SsField[K] };
         "ss-file-drop": Omit<SsFileDrop, keyof SsFileDropAttributes> & { [K in keyof SsFileDrop & keyof SsFileDropAttributes]?: SsFileDrop[K] } & { [K in keyof SsFileDrop & keyof SsFileDropAttributes as `attr:${K}`]?: SsFileDropAttributes[K] } & { [K in keyof SsFileDrop & keyof SsFileDropAttributes as `prop:${K}`]?: SsFileDrop[K] };
         "ss-file-item": Omit<SsFileItem, keyof SsFileItemAttributes> & { [K in keyof SsFileItem & keyof SsFileItemAttributes]?: SsFileItem[K] } & { [K in keyof SsFileItem & keyof SsFileItemAttributes as `attr:${K}`]?: SsFileItemAttributes[K] } & { [K in keyof SsFileItem & keyof SsFileItemAttributes as `prop:${K}`]?: SsFileItem[K] };
+        "ss-footer": Omit<SsFooter, keyof SsFooterAttributes> & { [K in keyof SsFooter & keyof SsFooterAttributes]?: SsFooter[K] } & { [K in keyof SsFooter & keyof SsFooterAttributes as `attr:${K}`]?: SsFooterAttributes[K] } & { [K in keyof SsFooter & keyof SsFooterAttributes as `prop:${K}`]?: SsFooter[K] };
+        "ss-footer-group": Omit<SsFooterGroup, keyof SsFooterGroupAttributes> & { [K in keyof SsFooterGroup & keyof SsFooterGroupAttributes]?: SsFooterGroup[K] } & { [K in keyof SsFooterGroup & keyof SsFooterGroupAttributes as `attr:${K}`]?: SsFooterGroupAttributes[K] } & { [K in keyof SsFooterGroup & keyof SsFooterGroupAttributes as `prop:${K}`]?: SsFooterGroup[K] };
         "ss-header": Omit<SsHeader, keyof SsHeaderAttributes> & { [K in keyof SsHeader & keyof SsHeaderAttributes]?: SsHeader[K] } & { [K in keyof SsHeader & keyof SsHeaderAttributes as `attr:${K}`]?: SsHeaderAttributes[K] } & { [K in keyof SsHeader & keyof SsHeaderAttributes as `prop:${K}`]?: SsHeader[K] };
         "ss-icon": Omit<SsIcon, keyof SsIconAttributes> & { [K in keyof SsIcon & keyof SsIconAttributes]?: SsIcon[K] } & { [K in keyof SsIcon & keyof SsIconAttributes as `attr:${K}`]?: SsIconAttributes[K] } & { [K in keyof SsIcon & keyof SsIconAttributes as `prop:${K}`]?: SsIcon[K] };
         "ss-input": Omit<SsInput, keyof SsInputAttributes> & { [K in keyof SsInput & keyof SsInputAttributes]?: SsInput[K] } & { [K in keyof SsInput & keyof SsInputAttributes as `attr:${K}`]?: SsInputAttributes[K] } & { [K in keyof SsInput & keyof SsInputAttributes as `prop:${K}`]?: SsInput[K] };
@@ -11059,6 +11165,22 @@ declare module "@stencil/core" {
              * falls back to the icon.
              */
             "ss-file-item": LocalJSX.IntrinsicElements["ss-file-item"] & JSXBase.HTMLAttributes<HTMLSsFileItemElement>;
+            /**
+             * The end of a page: the brand with a line about it, columns of links
+             * (`ss-footer-group`), and a bottom line for the copyright and credits.
+             * The columns wrap as the page narrows and stack on a phone, each at least
+             * `layout.footer.group-min-width` wide. The content runs as wide as
+             * `layout.container.max-width`, centered, like the header.
+             * Rendered as a `<footer>`, the page's `contentinfo` landmark when it is not
+             * inside an article, aside, main, nav or section.
+             */
+            "ss-footer": LocalJSX.IntrinsicElements["ss-footer"] & JSXBase.HTMLAttributes<HTMLSsFooterElement>;
+            /**
+             * One column of footer links under a label: "Product", "Company", "Legal".
+             * Announced as a group named by its label. The `ss-link` children stack, and
+             * take the quiet `muted` color and the small size unless they set their own.
+             */
+            "ss-footer-group": LocalJSX.IntrinsicElements["ss-footer-group"] & JSXBase.HTMLAttributes<HTMLSsFooterGroupElement>;
             /**
              * A site's header: the brand, the navigation and a few actions (a language
              * switch, a theme toggle, a call to action), in one bar.

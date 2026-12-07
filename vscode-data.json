@@ -2303,6 +2303,40 @@
       ]
     },
     {
+      "name": "ss-footer",
+      "description": {
+        "kind": "markdown",
+        "value": "The end of a page: the brand with a line about it, columns of links\n(`ss-footer-group`), and a bottom line for the copyright and credits.\n\nThe columns wrap as the page narrows and stack on a phone, each at least\n`layout.footer.group-min-width` wide. The content runs as wide as\n`layout.container.max-width`, centered, like the header.\n\nRendered as a `<footer>`, the page's `contentinfo` landmark when it is not\ninside an article, aside, main, nav or section."
+      },
+      "attributes": [
+        {
+          "name": "accessibility-label",
+          "description": "Accessible name for the landmark, when the page has more than one."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the footer element."
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the footer element."
+        }
+      ]
+    },
+    {
+      "name": "ss-footer-group",
+      "description": {
+        "kind": "markdown",
+        "value": "One column of footer links under a label: \"Product\", \"Company\", \"Legal\".\n\nAnnounced as a group named by its label. The `ss-link` children stack, and\ntake the quiet `muted` color and the small size unless they set their own."
+      },
+      "attributes": [
+        {
+          "name": "label",
+          "description": "The column's label, shown above the links; also the group's accessible name."
+        }
+      ]
+    },
+    {
       "name": "ss-header",
       "description": {
         "kind": "markdown",
@@ -2860,7 +2894,7 @@
         },
         {
           "name": "color",
-          "description": "Color of the link.",
+          "description": "Color of the link: a variant, or `muted` for quiet links.",
           "values": [
             {
               "name": "brand"
@@ -2876,6 +2910,9 @@
             },
             {
               "name": "info"
+            },
+            {
+              "name": "muted"
             },
             {
               "name": "primary"

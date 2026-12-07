@@ -1,0 +1,64 @@
+@use '../../../global/styles/control' as c;
+
+:host {
+  display: block !important;
+}
+
+.ss-footer {
+  background: c.t(footer, background);
+  color: c.t(footer, foreground);
+  border-block-start: c.t(footer, border-width) solid c.t(footer, border-color);
+  font-family: c.t(footer, font-family);
+  font-size: c.t(footer, font-size);
+}
+
+.ss-footer__inner {
+  box-sizing: border-box;
+  max-inline-size: c.t(footer, max-width);
+  margin-inline: auto;
+  padding: c.t(footer, padding-y) c.t(footer, padding-x);
+  display: flex;
+  flex-direction: column;
+  gap: c.t(footer, gap);
+}
+
+// The brand keeps its measure; the groups take the rest and drop below it
+// when there is no room for one column beside it.
+.ss-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: c.t(footer, gap);
+}
+
+.ss-footer__brand {
+  flex: 1 1 c.t(footer, column-min-width);
+  max-inline-size: c.t(footer, brand-max-width);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: c.t(footer, brand-gap);
+  color: c.t(footer, muted-foreground);
+}
+
+.ss-footer__groups {
+  flex: 999 1 0;
+  min-inline-size: min(100%, #{c.t(footer, column-min-width)});
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, #{c.t(footer, column-min-width)}), 1fr));
+  gap: c.t(footer, groups-gap);
+}
+
+.ss-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: c.t(footer, bottom-gap);
+  padding-block-start: c.t(footer, bottom-padding-top);
+  border-block-start: c.t(footer, border-width) solid c.t(footer, border-color);
+  color: c.t(footer, muted-foreground);
+}
+
+.ss-footer__part--empty {
+  display: none;
+}

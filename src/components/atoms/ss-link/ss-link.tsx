@@ -3,6 +3,8 @@ import { Variant } from '../../../types/variant';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 
 export type LinkSize = 'sm' | 'md' | 'lg';
+/** A variant, or `muted`: the quiet text color, for links that should not stand out (a footer column). */
+export type LinkColor = Variant | 'muted';
 export type LinkUnderline = 'none' | 'hover' | 'always';
 export type LinkTarget = '_self' | '_blank' | '_parent' | '_top';
 export type SsLinkClickEvent = { xId?: string; href?: string };
@@ -28,8 +30,8 @@ export class SsLink {
   @Prop() rel?: string;
   /** Native download attribute; prompts a download instead of navigating. */
   @Prop() download?: string;
-  /** Color of the link. */
-  @Prop() color: Variant = 'primary';
+  /** Color of the link: a variant, or `muted` for quiet links. */
+  @Prop() color: LinkColor = 'primary';
   /** Size of the link: sm, md or lg. */
   @Prop() size: LinkSize = 'md';
   /** Underline behavior: none, hover or always. */
