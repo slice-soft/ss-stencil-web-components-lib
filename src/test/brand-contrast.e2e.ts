@@ -48,6 +48,42 @@ describe('outline and ghost buttons are legible on the page in every test brand'
   }
 });
 
+// A soft button draws its text on a tint of its own color, over the page.
+// The tint is translucent, so it is measured as a pixel over the page color.
+describe('soft buttons and the contrast color are legible in every test brand', () => {
+  for (const brand of TEST_BRANDS) {
+    for (const theme of ['light', 'dark'] as const) {
+      it(`${brand} / ${theme}`, async () => {
+        const page = await newTestPage();
+        const soft = [...VARIANTS, 'contrast'].map(v => `<ss-button color="${v}" appearance="soft" label="${v}"></ss-button>`);
+        await page.setContent(soft.join('') + '<ss-button color="contrast" label="contrast solid"></ss-button>');
+        await useTokens(page, theme, brand);
+        const measured = (await page.evaluate(`(() => {
+          const context = document.createElement('canvas').getContext('2d');
+          const pageColor = getComputedStyle(document.documentElement).getPropertyValue('--ss-color-background').trim();
+          // The color a pixel gets when color is painted over the page.
+          const rgb = color => {
+            context.clearRect(0, 0, 1, 1);
+            context.fillStyle = pageColor;
+            context.fillRect(0, 0, 1, 1);
+            context.fillStyle = color;
+            context.fillRect(0, 0, 1, 1);
+            const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+            return 'rgb(' + r + ', ' + g + ', ' + b + ')';
+          };
+          return [...document.querySelectorAll('ss-button')].map(host => {
+            const style = getComputedStyle(host.shadowRoot.querySelector('button'));
+            return { name: host.getAttribute('label') + ' ' + (host.getAttribute('appearance') || 'solid'), fg: rgb(style.color), bg: rgb(style.backgroundColor) };
+          });
+        })()`)) as { name: string; fg: string; bg: string }[];
+        expect(measured).toHaveLength(VARIANTS.length + 2);
+        const failing = measured.filter(({ fg, bg }) => contrast(fg, bg) < 4.5).map(({ name, fg, bg }) => `${name}: ${fg} on ${bg} = ${contrast(fg, bg).toFixed(2)}`);
+        expect(failing).toEqual([]);
+      });
+    }
+  }
+});
+
 // The subtle and outline badges sit on cards as often as on the page. Their
 // text was the accent, a fill color: gray-100 on white for the neutrals.
 describe('subtle and outline badges are legible on a card in every test brand', () => {
