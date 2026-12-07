@@ -8,7 +8,9 @@ import { Size } from '../../../types/size';
 import type { LinkTarget } from '../ss-link/ss-link';
 
 export type SsButtonClickEvent = { xId?: string };
-export type ButtonAppearance = 'solid' | 'outline' | 'ghost';
+export type ButtonAppearance = 'solid' | 'outline' | 'ghost' | 'soft';
+/** A variant, or `contrast`: filled with the page's foreground color. */
+export type ButtonColor = Variant | 'contrast';
 export type ButtonShape = 'rounded' | 'pill' | 'circle' | 'square';
 export type ButtonStatus = 'active' | 'disabled' | 'loading';
 export type ButtonType = 'button' | 'submit' | 'reset';
@@ -73,9 +75,9 @@ export class SsButton {
   @Prop() disableDuration: number = 1000;
   /** Size of the button. */
   @Prop() size: Size = 'md';
-  /** Color of the button. */
-  @Prop() color: Variant = 'primary';
-  /** Appearance: solid, outline or ghost. */
+  /** Color of the button: a variant, or `contrast` (the page's foreground color). */
+  @Prop() color: ButtonColor = 'primary';
+  /** Appearance: solid, outline, ghost or soft (a tint of the color, with a faint border). */
   @Prop() appearance: ButtonAppearance = 'solid';
   /** Inline CSS styles applied to the button element. */
   @Prop() inlineStyles?: InlineStyles;

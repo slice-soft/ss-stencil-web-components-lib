@@ -546,7 +546,7 @@
         },
         {
           "name": "appearance",
-          "description": "Appearance: solid, outline or ghost.",
+          "description": "Appearance: solid, outline, ghost or soft (a tint of the color, with a faint border).",
           "values": [
             {
               "name": "ghost"
@@ -555,16 +555,22 @@
               "name": "outline"
             },
             {
+              "name": "soft"
+            },
+            {
               "name": "solid"
             }
           ]
         },
         {
           "name": "color",
-          "description": "Color of the button.",
+          "description": "Color of the button: a variant, or `contrast` (the page's foreground color).",
           "values": [
             {
               "name": "brand"
+            },
+            {
+              "name": "contrast"
             },
             {
               "name": "default"
