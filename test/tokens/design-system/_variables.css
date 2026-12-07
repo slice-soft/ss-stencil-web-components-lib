@@ -141,6 +141,7 @@
   --ss-opacity-hover-quiet: 0.07;
   --ss-opacity-hover-subtle: 0.12;
   --ss-opacity-text-on-tint: 0.25;
+  --ss-opacity-tint-border: 0.25;
   --ss-opacity-accent-border: 0.5;
   --ss-opacity-spinner-track: 0.24;
   --ss-opacity-link-hover: 0.82;
@@ -185,6 +186,7 @@
   --ss-layout-chart-height-sm: 160px;
   --ss-layout-chart-height-md: 240px;
   --ss-layout-chart-height-lg: 320px;
+  --ss-layout-section-header-description-max-width: 60ch; /** Measure of a section lede: about sixty characters a line. */
   --ss-ratios-square: 1;
   --ss-z-index-base: 0;
   --ss-z-index-dropdown: 1000;
@@ -252,6 +254,8 @@
   --ss-material-backdrop-filter: none;
   --ss-card-interactive-hover-lift: 2px; /** How far a card with an href rises on hover. Drawn with relative offset, not transform, so a floating panel inside keeps the viewport as its containing block. */
   --ss-card-spotlight-size: 320px; /** Radius of the spotlight highlight. */
+  --ss-section-header-eyebrow-text-transform: uppercase; /** How the eyebrow is cased; none to keep it as written. */
+  --ss-section-header-accent-font-style: normal; /** An accent is a color, not italics. */
   --ss-brand-secondary-dark: #0f172a;
   --ss-brand-surface: #111827;
   --ss-brand-surface-alt: #1f2937;
@@ -379,6 +383,7 @@
   --ss-control-icon-size: var(--ss-sizing-icon);
   --ss-control-link-hover-opacity: var(--ss-opacity-link-hover);
   --ss-control-spinner-track-opacity: var(--ss-opacity-spinner-track);
+  --ss-control-tint-border-opacity: var(--ss-opacity-tint-border); /** Border of a soft (tonal) control, as a share of its color. */
   --ss-field-size-xs-padding-y: var(--ss-dimensions-1);
   --ss-field-size-xs-padding-x: var(--ss-dimensions-2);
   --ss-field-size-xs-font-size: var(--ss-text-sizes-xs);
@@ -513,6 +518,7 @@
   --ss-search-select-list-min-width: var(--ss-layout-overlay-menu-min-width);
   --ss-search-select-list-max-height: var(--ss-layout-overlay-list-max-height);
   --ss-search-select-list-backdrop-filter: var(--ss-material-backdrop-filter);
+  --ss-section-header-description-max-width: var(--ss-layout-section-header-description-max-width);
   --ss-select-shadow: var(--ss-control-shadow);
   --ss-slider-track-width-wide: var(--ss-control-track-width-wide);
   --ss-sparkline-stroke-width: var(--ss-layout-sparkline-stroke-width);
@@ -870,6 +876,17 @@
   --ss-button-info-text: var(--ss-color-info-text);
   --ss-button-info-border: var(--ss-color-info);
   --ss-button-info-ring: var(--ss-color-info);
+  --ss-button-contrast-background: var(--ss-color-foreground);
+  --ss-button-contrast-foreground: var(--ss-color-background);
+  --ss-button-contrast-text: var(--ss-color-foreground);
+  --ss-button-contrast-border: var(--ss-color-foreground);
+  --ss-button-contrast-ring: var(--ss-color-foreground);
+  --ss-button-soft-background-opacity: var(--ss-control-hover-tint-opacity-quiet); /** Tint of the button color behind a soft button. */
+  --ss-button-soft-border-opacity: var(--ss-control-tint-border-opacity);
+  --ss-button-soft-hover-background-opacity: var(--ss-control-hover-tint-opacity);
+  --ss-button-soft-hover-border-opacity: var(--ss-control-accent-border-opacity);
+  --ss-button-soft-text-blend: var(--ss-control-text-on-tint-blend); /** Share of soft-text-blend-color mixed into a soft button text, so it keeps its contrast on the tint. */
+  --ss-button-soft-text-blend-color: var(--ss-color-foreground);
   --ss-calendar-font-family: var(--ss-control-font-family);
   --ss-calendar-font-size: var(--ss-type-size-sm);
   --ss-calendar-foreground: var(--ss-color-foreground);
@@ -1640,6 +1657,28 @@
   --ss-search-select-list-max-width-offset: var(--ss-space-4);
   --ss-search-select-option-icon-size: var(--ss-control-icon-size);
   --ss-search-select-option-icon-gap: var(--ss-space-2);
+  --ss-section-header-eyebrow-color: var(--ss-color-primary-text);
+  --ss-section-header-eyebrow-font-family: var(--ss-type-family-mono);
+  --ss-section-header-eyebrow-font-size: var(--ss-type-size-xs);
+  --ss-section-header-eyebrow-font-weight: var(--ss-type-weight-medium);
+  --ss-section-header-eyebrow-letter-spacing: var(--ss-type-letter-spacing-wider);
+  --ss-section-header-heading-color: var(--ss-color-foreground);
+  --ss-section-header-heading-font-family: var(--ss-type-family-display);
+  --ss-section-header-heading-font-weight: var(--ss-type-weight-bold);
+  --ss-section-header-heading-line-height: var(--ss-type-line-height-tight);
+  --ss-section-header-heading-letter-spacing: var(--ss-type-letter-spacing-tight);
+  --ss-section-header-accent-color: var(--ss-color-primary-text); /** Color of the <em> part of the title. */
+  --ss-section-header-description-color: var(--ss-color-muted-foreground);
+  --ss-section-header-description-line-height: var(--ss-type-line-height-relaxed);
+  --ss-section-header-size-sm-heading-font-size: var(--ss-type-size-2xl);
+  --ss-section-header-size-sm-description-font-size: var(--ss-type-size-base);
+  --ss-section-header-size-sm-gap: var(--ss-space-2);
+  --ss-section-header-size-md-heading-font-size: var(--ss-type-size-3xl);
+  --ss-section-header-size-md-description-font-size: var(--ss-type-size-lg);
+  --ss-section-header-size-md-gap: var(--ss-space-3);
+  --ss-section-header-size-lg-heading-font-size: var(--ss-type-size-4xl);
+  --ss-section-header-size-lg-description-font-size: var(--ss-type-size-lg);
+  --ss-section-header-size-lg-gap: var(--ss-space-4);
   --ss-select-font-family: var(--ss-control-font-family);
   --ss-select-font-size: var(--ss-control-size-sm-font-size);
   --ss-select-foreground: var(--ss-color-foreground);
@@ -2006,6 +2045,16 @@
   --ss-textarea-error-accent: var(--ss-color-error);
   --ss-textarea-destructive-accent: var(--ss-color-destructive);
   --ss-textarea-info-accent: var(--ss-color-info);
+  --ss-theme-toggle-foreground: var(--ss-color-foreground);
+  --ss-theme-toggle-hover-background: var(--ss-color-muted);
+  --ss-theme-toggle-size: var(--ss-control-icon-only-size); /** Width and height of the button. */
+  --ss-theme-toggle-icon-size: var(--ss-control-icon-size);
+  --ss-theme-toggle-radius: var(--ss-shape-radius-pill);
+  --ss-theme-toggle-focus-ring-width: var(--ss-control-focus-ring-width);
+  --ss-theme-toggle-focus-ring-offset: var(--ss-control-focus-ring-offset);
+  --ss-theme-toggle-focus-ring-color: var(--ss-color-ring);
+  --ss-theme-toggle-transition-duration: var(--ss-motion-duration-base);
+  --ss-theme-toggle-transition-easing: var(--ss-motion-easing-standard);
   --ss-timeline-item-marker-size: var(--ss-space-3);
   --ss-timeline-item-marker-icon-size: var(--ss-space-6);
   --ss-timeline-item-neutral-marker-color: var(--ss-color-border);
@@ -2194,6 +2243,8 @@
   --ss-material-backdrop-filter: none;
   --ss-card-interactive-hover-lift: 2px; /** How far a card with an href rises on hover. Drawn with relative offset, not transform, so a floating panel inside keeps the viewport as its containing block. */
   --ss-card-spotlight-size: 320px; /** Radius of the spotlight highlight. */
+  --ss-section-header-eyebrow-text-transform: uppercase; /** How the eyebrow is cased; none to keep it as written. */
+  --ss-section-header-accent-font-style: normal; /** An accent is a color, not italics. */
   --ss-bento-row-min-height: var(--ss-layout-bento-row-min-height);
   --ss-bento-min-item-width: var(--ss-layout-bento-min-item-width);
   --ss-button-shadow: var(--ss-control-shadow);
@@ -2241,6 +2292,7 @@
   --ss-search-select-list-min-width: var(--ss-layout-overlay-menu-min-width);
   --ss-search-select-list-max-height: var(--ss-layout-overlay-list-max-height);
   --ss-search-select-list-backdrop-filter: var(--ss-material-backdrop-filter);
+  --ss-section-header-description-max-width: var(--ss-layout-section-header-description-max-width);
   --ss-select-shadow: var(--ss-control-shadow);
   --ss-slider-track-width-wide: var(--ss-control-track-width-wide);
   --ss-sparkline-stroke-width: var(--ss-layout-sparkline-stroke-width);
@@ -2536,6 +2588,17 @@
   --ss-button-info-text: var(--ss-color-info-text);
   --ss-button-info-border: var(--ss-color-info);
   --ss-button-info-ring: var(--ss-color-info);
+  --ss-button-contrast-background: var(--ss-color-foreground);
+  --ss-button-contrast-foreground: var(--ss-color-background);
+  --ss-button-contrast-text: var(--ss-color-foreground);
+  --ss-button-contrast-border: var(--ss-color-foreground);
+  --ss-button-contrast-ring: var(--ss-color-foreground);
+  --ss-button-soft-background-opacity: var(--ss-control-hover-tint-opacity-quiet); /** Tint of the button color behind a soft button. */
+  --ss-button-soft-border-opacity: var(--ss-control-tint-border-opacity);
+  --ss-button-soft-hover-background-opacity: var(--ss-control-hover-tint-opacity);
+  --ss-button-soft-hover-border-opacity: var(--ss-control-accent-border-opacity);
+  --ss-button-soft-text-blend: var(--ss-control-text-on-tint-blend); /** Share of soft-text-blend-color mixed into a soft button text, so it keeps its contrast on the tint. */
+  --ss-button-soft-text-blend-color: var(--ss-color-foreground);
   --ss-calendar-font-family: var(--ss-control-font-family);
   --ss-calendar-font-size: var(--ss-type-size-sm);
   --ss-calendar-foreground: var(--ss-color-foreground);
@@ -3306,6 +3369,28 @@
   --ss-search-select-list-max-width-offset: var(--ss-space-4);
   --ss-search-select-option-icon-size: var(--ss-control-icon-size);
   --ss-search-select-option-icon-gap: var(--ss-space-2);
+  --ss-section-header-eyebrow-color: var(--ss-color-primary-text);
+  --ss-section-header-eyebrow-font-family: var(--ss-type-family-mono);
+  --ss-section-header-eyebrow-font-size: var(--ss-type-size-xs);
+  --ss-section-header-eyebrow-font-weight: var(--ss-type-weight-medium);
+  --ss-section-header-eyebrow-letter-spacing: var(--ss-type-letter-spacing-wider);
+  --ss-section-header-heading-color: var(--ss-color-foreground);
+  --ss-section-header-heading-font-family: var(--ss-type-family-display);
+  --ss-section-header-heading-font-weight: var(--ss-type-weight-bold);
+  --ss-section-header-heading-line-height: var(--ss-type-line-height-tight);
+  --ss-section-header-heading-letter-spacing: var(--ss-type-letter-spacing-tight);
+  --ss-section-header-accent-color: var(--ss-color-primary-text); /** Color of the <em> part of the title. */
+  --ss-section-header-description-color: var(--ss-color-muted-foreground);
+  --ss-section-header-description-line-height: var(--ss-type-line-height-relaxed);
+  --ss-section-header-size-sm-heading-font-size: var(--ss-type-size-2xl);
+  --ss-section-header-size-sm-description-font-size: var(--ss-type-size-base);
+  --ss-section-header-size-sm-gap: var(--ss-space-2);
+  --ss-section-header-size-md-heading-font-size: var(--ss-type-size-3xl);
+  --ss-section-header-size-md-description-font-size: var(--ss-type-size-lg);
+  --ss-section-header-size-md-gap: var(--ss-space-3);
+  --ss-section-header-size-lg-heading-font-size: var(--ss-type-size-4xl);
+  --ss-section-header-size-lg-description-font-size: var(--ss-type-size-lg);
+  --ss-section-header-size-lg-gap: var(--ss-space-4);
   --ss-select-font-family: var(--ss-control-font-family);
   --ss-select-font-size: var(--ss-control-size-sm-font-size);
   --ss-select-foreground: var(--ss-color-foreground);
@@ -3672,6 +3757,16 @@
   --ss-textarea-error-accent: var(--ss-color-error);
   --ss-textarea-destructive-accent: var(--ss-color-destructive);
   --ss-textarea-info-accent: var(--ss-color-info);
+  --ss-theme-toggle-foreground: var(--ss-color-foreground);
+  --ss-theme-toggle-hover-background: var(--ss-color-muted);
+  --ss-theme-toggle-size: var(--ss-control-icon-only-size); /** Width and height of the button. */
+  --ss-theme-toggle-icon-size: var(--ss-control-icon-size);
+  --ss-theme-toggle-radius: var(--ss-shape-radius-pill);
+  --ss-theme-toggle-focus-ring-width: var(--ss-control-focus-ring-width);
+  --ss-theme-toggle-focus-ring-offset: var(--ss-control-focus-ring-offset);
+  --ss-theme-toggle-focus-ring-color: var(--ss-color-ring);
+  --ss-theme-toggle-transition-duration: var(--ss-motion-duration-base);
+  --ss-theme-toggle-transition-easing: var(--ss-motion-easing-standard);
   --ss-timeline-item-marker-size: var(--ss-space-3);
   --ss-timeline-item-marker-icon-size: var(--ss-space-6);
   --ss-timeline-item-neutral-marker-color: var(--ss-color-border);

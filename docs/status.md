@@ -7,9 +7,9 @@ Last updated: 2026-12-05 · 155 test suites, 1379 tests.
 
 ## What exists
 
-**Atoms (23)** — avatar, badge, button, checkbox, combobox, divider, icon, input,
+**Atoms (24)** — avatar, badge, button, checkbox, combobox, divider, icon, input,
 kbd, label, link, option, progress, radio, select, skeleton, slider, sparkline,
-spinner, switch, textarea, tooltip, typography.
+spinner, switch, textarea, theme-toggle, tooltip, typography.
 
 **Molecules (24)** — alert, avatar-group, bento, bento-item, breadcrumb,
 breadcrumb-item, button-group, calendar, card, checkbox-group, code, empty-state, field,
@@ -22,7 +22,7 @@ table, tabs, toast, toaster.
 
 **Shared helpers** — `utils/`: a11y, bytes, children, dismiss, files, focus,
 code, date, grid, id, keys, options, popup, position, range, roving, scale, series, slot,
-style, trend. `types/`: control-events, join, popup, size, typography,
+style, theme, trend. `types/`: control-events, join, popup, size, typography,
 variant.
 
 ## Done, in the order it was built
@@ -86,6 +86,7 @@ variant.
 | 35 | Kbd | Issue #123. `ss-kbd` (atom, shadow): a key from the default slot, or `keys="Ctrl+K"`, one cap per key with `separator` (default `+`) between them. `utils/keys` `parseKeys` splits on `+`; a `+` key is the last part (`Ctrl++`). Renders native `<kbd>`: a shortcut is one `<kbd>` holding a `<kbd>` per key, and the separator is text, so it reads "Ctrl plus K". `size` sm/md/lg, `pressed`. The cap's depth is a thicker bottom border (`kbd.edge-width`). Pressed, the cap drops to `border-width` and moves down by the difference with an offset, not a transform, so its base stays put. Its height is fixed per size (`size-*-min-size`), because a min-height absorbed part of the drop. Snapshot in `src/test/kbd.styles.e2e.ts`. Tokens from DS 2.23.0 |
 | 36 | Code | Issue #120. `ss-code` (molecule, shadow): `code` prop or the default slot; `language` / `filename` (the file name wins) in a header; `copyable` (default true) copies the text as shown, without line numbers. Writes with `navigator.clipboard`, falling back to a selection + `execCommand('copy')` on an insecure page; emits `ssCopy` `{ xId, text }` and shows `copied-label` for 2s, announced through a polite live region; labels are props. `wrap`, `line-numbers`, `highlight-lines="2,4-5"` (`utils/code` `parseLineRanges`). Two ways of drawing: plain text, from the prop or the slot, is normalized (`normalizeCode`: surrounding blank lines and shared indentation dropped) and drawn one block per line, so numbers and the highlight tint follow wrapped lines, and a highlighted line is a `<mark>`. Slotted markup (a highlighter's spans) stays in the page, so the page's stylesheet colors it, and is shown as given; numbers go in a gutter beside it and tints in bands behind it, one `1lh` apart, so with `wrap` they stop lining up. The slot is watched with a MutationObserver, since rewriting a slotted text node fires no `slotchange`. The scroll area is a named `region` with `tabindex=0` (unless `wrap`), so it can be scrolled from the keyboard. With no header the copy button sits over the top corner and shows on hover or focus, and always under `(hover: none)`. Not done: `typing` (the issue's optional later item). Snapshot in `src/test/code.styles.e2e.ts`. Tokens from DS 2.23.0 |
 | 37 | Marquee | Issue #122. `ss-marquee` (molecule, shadow): items from the default slot, run sideways in a loop at `speed` px/s towards `direction` (`left`/`right`); stops on hover (`pause-on-hover`, default true), on focus within, with `paused` (for a page's own pause button), off screen (IntersectionObserver), and under reduced motion. The copies that make the loop seamless are made in the page, not the shadow root, so the page's styles reach them: one `span[data-ss-marquee-clone]` (`slot="clone"`, `display: contents`, `aria-hidden`, `inert`, ids stripped) appended after the items, holding as many runs as cover the strip (at most 20). A MutationObserver rebuilds it when the items change, ignoring its own writes and the host's attributes. One loop moves one run plus the gap (`--_distance`, measured with a ResizeObserver); duration is that over `speed`. The track moves with `translate`, so a marquee must not hold a floating panel. Under reduced motion the copies are hidden and the strip scrolls by hand. Edges fade over `marquee.fade-width` with a mask. Tokens `marquee.gap`, `marquee.fade-width` from DS 2.23.0 |
+| 41 | Theme toggle | Issue #135. `ss-theme-toggle` (atom, shadow): a toggle button (`aria-pressed` when dark, `accessibility-label` default "Dark theme") that sets `data-theme` on `<html>` — the only thing the design system's `_dark.css` reads — and stores the choice under `storage-key` (default `ss-theme`). Resolution, in `utils/theme` `resolveTheme`: stored, else the page's own `data-theme`, else `prefers-color-scheme`; with neither stored nor set by the page, it keeps following the system until someone chooses. Several toggles stay in step through a MutationObserver on the attribute. Storage that throws (private mode, sandboxed frame) is ignored. The anti-flash snippet for the `<head>` is in the component's docs (readme), not an export: the package's `import` entry is the loader bundle, and the script has to run inline before the first paint anyway. Emits `ssThemeChange` `{ theme, xId }`. e2e pages share one origin, so one localStorage: each test clears it from the page, and sets the size tokens by hand, since `useTokens` sets `data-theme` itself |
 
 ## Playground and release readiness
 
