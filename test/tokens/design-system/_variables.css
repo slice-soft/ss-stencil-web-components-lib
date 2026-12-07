@@ -141,6 +141,8 @@
   --ss-opacity-hover-quiet: 0.07;
   --ss-opacity-hover-subtle: 0.12;
   --ss-opacity-text-on-tint: 0.25;
+  --ss-opacity-tint-border: 0.25;
+  --ss-opacity-translucent-bar: 0.8;
   --ss-opacity-accent-border: 0.5;
   --ss-opacity-spinner-track: 0.24;
   --ss-opacity-link-hover: 0.82;
@@ -185,6 +187,9 @@
   --ss-layout-chart-height-sm: 160px;
   --ss-layout-chart-height-md: 240px;
   --ss-layout-chart-height-lg: 320px;
+  --ss-layout-section-header-description-max-width: 60ch; /** Measure of a section lede: about sixty characters a line. */
+  --ss-layout-footer-group-min-width: 160px; /** Narrowest a column of footer links gets before the columns wrap. */
+  --ss-layout-footer-brand-max-width: 320px;
   --ss-ratios-square: 1;
   --ss-z-index-base: 0;
   --ss-z-index-dropdown: 1000;
@@ -250,8 +255,11 @@
   --ss-control-track-width-wide: 176px;
   --ss-control-shadow: none;
   --ss-material-backdrop-filter: none;
+  --ss-material-bar-saturation: 1.5; /** Color boost of what shows through a translucent bar. */
   --ss-card-interactive-hover-lift: 2px; /** How far a card with an href rises on hover. Drawn with relative offset, not transform, so a floating panel inside keeps the viewport as its containing block. */
   --ss-card-spotlight-size: 320px; /** Radius of the spotlight highlight. */
+  --ss-section-header-eyebrow-text-transform: uppercase; /** How the eyebrow is cased; none to keep it as written. */
+  --ss-section-header-accent-font-style: normal; /** An accent is a color, not italics. */
   --ss-brand-secondary-dark: #0f172a;
   --ss-brand-surface: #111827;
   --ss-brand-surface-alt: #1f2937;
@@ -277,6 +285,7 @@
   --ss-layout-placeholder-last-line-width: var(--ss-sizing-short-line);
   --ss-layout-placeholder-indeterminate-width: var(--ss-sizing-two-fifths);
   --ss-layout-file-drop-border-style: var(--ss-borders-styles-dashed);
+  --ss-layout-container-max-width: var(--ss-layout-max-widths-marketing); /** Widest a page section content runs, centered; header and footer line up with it. */
   --ss-shadows-sm: var(--ss-dimensions-0) var(--ss-dimensions-1) var(--ss-dimensions-3) var(--ss-dimensions-0) var(--ss-colors-black);
   --ss-shadows-md: var(--ss-dimensions-0) var(--ss-dimensions-2) var(--ss-dimensions-4) var(--ss-dimensions-0) rgb(0 0 0 / 0.1);
   --ss-shadows-lg: var(--ss-dimensions-0) var(--ss-dimensions-4) var(--ss-dimensions-6) var(--ss-dimensions-0) rgb(0 0 0 / 0.1);
@@ -379,6 +388,7 @@
   --ss-control-icon-size: var(--ss-sizing-icon);
   --ss-control-link-hover-opacity: var(--ss-opacity-link-hover);
   --ss-control-spinner-track-opacity: var(--ss-opacity-spinner-track);
+  --ss-control-tint-border-opacity: var(--ss-opacity-tint-border); /** Border of a soft (tonal) control, as a share of its color. */
   --ss-field-size-xs-padding-y: var(--ss-dimensions-1);
   --ss-field-size-xs-padding-x: var(--ss-dimensions-2);
   --ss-field-size-xs-font-size: var(--ss-text-sizes-xs);
@@ -400,6 +410,8 @@
   --ss-field-size-3xl-padding-y: var(--ss-dimensions-8);
   --ss-field-size-3xl-padding-x: var(--ss-dimensions-10);
   --ss-field-size-3xl-font-size: var(--ss-text-sizes-2xl);
+  --ss-material-bar-opacity: var(--ss-opacity-translucent-bar); /** Opacity of a bar that stays over scrolling content, such as a sticky header. */
+  --ss-material-bar-blur: var(--ss-dimensions-3); /** Blur of what shows through a translucent bar. */
   --ss-motion-duration-fast: var(--ss-transitions-durations-short);
   --ss-motion-duration-base: var(--ss-transitions-durations-medium);
   --ss-motion-duration-slow: var(--ss-transitions-durations-long);
@@ -420,6 +432,7 @@
   --ss-motion-scale-tooltip: var(--ss-effects-scale-subtle);
   --ss-motion-scale-dialog: var(--ss-effects-scale-dialog);
   --ss-motion-offset-toast: var(--ss-sizing-full);
+  --ss-motion-offset-word: var(--ss-sizing-half); /** How far below its place a word starts when words rise one after another, as a share of its own height. */
   --ss-motion-opacity-pulse: var(--ss-opacity-skeleton-dim);
   --ss-shape-radius-control: var(--ss-radius-base);
   --ss-shape-radius-surface: var(--ss-radius-lg);
@@ -496,6 +509,9 @@
   --ss-dropdown-min-width: var(--ss-layout-overlay-menu-min-width);
   --ss-dropdown-backdrop-filter: var(--ss-material-backdrop-filter);
   --ss-empty-state-description-max-width: var(--ss-layout-empty-state-description-max-width);
+  --ss-footer-column-min-width: var(--ss-layout-footer-group-min-width);
+  --ss-footer-brand-max-width: var(--ss-layout-footer-brand-max-width);
+  --ss-header-collapse-at: var(--ss-layout-breakpoint-md); /** Below this width the navigation moves into a drawer opened by a menu button. */
   --ss-input-shadow: var(--ss-control-shadow);
   --ss-kbd-shadow: var(--ss-control-shadow);
   --ss-modal-size-xs-max-width: var(--ss-layout-overlay-width-xs);
@@ -513,6 +529,7 @@
   --ss-search-select-list-min-width: var(--ss-layout-overlay-menu-min-width);
   --ss-search-select-list-max-height: var(--ss-layout-overlay-list-max-height);
   --ss-search-select-list-backdrop-filter: var(--ss-material-backdrop-filter);
+  --ss-section-header-description-max-width: var(--ss-layout-section-header-description-max-width);
   --ss-select-shadow: var(--ss-control-shadow);
   --ss-slider-track-width-wide: var(--ss-control-track-width-wide);
   --ss-sparkline-stroke-width: var(--ss-layout-sparkline-stroke-width);
@@ -569,6 +586,7 @@
   --ss-color-info-hover: var(--ss-colors-blue-700);
   --ss-color-info-text: var(--ss-colors-blue-600);
   --ss-layout-placeholder-line-gap: var(--ss-space-2);
+  --ss-layout-container-padding-x: var(--ss-space-6); /** Space between a page section content and the screen edge. */
   --ss-elevation-sm: var(--ss-shadows-sm);
   --ss-elevation-md: var(--ss-shadows-md);
   --ss-elevation-lg: var(--ss-shadows-lg);
@@ -587,6 +605,7 @@
   --ss-field-disabled-opacity: var(--ss-control-disabled-opacity);
   --ss-material-surface: var(--ss-color-card);
   --ss-material-border-color: var(--ss-color-border);
+  --ss-material-bar-backdrop-filter: blur(var(--ss-material-bar-blur)) saturate(var(--ss-material-bar-saturation)); /** What shows through a translucent bar. */
   --ss-accordion-item-border-width: var(--ss-control-border-width);
   --ss-accordion-item-border-color: var(--ss-color-border);
   --ss-accordion-item-font-family: var(--ss-type-family-sans);
@@ -870,6 +889,17 @@
   --ss-button-info-text: var(--ss-color-info-text);
   --ss-button-info-border: var(--ss-color-info);
   --ss-button-info-ring: var(--ss-color-info);
+  --ss-button-contrast-background: var(--ss-color-foreground);
+  --ss-button-contrast-foreground: var(--ss-color-background);
+  --ss-button-contrast-text: var(--ss-color-foreground);
+  --ss-button-contrast-border: var(--ss-color-foreground);
+  --ss-button-contrast-ring: var(--ss-color-foreground);
+  --ss-button-soft-background-opacity: var(--ss-control-hover-tint-opacity-quiet); /** Tint of the button color behind a soft button. */
+  --ss-button-soft-border-opacity: var(--ss-control-tint-border-opacity);
+  --ss-button-soft-hover-background-opacity: var(--ss-control-hover-tint-opacity);
+  --ss-button-soft-hover-border-opacity: var(--ss-control-accent-border-opacity);
+  --ss-button-soft-text-blend: var(--ss-control-text-on-tint-blend); /** Share of soft-text-blend-color mixed into a soft button text, so it keeps its contrast on the tint. */
+  --ss-button-soft-text-blend-color: var(--ss-color-foreground);
   --ss-calendar-font-family: var(--ss-control-font-family);
   --ss-calendar-font-size: var(--ss-type-size-sm);
   --ss-calendar-foreground: var(--ss-color-foreground);
@@ -1258,6 +1288,45 @@
   --ss-file-item-done-color: var(--ss-color-success-text);
   --ss-file-item-error-color: var(--ss-color-error-text);
   --ss-file-item-remove-size: var(--ss-control-icon-size);
+  --ss-footer-group-gap: var(--ss-space-3); /** Between the label and the links. */
+  --ss-footer-group-link-gap: var(--ss-space-2);
+  --ss-footer-group-label-color: var(--ss-color-foreground);
+  --ss-footer-group-label-font-family: var(--ss-type-family-sans);
+  --ss-footer-group-label-font-size: var(--ss-type-size-sm);
+  --ss-footer-group-label-font-weight: var(--ss-type-weight-semibold);
+  --ss-footer-background: var(--ss-color-background);
+  --ss-footer-foreground: var(--ss-color-foreground);
+  --ss-footer-muted-foreground: var(--ss-color-muted-foreground); /** The brand description and the bottom line. */
+  --ss-footer-border-color: var(--ss-color-border);
+  --ss-footer-border-width: var(--ss-control-border-width);
+  --ss-footer-max-width: var(--ss-layout-container-max-width);
+  --ss-footer-padding-y: var(--ss-space-12);
+  --ss-footer-gap: var(--ss-space-10); /** Between the brand and the link groups, and above the bottom line. */
+  --ss-footer-groups-gap: var(--ss-space-8);
+  --ss-footer-brand-gap: var(--ss-space-3);
+  --ss-footer-font-family: var(--ss-type-family-sans);
+  --ss-footer-font-size: var(--ss-type-size-sm);
+  --ss-footer-bottom-padding-top: var(--ss-space-6);
+  --ss-footer-bottom-gap: var(--ss-space-4);
+  --ss-header-foreground: var(--ss-color-foreground);
+  --ss-header-background: var(--ss-color-background); /** The surface once solid; drawn at background-opacity. */
+  --ss-header-background-opacity: var(--ss-material-bar-opacity);
+  --ss-header-border-color: var(--ss-color-border);
+  --ss-header-border-width: var(--ss-control-border-width);
+  --ss-header-min-height: var(--ss-space-16);
+  --ss-header-max-width: var(--ss-layout-container-max-width);
+  --ss-header-gap: var(--ss-space-6);
+  --ss-header-actions-gap: var(--ss-space-2);
+  --ss-header-z-index: var(--ss-layout-layer-sticky);
+  --ss-header-transition-duration: var(--ss-motion-duration-base);
+  --ss-header-transition-easing: var(--ss-motion-easing-standard);
+  --ss-header-menu-button-size: var(--ss-control-icon-only-size);
+  --ss-header-menu-button-icon-size: var(--ss-control-icon-size);
+  --ss-header-menu-button-radius: var(--ss-shape-radius-control);
+  --ss-header-menu-button-hover-background: var(--ss-color-muted);
+  --ss-header-focus-ring-width: var(--ss-control-focus-ring-width);
+  --ss-header-focus-ring-offset: var(--ss-control-focus-ring-offset);
+  --ss-header-focus-ring-color: var(--ss-color-ring);
   --ss-icon-box-size: var(--ss-control-icon-size);
   --ss-icon-size-xs-font-size: var(--ss-type-size-xs);
   --ss-icon-size-sm-font-size: var(--ss-type-size-sm);
@@ -1420,6 +1489,7 @@
   --ss-link-error-accent: var(--ss-color-error);
   --ss-link-destructive-accent: var(--ss-color-destructive);
   --ss-link-info-accent: var(--ss-color-info);
+  --ss-link-muted-accent: var(--ss-color-muted-foreground); /** Quiet links, such as a footer column; hover mixes toward hover-mix-color. */
   --ss-marquee-gap: var(--ss-space-8); /** Space between items, and between the end of the strip and its repeat. */
   --ss-marquee-fade-width: var(--ss-space-12); /** Width of the masked fade at each edge; zero for hard edges. */
   --ss-modal-backdrop-z-index: var(--ss-layout-layer-overlay);
@@ -1559,6 +1629,10 @@
   --ss-radio-focus-ring-offset: var(--ss-control-focus-ring-offset);
   --ss-radio-radius: var(--ss-shape-radius-pill);
   --ss-radio-mark-color: var(--ss-color-primary);
+  --ss-reveal-duration: var(--ss-motion-duration-slow); /** How long an element takes to appear. */
+  --ss-reveal-easing: var(--ss-motion-easing-enter);
+  --ss-reveal-distance: var(--ss-space-6); /** How far below its place a fade-up element starts. */
+  --ss-reveal-word-distance: var(--ss-motion-offset-word); /** How far below its place each word starts, as a share of its own height. */
   --ss-search-select-font-family: var(--ss-control-font-family);
   --ss-search-select-font-size: var(--ss-control-size-sm-font-size);
   --ss-search-select-foreground: var(--ss-color-foreground);
@@ -1640,6 +1714,28 @@
   --ss-search-select-list-max-width-offset: var(--ss-space-4);
   --ss-search-select-option-icon-size: var(--ss-control-icon-size);
   --ss-search-select-option-icon-gap: var(--ss-space-2);
+  --ss-section-header-eyebrow-color: var(--ss-color-primary-text);
+  --ss-section-header-eyebrow-font-family: var(--ss-type-family-mono);
+  --ss-section-header-eyebrow-font-size: var(--ss-type-size-xs);
+  --ss-section-header-eyebrow-font-weight: var(--ss-type-weight-medium);
+  --ss-section-header-eyebrow-letter-spacing: var(--ss-type-letter-spacing-wider);
+  --ss-section-header-heading-color: var(--ss-color-foreground);
+  --ss-section-header-heading-font-family: var(--ss-type-family-display);
+  --ss-section-header-heading-font-weight: var(--ss-type-weight-bold);
+  --ss-section-header-heading-line-height: var(--ss-type-line-height-tight);
+  --ss-section-header-heading-letter-spacing: var(--ss-type-letter-spacing-tight);
+  --ss-section-header-accent-color: var(--ss-color-primary-text); /** Color of the <em> part of the title. */
+  --ss-section-header-description-color: var(--ss-color-muted-foreground);
+  --ss-section-header-description-line-height: var(--ss-type-line-height-relaxed);
+  --ss-section-header-size-sm-heading-font-size: var(--ss-type-size-2xl);
+  --ss-section-header-size-sm-description-font-size: var(--ss-type-size-base);
+  --ss-section-header-size-sm-gap: var(--ss-space-2);
+  --ss-section-header-size-md-heading-font-size: var(--ss-type-size-3xl);
+  --ss-section-header-size-md-description-font-size: var(--ss-type-size-lg);
+  --ss-section-header-size-md-gap: var(--ss-space-3);
+  --ss-section-header-size-lg-heading-font-size: var(--ss-type-size-4xl);
+  --ss-section-header-size-lg-description-font-size: var(--ss-type-size-lg);
+  --ss-section-header-size-lg-gap: var(--ss-space-4);
   --ss-select-font-family: var(--ss-control-font-family);
   --ss-select-font-size: var(--ss-control-size-sm-font-size);
   --ss-select-foreground: var(--ss-color-foreground);
@@ -2006,6 +2102,16 @@
   --ss-textarea-error-accent: var(--ss-color-error);
   --ss-textarea-destructive-accent: var(--ss-color-destructive);
   --ss-textarea-info-accent: var(--ss-color-info);
+  --ss-theme-toggle-foreground: var(--ss-color-foreground);
+  --ss-theme-toggle-hover-background: var(--ss-color-muted);
+  --ss-theme-toggle-size: var(--ss-control-icon-only-size); /** Width and height of the button. */
+  --ss-theme-toggle-icon-size: var(--ss-control-icon-size);
+  --ss-theme-toggle-radius: var(--ss-shape-radius-pill);
+  --ss-theme-toggle-focus-ring-width: var(--ss-control-focus-ring-width);
+  --ss-theme-toggle-focus-ring-offset: var(--ss-control-focus-ring-offset);
+  --ss-theme-toggle-focus-ring-color: var(--ss-color-ring);
+  --ss-theme-toggle-transition-duration: var(--ss-motion-duration-base);
+  --ss-theme-toggle-transition-easing: var(--ss-motion-easing-standard);
   --ss-timeline-item-marker-size: var(--ss-space-3);
   --ss-timeline-item-marker-icon-size: var(--ss-space-6);
   --ss-timeline-item-neutral-marker-color: var(--ss-color-border);
@@ -2114,6 +2220,9 @@
   --ss-dropdown-border-color: var(--ss-material-border-color);
   --ss-dropdown-background: var(--ss-material-surface);
   --ss-dropdown-shadow: var(--ss-elevation-md);
+  --ss-footer-padding-x: var(--ss-layout-container-padding-x);
+  --ss-header-backdrop-filter: var(--ss-material-bar-backdrop-filter);
+  --ss-header-padding-x: var(--ss-layout-container-padding-x);
   --ss-input-border-color: var(--ss-input-border);
   --ss-input-radius: var(--ss-input-border-radius);
   --ss-input-focus-border-color: var(--ss-input-border-focus);
@@ -2192,8 +2301,13 @@
 
 :where([data-theme], [data-style]) {
   --ss-material-backdrop-filter: none;
+  --ss-material-bar-saturation: 1.5; /** Color boost of what shows through a translucent bar. */
   --ss-card-interactive-hover-lift: 2px; /** How far a card with an href rises on hover. Drawn with relative offset, not transform, so a floating panel inside keeps the viewport as its containing block. */
   --ss-card-spotlight-size: 320px; /** Radius of the spotlight highlight. */
+  --ss-section-header-eyebrow-text-transform: uppercase; /** How the eyebrow is cased; none to keep it as written. */
+  --ss-section-header-accent-font-style: normal; /** An accent is a color, not italics. */
+  --ss-material-bar-opacity: var(--ss-opacity-translucent-bar); /** Opacity of a bar that stays over scrolling content, such as a sticky header. */
+  --ss-material-bar-blur: var(--ss-dimensions-3); /** Blur of what shows through a translucent bar. */
   --ss-bento-row-min-height: var(--ss-layout-bento-row-min-height);
   --ss-bento-min-item-width: var(--ss-layout-bento-min-item-width);
   --ss-button-shadow: var(--ss-control-shadow);
@@ -2224,6 +2338,9 @@
   --ss-dropdown-min-width: var(--ss-layout-overlay-menu-min-width);
   --ss-dropdown-backdrop-filter: var(--ss-material-backdrop-filter);
   --ss-empty-state-description-max-width: var(--ss-layout-empty-state-description-max-width);
+  --ss-footer-column-min-width: var(--ss-layout-footer-group-min-width);
+  --ss-footer-brand-max-width: var(--ss-layout-footer-brand-max-width);
+  --ss-header-collapse-at: var(--ss-layout-breakpoint-md); /** Below this width the navigation moves into a drawer opened by a menu button. */
   --ss-input-shadow: var(--ss-control-shadow);
   --ss-kbd-shadow: var(--ss-control-shadow);
   --ss-modal-size-xs-max-width: var(--ss-layout-overlay-width-xs);
@@ -2241,6 +2358,7 @@
   --ss-search-select-list-min-width: var(--ss-layout-overlay-menu-min-width);
   --ss-search-select-list-max-height: var(--ss-layout-overlay-list-max-height);
   --ss-search-select-list-backdrop-filter: var(--ss-material-backdrop-filter);
+  --ss-section-header-description-max-width: var(--ss-layout-section-header-description-max-width);
   --ss-select-shadow: var(--ss-control-shadow);
   --ss-slider-track-width-wide: var(--ss-control-track-width-wide);
   --ss-sparkline-stroke-width: var(--ss-layout-sparkline-stroke-width);
@@ -2253,6 +2371,7 @@
   --ss-field-disabled-opacity: var(--ss-control-disabled-opacity);
   --ss-material-surface: var(--ss-color-card);
   --ss-material-border-color: var(--ss-color-border);
+  --ss-material-bar-backdrop-filter: blur(var(--ss-material-bar-blur)) saturate(var(--ss-material-bar-saturation)); /** What shows through a translucent bar. */
   --ss-accordion-item-border-width: var(--ss-control-border-width);
   --ss-accordion-item-border-color: var(--ss-color-border);
   --ss-accordion-item-font-family: var(--ss-type-family-sans);
@@ -2536,6 +2655,17 @@
   --ss-button-info-text: var(--ss-color-info-text);
   --ss-button-info-border: var(--ss-color-info);
   --ss-button-info-ring: var(--ss-color-info);
+  --ss-button-contrast-background: var(--ss-color-foreground);
+  --ss-button-contrast-foreground: var(--ss-color-background);
+  --ss-button-contrast-text: var(--ss-color-foreground);
+  --ss-button-contrast-border: var(--ss-color-foreground);
+  --ss-button-contrast-ring: var(--ss-color-foreground);
+  --ss-button-soft-background-opacity: var(--ss-control-hover-tint-opacity-quiet); /** Tint of the button color behind a soft button. */
+  --ss-button-soft-border-opacity: var(--ss-control-tint-border-opacity);
+  --ss-button-soft-hover-background-opacity: var(--ss-control-hover-tint-opacity);
+  --ss-button-soft-hover-border-opacity: var(--ss-control-accent-border-opacity);
+  --ss-button-soft-text-blend: var(--ss-control-text-on-tint-blend); /** Share of soft-text-blend-color mixed into a soft button text, so it keeps its contrast on the tint. */
+  --ss-button-soft-text-blend-color: var(--ss-color-foreground);
   --ss-calendar-font-family: var(--ss-control-font-family);
   --ss-calendar-font-size: var(--ss-type-size-sm);
   --ss-calendar-foreground: var(--ss-color-foreground);
@@ -2924,6 +3054,45 @@
   --ss-file-item-done-color: var(--ss-color-success-text);
   --ss-file-item-error-color: var(--ss-color-error-text);
   --ss-file-item-remove-size: var(--ss-control-icon-size);
+  --ss-footer-group-gap: var(--ss-space-3); /** Between the label and the links. */
+  --ss-footer-group-link-gap: var(--ss-space-2);
+  --ss-footer-group-label-color: var(--ss-color-foreground);
+  --ss-footer-group-label-font-family: var(--ss-type-family-sans);
+  --ss-footer-group-label-font-size: var(--ss-type-size-sm);
+  --ss-footer-group-label-font-weight: var(--ss-type-weight-semibold);
+  --ss-footer-background: var(--ss-color-background);
+  --ss-footer-foreground: var(--ss-color-foreground);
+  --ss-footer-muted-foreground: var(--ss-color-muted-foreground); /** The brand description and the bottom line. */
+  --ss-footer-border-color: var(--ss-color-border);
+  --ss-footer-border-width: var(--ss-control-border-width);
+  --ss-footer-max-width: var(--ss-layout-container-max-width);
+  --ss-footer-padding-y: var(--ss-space-12);
+  --ss-footer-gap: var(--ss-space-10); /** Between the brand and the link groups, and above the bottom line. */
+  --ss-footer-groups-gap: var(--ss-space-8);
+  --ss-footer-brand-gap: var(--ss-space-3);
+  --ss-footer-font-family: var(--ss-type-family-sans);
+  --ss-footer-font-size: var(--ss-type-size-sm);
+  --ss-footer-bottom-padding-top: var(--ss-space-6);
+  --ss-footer-bottom-gap: var(--ss-space-4);
+  --ss-header-foreground: var(--ss-color-foreground);
+  --ss-header-background: var(--ss-color-background); /** The surface once solid; drawn at background-opacity. */
+  --ss-header-background-opacity: var(--ss-material-bar-opacity);
+  --ss-header-border-color: var(--ss-color-border);
+  --ss-header-border-width: var(--ss-control-border-width);
+  --ss-header-min-height: var(--ss-space-16);
+  --ss-header-max-width: var(--ss-layout-container-max-width);
+  --ss-header-gap: var(--ss-space-6);
+  --ss-header-actions-gap: var(--ss-space-2);
+  --ss-header-z-index: var(--ss-layout-layer-sticky);
+  --ss-header-transition-duration: var(--ss-motion-duration-base);
+  --ss-header-transition-easing: var(--ss-motion-easing-standard);
+  --ss-header-menu-button-size: var(--ss-control-icon-only-size);
+  --ss-header-menu-button-icon-size: var(--ss-control-icon-size);
+  --ss-header-menu-button-radius: var(--ss-shape-radius-control);
+  --ss-header-menu-button-hover-background: var(--ss-color-muted);
+  --ss-header-focus-ring-width: var(--ss-control-focus-ring-width);
+  --ss-header-focus-ring-offset: var(--ss-control-focus-ring-offset);
+  --ss-header-focus-ring-color: var(--ss-color-ring);
   --ss-icon-box-size: var(--ss-control-icon-size);
   --ss-icon-size-xs-font-size: var(--ss-type-size-xs);
   --ss-icon-size-sm-font-size: var(--ss-type-size-sm);
@@ -3086,6 +3255,7 @@
   --ss-link-error-accent: var(--ss-color-error);
   --ss-link-destructive-accent: var(--ss-color-destructive);
   --ss-link-info-accent: var(--ss-color-info);
+  --ss-link-muted-accent: var(--ss-color-muted-foreground); /** Quiet links, such as a footer column; hover mixes toward hover-mix-color. */
   --ss-marquee-gap: var(--ss-space-8); /** Space between items, and between the end of the strip and its repeat. */
   --ss-marquee-fade-width: var(--ss-space-12); /** Width of the masked fade at each edge; zero for hard edges. */
   --ss-modal-backdrop-z-index: var(--ss-layout-layer-overlay);
@@ -3225,6 +3395,10 @@
   --ss-radio-focus-ring-offset: var(--ss-control-focus-ring-offset);
   --ss-radio-radius: var(--ss-shape-radius-pill);
   --ss-radio-mark-color: var(--ss-color-primary);
+  --ss-reveal-duration: var(--ss-motion-duration-slow); /** How long an element takes to appear. */
+  --ss-reveal-easing: var(--ss-motion-easing-enter);
+  --ss-reveal-distance: var(--ss-space-6); /** How far below its place a fade-up element starts. */
+  --ss-reveal-word-distance: var(--ss-motion-offset-word); /** How far below its place each word starts, as a share of its own height. */
   --ss-search-select-font-family: var(--ss-control-font-family);
   --ss-search-select-font-size: var(--ss-control-size-sm-font-size);
   --ss-search-select-foreground: var(--ss-color-foreground);
@@ -3306,6 +3480,28 @@
   --ss-search-select-list-max-width-offset: var(--ss-space-4);
   --ss-search-select-option-icon-size: var(--ss-control-icon-size);
   --ss-search-select-option-icon-gap: var(--ss-space-2);
+  --ss-section-header-eyebrow-color: var(--ss-color-primary-text);
+  --ss-section-header-eyebrow-font-family: var(--ss-type-family-mono);
+  --ss-section-header-eyebrow-font-size: var(--ss-type-size-xs);
+  --ss-section-header-eyebrow-font-weight: var(--ss-type-weight-medium);
+  --ss-section-header-eyebrow-letter-spacing: var(--ss-type-letter-spacing-wider);
+  --ss-section-header-heading-color: var(--ss-color-foreground);
+  --ss-section-header-heading-font-family: var(--ss-type-family-display);
+  --ss-section-header-heading-font-weight: var(--ss-type-weight-bold);
+  --ss-section-header-heading-line-height: var(--ss-type-line-height-tight);
+  --ss-section-header-heading-letter-spacing: var(--ss-type-letter-spacing-tight);
+  --ss-section-header-accent-color: var(--ss-color-primary-text); /** Color of the <em> part of the title. */
+  --ss-section-header-description-color: var(--ss-color-muted-foreground);
+  --ss-section-header-description-line-height: var(--ss-type-line-height-relaxed);
+  --ss-section-header-size-sm-heading-font-size: var(--ss-type-size-2xl);
+  --ss-section-header-size-sm-description-font-size: var(--ss-type-size-base);
+  --ss-section-header-size-sm-gap: var(--ss-space-2);
+  --ss-section-header-size-md-heading-font-size: var(--ss-type-size-3xl);
+  --ss-section-header-size-md-description-font-size: var(--ss-type-size-lg);
+  --ss-section-header-size-md-gap: var(--ss-space-3);
+  --ss-section-header-size-lg-heading-font-size: var(--ss-type-size-4xl);
+  --ss-section-header-size-lg-description-font-size: var(--ss-type-size-lg);
+  --ss-section-header-size-lg-gap: var(--ss-space-4);
   --ss-select-font-family: var(--ss-control-font-family);
   --ss-select-font-size: var(--ss-control-size-sm-font-size);
   --ss-select-foreground: var(--ss-color-foreground);
@@ -3672,6 +3868,16 @@
   --ss-textarea-error-accent: var(--ss-color-error);
   --ss-textarea-destructive-accent: var(--ss-color-destructive);
   --ss-textarea-info-accent: var(--ss-color-info);
+  --ss-theme-toggle-foreground: var(--ss-color-foreground);
+  --ss-theme-toggle-hover-background: var(--ss-color-muted);
+  --ss-theme-toggle-size: var(--ss-control-icon-only-size); /** Width and height of the button. */
+  --ss-theme-toggle-icon-size: var(--ss-control-icon-size);
+  --ss-theme-toggle-radius: var(--ss-shape-radius-pill);
+  --ss-theme-toggle-focus-ring-width: var(--ss-control-focus-ring-width);
+  --ss-theme-toggle-focus-ring-offset: var(--ss-control-focus-ring-offset);
+  --ss-theme-toggle-focus-ring-color: var(--ss-color-ring);
+  --ss-theme-toggle-transition-duration: var(--ss-motion-duration-base);
+  --ss-theme-toggle-transition-easing: var(--ss-motion-easing-standard);
   --ss-timeline-item-marker-size: var(--ss-space-3);
   --ss-timeline-item-marker-icon-size: var(--ss-space-6);
   --ss-timeline-item-neutral-marker-color: var(--ss-color-border);
@@ -3780,6 +3986,9 @@
   --ss-dropdown-border-color: var(--ss-material-border-color);
   --ss-dropdown-background: var(--ss-material-surface);
   --ss-dropdown-shadow: var(--ss-elevation-md);
+  --ss-footer-padding-x: var(--ss-layout-container-padding-x);
+  --ss-header-backdrop-filter: var(--ss-material-bar-backdrop-filter);
+  --ss-header-padding-x: var(--ss-layout-container-padding-x);
   --ss-input-border-color: var(--ss-input-border);
   --ss-input-radius: var(--ss-input-border-radius);
   --ss-input-focus-border-color: var(--ss-input-border-focus);

@@ -1,3 +1,4 @@
+@use 'sass:list';
 @use '../../../global/styles/control' as c;
 
 // Base
@@ -46,7 +47,8 @@
 
 // Variants. Solid: the fill under its foreground. Outline and ghost: the
 // variant's text color on the page, a border in the fill color, and a tint of
-// it on hover.
+// it on hover. Soft: a tint of the fill color behind its text, with a faint
+// border of the same color; hover deepens both.
 @mixin variant($v) {
   $focus-ring: c.t(button, focus-ring-width) solid c.t(button, #{$v}-ring);
 
@@ -75,6 +77,23 @@
   &.ss-button--outline { border-color: c.t(button, #{$v}-border); }
   &.ss-button--ghost   { border-color: transparent; box-shadow: none; }
 
+  // The text is measured on the plain page; on a tint of its own color it
+  // takes a share of the foreground to keep its contrast, as a subtle badge.
+  &.ss-button--soft {
+    $tint: c.t(button, #{$v}-border);
+    background:   color-mix(in srgb, #{$tint} calc(#{c.t(button, soft-background-opacity)} * 100%), transparent);
+    border-color: color-mix(in srgb, #{$tint} calc(#{c.t(button, soft-border-opacity)} * 100%), transparent);
+    color:        color-mix(in srgb, #{c.t(button, #{$v}-text)}, #{c.t(button, soft-text-blend-color)} calc(#{c.t(button, soft-text-blend)} * 100%));
+
+    &:hover:not([aria-disabled="true"]) {
+      background:   color-mix(in srgb, #{$tint} calc(#{c.t(button, soft-hover-background-opacity)} * 100%), transparent);
+      border-color: color-mix(in srgb, #{$tint} calc(#{c.t(button, soft-hover-border-opacity)} * 100%), transparent);
+    }
+    &:active:not([aria-disabled="true"]) { transform: scale(c.t(button, active-scale)); }
+    &:focus-visible          { outline: $focus-ring; outline-offset: c.t(button, focus-ring-offset); }
+    &[aria-disabled="true"]              { opacity: c.t(button, disabled-opacity); }
+  }
+
   // The current one of a set (a language switch, a view toggle): filled in
   // its color whatever its appearance, and it stays filled under the pointer.
   &.ss-button--current,
@@ -85,7 +104,9 @@
   }
 }
 
-@each $v in c.$variants {
+// `contrast` is a button color only: filled with the page's foreground, the
+// strongest call to action on any brand.
+@each $v in list.append(c.$variants, contrast) {
   .ss-button--#{$v} { @include variant($v); }
 }
 

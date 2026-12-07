@@ -270,6 +270,16 @@ describe('ss-button as a trigger', () => {
     expect(button.hasAttribute('disabled')).toBe(false);
   });
 
+  it('takes the soft appearance and the contrast color as classes', async () => {
+    const page = await newSpecPage({
+      components: [SsButton],
+      html: `<ss-button appearance="soft" color="contrast" label="Docs"></ss-button>`,
+    });
+    const button = getShadowRoot(getRoot(page)).querySelector('button');
+    expect(button.classList.contains('ss-button--soft')).toBe(true);
+    expect(button.classList.contains('ss-button--contrast')).toBe(true);
+  });
+
   it('announces a current link as the current page', async () => {
     const page = await newSpecPage({ components: [SsButton], html: `<ss-button href="/es" current label="ES"></ss-button>` });
     const link = getShadowRoot(getRoot(page)).querySelector('a');
