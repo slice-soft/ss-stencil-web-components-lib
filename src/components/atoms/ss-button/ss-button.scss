@@ -93,6 +93,15 @@
     &:focus-visible          { outline: $focus-ring; outline-offset: c.t(button, focus-ring-offset); }
     &[aria-disabled="true"]              { opacity: c.t(button, disabled-opacity); }
   }
+
+  // The current one of a set (a language switch, a view toggle): filled in
+  // its color whatever its appearance, and it stays filled under the pointer.
+  &.ss-button--current,
+  &.ss-button--current:hover:not([aria-disabled="true"]) {
+    background:   c.t(button, #{$v}-background);
+    color:        c.t(button, #{$v}-foreground);
+    border-color: c.t(button, #{$v}-background);
+  }
 }
 
 // `contrast` is a button color only: filled with the page's foreground, the
