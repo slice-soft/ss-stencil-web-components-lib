@@ -1,0 +1,66 @@
+@use '../../../global/styles/control' as c;
+
+:host {
+  display: inline-block !important;
+}
+
+.ss-theme-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: c.t(theme-toggle, size);
+  block-size: c.t(theme-toggle, size);
+  padding: 0;
+  border: 0;
+  border-radius: c.t(theme-toggle, radius);
+  background: transparent;
+  color: c.t(theme-toggle, foreground);
+  cursor: pointer;
+  transition: background-color c.t(theme-toggle, transition-duration) c.t(theme-toggle, transition-easing);
+
+  &:hover {
+    background: c.t(theme-toggle, hover-background);
+  }
+  &:focus {
+    outline: none;
+  }
+  &:focus-visible {
+    outline: c.t(theme-toggle, focus-ring-width) solid c.t(theme-toggle, focus-ring-color);
+    outline-offset: c.t(theme-toggle, focus-ring-offset);
+  }
+}
+
+// Both icons share one cell; the one for the other theme turns away and fades.
+.ss-theme-toggle__icon {
+  grid-area: 1 / 1;
+  inline-size: c.t(theme-toggle, icon-size);
+  block-size: c.t(theme-toggle, icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    opacity c.t(theme-toggle, transition-duration) c.t(theme-toggle, transition-easing),
+    rotate c.t(theme-toggle, transition-duration) c.t(theme-toggle, transition-easing);
+}
+
+.ss-theme-toggle__moon {
+  opacity: 0;
+  rotate: -90deg;
+}
+.ss-theme-toggle--dark .ss-theme-toggle__sun {
+  opacity: 0;
+  rotate: 90deg;
+}
+.ss-theme-toggle--dark .ss-theme-toggle__moon {
+  opacity: 1;
+  rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-theme-toggle,
+  .ss-theme-toggle__icon {
+    transition-duration: 0ms;
+  }
+}
