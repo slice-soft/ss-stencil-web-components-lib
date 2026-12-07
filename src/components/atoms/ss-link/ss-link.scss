@@ -25,6 +25,9 @@
 
 @include c.accent-variants('ss-link', link);
 
+// Quiet links (a footer column): the muted text, darkening on hover.
+.ss-link--muted { --atom-accent: #{c.t(link, muted-accent)}; }
+
 @each $size in sm, md, lg {
   .ss-link--#{$size} { font-size: c.t(link, size-#{$size}-font-size); }
 }

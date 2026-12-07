@@ -41,4 +41,9 @@ describe('ss-link', () => {
     expect(spy).toHaveBeenCalledTimes(1);
     expect(getElement<HTMLAnchorElement>(shadow, 'a').getAttribute('aria-disabled')).toBe('true');
   });
+
+  it('takes the muted color as a class', async () => {
+    const page = await newSpecPage({ components: [SsLink], html: `<ss-link href="/a" color="muted">Quiet</ss-link>` });
+    expect(page.root.shadowRoot.querySelector('a').classList.contains('ss-link--muted')).toBe(true);
+  });
 });

@@ -198,6 +198,11 @@ instead — the `has` trap is not instrumented.
   ss-design-system. CSS keywords that are not design
   decisions (`0`, `100%`, `transparent`, `currentColor`) are written literally.
   Write rules with `t($component, name)` from `src/global/styles/_control.scss`.
+- **A token name must not read as another component's.** `ss-footer` had
+  `footer.group-min-width`, which is `--ss-footer-group-min-width`: to the
+  token lint that is `ss-footer-group`'s, and to the design system's contract
+  test too. Pick a name that cannot be split at a component boundary
+  (`footer.column-min-width`).
 - **A `@starting-style` rule needs one class more than the rule it starts.**
   Stencil scopes a scoped component's rules by adding a class, but leaves the
   ones inside `@starting-style` alone, so the component's own rule wins and
