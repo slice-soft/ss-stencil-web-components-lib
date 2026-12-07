@@ -3776,6 +3776,62 @@
       ]
     },
     {
+      "name": "ss-section-header",
+      "description": {
+        "kind": "markdown",
+        "value": "How a section of a page opens: a short eyebrow above, the title, and a\nmuted line or two on what the section is about.\n\nPart of the title can be set in the accent color by wrapping it in `<em>`\n(or any element with `data-accent`): `Ship <em>faster</em>`. An accent is a\ncolor, not italics.\n\nThe eyebrow and the title are grouped (`hgroup`), so the eyebrow reads as\npart of the heading's context and the page outline holds only the title."
+      },
+      "attributes": [
+        {
+          "name": "align",
+          "description": "Aligns the text to the start edge or centers it.",
+          "values": [
+            {
+              "name": "center"
+            },
+            {
+              "name": "start"
+            }
+          ]
+        },
+        {
+          "name": "eyebrow",
+          "description": "The short line above the title."
+        },
+        {
+          "name": "heading",
+          "description": "The title, when the default slot is not used."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the root element."
+        },
+        {
+          "name": "level",
+          "description": "The heading level the title renders as, to fit the page's outline."
+        },
+        {
+          "name": "size",
+          "description": "Scale of the title and description.",
+          "values": [
+            {
+              "name": "lg"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "sm"
+            }
+          ]
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the root element."
+        }
+      ]
+    },
+    {
       "name": "ss-select",
       "description": {
         "kind": "markdown",

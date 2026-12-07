@@ -1,0 +1,82 @@
+@use '../../../global/styles/control' as c;
+
+// `reset.css` sets `:defined { display: revert }` on the document, which
+// outranks `:host`.
+:host {
+  display: block !important;
+}
+
+.ss-section-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.ss-section-header--start {
+  align-items: flex-start;
+  text-align: start;
+}
+.ss-section-header--center {
+  align-items: center;
+  text-align: center;
+}
+
+.ss-section-header__group {
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  margin: 0;
+}
+
+@each $size in sm, md, lg {
+  .ss-section-header--#{$size} {
+    gap: c.t(section-header, size-#{$size}-gap);
+
+    .ss-section-header__group {
+      gap: c.t(section-header, size-#{$size}-gap);
+    }
+    .ss-section-header__heading {
+      font-size: c.t(section-header, size-#{$size}-heading-font-size);
+    }
+    .ss-section-header__description {
+      font-size: c.t(section-header, size-#{$size}-description-font-size);
+    }
+  }
+}
+
+.ss-section-header__eyebrow {
+  margin: 0;
+  color: c.t(section-header, eyebrow-color);
+  font-family: c.t(section-header, eyebrow-font-family);
+  font-size: c.t(section-header, eyebrow-font-size);
+  font-weight: c.t(section-header, eyebrow-font-weight);
+  letter-spacing: c.t(section-header, eyebrow-letter-spacing);
+  text-transform: c.t(section-header, eyebrow-text-transform);
+}
+
+.ss-section-header__heading {
+  margin: 0;
+  color: c.t(section-header, heading-color);
+  font-family: c.t(section-header, heading-font-family);
+  font-weight: c.t(section-header, heading-font-weight);
+  line-height: c.t(section-header, heading-line-height);
+  letter-spacing: c.t(section-header, heading-letter-spacing);
+  text-wrap: balance;
+}
+
+// The caller's <em> is a slotted child of the heading's slot.
+::slotted(em),
+::slotted([data-accent]) {
+  color: c.t(section-header, accent-color);
+  font-style: c.t(section-header, accent-font-style);
+}
+
+.ss-section-header__description {
+  max-inline-size: c.t(section-header, description-max-width);
+  color: c.t(section-header, description-color);
+  line-height: c.t(section-header, description-line-height);
+  text-wrap: pretty;
+}
+
+.ss-section-header__part--empty {
+  display: none;
+}
