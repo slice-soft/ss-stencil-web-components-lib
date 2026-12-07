@@ -141,6 +141,7 @@
   --ss-opacity-hover-quiet: 0.07;
   --ss-opacity-hover-subtle: 0.12;
   --ss-opacity-text-on-tint: 0.25;
+  --ss-opacity-tint-border: 0.25;
   --ss-opacity-accent-border: 0.5;
   --ss-opacity-spinner-track: 0.24;
   --ss-opacity-link-hover: 0.82;
@@ -379,6 +380,7 @@
   --ss-control-icon-size: var(--ss-sizing-icon);
   --ss-control-link-hover-opacity: var(--ss-opacity-link-hover);
   --ss-control-spinner-track-opacity: var(--ss-opacity-spinner-track);
+  --ss-control-tint-border-opacity: var(--ss-opacity-tint-border); /** Border of a soft (tonal) control, as a share of its color. */
   --ss-field-size-xs-padding-y: var(--ss-dimensions-1);
   --ss-field-size-xs-padding-x: var(--ss-dimensions-2);
   --ss-field-size-xs-font-size: var(--ss-text-sizes-xs);
@@ -870,6 +872,17 @@
   --ss-button-info-text: var(--ss-color-info-text);
   --ss-button-info-border: var(--ss-color-info);
   --ss-button-info-ring: var(--ss-color-info);
+  --ss-button-contrast-background: var(--ss-color-foreground);
+  --ss-button-contrast-foreground: var(--ss-color-background);
+  --ss-button-contrast-text: var(--ss-color-foreground);
+  --ss-button-contrast-border: var(--ss-color-foreground);
+  --ss-button-contrast-ring: var(--ss-color-foreground);
+  --ss-button-soft-background-opacity: var(--ss-control-hover-tint-opacity-quiet); /** Tint of the button color behind a soft button. */
+  --ss-button-soft-border-opacity: var(--ss-control-tint-border-opacity);
+  --ss-button-soft-hover-background-opacity: var(--ss-control-hover-tint-opacity);
+  --ss-button-soft-hover-border-opacity: var(--ss-control-accent-border-opacity);
+  --ss-button-soft-text-blend: var(--ss-control-text-on-tint-blend); /** Share of soft-text-blend-color mixed into a soft button text, so it keeps its contrast on the tint. */
+  --ss-button-soft-text-blend-color: var(--ss-color-foreground);
   --ss-calendar-font-family: var(--ss-control-font-family);
   --ss-calendar-font-size: var(--ss-type-size-sm);
   --ss-calendar-foreground: var(--ss-color-foreground);
@@ -2536,6 +2549,17 @@
   --ss-button-info-text: var(--ss-color-info-text);
   --ss-button-info-border: var(--ss-color-info);
   --ss-button-info-ring: var(--ss-color-info);
+  --ss-button-contrast-background: var(--ss-color-foreground);
+  --ss-button-contrast-foreground: var(--ss-color-background);
+  --ss-button-contrast-text: var(--ss-color-foreground);
+  --ss-button-contrast-border: var(--ss-color-foreground);
+  --ss-button-contrast-ring: var(--ss-color-foreground);
+  --ss-button-soft-background-opacity: var(--ss-control-hover-tint-opacity-quiet); /** Tint of the button color behind a soft button. */
+  --ss-button-soft-border-opacity: var(--ss-control-tint-border-opacity);
+  --ss-button-soft-hover-background-opacity: var(--ss-control-hover-tint-opacity);
+  --ss-button-soft-hover-border-opacity: var(--ss-control-accent-border-opacity);
+  --ss-button-soft-text-blend: var(--ss-control-text-on-tint-blend); /** Share of soft-text-blend-color mixed into a soft button text, so it keeps its contrast on the tint. */
+  --ss-button-soft-text-blend-color: var(--ss-color-foreground);
   --ss-calendar-font-family: var(--ss-control-font-family);
   --ss-calendar-font-size: var(--ss-type-size-sm);
   --ss-calendar-foreground: var(--ss-color-foreground);
