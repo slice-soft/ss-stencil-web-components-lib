@@ -9,25 +9,13 @@
   transition: display c.t(drawer, enter-duration) allow-discrete;
 }
 
-.ss-drawer--end {
-  --_from: 100% 0;
-}
-.ss-drawer--start {
-  --_from: -100% 0;
-}
-.ss-drawer--top {
-  --_from: 0 -100%;
-}
-.ss-drawer--bottom {
-  --_from: 0 100%;
-}
+.ss-drawer--end    { --_from: 100% 0; }
+.ss-drawer--start  { --_from: -100% 0; }
+.ss-drawer--top    { --_from: 0 -100%; }
+.ss-drawer--bottom { --_from: 0 100%; }
 
-.ss-drawer--end:dir(rtl) {
-  --_from: -100% 0;
-}
-.ss-drawer--start:dir(rtl) {
-  --_from: 100% 0;
-}
+.ss-drawer--end:dir(rtl)   { --_from: -100% 0; }
+.ss-drawer--start:dir(rtl) { --_from: 100% 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .ss-drawer.ss-drawer {
