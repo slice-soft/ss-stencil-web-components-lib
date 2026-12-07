@@ -82,6 +82,7 @@ async function findAxNode(page: E2EPage, match: (candidate: AxSnapshotNode) => b
         modal: found.modal,
         level: found.level,
         disabled: found.disabled,
+        pressed: found.pressed,
       };
       if (settled(node)) return node;
     }
@@ -110,6 +111,8 @@ export interface AxNode {
   level?: number;
   /** Present on nodes that are disabled, through `disabled` or `aria-disabled`. */
   disabled?: boolean;
+  /** A toggle button's state, from `aria-pressed`. */
+  pressed?: boolean | 'mixed';
 }
 
 /** The slice of a Puppeteer accessibility snapshot this helper reads. */
@@ -127,6 +130,7 @@ interface AxSnapshotNode {
   modal?: boolean;
   level?: number;
   disabled?: boolean;
+  pressed?: boolean | 'mixed';
   children?: AxSnapshotNode[];
 }
 

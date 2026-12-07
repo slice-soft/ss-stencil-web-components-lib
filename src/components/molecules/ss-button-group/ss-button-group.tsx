@@ -2,6 +2,7 @@ import { Component, Element, h, Prop } from '@stencil/core';
 import { BlockJoinSide, JoinSide } from '../../../types/join';
 import { Size } from '../../../types/size';
 import { Variant } from '../../../types/variant';
+import type { ButtonAppearance } from '../../atoms/ss-button/ss-button';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 
 export type ButtonGroupOrientation = 'horizontal' | 'vertical';
@@ -16,6 +17,10 @@ export type ButtonGroupOrientation = 'horizontal' | 'vertical';
  * because `ss-button` renders into its own shadow root and no wrapper can reach
  * a border radius in there. A row joins on inline sides (`start`/`end`), a
  * vertical group on block sides (`block-start`/`block-end`).
+ *
+ * With `value`, the button whose own `value` matches is marked `current`:
+ * drawn filled, and announced as the current page (a link) or as pressed (a
+ * button). A language switch is a group of links with the locale as `value`.
  *
  * @slot - The `ss-button` children. Other elements are laid out but not coordinated.
  */
@@ -37,6 +42,10 @@ export class SsButtonGroup {
   @Prop() size?: Size;
   /** Color shared by every button. */
   @Prop() color?: Variant;
+  /** Appearance shared by every button. */
+  @Prop() appearance?: ButtonAppearance;
+  /** Marks the button whose `value` matches as the current one. */
+  @Prop() value?: string;
   /** Joins the buttons into one segmented control, in a row or a column. */
   @Prop() attached: boolean = false;
   /** Disables every button in the group. */
@@ -54,6 +63,9 @@ export class SsButtonGroup {
     this.syncButtons();
   }
 
+  /** The buttons this group marked, so it clears only its own marks. */
+  private marked = new WeakSet<HTMLElement>();
+
   private get buttons(): HTMLElement[] {
     return Array.from(this.el.querySelectorAll<HTMLElement>('ss-button')).filter(button => button.closest('ss-button-group') === this.el);
   }
@@ -69,6 +81,14 @@ export class SsButtonGroup {
       const props = button as unknown as Record<string, unknown>;
       if (this.size !== undefined) props.size = this.size;
       if (this.color !== undefined) props.color = this.color;
+      if (this.appearance !== undefined) props.appearance = this.appearance;
+      if (this.value !== undefined) {
+        props.current = props.value === this.value;
+        this.marked.add(button);
+      } else if (this.marked.has(button)) {
+        props.current = undefined;
+        this.marked.delete(button);
+      }
       if (this.disabled) props.disabled = true;
       if (this.fullWidth) props.fullWidth = true;
       props.join = this.joinFor(index, buttons.length);
