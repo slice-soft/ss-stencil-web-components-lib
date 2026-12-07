@@ -17,11 +17,16 @@ because `ss-button` renders into its own shadow root and no wrapper can reach
 a border radius in there. A row joins on inline sides (`start`/`end`), a
 vertical group on block sides (`block-start`/`block-end`).
 
+With `value`, the button whose own `value` matches is marked `current`:
+drawn filled, and announced as the current page (a link) or as pressed (a
+button). A language switch is a group of links with the locale as `value`.
+
 ## Properties
 
 | Property             | Attribute             | Description                                                             | Type                                                                                                                                             | Default        |
 | -------------------- | --------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
 | `accessibilityLabel` | `accessibility-label` | Accessible name for the set of actions.                                 | `string`                                                                                                                                         | `undefined`    |
+| `appearance`         | `appearance`          | Appearance shared by every button.                                      | `"ghost" \| "outline" \| "solid"`                                                                                                                | `undefined`    |
 | `attached`           | `attached`            | Joins the buttons into one segmented control, in a row or a column.     | `boolean`                                                                                                                                        | `false`        |
 | `color`              | `color`               | Color shared by every button.                                           | `"brand" \| "default" \| "destructive" \| "error" \| "info" \| "primary" \| "quaternary" \| "secondary" \| "success" \| "tertiary" \| "warning"` | `undefined`    |
 | `disabled`           | `disabled`            | Disables every button in the group.                                     | `boolean`                                                                                                                                        | `false`        |
@@ -29,6 +34,7 @@ vertical group on block sides (`block-start`/`block-end`).
 | `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the container.                             | `string`                                                                                                                                         | `undefined`    |
 | `orientation`        | `orientation`         | Lays the actions out in a row, or stacks them.                          | `"horizontal" \| "vertical"`                                                                                                                     | `'horizontal'` |
 | `size`               | `size`                | Size shared by every button.                                            | `"2xl" \| "3xl" \| "lg" \| "md" \| "sm" \| "xl" \| "xs"`                                                                                         | `undefined`    |
+| `value`              | `value`               | Marks the button whose `value` matches as the current one.              | `string`                                                                                                                                         | `undefined`    |
 | `xId`                | `x-id`                | Id applied to the rendered container.                                   | `string`                                                                                                                                         | `undefined`    |
 
 
