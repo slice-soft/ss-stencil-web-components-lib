@@ -605,6 +605,10 @@
           ]
         },
         {
+          "name": "current",
+          "description": "Marks the button as the current one of a set, drawn filled in its color\nwhatever its appearance. A link announces it as `aria-current=\"page\"`, a\nbutton as `aria-pressed`. Set by `ss-button-group` from its `value`."
+        },
+        {
           "name": "described-by",
           "description": "Id of the element that describes the button, set as aria-describedby."
         },
@@ -800,6 +804,10 @@
           ]
         },
         {
+          "name": "value",
+          "description": "Value matched against `ss-button-group`'s `value`; also the native button's value."
+        },
+        {
           "name": "x-id",
           "description": "Id applied to the button element; included in the ssClick detail."
         }
@@ -809,12 +817,30 @@
       "name": "ss-button-group",
       "description": {
         "kind": "markdown",
-        "value": "Presents a set of related actions as one group: a size, a color, `disabled`\nand `fullWidth` set once for every button, and an accessible name for the set.\nEach button keeps its own `appearance`.\n\nWith `attached`, the buttons become one segmented control. The seam is made\nby telling each button which of its corners meet a neighbour, through `join`,\nbecause `ss-button` renders into its own shadow root and no wrapper can reach\na border radius in there. A row joins on inline sides (`start`/`end`), a\nvertical group on block sides (`block-start`/`block-end`)."
+        "value": "Presents a set of related actions as one group: a size, a color, `disabled`\nand `fullWidth` set once for every button, and an accessible name for the set.\nEach button keeps its own `appearance`.\n\nWith `attached`, the buttons become one segmented control. The seam is made\nby telling each button which of its corners meet a neighbour, through `join`,\nbecause `ss-button` renders into its own shadow root and no wrapper can reach\na border radius in there. A row joins on inline sides (`start`/`end`), a\nvertical group on block sides (`block-start`/`block-end`).\n\nWith `value`, the button whose own `value` matches is marked `current`:\ndrawn filled, and announced as the current page (a link) or as pressed (a\nbutton). A language switch is a group of links with the locale as `value`."
       },
       "attributes": [
         {
           "name": "accessibility-label",
           "description": "Accessible name for the set of actions."
+        },
+        {
+          "name": "appearance",
+          "description": "Appearance shared by every button.",
+          "values": [
+            {
+              "name": "ghost"
+            },
+            {
+              "name": "outline"
+            },
+            {
+              "name": "soft"
+            },
+            {
+              "name": "solid"
+            }
+          ]
         },
         {
           "name": "attached",
@@ -909,6 +935,10 @@
               "name": "xs"
             }
           ]
+        },
+        {
+          "name": "value",
+          "description": "Marks the button whose `value` matches as the current one."
         },
         {
           "name": "x-id",

@@ -18,6 +18,7 @@ import { BlockJoinSide, JoinSide } from "./types/join";
 import { PopupKind } from "./types/popup";
 import { ButtonAppearance, ButtonColor, ButtonShape, ButtonStatus, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
 import { ButtonGroupOrientation } from "./components/molecules/ss-button-group/ss-button-group";
+import { ButtonAppearance as ButtonAppearance1 } from "./components/atoms/ss-button/ss-button";
 import { CalendarMode, SsCalendarChangeEvent, SsCalendarMonthEvent } from "./components/molecules/ss-calendar/ss-calendar";
 import { CardAppearance, CardPadding, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
 import { ChartSeries, ChartSize, ChartType } from "./components/organisms/ss-chart/ss-chart";
@@ -83,6 +84,7 @@ export { BlockJoinSide, JoinSide } from "./types/join";
 export { PopupKind } from "./types/popup";
 export { ButtonAppearance, ButtonColor, ButtonShape, ButtonStatus, ButtonType, IconPosition, SsButtonClickEvent } from "./components/atoms/ss-button/ss-button";
 export { ButtonGroupOrientation } from "./components/molecules/ss-button-group/ss-button-group";
+export { ButtonAppearance as ButtonAppearance1 } from "./components/atoms/ss-button/ss-button";
 export { CalendarMode, SsCalendarChangeEvent, SsCalendarMonthEvent } from "./components/molecules/ss-calendar/ss-calendar";
 export { CardAppearance, CardPadding, SsCardNavigateEvent } from "./components/molecules/ss-card/ss-card";
 export { ChartSeries, ChartSize, ChartType } from "./components/organisms/ss-chart/ss-chart";
@@ -523,6 +525,10 @@ export namespace Components {
          */
         "color": ButtonColor;
         /**
+          * Marks the button as the current one of a set, drawn filled in its color whatever its appearance. A link announces it as `aria-current="page"`, a button as `aria-pressed`. Set by `ss-button-group` from its `value`.
+         */
+        "current"?: boolean;
+        /**
           * Id of the element that describes the button, set as aria-describedby.
          */
         "describedBy"?: string;
@@ -613,6 +619,10 @@ export namespace Components {
          */
         "type": ButtonType;
         /**
+          * Value matched against `ss-button-group`'s `value`; also the native button's value.
+         */
+        "value"?: string;
+        /**
           * Id applied to the button element; included in the ssClick detail.
          */
         "xId"?: string;
@@ -626,12 +636,19 @@ export namespace Components {
      * because `ss-button` renders into its own shadow root and no wrapper can reach
      * a border radius in there. A row joins on inline sides (`start`/`end`), a
      * vertical group on block sides (`block-start`/`block-end`).
+     * With `value`, the button whose own `value` matches is marked `current`:
+     * drawn filled, and announced as the current page (a link) or as pressed (a
+     * button). A language switch is a group of links with the locale as `value`.
      */
     interface SsButtonGroup {
         /**
           * Accessible name for the set of actions.
          */
         "accessibilityLabel"?: string;
+        /**
+          * Appearance shared by every button.
+         */
+        "appearance"?: ButtonAppearance1;
         /**
           * Joins the buttons into one segmented control, in a row or a column.
           * @default false
@@ -664,6 +681,10 @@ export namespace Components {
           * Size shared by every button.
          */
         "size"?: Size;
+        /**
+          * Marks the button whose `value` matches as the current one.
+         */
+        "value"?: string;
         /**
           * Id applied to the rendered container.
          */
@@ -4204,6 +4225,9 @@ declare global {
      * because `ss-button` renders into its own shadow root and no wrapper can reach
      * a border radius in there. A row joins on inline sides (`start`/`end`), a
      * vertical group on block sides (`block-start`/`block-end`).
+     * With `value`, the button whose own `value` matches is marked `current`:
+     * drawn filled, and announced as the current page (a link) or as pressed (a
+     * button). A language switch is a group of links with the locale as `value`.
      */
     interface HTMLSsButtonGroupElement extends Components.SsButtonGroup, HTMLStencilElement {
     }
@@ -5845,6 +5869,10 @@ declare namespace LocalJSX {
          */
         "color"?: ButtonColor;
         /**
+          * Marks the button as the current one of a set, drawn filled in its color whatever its appearance. A link announces it as `aria-current="page"`, a button as `aria-pressed`. Set by `ss-button-group` from its `value`.
+         */
+        "current"?: boolean;
+        /**
           * Id of the element that describes the button, set as aria-describedby.
          */
         "describedBy"?: string;
@@ -5939,6 +5967,10 @@ declare namespace LocalJSX {
          */
         "type"?: ButtonType;
         /**
+          * Value matched against `ss-button-group`'s `value`; also the native button's value.
+         */
+        "value"?: string;
+        /**
           * Id applied to the button element; included in the ssClick detail.
          */
         "xId"?: string;
@@ -5952,12 +5984,19 @@ declare namespace LocalJSX {
      * because `ss-button` renders into its own shadow root and no wrapper can reach
      * a border radius in there. A row joins on inline sides (`start`/`end`), a
      * vertical group on block sides (`block-start`/`block-end`).
+     * With `value`, the button whose own `value` matches is marked `current`:
+     * drawn filled, and announced as the current page (a link) or as pressed (a
+     * button). A language switch is a group of links with the locale as `value`.
      */
     interface SsButtonGroup {
         /**
           * Accessible name for the set of actions.
          */
         "accessibilityLabel"?: string;
+        /**
+          * Appearance shared by every button.
+         */
+        "appearance"?: ButtonAppearance1;
         /**
           * Joins the buttons into one segmented control, in a row or a column.
           * @default false
@@ -5990,6 +6029,10 @@ declare namespace LocalJSX {
           * Size shared by every button.
          */
         "size"?: Size;
+        /**
+          * Marks the button whose `value` matches as the current one.
+         */
+        "value"?: string;
         /**
           * Id applied to the rendered container.
          */
@@ -9569,6 +9612,8 @@ declare namespace LocalJSX {
         "describedBy": string;
         "popup": PopupKind;
         "expanded": boolean;
+        "current": boolean;
+        "value": string;
         "type": ButtonType;
         "disabled": boolean;
         "loading": boolean;
@@ -9589,6 +9634,8 @@ declare namespace LocalJSX {
         "orientation": ButtonGroupOrientation;
         "size": Size;
         "color": Variant;
+        "appearance": ButtonAppearance;
+        "value": string;
         "attached": boolean;
         "disabled": boolean;
         "fullWidth": boolean;
@@ -10438,6 +10485,9 @@ declare module "@stencil/core" {
              * because `ss-button` renders into its own shadow root and no wrapper can reach
              * a border radius in there. A row joins on inline sides (`start`/`end`), a
              * vertical group on block sides (`block-start`/`block-end`).
+             * With `value`, the button whose own `value` matches is marked `current`:
+             * drawn filled, and announced as the current page (a link) or as pressed (a
+             * button). A language switch is a group of links with the locale as `value`.
              */
             "ss-button-group": LocalJSX.IntrinsicElements["ss-button-group"] & JSXBase.HTMLAttributes<HTMLSsButtonGroupElement>;
             /**
