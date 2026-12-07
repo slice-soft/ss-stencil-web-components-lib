@@ -132,6 +132,13 @@ focus on top of it.
   ancestor becomes the containing block for `position: fixed` descendants, so a
   panel measured in viewport coordinates lands offset by wherever that ancestor
   sits. `ss-modal` centres with `inset` and auto margins for this reason.
+- **A slot inside a dialog needs the flat tree.** A shadow component that
+  renders its `<slot>` inside an `ss-drawer` (the header's menu) shows the
+  caller's links in the panel, but in the DOM they are children of its host:
+  `contains` says they are outside, a `querySelectorAll` walk never meets them,
+  and `offsetParent` is null for them, since their positioned ancestor is in a
+  shadow root. `getTabbable` follows slots, `composedContains` follows the flat
+  tree, and visibility is `checkVisibility()`.
 - **One layer hears a dismissal.** `onDismiss` keeps a stack, and only the top
   layer receives Escape or an outside press. A top layer that refuses one — a
   dialog that must be answered — blocks the layers beneath rather than passing

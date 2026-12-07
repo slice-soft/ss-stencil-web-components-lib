@@ -53,6 +53,10 @@ trap has to see the caller's controls.
 
 ## Dependencies
 
+### Used by
+
+ - [ss-header](../ss-header)
+
 ### Depends on
 
 - [ss-typography](../../atoms/ss-typography)
@@ -61,6 +65,7 @@ trap has to see the caller's controls.
 ```mermaid
 graph TD;
   ss-drawer --> ss-typography
+  ss-header --> ss-drawer
   style ss-drawer fill:#000,stroke:#fff,stroke-width:4px
 ```
 

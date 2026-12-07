@@ -1,0 +1,109 @@
+@use '../../../global/styles/control' as c;
+
+:host {
+  display: block !important;
+}
+
+:host([sticky]) {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: c.t(header, z-index);
+}
+
+// The surface and its blur fade in together when the page scrolls. The blur
+// sits on a layer under the bar (backdrop-layer): on the bar itself a filter
+// would make it the containing block of the fixed drawer.
+.ss-header {
+  position: relative;
+  color: c.t(header, foreground);
+  border-block-end: c.t(header, border-width) solid transparent;
+  transition:
+    background-color c.t(header, transition-duration) c.t(header, transition-easing),
+    border-color c.t(header, transition-duration) c.t(header, transition-easing);
+  @include c.backdrop-layer(header);
+
+  &::before {
+    opacity: 0;
+    transition: opacity c.t(header, transition-duration) c.t(header, transition-easing);
+  }
+}
+
+.ss-header--solid {
+  background: color-mix(in srgb, #{c.t(header, background)} calc(#{c.t(header, background-opacity)} * 100%), transparent);
+  border-block-end-color: c.t(header, border-color);
+
+  &::before {
+    opacity: 1;
+  }
+}
+
+.ss-header__inner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: c.t(header, gap);
+  min-block-size: c.t(header, min-height);
+  max-inline-size: c.t(header, max-width);
+  margin-inline: auto;
+  padding-inline: c.t(header, padding-x);
+}
+
+.ss-header__brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ss-header__nav {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-inline-size: 0;
+}
+
+.ss-header__actions {
+  display: flex;
+  align-items: center;
+  gap: c.t(header, actions-gap);
+  margin-inline-start: auto;
+}
+
+.ss-header__menu-button {
+  display: inline-grid;
+  place-items: center;
+  inline-size: c.t(header, menu-button-size);
+  block-size: c.t(header, menu-button-size);
+  padding: 0;
+  border: 0;
+  border-radius: c.t(header, menu-button-radius);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  svg {
+    inline-size: c.t(header, menu-button-icon-size);
+    block-size: c.t(header, menu-button-icon-size);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  &:hover {
+    background: c.t(header, menu-button-hover-background);
+  }
+  &:focus {
+    outline: none;
+  }
+  &:focus-visible {
+    outline: c.t(header, focus-ring-width) solid c.t(header, focus-ring-color);
+    outline-offset: c.t(header, focus-ring-offset);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-header,
+  .ss-header::before {
+    transition-duration: 0ms;
+  }
+}

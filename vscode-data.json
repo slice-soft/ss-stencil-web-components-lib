@@ -2267,6 +2267,55 @@
       ]
     },
     {
+      "name": "ss-header",
+      "description": {
+        "kind": "markdown",
+        "value": "A site's header: the brand, the navigation and a few actions (a language\nswitch, a theme toggle, a call to action), in one bar.\n\nBelow `collapse-at` the navigation moves into an `ss-drawer` opened by a\nmenu button, so the section links stay reachable on a phone; the drawer\ntraps focus and hands it back to the button when it closes. A link followed\nin the drawer closes it. An `ss-nav` in the default slot is turned vertical\nwhile it is in the drawer.\n\n`sticky` keeps the bar at the top while the page scrolls; `solid=\"scroll\"`\nleaves it transparent over the top of the page and draws its blurred surface\nonce the page has scrolled. The blur is drawn on a layer under the bar, never\non the bar itself, which would then become the containing block of the\ndrawer."
+      },
+      "attributes": [
+        {
+          "name": "accessibility-label",
+          "description": "Accessible name for the banner landmark, when the page has more than one."
+        },
+        {
+          "name": "close-label",
+          "description": "Accessible name of the drawer's close button."
+        },
+        {
+          "name": "collapse-at",
+          "description": "Width below which the navigation moves into a drawer; defaults to the `header.collapse-at` token."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the header element."
+        },
+        {
+          "name": "menu-label",
+          "description": "Accessible name of the menu button and of the drawer."
+        },
+        {
+          "name": "solid",
+          "description": "When the bar draws its surface: always, or only once the page has scrolled.",
+          "values": [
+            {
+              "name": "always"
+            },
+            {
+              "name": "scroll"
+            }
+          ]
+        },
+        {
+          "name": "sticky",
+          "description": "Keeps the bar at the top of the viewport while the page scrolls."
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the header element."
+        }
+      ]
+    },
+    {
       "name": "ss-icon",
       "description": {
         "kind": "markdown",

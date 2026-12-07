@@ -8,19 +8,47 @@ const FOCUSABLE = ['a[href]', 'area[href]', 'button', 'input', 'select', 'textar
  * The walk descends into shadow roots. Without that, a dialog holding an
  * `ss-button` would look empty: the button that actually takes focus is inside
  * the atom's shadow root, and a light-DOM query never sees it.
+ *
+ * It also follows a `<slot>` to the nodes assigned to it, where the browser
+ * draws them: a shadow component that puts its slot inside a dialog (the
+ * header's menu drawer) shows the caller's links there, though in the DOM they
+ * are children of its host.
  */
 export function getTabbable(container: ParentNode): HTMLElement[] {
   const found: HTMLElement[] = [];
 
-  const visit = (root: ParentNode) => {
-    for (const element of Array.from(root.querySelectorAll<HTMLElement>('*'))) {
-      if (isTabbable(element)) found.push(element);
-      if (element.shadowRoot) visit(element.shadowRoot);
+  const visitElement = (element: HTMLElement) => {
+    if (isTabbable(element)) found.push(element);
+    if (element.shadowRoot) visit(element.shadowRoot);
+    if (element.tagName === 'SLOT' && typeof (element as HTMLSlotElement).assignedElements === 'function') {
+      for (const assigned of (element as HTMLSlotElement).assignedElements({ flatten: true }) as HTMLElement[]) {
+        visitElement(assigned);
+        visit(assigned);
+      }
     }
+  };
+
+  const visit = (root: ParentNode) => {
+    for (const element of Array.from(root.querySelectorAll<HTMLElement>('*'))) visitElement(element);
   };
 
   visit(container);
   return found;
+}
+
+/**
+ * Whether `node` is drawn inside `container`, following the flat tree: up
+ * through the slot a node is assigned to and out of shadow roots to their
+ * hosts. `contains` answers for the DOM tree only, where a node slotted into a
+ * dialog is not inside it.
+ */
+export function composedContains(container: Node, node: Node | null): boolean {
+  let current: Node | null = node;
+  while (current) {
+    if (current === container) return true;
+    current = (current as Element).assignedSlot ?? current.parentNode ?? (current as ShadowRoot).host ?? null;
+  }
+  return false;
 }
 
 function isTabbable(element: HTMLElement): boolean {
@@ -28,8 +56,12 @@ function isTabbable(element: HTMLElement): boolean {
   if (element.hasAttribute('disabled') || element.getAttribute('aria-hidden') === 'true') return false;
   if (Number(element.getAttribute('tabindex')) < 0) return false;
 
-  // An element with no box takes no focus. `offsetParent` is null for a fixed
-  // element too, so its own hidden-ness is what decides there.
+  // An element with no box takes no focus. `checkVisibility` answers that
+  // directly. `offsetParent`, the fallback where it is missing (mock-doc), is
+  // null for a fixed element, and also for a slotted element whose positioned
+  // ancestor is inside a shadow root (a link slotted into a drawer's panel),
+  // which is plainly visible.
+  if (typeof element.checkVisibility === 'function') return element.checkVisibility();
   const hidden = element.offsetParent === null && getComputedStyle(element).position !== 'fixed';
   return !hidden;
 }
@@ -78,7 +110,7 @@ export function trapFocus(container: HTMLElement, options: { restore?: boolean }
 
   document.addEventListener('keydown', handleKeyDown, true);
 
-  if (!container.contains(deepestActive())) {
+  if (!composedContains(container, deepestActive())) {
     const [first] = getTabbable(container);
     (first ?? container).focus();
   }
