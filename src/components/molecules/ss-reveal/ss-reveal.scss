@@ -1,0 +1,25 @@
+@use '../../../global/styles/control' as c;
+
+:host {
+  display: block !important;
+}
+
+// Hidden only once armed, which the component does after it loads and never
+// under reduced motion; the media query guards a preference changed later.
+// The shown state ends at `translate: none`, not a zero translation: a
+// transformed box would be the containing block of any fixed panel inside.
+@media (prefers-reduced-motion: no-preference) {
+  .ss-reveal--armed {
+    transition:
+      opacity c.t(reveal, duration) c.t(reveal, easing),
+      translate c.t(reveal, duration) c.t(reveal, easing);
+  }
+
+  .ss-reveal--armed:not(.ss-reveal--shown) {
+    opacity: 0;
+  }
+
+  .ss-reveal--armed.ss-reveal--fade-up:not(.ss-reveal--shown) {
+    translate: 0 c.t(reveal, distance);
+  }
+}

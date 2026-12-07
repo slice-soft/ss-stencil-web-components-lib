@@ -48,6 +48,7 @@ import { SsPaginationChangeEvent } from "./components/molecules/ss-pagination/ss
 import { SsPopoverOpenChangeEvent } from "./components/organisms/ss-popover/ss-popover";
 import { ProgressShape } from "./components/atoms/ss-progress/ss-progress";
 import { RadioGroupOrientation, SsRadioGroupChangeEvent, SsRadioGroupInvalidEvent } from "./components/molecules/ss-radio-group/ss-radio-group";
+import { RevealEffect } from "./components/molecules/ss-reveal/ss-reveal";
 import { SelectOption } from "./utils/options";
 import { SearchSelectFilter, SsSearchSelectChangeEvent, SsSearchSelectCreateEvent, SsSearchSelectOpenChangeEvent, SsSearchSelectSearchEvent } from "./components/organisms/ss-search-select/ss-search-select";
 import { HeadingLevel as HeadingLevel1 } from "./components/molecules/ss-empty-state/ss-empty-state";
@@ -116,6 +117,7 @@ export { SsPaginationChangeEvent } from "./components/molecules/ss-pagination/ss
 export { SsPopoverOpenChangeEvent } from "./components/organisms/ss-popover/ss-popover";
 export { ProgressShape } from "./components/atoms/ss-progress/ss-progress";
 export { RadioGroupOrientation, SsRadioGroupChangeEvent, SsRadioGroupInvalidEvent } from "./components/molecules/ss-radio-group/ss-radio-group";
+export { RevealEffect } from "./components/molecules/ss-reveal/ss-reveal";
 export { SelectOption } from "./utils/options";
 export { SearchSelectFilter, SsSearchSelectChangeEvent, SsSearchSelectCreateEvent, SsSearchSelectOpenChangeEvent, SsSearchSelectSearchEvent } from "./components/organisms/ss-search-select/ss-search-select";
 export { HeadingLevel as HeadingLevel1 } from "./components/molecules/ss-empty-state/ss-empty-state";
@@ -2689,6 +2691,46 @@ export namespace Components {
         "xId"?: string;
     }
     /**
+     * Shows its content with a little movement the first time it scrolls into
+     * view: `fade-up` rises and fades in, `fade` only fades, and `words` lifts the
+     * words of a heading one after another.
+     * Nothing is hidden until the component has loaded, so the content stays
+     * visible if the script never runs, and nothing moves or hides under
+     * `prefers-reduced-motion: reduce`. One IntersectionObserver serves every
+     * `ss-reveal` on the page. Duration, curve and distance come from the
+     * `reveal.*` tokens.
+     * `words` wraps each word of the slotted text in a `span[data-ss-word]` (in
+     * the page, so the page's styles still apply to it); elements inside the text,
+     * such as an `<em>` or a link, keep their place.
+     */
+    interface SsReveal {
+        /**
+          * Milliseconds to wait, once in view, before the content starts to appear.
+          * @default 0
+         */
+        "delay": number;
+        /**
+          * How the content appears.
+          * @default 'fade-up'
+         */
+        "effect": RevealEffect;
+        /**
+          * Reveals only the first time; otherwise the content hides again when it leaves the view.
+          * @default true
+         */
+        "once": boolean;
+        /**
+          * With `words`, milliseconds between one word and the next.
+          * @default 60
+         */
+        "stagger": number;
+        /**
+          * Share of the content (0–1) that must be in view before it appears.
+          * @default 0.15
+         */
+        "threshold": number;
+    }
+    /**
      * A select you type into to filter: a WAI-ARIA combobox over a listbox.
      * It only shows. The options come from `ss-option` children or from the
      * `options` property (which wins when set), wherever the caller got them. By
@@ -5060,6 +5102,25 @@ declare global {
         prototype: HTMLSsRadioGroupElement;
         new (): HTMLSsRadioGroupElement;
     };
+    /**
+     * Shows its content with a little movement the first time it scrolls into
+     * view: `fade-up` rises and fades in, `fade` only fades, and `words` lifts the
+     * words of a heading one after another.
+     * Nothing is hidden until the component has loaded, so the content stays
+     * visible if the script never runs, and nothing moves or hides under
+     * `prefers-reduced-motion: reduce`. One IntersectionObserver serves every
+     * `ss-reveal` on the page. Duration, curve and distance come from the
+     * `reveal.*` tokens.
+     * `words` wraps each word of the slotted text in a `span[data-ss-word]` (in
+     * the page, so the page's styles still apply to it); elements inside the text,
+     * such as an `<em>` or a link, keep their place.
+     */
+    interface HTMLSsRevealElement extends Components.SsReveal, HTMLStencilElement {
+    }
+    var HTMLSsRevealElement: {
+        prototype: HTMLSsRevealElement;
+        new (): HTMLSsRevealElement;
+    };
     interface HTMLSsSearchSelectElementEventMap {
         "ssSearch": SsSearchSelectSearchEvent;
         "ssChange": SsSearchSelectChangeEvent;
@@ -5604,6 +5665,7 @@ declare global {
         "ss-progress": HTMLSsProgressElement;
         "ss-radio": HTMLSsRadioElement;
         "ss-radio-group": HTMLSsRadioGroupElement;
+        "ss-reveal": HTMLSsRevealElement;
         "ss-search-select": HTMLSsSearchSelectElement;
         "ss-section-header": HTMLSsSectionHeaderElement;
         "ss-select": HTMLSsSelectElement;
@@ -8352,6 +8414,46 @@ declare namespace LocalJSX {
         "xId"?: string;
     }
     /**
+     * Shows its content with a little movement the first time it scrolls into
+     * view: `fade-up` rises and fades in, `fade` only fades, and `words` lifts the
+     * words of a heading one after another.
+     * Nothing is hidden until the component has loaded, so the content stays
+     * visible if the script never runs, and nothing moves or hides under
+     * `prefers-reduced-motion: reduce`. One IntersectionObserver serves every
+     * `ss-reveal` on the page. Duration, curve and distance come from the
+     * `reveal.*` tokens.
+     * `words` wraps each word of the slotted text in a `span[data-ss-word]` (in
+     * the page, so the page's styles still apply to it); elements inside the text,
+     * such as an `<em>` or a link, keep their place.
+     */
+    interface SsReveal {
+        /**
+          * Milliseconds to wait, once in view, before the content starts to appear.
+          * @default 0
+         */
+        "delay"?: number;
+        /**
+          * How the content appears.
+          * @default 'fade-up'
+         */
+        "effect"?: RevealEffect;
+        /**
+          * Reveals only the first time; otherwise the content hides again when it leaves the view.
+          * @default true
+         */
+        "once"?: boolean;
+        /**
+          * With `words`, milliseconds between one word and the next.
+          * @default 60
+         */
+        "stagger"?: number;
+        /**
+          * Share of the content (0–1) that must be in view before it appears.
+          * @default 0.15
+         */
+        "threshold"?: number;
+    }
+    /**
      * A select you type into to filter: a WAI-ARIA combobox over a listbox.
      * It only shows. The options come from `ss-option` children or from the
      * `options` property (which wins when set), wherever the caller got them. By
@@ -10335,6 +10437,13 @@ declare namespace LocalJSX {
         "size": Size;
         "inlineStyles": InlineStyles;
     }
+    interface SsRevealAttributes {
+        "effect": RevealEffect;
+        "delay": number;
+        "stagger": number;
+        "once": boolean;
+        "threshold": number;
+    }
     interface SsSearchSelectAttributes {
         "xId": string;
         "name": string;
@@ -10651,6 +10760,7 @@ declare namespace LocalJSX {
         "ss-progress": Omit<SsProgress, keyof SsProgressAttributes> & { [K in keyof SsProgress & keyof SsProgressAttributes]?: SsProgress[K] } & { [K in keyof SsProgress & keyof SsProgressAttributes as `attr:${K}`]?: SsProgressAttributes[K] } & { [K in keyof SsProgress & keyof SsProgressAttributes as `prop:${K}`]?: SsProgress[K] };
         "ss-radio": Omit<SsRadio, keyof SsRadioAttributes> & { [K in keyof SsRadio & keyof SsRadioAttributes]?: SsRadio[K] } & { [K in keyof SsRadio & keyof SsRadioAttributes as `attr:${K}`]?: SsRadioAttributes[K] } & { [K in keyof SsRadio & keyof SsRadioAttributes as `prop:${K}`]?: SsRadio[K] };
         "ss-radio-group": Omit<SsRadioGroup, keyof SsRadioGroupAttributes> & { [K in keyof SsRadioGroup & keyof SsRadioGroupAttributes]?: SsRadioGroup[K] } & { [K in keyof SsRadioGroup & keyof SsRadioGroupAttributes as `attr:${K}`]?: SsRadioGroupAttributes[K] } & { [K in keyof SsRadioGroup & keyof SsRadioGroupAttributes as `prop:${K}`]?: SsRadioGroup[K] };
+        "ss-reveal": Omit<SsReveal, keyof SsRevealAttributes> & { [K in keyof SsReveal & keyof SsRevealAttributes]?: SsReveal[K] } & { [K in keyof SsReveal & keyof SsRevealAttributes as `attr:${K}`]?: SsRevealAttributes[K] } & { [K in keyof SsReveal & keyof SsRevealAttributes as `prop:${K}`]?: SsReveal[K] };
         "ss-search-select": Omit<SsSearchSelect, keyof SsSearchSelectAttributes> & { [K in keyof SsSearchSelect & keyof SsSearchSelectAttributes]?: SsSearchSelect[K] } & { [K in keyof SsSearchSelect & keyof SsSearchSelectAttributes as `attr:${K}`]?: SsSearchSelectAttributes[K] } & { [K in keyof SsSearchSelect & keyof SsSearchSelectAttributes as `prop:${K}`]?: SsSearchSelect[K] };
         "ss-section-header": Omit<SsSectionHeader, keyof SsSectionHeaderAttributes> & { [K in keyof SsSectionHeader & keyof SsSectionHeaderAttributes]?: SsSectionHeader[K] } & { [K in keyof SsSectionHeader & keyof SsSectionHeaderAttributes as `attr:${K}`]?: SsSectionHeaderAttributes[K] } & { [K in keyof SsSectionHeader & keyof SsSectionHeaderAttributes as `prop:${K}`]?: SsSectionHeader[K] };
         "ss-select": Omit<SsSelect, keyof SsSelectAttributes> & { [K in keyof SsSelect & keyof SsSelectAttributes]?: SsSelect[K] } & { [K in keyof SsSelect & keyof SsSelectAttributes as `attr:${K}`]?: SsSelectAttributes[K] } & { [K in keyof SsSelect & keyof SsSelectAttributes as `prop:${K}`]?: SsSelect[K] };
@@ -11093,6 +11203,20 @@ declare module "@stencil/core" {
              * grouping and the messages.
              */
             "ss-radio-group": LocalJSX.IntrinsicElements["ss-radio-group"] & JSXBase.HTMLAttributes<HTMLSsRadioGroupElement>;
+            /**
+             * Shows its content with a little movement the first time it scrolls into
+             * view: `fade-up` rises and fades in, `fade` only fades, and `words` lifts the
+             * words of a heading one after another.
+             * Nothing is hidden until the component has loaded, so the content stays
+             * visible if the script never runs, and nothing moves or hides under
+             * `prefers-reduced-motion: reduce`. One IntersectionObserver serves every
+             * `ss-reveal` on the page. Duration, curve and distance come from the
+             * `reveal.*` tokens.
+             * `words` wraps each word of the slotted text in a `span[data-ss-word]` (in
+             * the page, so the page's styles still apply to it); elements inside the text,
+             * such as an `<em>` or a link, keep their place.
+             */
+            "ss-reveal": LocalJSX.IntrinsicElements["ss-reveal"] & JSXBase.HTMLAttributes<HTMLSsRevealElement>;
             /**
              * A select you type into to filter: a WAI-ARIA combobox over a listbox.
              * It only shows. The options come from `ss-option` children or from the

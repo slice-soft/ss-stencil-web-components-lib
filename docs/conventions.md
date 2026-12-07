@@ -166,6 +166,7 @@ test pass without testing anything:
 | focus tracking | `focus()` does not move `document.activeElement` | e2e |
 | `disabled` on form controls | `button.disabled` is `undefined` whatever the attribute says, so a check on the property fails on a control that is plainly disabled | assert `hasAttribute('disabled')` |
 | the query's own element as an ancestor | `el.querySelectorAll('a b')` does not let `el` itself be the `a`. A browser matches the selector against the whole document; mock-doc only inside `el`. Checked: `section.querySelectorAll('section p')` is 1 in a browser, 0 here. A nested-component test written the obvious way comes back empty | query from the inner element itself |
+| inserting a `DocumentFragment` | `replaceChild(fragment, node)` throws inside mock-doc (`Cannot read properties of undefined (reading 'remove')`) | insert node by node with `insertBefore`, then remove the old node (`utils/words`) |
 | a re-render after `autoApplyChanges: true` | With that option `newSpecPage` renders on its own schedule, and `waitForChanges()` after a click or a prop set can return before the new render: the calendar's spec saw stale `aria-selected`/`aria-disabled` until it was dropped | leave it off and `await page.waitForChanges()` |
 
 Checking a capability by reading a property off mock-doc's `ElementInternals`
