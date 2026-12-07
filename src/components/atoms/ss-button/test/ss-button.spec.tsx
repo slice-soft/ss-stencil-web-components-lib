@@ -279,4 +279,19 @@ describe('ss-button as a trigger', () => {
     expect(button.classList.contains('ss-button--soft')).toBe(true);
     expect(button.classList.contains('ss-button--contrast')).toBe(true);
   });
+
+  it('announces a current link as the current page', async () => {
+    const page = await newSpecPage({ components: [SsButton], html: `<ss-button href="/es" current label="ES"></ss-button>` });
+    const link = getShadowRoot(getRoot(page)).querySelector('a');
+    expect(link.getAttribute('aria-current')).toBe('page');
+    expect(link.classList.contains('ss-button--current')).toBe(true);
+  });
+
+  it('announces current on a button as pressed, and nothing when unset', async () => {
+    const page = await newSpecPage({ components: [SsButton], html: `<ss-button current value="day" label="Day"></ss-button><ss-button label="Plain"></ss-button>` });
+    const [day, plain] = Array.from(page.body.querySelectorAll('ss-button')).map(host => getShadowRoot(host).querySelector('button'));
+    expect(day.getAttribute('aria-pressed')).toBe('true');
+    expect(day.getAttribute('value')).toBe('day');
+    expect(plain.hasAttribute('aria-pressed')).toBe(false);
+  });
 });
