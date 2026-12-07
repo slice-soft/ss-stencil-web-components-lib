@@ -13,6 +13,7 @@ jobs:
       routes: |
         bug=DISCORD_WH_LIBS_HELP
         question=DISCORD_WH_LIBS_HELP
+        enhancement=DISCORD_WH_LIBS_HELP
         RFC=DISCORD_WH_RFCS
       include-body: true
     secrets: inherit
