@@ -31,7 +31,7 @@
 }
 
 .ss-footer__brand {
-  flex: 1 1 c.t(footer, group-min-width);
+  flex: 1 1 c.t(footer, column-min-width);
   max-inline-size: c.t(footer, brand-max-width);
   display: flex;
   flex-direction: column;
@@ -42,9 +42,9 @@
 
 .ss-footer__groups {
   flex: 999 1 0;
-  min-inline-size: min(100%, #{c.t(footer, group-min-width)});
+  min-inline-size: min(100%, #{c.t(footer, column-min-width)});
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, #{c.t(footer, group-min-width)}), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, #{c.t(footer, column-min-width)}), 1fr));
   gap: c.t(footer, groups-gap);
 }
 
