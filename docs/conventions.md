@@ -304,6 +304,11 @@ instead — the `has` trap is not instrumented.
   (structure; refresh with `npm run tokens:sync`, never by hand), then the
   generic `test/brands/test-base/`, which overrides every brand-level value.
   Expected colors in tests are test-base's. See `test/brands/README.md`.
+- **Every e2e page shares one localStorage.** Test pages are served from one
+  origin, so a value one test stores is there in the next, and the order of
+  tests decides the result. Clear it from the page (`<script>localStorage.clear()</script>`
+  ahead of the markup in `setContent`): before `setContent` the page is
+  `about:blank`, where reading `localStorage` throws a SecurityError.
 - **`setContent` declares no charset.** Non-ASCII in test markup arrives
   mis-decoded; write it as an HTML entity.
 - **Measure the box the reader sees, not the host.** A component's host is a

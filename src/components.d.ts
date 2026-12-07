@@ -63,6 +63,7 @@ import { SwitchLabelPosition } from "./components/atoms/ss-switch/ss-switch";
 import { SsTableColumn, SsTableColumnResizeEvent, SsTableSelectionEvent, SsTableSortEvent, TableRow, TableSize, TableSortDirection } from "./components/organisms/ss-table/ss-table";
 import { SsTabsChangeEvent, TabsActivation } from "./components/organisms/ss-tabs/ss-tabs";
 import { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
+import { SsThemeChangeEvent } from "./components/atoms/ss-theme-toggle/ss-theme-toggle";
 import { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
 import { AlertColor as AlertColor1 } from "./components/molecules/ss-alert/ss-alert";
 import { SsToastOpenChangeEvent } from "./components/organisms/ss-toast/ss-toast";
@@ -129,6 +130,7 @@ export { SwitchLabelPosition } from "./components/atoms/ss-switch/ss-switch";
 export { SsTableColumn, SsTableColumnResizeEvent, SsTableSelectionEvent, SsTableSortEvent, TableRow, TableSize, TableSortDirection } from "./components/organisms/ss-table/ss-table";
 export { SsTabsChangeEvent, TabsActivation } from "./components/organisms/ss-tabs/ss-tabs";
 export { TextareaResize } from "./components/atoms/ss-textarea/ss-textarea";
+export { SsThemeChangeEvent } from "./components/atoms/ss-theme-toggle/ss-theme-toggle";
 export { TimelineColor } from "./components/molecules/ss-timeline-item/ss-timeline-item";
 export { AlertColor as AlertColor1 } from "./components/molecules/ss-alert/ss-alert";
 export { SsToastOpenChangeEvent } from "./components/organisms/ss-toast/ss-toast";
@@ -3616,6 +3618,50 @@ export namespace Components {
         "xId"?: string;
     }
     /**
+     * Switches the page between the light and dark themes: it sets `data-theme`
+     * on `<html>`, the attribute the design system's dark tokens read, and
+     * remembers the choice in localStorage under `storage-key`.
+     * With nothing stored, it keeps the theme the page already set, or else
+     * follows the system's `prefers-color-scheme`, and keeps following it until
+     * someone chooses. Several toggles on a page stay in step: each one watches
+     * the attribute.
+     * It is announced as a toggle button, pressed when the theme is dark.
+     * The toggle runs once the components load, which is after the first paint.
+     * To paint the right theme from the start, put this in the `<head>`, before
+     * any stylesheet, with the same storage key:
+     * ```html
+     * <script>
+     *   (function () {
+     *     var key = 'ss-theme', theme;
+     *     try { theme = localStorage.getItem(key); } catch (e) {}
+     *     if (theme !== 'light' && theme !== 'dark') theme = document.documentElement.getAttribute('data-theme');
+     *     if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+     *     document.documentElement.setAttribute('data-theme', theme);
+     *   })();
+     * </script>
+     * ```
+     */
+    interface SsThemeToggle {
+        /**
+          * Accessible name of the toggle; it is pressed when the theme is dark.
+          * @default 'Dark theme'
+         */
+        "accessibilityLabel": string;
+        /**
+          * Inline CSS styles applied to the button.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * localStorage key the choice is kept under.
+          * @default 'ss-theme'
+         */
+        "storageKey": string;
+        /**
+          * Id applied to the button; included in the ssThemeChange detail.
+         */
+        "xId"?: string;
+    }
+    /**
      * An activity or history feed: what happened, in order, each event with its
      * time and a marker.
      * It only shows, read-only: no current item, no navigation. Order is DOM
@@ -4009,6 +4055,10 @@ export interface SsTabsCustomEvent<T> extends CustomEvent<T> {
 export interface SsTextareaCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSsTextareaElement;
+}
+export interface SsThemeToggleCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSsThemeToggleElement;
 }
 export interface SsToastCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -5274,6 +5324,47 @@ declare global {
         prototype: HTMLSsTextareaElement;
         new (): HTMLSsTextareaElement;
     };
+    interface HTMLSsThemeToggleElementEventMap {
+        "ssThemeChange": SsThemeChangeEvent;
+    }
+    /**
+     * Switches the page between the light and dark themes: it sets `data-theme`
+     * on `<html>`, the attribute the design system's dark tokens read, and
+     * remembers the choice in localStorage under `storage-key`.
+     * With nothing stored, it keeps the theme the page already set, or else
+     * follows the system's `prefers-color-scheme`, and keeps following it until
+     * someone chooses. Several toggles on a page stay in step: each one watches
+     * the attribute.
+     * It is announced as a toggle button, pressed when the theme is dark.
+     * The toggle runs once the components load, which is after the first paint.
+     * To paint the right theme from the start, put this in the `<head>`, before
+     * any stylesheet, with the same storage key:
+     * ```html
+     * <script>
+     *   (function () {
+     *     var key = 'ss-theme', theme;
+     *     try { theme = localStorage.getItem(key); } catch (e) {}
+     *     if (theme !== 'light' && theme !== 'dark') theme = document.documentElement.getAttribute('data-theme');
+     *     if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+     *     document.documentElement.setAttribute('data-theme', theme);
+     *   })();
+     * </script>
+     * ```
+     */
+    interface HTMLSsThemeToggleElement extends Components.SsThemeToggle, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSsThemeToggleElementEventMap>(type: K, listener: (this: HTMLSsThemeToggleElement, ev: SsThemeToggleCustomEvent<HTMLSsThemeToggleElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSsThemeToggleElementEventMap>(type: K, listener: (this: HTMLSsThemeToggleElement, ev: SsThemeToggleCustomEvent<HTMLSsThemeToggleElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSsThemeToggleElement: {
+        prototype: HTMLSsThemeToggleElement;
+        new (): HTMLSsThemeToggleElement;
+    };
     /**
      * An activity or history feed: what happened, in order, each event with its
      * time and a marker.
@@ -5453,6 +5544,7 @@ declare global {
         "ss-table": HTMLSsTableElement;
         "ss-tabs": HTMLSsTabsElement;
         "ss-textarea": HTMLSsTextareaElement;
+        "ss-theme-toggle": HTMLSsThemeToggleElement;
         "ss-timeline": HTMLSsTimelineElement;
         "ss-timeline-item": HTMLSsTimelineItemElement;
         "ss-toast": HTMLSsToastElement;
@@ -9252,6 +9344,54 @@ declare namespace LocalJSX {
         "xId"?: string;
     }
     /**
+     * Switches the page between the light and dark themes: it sets `data-theme`
+     * on `<html>`, the attribute the design system's dark tokens read, and
+     * remembers the choice in localStorage under `storage-key`.
+     * With nothing stored, it keeps the theme the page already set, or else
+     * follows the system's `prefers-color-scheme`, and keeps following it until
+     * someone chooses. Several toggles on a page stay in step: each one watches
+     * the attribute.
+     * It is announced as a toggle button, pressed when the theme is dark.
+     * The toggle runs once the components load, which is after the first paint.
+     * To paint the right theme from the start, put this in the `<head>`, before
+     * any stylesheet, with the same storage key:
+     * ```html
+     * <script>
+     *   (function () {
+     *     var key = 'ss-theme', theme;
+     *     try { theme = localStorage.getItem(key); } catch (e) {}
+     *     if (theme !== 'light' && theme !== 'dark') theme = document.documentElement.getAttribute('data-theme');
+     *     if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+     *     document.documentElement.setAttribute('data-theme', theme);
+     *   })();
+     * </script>
+     * ```
+     */
+    interface SsThemeToggle {
+        /**
+          * Accessible name of the toggle; it is pressed when the theme is dark.
+          * @default 'Dark theme'
+         */
+        "accessibilityLabel"?: string;
+        /**
+          * Inline CSS styles applied to the button.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Emitted when the toggle changes the theme; detail is `{ theme, xId }`.
+         */
+        "onSsThemeChange"?: (event: SsThemeToggleCustomEvent<SsThemeChangeEvent>) => void;
+        /**
+          * localStorage key the choice is kept under.
+          * @default 'ss-theme'
+         */
+        "storageKey"?: string;
+        /**
+          * Id applied to the button; included in the ssThemeChange detail.
+         */
+        "xId"?: string;
+    }
+    /**
      * An activity or history feed: what happened, in order, each event with its
      * time and a marker.
      * It only shows, read-only: no current item, no navigation. Order is DOM
@@ -10266,6 +10406,12 @@ declare namespace LocalJSX {
         "describedBy": string;
         "inlineStyles": InlineStyles;
     }
+    interface SsThemeToggleAttributes {
+        "xId": string;
+        "storageKey": string;
+        "accessibilityLabel": string;
+        "inlineStyles": InlineStyles;
+    }
     interface SsTimelineAttributes {
         "xId": string;
         "accessibilityLabel": string;
@@ -10382,6 +10528,7 @@ declare namespace LocalJSX {
         "ss-table": Omit<SsTable, keyof SsTableAttributes> & { [K in keyof SsTable & keyof SsTableAttributes]?: SsTable[K] } & { [K in keyof SsTable & keyof SsTableAttributes as `attr:${K}`]?: SsTableAttributes[K] } & { [K in keyof SsTable & keyof SsTableAttributes as `prop:${K}`]?: SsTable[K] };
         "ss-tabs": Omit<SsTabs, keyof SsTabsAttributes> & { [K in keyof SsTabs & keyof SsTabsAttributes]?: SsTabs[K] } & { [K in keyof SsTabs & keyof SsTabsAttributes as `attr:${K}`]?: SsTabsAttributes[K] } & { [K in keyof SsTabs & keyof SsTabsAttributes as `prop:${K}`]?: SsTabs[K] };
         "ss-textarea": Omit<SsTextarea, keyof SsTextareaAttributes> & { [K in keyof SsTextarea & keyof SsTextareaAttributes]?: SsTextarea[K] } & { [K in keyof SsTextarea & keyof SsTextareaAttributes as `attr:${K}`]?: SsTextareaAttributes[K] } & { [K in keyof SsTextarea & keyof SsTextareaAttributes as `prop:${K}`]?: SsTextarea[K] };
+        "ss-theme-toggle": Omit<SsThemeToggle, keyof SsThemeToggleAttributes> & { [K in keyof SsThemeToggle & keyof SsThemeToggleAttributes]?: SsThemeToggle[K] } & { [K in keyof SsThemeToggle & keyof SsThemeToggleAttributes as `attr:${K}`]?: SsThemeToggleAttributes[K] } & { [K in keyof SsThemeToggle & keyof SsThemeToggleAttributes as `prop:${K}`]?: SsThemeToggle[K] };
         "ss-timeline": Omit<SsTimeline, keyof SsTimelineAttributes> & { [K in keyof SsTimeline & keyof SsTimelineAttributes]?: SsTimeline[K] } & { [K in keyof SsTimeline & keyof SsTimelineAttributes as `attr:${K}`]?: SsTimelineAttributes[K] } & { [K in keyof SsTimeline & keyof SsTimelineAttributes as `prop:${K}`]?: SsTimeline[K] };
         "ss-timeline-item": Omit<SsTimelineItem, keyof SsTimelineItemAttributes> & { [K in keyof SsTimelineItem & keyof SsTimelineItemAttributes]?: SsTimelineItem[K] } & { [K in keyof SsTimelineItem & keyof SsTimelineItemAttributes as `attr:${K}`]?: SsTimelineItemAttributes[K] } & { [K in keyof SsTimelineItem & keyof SsTimelineItemAttributes as `prop:${K}`]?: SsTimelineItem[K] };
         "ss-toast": Omit<SsToast, keyof SsToastAttributes> & { [K in keyof SsToast & keyof SsToastAttributes]?: SsToast[K] } & { [K in keyof SsToast & keyof SsToastAttributes as `attr:${K}`]?: SsToastAttributes[K] } & { [K in keyof SsToast & keyof SsToastAttributes as `prop:${K}`]?: SsToast[K] };
@@ -10935,6 +11082,31 @@ declare module "@stencil/core" {
              */
             "ss-tabs": LocalJSX.IntrinsicElements["ss-tabs"] & JSXBase.HTMLAttributes<HTMLSsTabsElement>;
             "ss-textarea": LocalJSX.IntrinsicElements["ss-textarea"] & JSXBase.HTMLAttributes<HTMLSsTextareaElement>;
+            /**
+             * Switches the page between the light and dark themes: it sets `data-theme`
+             * on `<html>`, the attribute the design system's dark tokens read, and
+             * remembers the choice in localStorage under `storage-key`.
+             * With nothing stored, it keeps the theme the page already set, or else
+             * follows the system's `prefers-color-scheme`, and keeps following it until
+             * someone chooses. Several toggles on a page stay in step: each one watches
+             * the attribute.
+             * It is announced as a toggle button, pressed when the theme is dark.
+             * The toggle runs once the components load, which is after the first paint.
+             * To paint the right theme from the start, put this in the `<head>`, before
+             * any stylesheet, with the same storage key:
+             * ```html
+             * <script>
+             *   (function () {
+             *     var key = 'ss-theme', theme;
+             *     try { theme = localStorage.getItem(key); } catch (e) {}
+             *     if (theme !== 'light' && theme !== 'dark') theme = document.documentElement.getAttribute('data-theme');
+             *     if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+             *     document.documentElement.setAttribute('data-theme', theme);
+             *   })();
+             * </script>
+             * ```
+             */
+            "ss-theme-toggle": LocalJSX.IntrinsicElements["ss-theme-toggle"] & JSXBase.HTMLAttributes<HTMLSsThemeToggleElement>;
             /**
              * An activity or history feed: what happened, in order, each event with its
              * time and a marker.
