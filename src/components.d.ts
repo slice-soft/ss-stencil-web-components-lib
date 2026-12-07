@@ -50,6 +50,8 @@ import { RadioGroupOrientation, SsRadioGroupChangeEvent, SsRadioGroupInvalidEven
 import { RevealEffect } from "./components/molecules/ss-reveal/ss-reveal";
 import { SelectOption } from "./utils/options";
 import { SearchSelectFilter, SsSearchSelectChangeEvent, SsSearchSelectCreateEvent, SsSearchSelectOpenChangeEvent, SsSearchSelectSearchEvent } from "./components/organisms/ss-search-select/ss-search-select";
+import { HeadingLevel as HeadingLevel1 } from "./components/molecules/ss-empty-state/ss-empty-state";
+import { SectionHeaderAlign, SectionHeaderSize } from "./components/molecules/ss-section-header/ss-section-header";
 import { SelectAppearance, SsSelectChangeEvent } from "./components/atoms/ss-select/ss-select";
 import { SkeletonShape } from "./components/atoms/ss-skeleton/ss-skeleton";
 import { SsSliderValueEvent } from "./components/atoms/ss-slider/ss-slider";
@@ -115,6 +117,8 @@ export { RadioGroupOrientation, SsRadioGroupChangeEvent, SsRadioGroupInvalidEven
 export { RevealEffect } from "./components/molecules/ss-reveal/ss-reveal";
 export { SelectOption } from "./utils/options";
 export { SearchSelectFilter, SsSearchSelectChangeEvent, SsSearchSelectCreateEvent, SsSearchSelectOpenChangeEvent, SsSearchSelectSearchEvent } from "./components/organisms/ss-search-select/ss-search-select";
+export { HeadingLevel as HeadingLevel1 } from "./components/molecules/ss-empty-state/ss-empty-state";
+export { SectionHeaderAlign, SectionHeaderSize } from "./components/molecules/ss-section-header/ss-section-header";
 export { SelectAppearance, SsSelectChangeEvent } from "./components/atoms/ss-select/ss-select";
 export { SkeletonShape } from "./components/atoms/ss-skeleton/ss-skeleton";
 export { SsSliderValueEvent } from "./components/atoms/ss-slider/ss-slider";
@@ -2817,6 +2821,48 @@ export namespace Components {
          */
         "xId"?: string;
     }
+    /**
+     * How a section of a page opens: a short eyebrow above, the title, and a
+     * muted line or two on what the section is about.
+     * Part of the title can be set in the accent color by wrapping it in `<em>`
+     * (or any element with `data-accent`): `Ship <em>faster</em>`. An accent is a
+     * color, not italics.
+     * The eyebrow and the title are grouped (`hgroup`), so the eyebrow reads as
+     * part of the heading's context and the page outline holds only the title.
+     */
+    interface SsSectionHeader {
+        /**
+          * Aligns the text to the start edge or centers it.
+          * @default 'start'
+         */
+        "align": SectionHeaderAlign;
+        /**
+          * The short line above the title.
+         */
+        "eyebrow"?: string;
+        /**
+          * The title, when the default slot is not used.
+         */
+        "heading"?: string;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * The heading level the title renders as, to fit the page's outline.
+          * @default 2
+         */
+        "level": HeadingLevel1;
+        /**
+          * Scale of the title and description.
+          * @default 'md'
+         */
+        "size": SectionHeaderSize;
+        /**
+          * Id applied to the root element.
+         */
+        "xId"?: string;
+    }
     interface SsSelect {
         /**
           * Accessible label for screen readers.
@@ -4997,6 +5043,21 @@ declare global {
         prototype: HTMLSsSearchSelectElement;
         new (): HTMLSsSearchSelectElement;
     };
+    /**
+     * How a section of a page opens: a short eyebrow above, the title, and a
+     * muted line or two on what the section is about.
+     * Part of the title can be set in the accent color by wrapping it in `<em>`
+     * (or any element with `data-accent`): `Ship <em>faster</em>`. An accent is a
+     * color, not italics.
+     * The eyebrow and the title are grouped (`hgroup`), so the eyebrow reads as
+     * part of the heading's context and the page outline holds only the title.
+     */
+    interface HTMLSsSectionHeaderElement extends Components.SsSectionHeader, HTMLStencilElement {
+    }
+    var HTMLSsSectionHeaderElement: {
+        prototype: HTMLSsSectionHeaderElement;
+        new (): HTMLSsSectionHeaderElement;
+    };
     interface HTMLSsSelectElementEventMap {
         "ssChange": SsSelectChangeEvent;
         "ssFocus": FocusEvent;
@@ -5440,6 +5501,7 @@ declare global {
         "ss-radio-group": HTMLSsRadioGroupElement;
         "ss-reveal": HTMLSsRevealElement;
         "ss-search-select": HTMLSsSearchSelectElement;
+        "ss-section-header": HTMLSsSectionHeaderElement;
         "ss-select": HTMLSsSelectElement;
         "ss-skeleton": HTMLSsSkeletonElement;
         "ss-slider": HTMLSsSliderElement;
@@ -8347,6 +8409,48 @@ declare namespace LocalJSX {
          */
         "xId"?: string;
     }
+    /**
+     * How a section of a page opens: a short eyebrow above, the title, and a
+     * muted line or two on what the section is about.
+     * Part of the title can be set in the accent color by wrapping it in `<em>`
+     * (or any element with `data-accent`): `Ship <em>faster</em>`. An accent is a
+     * color, not italics.
+     * The eyebrow and the title are grouped (`hgroup`), so the eyebrow reads as
+     * part of the heading's context and the page outline holds only the title.
+     */
+    interface SsSectionHeader {
+        /**
+          * Aligns the text to the start edge or centers it.
+          * @default 'start'
+         */
+        "align"?: SectionHeaderAlign;
+        /**
+          * The short line above the title.
+         */
+        "eyebrow"?: string;
+        /**
+          * The title, when the default slot is not used.
+         */
+        "heading"?: string;
+        /**
+          * Inline CSS styles applied to the root element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * The heading level the title renders as, to fit the page's outline.
+          * @default 2
+         */
+        "level"?: HeadingLevel1;
+        /**
+          * Scale of the title and description.
+          * @default 'md'
+         */
+        "size"?: SectionHeaderSize;
+        /**
+          * Id applied to the root element.
+         */
+        "xId"?: string;
+    }
     interface SsSelect {
         /**
           * Accessible label for screen readers.
@@ -10090,6 +10194,15 @@ declare namespace LocalJSX {
         "creatable": boolean;
         "createLabel": string;
     }
+    interface SsSectionHeaderAttributes {
+        "xId": string;
+        "eyebrow": string;
+        "heading": string;
+        "level": HeadingLevel;
+        "align": SectionHeaderAlign;
+        "size": SectionHeaderSize;
+        "inlineStyles": InlineStyles;
+    }
     interface SsSelectAttributes {
         "xId": string;
         "name": string;
@@ -10365,6 +10478,7 @@ declare namespace LocalJSX {
         "ss-radio-group": Omit<SsRadioGroup, keyof SsRadioGroupAttributes> & { [K in keyof SsRadioGroup & keyof SsRadioGroupAttributes]?: SsRadioGroup[K] } & { [K in keyof SsRadioGroup & keyof SsRadioGroupAttributes as `attr:${K}`]?: SsRadioGroupAttributes[K] } & { [K in keyof SsRadioGroup & keyof SsRadioGroupAttributes as `prop:${K}`]?: SsRadioGroup[K] };
         "ss-reveal": Omit<SsReveal, keyof SsRevealAttributes> & { [K in keyof SsReveal & keyof SsRevealAttributes]?: SsReveal[K] } & { [K in keyof SsReveal & keyof SsRevealAttributes as `attr:${K}`]?: SsRevealAttributes[K] } & { [K in keyof SsReveal & keyof SsRevealAttributes as `prop:${K}`]?: SsReveal[K] };
         "ss-search-select": Omit<SsSearchSelect, keyof SsSearchSelectAttributes> & { [K in keyof SsSearchSelect & keyof SsSearchSelectAttributes]?: SsSearchSelect[K] } & { [K in keyof SsSearchSelect & keyof SsSearchSelectAttributes as `attr:${K}`]?: SsSearchSelectAttributes[K] } & { [K in keyof SsSearchSelect & keyof SsSearchSelectAttributes as `prop:${K}`]?: SsSearchSelect[K] };
+        "ss-section-header": Omit<SsSectionHeader, keyof SsSectionHeaderAttributes> & { [K in keyof SsSectionHeader & keyof SsSectionHeaderAttributes]?: SsSectionHeader[K] } & { [K in keyof SsSectionHeader & keyof SsSectionHeaderAttributes as `attr:${K}`]?: SsSectionHeaderAttributes[K] } & { [K in keyof SsSectionHeader & keyof SsSectionHeaderAttributes as `prop:${K}`]?: SsSectionHeader[K] };
         "ss-select": Omit<SsSelect, keyof SsSelectAttributes> & { [K in keyof SsSelect & keyof SsSelectAttributes]?: SsSelect[K] } & { [K in keyof SsSelect & keyof SsSelectAttributes as `attr:${K}`]?: SsSelectAttributes[K] } & { [K in keyof SsSelect & keyof SsSelectAttributes as `prop:${K}`]?: SsSelect[K] };
         "ss-skeleton": Omit<SsSkeleton, keyof SsSkeletonAttributes> & { [K in keyof SsSkeleton & keyof SsSkeletonAttributes]?: SsSkeleton[K] } & { [K in keyof SsSkeleton & keyof SsSkeletonAttributes as `attr:${K}`]?: SsSkeletonAttributes[K] } & { [K in keyof SsSkeleton & keyof SsSkeletonAttributes as `prop:${K}`]?: SsSkeleton[K] };
         "ss-slider": Omit<SsSlider, keyof SsSliderAttributes> & { [K in keyof SsSlider & keyof SsSliderAttributes]?: SsSlider[K] } & { [K in keyof SsSlider & keyof SsSliderAttributes as `attr:${K}`]?: SsSliderAttributes[K] } & { [K in keyof SsSlider & keyof SsSliderAttributes as `prop:${K}`]?: SsSlider[K] };
@@ -10828,6 +10942,16 @@ declare module "@stencil/core" {
              * label, or clears the selection when the text was emptied.
              */
             "ss-search-select": LocalJSX.IntrinsicElements["ss-search-select"] & JSXBase.HTMLAttributes<HTMLSsSearchSelectElement>;
+            /**
+             * How a section of a page opens: a short eyebrow above, the title, and a
+             * muted line or two on what the section is about.
+             * Part of the title can be set in the accent color by wrapping it in `<em>`
+             * (or any element with `data-accent`): `Ship <em>faster</em>`. An accent is a
+             * color, not italics.
+             * The eyebrow and the title are grouped (`hgroup`), so the eyebrow reads as
+             * part of the heading's context and the page outline holds only the title.
+             */
+            "ss-section-header": LocalJSX.IntrinsicElements["ss-section-header"] & JSXBase.HTMLAttributes<HTMLSsSectionHeaderElement>;
             "ss-select": LocalJSX.IntrinsicElements["ss-select"] & JSXBase.HTMLAttributes<HTMLSsSelectElement>;
             /**
              * A placeholder that holds the place of content still loading, in roughly its
