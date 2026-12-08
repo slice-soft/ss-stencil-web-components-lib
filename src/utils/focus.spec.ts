@@ -42,6 +42,23 @@ describe('getTabbable', () => {
     expect(getTabbable(container).map(el => el.textContent)).toEqual(['Outer', 'Inner']);
   });
 
+  it('visits a slotted control once, where its slot draws it', () => {
+    const container = mount(`<div id="host"><a href="#more" slot="message">More</a></div>`);
+    const host = container.querySelector('#host') as HTMLElement;
+    host.attachShadow({ mode: 'open' }).innerHTML = '<slot name="message"></slot><button>Dismiss</button>';
+
+    // Visiting the host's light children as well put the link at the end too,
+    // so a trap wrapped on it and Dismiss was never reached by Tab.
+    expect(getTabbable(container).map(el => el.textContent)).toEqual(['More', 'Dismiss']);
+  });
+
+  it('visits the fallback content of a slot once', () => {
+    const container = mount(`<div id="host"></div>`);
+    const host = container.querySelector('#host') as HTMLElement;
+    host.attachShadow({ mode: 'open' }).innerHTML = '<slot><button>Fallback</button></slot><button>After</button>';
+    expect(getTabbable(container).map(el => el.textContent)).toEqual(['Fallback', 'After']);
+  });
+
   it('finds nothing in a container with nothing to focus', () => {
     expect(getTabbable(mount(`<p>Just words</p>`))).toEqual([]);
   });

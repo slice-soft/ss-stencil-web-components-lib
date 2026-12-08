@@ -12,10 +12,10 @@ const HEADER = `
   </ss-header>
   <main style="height: 3000px"><p id="features">Features</p></main>`;
 
-async function setup(width: number): Promise<E2EPage> {
+async function setup(width: number, content = HEADER): Promise<E2EPage> {
   const page = await newTestPage();
   await page.setViewport({ width, height: 800 });
-  await page.setContent(HEADER);
+  await page.setContent(content);
   await useTokens(page);
   await emulateFocus(page);
   await page.waitForChanges();
@@ -99,6 +99,44 @@ describe('ss-header', () => {
     expect(await menuButton(page)).toBeNull();
     expect(await js(page, `document.querySelector('ss-nav').orientation`)).toBe('horizontal');
     expect(await axNodeNamed(page, 'link', 'Pricing')).not.toBeNull();
+  });
+
+  it('stays open when something inside the menu opens or closes', async () => {
+    const page = await setup(375);
+    await (await menuButton(page)).click();
+    await page.waitForChanges();
+    // A dropdown or accordion in the menu bubbles the same event the drawer sends.
+    await js(page, `document.querySelector('ss-nav').dispatchEvent(new CustomEvent('ssOpenChange', { bubbles: true, composed: true, detail: { open: false } }))`);
+    await page.waitForChanges();
+    expect(await drawerOpen(page)).toBe(true);
+  });
+
+  it('turns a nav added while the menu is open', async () => {
+    const page = await setup(375);
+    await (await menuButton(page)).click();
+    await page.waitForChanges();
+    await js(page, `(() => { const nav = document.createElement('ss-nav'); nav.id = 'late'; document.querySelector('ss-header').appendChild(nav); })()`);
+    await page.waitForChanges();
+    expect(await js(page, `document.querySelector('#late').orientation`)).toBe('vertical');
+  });
+
+  it('turns its nav when the header itself sits in a named slot', async () => {
+    const page = await setup(375, `<div slot="top">${HEADER}</div>`);
+    await (await menuButton(page)).click();
+    await page.waitForChanges();
+    expect(await js(page, `document.querySelector('ss-nav').orientation`)).toBe('vertical');
+  });
+
+  it('still follows the width and the scroll after it is moved', async () => {
+    const page = await setup(1280);
+    await js(page, `(() => { const h = document.querySelector('ss-header'); h.remove(); document.body.prepend(h); })()`);
+    await page.waitForChanges();
+    await page.setViewport({ width: 375, height: 800 });
+    await page.waitForChanges();
+    expect(await menuButton(page)).not.toBeNull();
+    await js(page, `window.scrollTo(0, 400)`);
+    await page.waitForChanges();
+    expect(await js(page, `${shadow}.querySelector('header').classList.contains('ss-header--solid')`)).toBe(true);
   });
 
   it('draws its surface only once the page has scrolled, and stays at the top', async () => {

@@ -59,7 +59,8 @@ export class SsHeader {
   /** The navs this header turned vertical, so it turns back only those. */
   private turned = new Set<HTMLElement & { orientation?: string }>();
 
-  componentWillLoad() {
+  /** Here, not in `componentWillLoad`: that runs once, and a header moved or reinserted must listen again. */
+  connectedCallback() {
     this.watchWidth();
     this.onScroll();
     window.addEventListener('scroll', this.onScroll, { passive: true });
@@ -102,8 +103,18 @@ export class SsHeader {
     if (scrolled !== this.scrolled) this.scrolled = scrolled;
   };
 
+  /**
+   * The navs in the default slot: a direct child with no `slot` (or `slot=""`)
+   * and the navs inside it. Only this header's own children are looked at, so a
+   * header that is itself slotted into a layout still finds them.
+   */
   private get navs() {
-    return Array.from(this.el.querySelectorAll<HTMLElement & { orientation?: string }>('ss-nav')).filter(nav => nav.closest('ss-header') === this.el && !nav.closest('[slot]'));
+    type Nav = HTMLElement & { orientation?: string };
+    const defaults = Array.from(this.el.children).filter(child => !child.getAttribute('slot'));
+    return defaults.flatMap(child => {
+      const inside = Array.from(child.querySelectorAll<Nav>('ss-nav')).filter(nav => nav.closest('ss-header') === this.el);
+      return child.tagName === 'SS-NAV' ? [child as Nav, ...inside] : inside;
+    });
   }
 
   private orientNavs() {
@@ -119,11 +130,16 @@ export class SsHeader {
     this.turned.clear();
   }
 
+  /** A nav added to the slot does not re-render the header, so it is turned here. */
+  private onSlotChange = () => this.orientNavs();
+
   private toggleMenu = () => {
     this.menuOpen = !this.menuOpen;
   };
 
+  /** Only the drawer's own event: a dropdown or accordion in the menu bubbles the same one through it. */
   private onDrawerChange = (event: CustomEvent<SsDrawerOpenChangeEvent>) => {
+    if (event.target !== event.currentTarget) return;
     event.stopPropagation();
     this.menuOpen = event.detail.open;
   };
@@ -179,7 +195,7 @@ export class SsHeader {
             onSsOpenChange={this.onDrawerChange}
             onClick={this.onMenuClick}
           >
-            <slot />
+            <slot onSlotchange={this.onSlotChange} />
           </ss-drawer>
         )}
       </header>
