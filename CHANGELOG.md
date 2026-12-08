@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.8.10](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.9...ss-stencil-web-components-lib-v0.8.10) (2026-12-08)
+
+
+### Features
+
+* **button-group:** mark the current item ([#141](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/141)) ([1c8cebc](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/1c8cebc735910c67ffda7968a729ba2da3adc266))
+* **button:** soft appearance and contrast color ([#140](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/140)) ([5fed168](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/5fed168041d3dda3b2b189520d5a998c2186d359))
+* **footer:** ss-footer with link groups ([#145](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/145)) ([89f76d5](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/89f76d528afeb9ed4610201e871eb685a1b5d4c7))
+* **header:** ss-header with a mobile menu ([#146](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/146)) ([2864d12](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/2864d124689e32f6cb9018b58bd0f87511255489))
+* **reveal:** ss-reveal for scroll reveal and word-by-word headings ([#144](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/144)) ([a1f7d42](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/a1f7d423256aab389870f79daa7428fb8a73e886))
+* **section-header:** ss-section-header ([#142](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/142)) ([367589c](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/367589cf213d7af050176afd724348219768dc6b))
+* **theme-toggle:** ss-theme-toggle with persistence ([#143](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/143)) ([bd5df3e](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/bd5df3ebca56a85397f12cc0ac03afba950055eb))
+
 ## [0.8.9](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.8...ss-stencil-web-components-lib-v0.8.9) (2026-12-05)
 
 
