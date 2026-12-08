@@ -42,10 +42,13 @@ export function getTabbable(container: ParentNode): HTMLElement[] {
     }
   };
 
-  // A slotted child of the container itself stays: the container's own shadow
-  // root is not walked, so its slots are never met.
+  // Reached through a slot: a node slotted into a host's shadow root, or the
+  // fallback content inside a `<slot>`, which `assignedTo` returns when nothing
+  // is assigned. A slotted child of the container itself stays: the
+  // container's own shadow root is not walked, so its slots are never met.
   const reachedThroughSlot = (element: HTMLElement, root: ParentNode) => {
     for (let node: HTMLElement | null = element; node && node !== root; node = node.parentElement) {
+      if (node !== element && node.tagName === 'SLOT') return true;
       if (node.parentNode !== container && isSlotted(node)) return true;
     }
     return false;
