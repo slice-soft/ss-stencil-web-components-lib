@@ -13,27 +13,69 @@ const FOCUSABLE = ['a[href]', 'area[href]', 'button', 'input', 'select', 'textar
  * draws them: a shadow component that puts its slot inside a dialog (the
  * header's menu drawer) shows the caller's links there, though in the DOM they
  * are children of its host.
+ *
+ * A slotted node is visited once, through its slot, and skipped where the walk
+ * meets it as a light child of its host: visited there as well, it lands a
+ * second time at the end of the list, where a focus trap would wrap on it and
+ * skip whatever came after. The walk uses `querySelectorAll` rather than
+ * `children`, which Stencil patches on `scoped` hosts to list only their
+ * slotted content and so hides what the component renders.
  */
 export function getTabbable(container: ParentNode): HTMLElement[] {
   const found: HTMLElement[] = [];
 
   const visitElement = (element: HTMLElement) => {
-    if (isTabbable(element)) found.push(element);
-    if (element.shadowRoot) visit(element.shadowRoot);
-    if (element.tagName === 'SLOT' && typeof (element as HTMLSlotElement).assignedElements === 'function') {
-      for (const assigned of (element as HTMLSlotElement).assignedElements({ flatten: true }) as HTMLElement[]) {
+    if (element.tagName === 'SLOT') {
+      for (const assigned of assignedTo(element as HTMLSlotElement)) {
         visitElement(assigned);
         visit(assigned);
       }
+      return;
     }
+    if (isTabbable(element)) found.push(element);
+    if (element.shadowRoot) visit(element.shadowRoot);
   };
 
   const visit = (root: ParentNode) => {
-    for (const element of Array.from(root.querySelectorAll<HTMLElement>('*'))) visitElement(element);
+    for (const element of Array.from(root.querySelectorAll<HTMLElement>('*'))) {
+      if (!reachedThroughSlot(element, root)) visitElement(element);
+    }
+  };
+
+  // A slotted child of the container itself stays: the container's own shadow
+  // root is not walked, so its slots are never met.
+  const reachedThroughSlot = (element: HTMLElement, root: ParentNode) => {
+    for (let node: HTMLElement | null = element; node && node !== root; node = node.parentElement) {
+      if (node.parentNode !== container && isSlotted(node)) return true;
+    }
+    return false;
   };
 
   visit(container);
   return found;
+}
+
+/** Whether a light child is drawn by a slot of its host's shadow root. */
+function isSlotted(element: HTMLElement): boolean {
+  const assigned = (element as { assignedSlot?: HTMLSlotElement | null }).assignedSlot;
+  if (assigned !== undefined) return !!assigned;
+  const shadowRoot = element.parentElement?.shadowRoot;
+  if (!shadowRoot) return false;
+  const name = element.getAttribute('slot') ?? '';
+  return Array.from(shadowRoot.querySelectorAll('slot')).some((slot: Element) => (slot.getAttribute('name') ?? '') === name);
+}
+
+/**
+ * The elements a slot draws: those assigned to it or, with none, its fallback
+ * content. Where `assignedElements` is missing (mock-doc), the host's light
+ * children whose `slot` names this one.
+ */
+function assignedTo(slot: HTMLSlotElement): HTMLElement[] {
+  if (typeof slot.assignedElements === 'function') return slot.assignedElements({ flatten: true }) as HTMLElement[];
+  const host = (slot.getRootNode() as ShadowRoot).host;
+  const name = slot.getAttribute('name') ?? '';
+  const assigned = host ? (Array.from(host.children) as HTMLElement[]).filter(child => (child.getAttribute('slot') ?? '') === name) : [];
+  return assigned.length ? assigned : (Array.from(slot.children) as HTMLElement[]);
 }
 
 /**

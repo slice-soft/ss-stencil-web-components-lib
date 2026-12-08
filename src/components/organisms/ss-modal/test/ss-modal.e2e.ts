@@ -43,6 +43,31 @@ describe('ss-modal focus', () => {
     }
   });
 
+  it('reaches every control once, a link slotted into an alert included', async () => {
+    const page = await newTestPage();
+    await page.setContent(`
+      <ss-modal heading="Notice" open>
+        <ss-alert dismissible>Read <a href="#terms">the terms</a> first.</ss-alert>
+      </ss-modal>`);
+    await page.waitForChanges();
+
+    // Counted twice, the link was the trap's last stop and Tab wrapped before Dismiss.
+    const seen: string[] = [];
+    for (let step = 0; step < 6; step++) {
+      await page.keyboard.press('Tab');
+      await page.waitForChanges();
+      seen.push(
+        await page.evaluate(() => {
+          let active: Element | null = document.activeElement;
+          while ((active as HTMLElement)?.shadowRoot?.activeElement) active = (active as HTMLElement).shadowRoot!.activeElement;
+          return (active?.getAttribute('aria-label') || active?.textContent || '').trim();
+        }),
+      );
+    }
+    expect(seen).toContain('Dismiss');
+    expect(seen).toContain('the terms');
+  });
+
   it('keeps Shift+Tab inside as well', async () => {
     const page = await newTestPage();
     await page.setContent(MODAL);

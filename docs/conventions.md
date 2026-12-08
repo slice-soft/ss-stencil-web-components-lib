@@ -138,7 +138,15 @@ focus on top of it.
   `contains` says they are outside, a `querySelectorAll` walk never meets them,
   and `offsetParent` is null for them, since their positioned ancestor is in a
   shadow root. `getTabbable` follows slots, `composedContains` follows the flat
-  tree, and visibility is `checkVisibility()`.
+  tree, and visibility is `checkVisibility()`. A slotted node must then be
+  skipped where the walk meets it as its host's light child, or it is counted
+  twice and the trap wraps on the copy at the end. Walk with
+  `querySelectorAll`, never `children`: `experimentalSlotFixes` patches
+  `children` on a `scoped` host to list only its slotted content, hiding what
+  the component renders (the `<a>` of an `ss-nav-item`).
+- **A parent hears its children's events.** `ssOpenChange` bubbles and is
+  composed, so a wrapper listening on its own drawer also hears a dropdown
+  opened inside it. Check `event.target === event.currentTarget`.
 - **One layer hears a dismissal.** `onDismiss` keeps a stack, and only the top
   layer receives Escape or an outside press. A top layer that refuses one — a
   dialog that must be answered — blocks the layers beneath rather than passing
