@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.11](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.10...ss-stencil-web-components-lib-v0.8.11) (2026-12-08)
+
+
+### Bug Fixes
+
+* **header:** address review of [#146](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/146) ([#148](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/148)) ([4435528](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/4435528d47851b33fbac613cfd4fcae85e1334db))
+
 ## [0.8.10](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.9...ss-stencil-web-components-lib-v0.8.10) (2026-12-08)
 
 
