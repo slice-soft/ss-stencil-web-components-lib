@@ -35,6 +35,7 @@ import { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-st
 import { FieldOrientation } from "./components/molecules/ss-field/ss-field";
 import { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-file-drop";
 import { FileStatus, SsFileItemRemoveEvent } from "./components/molecules/ss-file-item/ss-file-item";
+import { HeaderSolid } from "./components/organisms/ss-header/ss-header";
 import { IconSize } from "./components/atoms/ss-icon/ss-icon";
 import { SsInputType } from "./components/atoms/ss-input/ss-input";
 import { KbdSize } from "./components/atoms/ss-kbd/ss-kbd";
@@ -103,6 +104,7 @@ export { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-st
 export { FieldOrientation } from "./components/molecules/ss-field/ss-field";
 export { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-file-drop";
 export { FileStatus, SsFileItemRemoveEvent } from "./components/molecules/ss-file-item/ss-file-item";
+export { HeaderSolid } from "./components/organisms/ss-header/ss-header";
 export { IconSize } from "./components/atoms/ss-icon/ss-icon";
 export { SsInputType } from "./components/atoms/ss-input/ss-input";
 export { KbdSize } from "./components/atoms/ss-kbd/ss-kbd";
@@ -1849,6 +1851,58 @@ export namespace Components {
           * The column's label, shown above the links; also the group's accessible name.
          */
         "label"?: string;
+    }
+    /**
+     * A site's header: the brand, the navigation and a few actions (a language
+     * switch, a theme toggle, a call to action), in one bar.
+     * Below `collapse-at` the navigation moves into an `ss-drawer` opened by a
+     * menu button, so the section links stay reachable on a phone; the drawer
+     * traps focus and hands it back to the button when it closes. A link followed
+     * in the drawer closes it. An `ss-nav` in the default slot is turned vertical
+     * while it is in the drawer.
+     * `sticky` keeps the bar at the top while the page scrolls; `solid="scroll"`
+     * leaves it transparent over the top of the page and draws its blurred surface
+     * once the page has scrolled. The blur is drawn on a layer under the bar, never
+     * on the bar itself, which would then become the containing block of the
+     * drawer.
+     */
+    interface SsHeader {
+        /**
+          * Accessible name for the banner landmark, when the page has more than one.
+         */
+        "accessibilityLabel"?: string;
+        /**
+          * Accessible name of the drawer's close button.
+          * @default 'Close'
+         */
+        "closeLabel": string;
+        /**
+          * Width below which the navigation moves into a drawer; defaults to the `header.collapse-at` token.
+         */
+        "collapseAt"?: string;
+        /**
+          * Inline CSS styles applied to the header element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Accessible name of the menu button and of the drawer.
+          * @default 'Menu'
+         */
+        "menuLabel": string;
+        /**
+          * When the bar draws its surface: always, or only once the page has scrolled.
+          * @default 'always'
+         */
+        "solid": HeaderSolid;
+        /**
+          * Keeps the bar at the top of the viewport while the page scrolls.
+          * @default false
+         */
+        "sticky": boolean;
+        /**
+          * Id applied to the header element.
+         */
+        "xId"?: string;
     }
     interface SsIcon {
         /**
@@ -4772,6 +4826,26 @@ declare global {
         prototype: HTMLSsFooterGroupElement;
         new (): HTMLSsFooterGroupElement;
     };
+    /**
+     * A site's header: the brand, the navigation and a few actions (a language
+     * switch, a theme toggle, a call to action), in one bar.
+     * Below `collapse-at` the navigation moves into an `ss-drawer` opened by a
+     * menu button, so the section links stay reachable on a phone; the drawer
+     * traps focus and hands it back to the button when it closes. A link followed
+     * in the drawer closes it. An `ss-nav` in the default slot is turned vertical
+     * while it is in the drawer.
+     * `sticky` keeps the bar at the top while the page scrolls; `solid="scroll"`
+     * leaves it transparent over the top of the page and draws its blurred surface
+     * once the page has scrolled. The blur is drawn on a layer under the bar, never
+     * on the bar itself, which would then become the containing block of the
+     * drawer.
+     */
+    interface HTMLSsHeaderElement extends Components.SsHeader, HTMLStencilElement {
+    }
+    var HTMLSsHeaderElement: {
+        prototype: HTMLSsHeaderElement;
+        new (): HTMLSsHeaderElement;
+    };
     interface HTMLSsIconElement extends Components.SsIcon, HTMLStencilElement {
     }
     var HTMLSsIconElement: {
@@ -5636,6 +5710,7 @@ declare global {
         "ss-file-item": HTMLSsFileItemElement;
         "ss-footer": HTMLSsFooterElement;
         "ss-footer-group": HTMLSsFooterGroupElement;
+        "ss-header": HTMLSsHeaderElement;
         "ss-icon": HTMLSsIconElement;
         "ss-input": HTMLSsInputElement;
         "ss-input-group": HTMLSsInputGroupElement;
@@ -7489,6 +7564,58 @@ declare namespace LocalJSX {
           * The column's label, shown above the links; also the group's accessible name.
          */
         "label"?: string;
+    }
+    /**
+     * A site's header: the brand, the navigation and a few actions (a language
+     * switch, a theme toggle, a call to action), in one bar.
+     * Below `collapse-at` the navigation moves into an `ss-drawer` opened by a
+     * menu button, so the section links stay reachable on a phone; the drawer
+     * traps focus and hands it back to the button when it closes. A link followed
+     * in the drawer closes it. An `ss-nav` in the default slot is turned vertical
+     * while it is in the drawer.
+     * `sticky` keeps the bar at the top while the page scrolls; `solid="scroll"`
+     * leaves it transparent over the top of the page and draws its blurred surface
+     * once the page has scrolled. The blur is drawn on a layer under the bar, never
+     * on the bar itself, which would then become the containing block of the
+     * drawer.
+     */
+    interface SsHeader {
+        /**
+          * Accessible name for the banner landmark, when the page has more than one.
+         */
+        "accessibilityLabel"?: string;
+        /**
+          * Accessible name of the drawer's close button.
+          * @default 'Close'
+         */
+        "closeLabel"?: string;
+        /**
+          * Width below which the navigation moves into a drawer; defaults to the `header.collapse-at` token.
+         */
+        "collapseAt"?: string;
+        /**
+          * Inline CSS styles applied to the header element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * Accessible name of the menu button and of the drawer.
+          * @default 'Menu'
+         */
+        "menuLabel"?: string;
+        /**
+          * When the bar draws its surface: always, or only once the page has scrolled.
+          * @default 'always'
+         */
+        "solid"?: HeaderSolid;
+        /**
+          * Keeps the bar at the top of the viewport while the page scrolls.
+          * @default false
+         */
+        "sticky"?: boolean;
+        /**
+          * Id applied to the header element.
+         */
+        "xId"?: string;
     }
     interface SsIcon {
         /**
@@ -10222,6 +10349,16 @@ declare namespace LocalJSX {
     interface SsFooterGroupAttributes {
         "label": string;
     }
+    interface SsHeaderAttributes {
+        "xId": string;
+        "accessibilityLabel": string;
+        "sticky": boolean;
+        "solid": HeaderSolid;
+        "collapseAt": string;
+        "menuLabel": string;
+        "closeLabel": string;
+        "inlineStyles": InlineStyles;
+    }
     interface SsIconAttributes {
         "xId": string;
         "label": string;
@@ -10712,6 +10849,7 @@ declare namespace LocalJSX {
         "ss-file-item": Omit<SsFileItem, keyof SsFileItemAttributes> & { [K in keyof SsFileItem & keyof SsFileItemAttributes]?: SsFileItem[K] } & { [K in keyof SsFileItem & keyof SsFileItemAttributes as `attr:${K}`]?: SsFileItemAttributes[K] } & { [K in keyof SsFileItem & keyof SsFileItemAttributes as `prop:${K}`]?: SsFileItem[K] };
         "ss-footer": Omit<SsFooter, keyof SsFooterAttributes> & { [K in keyof SsFooter & keyof SsFooterAttributes]?: SsFooter[K] } & { [K in keyof SsFooter & keyof SsFooterAttributes as `attr:${K}`]?: SsFooterAttributes[K] } & { [K in keyof SsFooter & keyof SsFooterAttributes as `prop:${K}`]?: SsFooter[K] };
         "ss-footer-group": Omit<SsFooterGroup, keyof SsFooterGroupAttributes> & { [K in keyof SsFooterGroup & keyof SsFooterGroupAttributes]?: SsFooterGroup[K] } & { [K in keyof SsFooterGroup & keyof SsFooterGroupAttributes as `attr:${K}`]?: SsFooterGroupAttributes[K] } & { [K in keyof SsFooterGroup & keyof SsFooterGroupAttributes as `prop:${K}`]?: SsFooterGroup[K] };
+        "ss-header": Omit<SsHeader, keyof SsHeaderAttributes> & { [K in keyof SsHeader & keyof SsHeaderAttributes]?: SsHeader[K] } & { [K in keyof SsHeader & keyof SsHeaderAttributes as `attr:${K}`]?: SsHeaderAttributes[K] } & { [K in keyof SsHeader & keyof SsHeaderAttributes as `prop:${K}`]?: SsHeader[K] };
         "ss-icon": Omit<SsIcon, keyof SsIconAttributes> & { [K in keyof SsIcon & keyof SsIconAttributes]?: SsIcon[K] } & { [K in keyof SsIcon & keyof SsIconAttributes as `attr:${K}`]?: SsIconAttributes[K] } & { [K in keyof SsIcon & keyof SsIconAttributes as `prop:${K}`]?: SsIcon[K] };
         "ss-input": Omit<SsInput, keyof SsInputAttributes> & { [K in keyof SsInput & keyof SsInputAttributes]?: SsInput[K] } & { [K in keyof SsInput & keyof SsInputAttributes as `attr:${K}`]?: SsInputAttributes[K] } & { [K in keyof SsInput & keyof SsInputAttributes as `prop:${K}`]?: SsInput[K] };
         "ss-input-group": Omit<SsInputGroup, keyof SsInputGroupAttributes> & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes]?: SsInputGroup[K] } & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes as `attr:${K}`]?: SsInputGroupAttributes[K] } & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes as `prop:${K}`]?: SsInputGroup[K] };
@@ -11043,6 +11181,21 @@ declare module "@stencil/core" {
              * take the quiet `muted` color and the small size unless they set their own.
              */
             "ss-footer-group": LocalJSX.IntrinsicElements["ss-footer-group"] & JSXBase.HTMLAttributes<HTMLSsFooterGroupElement>;
+            /**
+             * A site's header: the brand, the navigation and a few actions (a language
+             * switch, a theme toggle, a call to action), in one bar.
+             * Below `collapse-at` the navigation moves into an `ss-drawer` opened by a
+             * menu button, so the section links stay reachable on a phone; the drawer
+             * traps focus and hands it back to the button when it closes. A link followed
+             * in the drawer closes it. An `ss-nav` in the default slot is turned vertical
+             * while it is in the drawer.
+             * `sticky` keeps the bar at the top while the page scrolls; `solid="scroll"`
+             * leaves it transparent over the top of the page and draws its blurred surface
+             * once the page has scrolled. The blur is drawn on a layer under the bar, never
+             * on the bar itself, which would then become the containing block of the
+             * drawer.
+             */
+            "ss-header": LocalJSX.IntrinsicElements["ss-header"] & JSXBase.HTMLAttributes<HTMLSsHeaderElement>;
             "ss-icon": LocalJSX.IntrinsicElements["ss-icon"] & JSXBase.HTMLAttributes<HTMLSsIconElement>;
             "ss-input": LocalJSX.IntrinsicElements["ss-input"] & JSXBase.HTMLAttributes<HTMLSsInputElement>;
             /**

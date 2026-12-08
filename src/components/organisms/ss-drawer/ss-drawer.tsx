@@ -2,7 +2,7 @@ import { Component, Element, Event, EventEmitter, forceUpdate, h, Prop, Watch } 
 import { observeChildren } from '../../../utils/children';
 import { Size } from '../../../types/size';
 import { onDismiss } from '../../../utils/dismiss';
-import { deepestActive, getTabbable, trapFocus } from '../../../utils/focus';
+import { composedContains, deepestActive, getTabbable, trapFocus } from '../../../utils/focus';
 import { nextId } from '../../../utils/id';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 
@@ -146,7 +146,7 @@ export class SsDrawer {
     // Non-modal: focus goes in, but nothing holds it there, and a press on the
     // page is neither a dismissal nor swallowed.
     this.previousFocus = deepestActive();
-    if (!this.el.contains(document.activeElement)) {
+    if (!composedContains(this.el, deepestActive())) {
       const [first] = getTabbable(this.panelEl);
       (first ?? this.panelEl).focus();
     }
@@ -177,7 +177,7 @@ export class SsDrawer {
 
     // Closing from the page must not pull focus back: only hand it back when
     // it was inside the panel, where it would otherwise be lost.
-    if (this.previousFocus && this.el.contains(document.activeElement)) this.previousFocus.focus?.();
+    if (this.previousFocus && composedContains(this.el, deepestActive())) this.previousFocus.focus?.();
     this.previousFocus = undefined;
   }
 

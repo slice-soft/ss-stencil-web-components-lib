@@ -1,4 +1,4 @@
-import { getTabbable, deepestActive } from './focus';
+import { getTabbable, deepestActive, composedContains } from './focus';
 
 function mount(html: string): HTMLElement {
   document.body.innerHTML = `<div id="container">${html}</div>`;
@@ -78,5 +78,23 @@ describe('deepestActive', () => {
     pretendFocus(host, inner);
 
     expect(deepestActive()).toBe(inner);
+  });
+});
+
+describe('composedContains', () => {
+  it('finds a node inside a shadow root drawn within the container', () => {
+    const container = document.createElement('div');
+    const host = document.createElement('div');
+    container.appendChild(host);
+    const root = host.attachShadow({ mode: 'open' });
+    const inner = document.createElement('button');
+    root.appendChild(inner);
+    expect(composedContains(container, inner)).toBe(true);
+  });
+
+  it('answers false for a node elsewhere, and for nothing', () => {
+    const container = document.createElement('div');
+    expect(composedContains(container, document.createElement('span'))).toBe(false);
+    expect(composedContains(container, null)).toBe(false);
   });
 });
