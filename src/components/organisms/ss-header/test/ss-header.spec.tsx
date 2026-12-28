@@ -21,9 +21,19 @@ describe('ss-header', () => {
     expect((await header(`<ss-header solid="scroll"></ss-header>`)).querySelector('header').classList.contains('ss-header--solid')).toBe(false);
   });
 
+  it('is transparent only before a scroll with solid="scroll"', async () => {
+    expect((await header(`<ss-header></ss-header>`)).querySelector('header').classList.contains('ss-header--transparent')).toBe(false);
+    expect((await header(`<ss-header solid="scroll"></ss-header>`)).querySelector('header').classList.contains('ss-header--transparent')).toBe(true);
+  });
+
   it('has no menu button while the navigation fits', async () => {
     const shadow = await header(`<ss-header></ss-header>`);
     expect(shadow.querySelector('.ss-header__menu-button')).toBeNull();
     expect(shadow.querySelector('ss-drawer')).toBeNull();
+  });
+
+  it('is contained by default, and full with width="full"', async () => {
+    expect((await header(`<ss-header></ss-header>`)).querySelector('.ss-header__inner').classList.contains('ss-header__inner--full')).toBe(false);
+    expect((await header(`<ss-header width="full"></ss-header>`)).querySelector('.ss-header__inner').classList.contains('ss-header__inner--full')).toBe(true);
   });
 });

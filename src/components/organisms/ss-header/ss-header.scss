@@ -18,6 +18,7 @@
   color: c.t(header, foreground);
   border-block-end: c.t(header, border-width) solid transparent;
   transition:
+    color c.t(header, transition-duration) c.t(header, transition-easing),
     background-color c.t(header, transition-duration) c.t(header, transition-easing),
     border-color c.t(header, transition-duration) c.t(header, transition-easing);
   @include c.backdrop-layer(header);
@@ -37,6 +38,25 @@
   }
 }
 
+// Over the top of the page (solid="scroll", not yet scrolled) the bar has no
+// surface, so it sits on whatever the page puts there, usually a dark hero:
+// the header's transparent-* tokens color it, and the header hands them to
+// the nav items in its bar by setting the nav item's own tokens on the slot's
+// wrapper, which the slotted items inherit. Only the bar: the drawer has a
+// surface of its own and keeps the nav item's colors.
+.ss-header--transparent {
+  color: c.t(header, transparent-foreground);
+
+  .ss-header__nav {
+    --ss-nav-item-foreground: #{c.t(header, transparent-item-foreground)};
+    --ss-nav-item-hover-foreground: #{c.t(header, transparent-foreground)};
+    --ss-nav-item-hover-background: #{c.t(header, transparent-item-hover-background)};
+    --ss-nav-item-current-background: #{c.t(header, transparent-item-current-background)};
+    --ss-nav-item-current-foreground: #{c.t(header, transparent-item-current-foreground)};
+    --ss-nav-item-focus-ring-color: #{c.t(header, transparent-foreground)};
+  }
+}
+
 .ss-header__inner {
   box-sizing: border-box;
   display: flex;
@@ -46,6 +66,10 @@
   max-inline-size: c.t(header, max-width);
   margin-inline: auto;
   padding-inline: c.t(header, padding-x);
+}
+
+.ss-header__inner--full {
+  max-inline-size: none;
 }
 
 .ss-header__brand {

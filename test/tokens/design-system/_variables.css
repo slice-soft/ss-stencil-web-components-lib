@@ -258,6 +258,7 @@
   --ss-material-bar-saturation: 1.5; /** Color boost of what shows through a translucent bar. */
   --ss-card-interactive-hover-lift: 2px; /** How far a card with an href rises on hover. Drawn with relative offset, not transform, so a floating panel inside keeps the viewport as its containing block. */
   --ss-card-spotlight-size: 320px; /** Radius of the spotlight highlight. */
+  --ss-language-switcher-gap: 0px; /** Space between items; 0 keeps them attached. */
   --ss-section-header-eyebrow-text-transform: uppercase; /** How the eyebrow is cased; none to keep it as written. */
   --ss-section-header-accent-font-style: normal; /** An accent is a color, not italics. */
   --ss-brand-secondary-dark: #0f172a;
@@ -266,6 +267,14 @@
   --ss-brand-text-primary: #f9fafb;
   --ss-brand-text-secondary: #9ca3af;
   --ss-division-hardware: #0f172a;
+  --ss-division-entertainment: #ff6a2b;
+  --ss-color-error-subtle: #fff5f5;
+  --ss-color-destructive-subtle: #fff5f5;
+  --ss-color-accent: #0e7490;
+  --ss-color-accent-text: #0e7490;
+  --ss-color-overlay: rgba(2, 6, 23, 0.12);
+  --ss-color-surface-translucent: rgba(255, 255, 255, 0.9);
+  --ss-color-scrim-opacity: 0.12;
   --ss-transitions-emphasis: var(--ss-transitions-durations-medium) var(--ss-transitions-easing-functions-accelerate) var(--ss-transitions-durations-instant);
   --ss-transitions-fade: var(--ss-transitions-durations-long) var(--ss-transitions-easing-functions-decelerate) var(--ss-transitions-durations-instant);
   --ss-borders-width-heavy: var(--ss-dimensions-1);
@@ -358,8 +367,6 @@
   --ss-control-size-3xl-radius: var(--ss-radius-2xl);
   --ss-control-size-3xl-gap: var(--ss-dimensions-4);
   --ss-control-size-3xl-padding-x-roomy: var(--ss-dimensions-12);
-  --ss-control-font-family: var(--ss-text-fonts-sans);
-  --ss-control-font-family-mono: var(--ss-text-fonts-mono);
   --ss-control-padding-x-roomy: var(--ss-dimensions-4);
   --ss-control-border-width: var(--ss-borders-width-base);
   --ss-control-line-height: var(--ss-text-line-heights-normal);
@@ -491,6 +498,7 @@
   --ss-combobox-shadow: var(--ss-control-shadow);
   --ss-date-picker-shadow: var(--ss-control-shadow);
   --ss-date-picker-popup-backdrop-filter: var(--ss-material-backdrop-filter);
+  --ss-drawer-backdrop-opacity: var(--ss-color-scrim-opacity);
   --ss-drawer-backdrop-filter: var(--ss-material-backdrop-filter);
   --ss-drawer-size-xs-inline: var(--ss-layout-overlay-width-xs);
   --ss-drawer-size-xs-block: var(--ss-layout-overlay-width-xs);
@@ -514,6 +522,7 @@
   --ss-header-collapse-at: var(--ss-layout-breakpoint-md); /** Below this width the navigation moves into a drawer opened by a menu button. */
   --ss-input-shadow: var(--ss-control-shadow);
   --ss-kbd-shadow: var(--ss-control-shadow);
+  --ss-modal-backdrop-opacity: var(--ss-color-scrim-opacity);
   --ss-modal-size-xs-max-width: var(--ss-layout-overlay-width-xs);
   --ss-modal-size-sm-max-width: var(--ss-layout-overlay-width-sm);
   --ss-modal-size-md-max-width: var(--ss-layout-overlay-width-md);
@@ -536,31 +545,30 @@
   --ss-stepper-compact-max-width: var(--ss-layout-stepper-compact-max-width);
   --ss-textarea-shadow: var(--ss-control-shadow);
   --ss-toaster-width: var(--ss-layout-overlay-toast-width);
-  --ss-brand-primary: var(--ss-colors-orange-500);
-  --ss-brand-primary-hover: var(--ss-colors-orange-600);
-  --ss-division-core: var(--ss-colors-orange-500);
+  --ss-brand-primary: var(--ss-colors-blue-500);
+  --ss-brand-primary-hover: var(--ss-colors-blue-600);
+  --ss-division-core: var(--ss-colors-blue-500);
   --ss-division-products: var(--ss-colors-blue-500);
   --ss-division-labs: var(--ss-colors-cyan-400);
   --ss-division-academy: var(--ss-colors-amber-500);
-  --ss-division-entertainment: var(--ss-colors-orange-400);
   --ss-color-background: var(--ss-colors-white);
   --ss-color-foreground: var(--ss-colors-gray-950);
-  --ss-color-primary: var(--ss-colors-orange-700);
+  --ss-color-primary: var(--ss-colors-blue-700);
   --ss-color-primary-foreground: var(--ss-colors-white);
-  --ss-color-primary-hover: var(--ss-colors-orange-800);
-  --ss-color-primary-text: var(--ss-colors-orange-700);
+  --ss-color-primary-hover: var(--ss-colors-blue-800);
+  --ss-color-primary-text: var(--ss-colors-blue-700);
   --ss-color-secondary: var(--ss-colors-gray-100);
   --ss-color-secondary-foreground: var(--ss-colors-gray-900);
-  --ss-color-tertiary: var(--ss-colors-orange-700);
+  --ss-color-tertiary: var(--ss-colors-blue-700);
   --ss-color-tertiary-foreground: var(--ss-colors-white);
-  --ss-color-tertiary-text: var(--ss-colors-orange-700);
+  --ss-color-tertiary-text: var(--ss-colors-blue-700);
   --ss-color-quaternary: var(--ss-colors-gray-100);
   --ss-color-quaternary-foreground: var(--ss-colors-gray-900);
   --ss-color-muted: var(--ss-colors-gray-100);
   --ss-color-muted-foreground: var(--ss-colors-gray-500);
   --ss-color-border: var(--ss-colors-gray-200);
   --ss-color-input: var(--ss-colors-gray-200);
-  --ss-color-ring: var(--ss-colors-orange-700);
+  --ss-color-ring: var(--ss-colors-blue-700);
   --ss-color-card: var(--ss-colors-white);
   --ss-color-card-foreground: var(--ss-colors-gray-950);
   --ss-color-surface: var(--ss-colors-gray-50);
@@ -585,8 +593,22 @@
   --ss-color-info-foreground: var(--ss-colors-white);
   --ss-color-info-hover: var(--ss-colors-blue-700);
   --ss-color-info-text: var(--ss-colors-blue-600);
+  --ss-color-primary-subtle: var(--ss-colors-blue-50);
+  --ss-color-primary-border: var(--ss-colors-blue-200);
+  --ss-color-success-subtle: var(--ss-colors-green-50);
+  --ss-color-success-border: var(--ss-colors-green-200);
+  --ss-color-warning-subtle: var(--ss-colors-amber-50);
+  --ss-color-warning-border: var(--ss-colors-amber-200);
+  --ss-color-error-border: var(--ss-colors-red-200);
+  --ss-color-destructive-border: var(--ss-colors-red-200);
+  --ss-color-info-subtle: var(--ss-colors-blue-50);
+  --ss-color-info-border: var(--ss-colors-blue-200);
+  --ss-color-accent-foreground: var(--ss-colors-white);
+  --ss-color-neutral-strong: var(--ss-colors-gray-200);
   --ss-layout-placeholder-line-gap: var(--ss-space-2);
   --ss-layout-container-padding-x: var(--ss-space-6); /** Space between a page section content and the screen edge. */
+  --ss-control-font-family: var(--ss-type-family-sans);
+  --ss-control-font-family-mono: var(--ss-type-family-mono);
   --ss-elevation-sm: var(--ss-shadows-sm);
   --ss-elevation-md: var(--ss-shadows-md);
   --ss-elevation-lg: var(--ss-shadows-lg);
@@ -603,6 +625,8 @@
   --ss-field-horizontal-column-gap: var(--ss-space-3);
   --ss-field-horizontal-row-gap: var(--ss-space-1);
   --ss-field-disabled-opacity: var(--ss-control-disabled-opacity);
+  --ss-material-item-current-background: var(--ss-color-muted);
+  --ss-material-item-hover-background: var(--ss-color-muted);
   --ss-material-surface: var(--ss-color-card);
   --ss-material-border-color: var(--ss-color-border);
   --ss-material-bar-backdrop-filter: blur(var(--ss-material-bar-blur)) saturate(var(--ss-material-bar-saturation)); /** What shows through a translucent bar. */
@@ -794,7 +818,6 @@
   --ss-button-foreground: var(--ss-color-primary-foreground);
   --ss-button-background-hover: var(--ss-color-primary-hover);
   --ss-button-border-radius: var(--ss-shape-radius-control);
-  --ss-button-font-family: var(--ss-control-font-family);
   --ss-button-font-size: var(--ss-control-size-sm-font-size);
   --ss-button-padding-x: var(--ss-control-padding-x-roomy);
   --ss-button-padding-y: var(--ss-control-size-md-padding-y);
@@ -900,7 +923,6 @@
   --ss-button-soft-hover-border-opacity: var(--ss-control-accent-border-opacity);
   --ss-button-soft-text-blend: var(--ss-control-text-on-tint-blend); /** Share of soft-text-blend-color mixed into a soft button text, so it keeps its contrast on the tint. */
   --ss-button-soft-text-blend-color: var(--ss-color-foreground);
-  --ss-calendar-font-family: var(--ss-control-font-family);
   --ss-calendar-font-size: var(--ss-type-size-sm);
   --ss-calendar-foreground: var(--ss-color-foreground);
   --ss-calendar-heading-font-size: var(--ss-type-size-base);
@@ -995,7 +1017,6 @@
   --ss-checkbox-group-master-spacing: var(--ss-space-1);
   --ss-checkbox-group-master-border-width: var(--ss-control-border-width);
   --ss-checkbox-group-master-border-color: var(--ss-color-border);
-  --ss-checkbox-font-family: var(--ss-control-font-family);
   --ss-checkbox-font-size: var(--ss-choice-size-md-font-size);
   --ss-checkbox-line-height: var(--ss-control-line-height);
   --ss-checkbox-foreground: var(--ss-color-foreground);
@@ -1068,7 +1089,6 @@
   --ss-code-focus-ring-color: var(--ss-color-ring);
   --ss-code-transition-duration: var(--ss-motion-duration-fast);
   --ss-code-transition-easing: var(--ss-motion-easing-standard);
-  --ss-combobox-font-family: var(--ss-control-font-family);
   --ss-combobox-font-size: var(--ss-control-size-sm-font-size);
   --ss-combobox-foreground: var(--ss-color-foreground);
   --ss-combobox-background: var(--ss-color-background);
@@ -1117,7 +1137,6 @@
   --ss-combobox-error-accent: var(--ss-color-error);
   --ss-combobox-destructive-accent: var(--ss-color-destructive);
   --ss-combobox-info-accent: var(--ss-color-info);
-  --ss-date-picker-font-family: var(--ss-control-font-family);
   --ss-date-picker-font-size: var(--ss-control-size-sm-font-size);
   --ss-date-picker-foreground: var(--ss-color-foreground);
   --ss-date-picker-background: var(--ss-color-background);
@@ -1193,8 +1212,6 @@
   --ss-divider-font-weight: var(--ss-type-weight-medium);
   --ss-divider-line-height: var(--ss-type-line-height-normal);
   --ss-drawer-backdrop-z-index: var(--ss-layout-layer-overlay);
-  --ss-drawer-backdrop-color: var(--ss-color-foreground);
-  --ss-drawer-backdrop-opacity: var(--ss-layout-overlay-backdrop-opacity);
   --ss-drawer-z-index: var(--ss-layout-layer-modal);
   --ss-drawer-gap: var(--ss-space-3);
   --ss-drawer-padding: var(--ss-space-5);
@@ -1327,6 +1344,11 @@
   --ss-header-focus-ring-width: var(--ss-control-focus-ring-width);
   --ss-header-focus-ring-offset: var(--ss-control-focus-ring-offset);
   --ss-header-focus-ring-color: var(--ss-color-ring);
+  --ss-header-transparent-foreground: var(--ss-type-ink-white);
+  --ss-header-transparent-item-foreground: color-mix(in srgb, var(--ss-type-ink-white) 88%, transparent);
+  --ss-header-transparent-item-hover-background: color-mix(in srgb, var(--ss-type-ink-black) 18%, transparent);
+  --ss-header-transparent-item-current-background: color-mix(in srgb, var(--ss-type-ink-black) 25%, transparent);
+  --ss-header-transparent-item-current-foreground: var(--ss-type-ink-white);
   --ss-icon-box-size: var(--ss-control-icon-size);
   --ss-icon-size-xs-font-size: var(--ss-type-size-xs);
   --ss-icon-size-sm-font-size: var(--ss-type-size-sm);
@@ -1355,7 +1377,6 @@
   --ss-input-group-addon-border-color: var(--ss-color-input);
   --ss-input-group-addon-background: var(--ss-color-muted);
   --ss-input-group-addon-foreground: var(--ss-color-muted-foreground);
-  --ss-input-group-addon-font-family: var(--ss-control-font-family);
   --ss-input-group-addon-font-size: var(--ss-control-size-sm-font-size);
   --ss-input-group-addon-radius: var(--ss-shape-radius-control);
   --ss-input-group-disabled-opacity: var(--ss-control-disabled-opacity);
@@ -1364,7 +1385,6 @@
   --ss-input-border: var(--ss-color-input);
   --ss-input-border-focus: var(--ss-color-ring);
   --ss-input-border-radius: var(--ss-shape-radius-control);
-  --ss-input-font-family: var(--ss-control-font-family);
   --ss-input-font-size: var(--ss-control-size-sm-font-size);
   --ss-input-padding-x: var(--ss-control-size-md-padding-x);
   --ss-input-padding-y: var(--ss-control-size-md-padding-y);
@@ -1401,7 +1421,7 @@
   --ss-input-size-3xl-font-size: var(--ss-field-size-3xl-font-size);
   --ss-input-neutral-border-color: var(--ss-color-border);
   --ss-input-surface-background: var(--ss-color-surface);
-  --ss-input-surface-hover-background: var(--ss-color-surface-alt);
+  --ss-input-surface-hover-background: var(--ss-color-secondary);
   --ss-input-primary-hover-background: var(--ss-color-surface);
   --ss-input-primary-focus-color: var(--ss-color-ring);
   --ss-input-primary-underline-hover-border-color: var(--ss-color-primary);
@@ -1449,7 +1469,6 @@
   --ss-kbd-size-lg-font-size: var(--ss-type-size-base);
   --ss-kbd-size-lg-min-size: var(--ss-space-8);
   --ss-kbd-size-lg-padding-x: var(--ss-space-2);
-  --ss-label-font-family: var(--ss-control-font-family);
   --ss-label-font-size: var(--ss-choice-size-md-font-size);
   --ss-label-line-height: var(--ss-control-line-height);
   --ss-label-foreground: var(--ss-color-foreground);
@@ -1464,6 +1483,27 @@
   --ss-label-size-xl-font-size: var(--ss-choice-size-xl-font-size);
   --ss-label-size-2xl-font-size: var(--ss-choice-size-2xl-font-size);
   --ss-label-size-3xl-font-size: var(--ss-choice-size-3xl-font-size);
+  --ss-language-switcher-padding: var(--ss-space-1);
+  --ss-language-switcher-background: var(--ss-color-card);
+  --ss-language-switcher-border-width: var(--ss-control-border-width);
+  --ss-language-switcher-border-color: var(--ss-color-border);
+  --ss-language-switcher-radius: var(--ss-shape-radius-control);
+  --ss-language-switcher-item-padding-x: var(--ss-control-size-xs-padding-x);
+  --ss-language-switcher-item-padding-y: var(--ss-control-size-xs-padding-y);
+  --ss-language-switcher-item-radius: var(--ss-shape-radius-subtle);
+  --ss-language-switcher-item-font-family: var(--ss-type-family-mono);
+  --ss-language-switcher-item-font-size: var(--ss-type-size-xs);
+  --ss-language-switcher-item-font-weight: var(--ss-type-weight-medium);
+  --ss-language-switcher-item-foreground: var(--ss-color-muted-foreground);
+  --ss-language-switcher-item-hover-background: var(--ss-color-secondary);
+  --ss-language-switcher-item-hover-foreground: var(--ss-color-secondary-foreground);
+  --ss-language-switcher-item-current-background: var(--ss-color-primary);
+  --ss-language-switcher-item-current-foreground: var(--ss-color-primary-foreground);
+  --ss-language-switcher-focus-ring-width: var(--ss-control-focus-ring-width);
+  --ss-language-switcher-focus-ring-offset: var(--ss-control-focus-ring-offset);
+  --ss-language-switcher-focus-ring-color: var(--ss-color-ring);
+  --ss-language-switcher-transition-duration: var(--ss-motion-duration-fast);
+  --ss-language-switcher-transition-easing: var(--ss-motion-easing-standard);
   --ss-link-font-family: var(--ss-type-family-sans);
   --ss-link-font-weight: var(--ss-type-weight-medium);
   --ss-link-line-height: var(--ss-type-line-height-normal);
@@ -1493,8 +1533,6 @@
   --ss-marquee-gap: var(--ss-space-8); /** Space between items, and between the end of the strip and its repeat. */
   --ss-marquee-fade-width: var(--ss-space-12); /** Width of the masked fade at each edge; zero for hard edges. */
   --ss-modal-backdrop-z-index: var(--ss-layout-layer-overlay);
-  --ss-modal-backdrop-color: var(--ss-color-foreground);
-  --ss-modal-backdrop-opacity: var(--ss-layout-overlay-backdrop-opacity);
   --ss-modal-z-index: var(--ss-layout-layer-modal);
   --ss-modal-gap: var(--ss-space-3);
   --ss-modal-width-offset: var(--ss-space-8);
@@ -1518,9 +1556,7 @@
   --ss-nav-item-font-weight: var(--ss-type-weight-medium);
   --ss-nav-item-transition-duration: var(--ss-motion-duration-fast);
   --ss-nav-item-transition-easing: var(--ss-motion-easing-standard);
-  --ss-nav-item-hover-background: var(--ss-color-muted);
   --ss-nav-item-hover-foreground: var(--ss-color-foreground);
-  --ss-nav-item-current-background: var(--ss-color-muted);
   --ss-nav-item-current-foreground: var(--ss-color-foreground);
   --ss-nav-item-focus-ring-width: var(--ss-control-focus-ring-width);
   --ss-nav-item-focus-ring-offset: var(--ss-control-focus-ring-offset);
@@ -1596,7 +1632,6 @@
   --ss-radio-group-choices-gap: var(--ss-space-2);
   --ss-radio-group-horizontal-column-gap: var(--ss-space-4);
   --ss-radio-group-disabled-opacity: var(--ss-control-disabled-opacity);
-  --ss-radio-font-family: var(--ss-control-font-family);
   --ss-radio-font-size: var(--ss-choice-size-md-font-size);
   --ss-radio-line-height: var(--ss-control-line-height);
   --ss-radio-foreground: var(--ss-color-foreground);
@@ -1633,7 +1668,6 @@
   --ss-reveal-easing: var(--ss-motion-easing-enter);
   --ss-reveal-distance: var(--ss-space-6); /** How far below its place a fade-up element starts. */
   --ss-reveal-word-distance: var(--ss-motion-offset-word); /** How far below its place each word starts, as a share of its own height. */
-  --ss-search-select-font-family: var(--ss-control-font-family);
   --ss-search-select-font-size: var(--ss-control-size-sm-font-size);
   --ss-search-select-foreground: var(--ss-color-foreground);
   --ss-search-select-background: var(--ss-color-background);
@@ -1736,7 +1770,6 @@
   --ss-section-header-size-lg-heading-font-size: var(--ss-type-size-4xl);
   --ss-section-header-size-lg-description-font-size: var(--ss-type-size-lg);
   --ss-section-header-size-lg-gap: var(--ss-space-4);
-  --ss-select-font-family: var(--ss-control-font-family);
   --ss-select-font-size: var(--ss-control-size-sm-font-size);
   --ss-select-foreground: var(--ss-color-foreground);
   --ss-select-background: var(--ss-color-background);
@@ -1811,7 +1844,6 @@
   --ss-skeleton-rect-height: var(--ss-space-32);
   --ss-skeleton-circle-size: var(--ss-space-10);
   --ss-slider-gap: var(--ss-control-inline-gap);
-  --ss-slider-font-family: var(--ss-control-font-family);
   --ss-slider-foreground: var(--ss-color-foreground);
   --ss-slider-disabled-foreground: var(--ss-color-muted-foreground);
   --ss-slider-accent: var(--ss-color-primary);
@@ -1933,7 +1965,6 @@
   --ss-stepper-summary-font-size: var(--ss-type-size-sm);
   --ss-stepper-summary-color: var(--ss-color-muted-foreground);
   --ss-stepper-font-family: var(--ss-type-family-sans);
-  --ss-switch-font-family: var(--ss-control-font-family);
   --ss-switch-font-size: var(--ss-choice-size-md-font-size);
   --ss-switch-line-height: var(--ss-control-line-height);
   --ss-switch-foreground: var(--ss-color-foreground);
@@ -2037,7 +2068,6 @@
   --ss-tabs-transition-easing: var(--ss-motion-easing-standard);
   --ss-tabs-indicator-duration: var(--ss-motion-duration-slide);
   --ss-tabs-indicator-easing: var(--ss-motion-easing-move);
-  --ss-textarea-font-family: var(--ss-control-font-family);
   --ss-textarea-font-size: var(--ss-control-size-sm-font-size);
   --ss-textarea-foreground: var(--ss-color-foreground);
   --ss-textarea-background: var(--ss-color-background);
@@ -2151,8 +2181,6 @@
   --ss-tooltip-enter-duration: var(--ss-motion-duration-tooltip);
   --ss-tooltip-enter-easing: var(--ss-motion-easing-enter);
   --ss-tooltip-enter-scale: var(--ss-motion-scale-tooltip);
-  --ss-typography-component-font-family: var(--ss-control-font-family);
-  --ss-typography-component-font-family-mono: var(--ss-control-font-family-mono);
   --ss-typography-component-color-default: var(--ss-color-foreground);
   --ss-typography-component-color-muted: var(--ss-color-muted-foreground);
   --ss-typography-component-color-primary: var(--ss-color-primary-text);
@@ -2191,6 +2219,9 @@
   --ss-typography-component-letter-spacing-normal: var(--ss-type-letter-spacing-normal);
   --ss-typography-component-letter-spacing-wide: var(--ss-type-letter-spacing-wide);
   --ss-typography-component-letter-spacing-wider: var(--ss-type-letter-spacing-wider);
+  --ss-color-scrim: var(--ss-color-foreground);
+  --ss-button-font-family: var(--ss-control-font-family);
+  --ss-calendar-font-family: var(--ss-control-font-family);
   --ss-card-background: var(--ss-material-surface);
   --ss-card-elevated-shadow: var(--ss-elevation-card);
   --ss-card-border-color: var(--ss-material-border-color);
@@ -2198,6 +2229,8 @@
   --ss-chart-tooltip-background: var(--ss-material-surface);
   --ss-chart-tooltip-border-color: var(--ss-material-border-color);
   --ss-chart-tooltip-shadow: var(--ss-elevation-md);
+  --ss-checkbox-font-family: var(--ss-control-font-family);
+  --ss-combobox-font-family: var(--ss-control-font-family);
   --ss-combobox-size-xs-radius: var(--ss-field-size-xs-radius);
   --ss-combobox-size-sm-radius: var(--ss-field-size-sm-radius);
   --ss-combobox-size-md-radius: var(--ss-field-size-md-radius);
@@ -2205,6 +2238,7 @@
   --ss-combobox-size-xl-radius: var(--ss-field-size-xl-radius);
   --ss-combobox-size-2xl-radius: var(--ss-field-size-2xl-radius);
   --ss-combobox-size-3xl-radius: var(--ss-field-size-3xl-radius);
+  --ss-date-picker-font-family: var(--ss-control-font-family);
   --ss-date-picker-popup-background: var(--ss-material-surface);
   --ss-date-picker-popup-border-color: var(--ss-material-border-color);
   --ss-date-picker-popup-shadow: var(--ss-elevation-md);
@@ -2215,6 +2249,7 @@
   --ss-date-picker-size-xl-radius: var(--ss-field-size-xl-radius);
   --ss-date-picker-size-2xl-radius: var(--ss-field-size-2xl-radius);
   --ss-date-picker-size-3xl-radius: var(--ss-field-size-3xl-radius);
+  --ss-drawer-backdrop-color: var(--ss-color-scrim);
   --ss-drawer-background: var(--ss-material-surface);
   --ss-drawer-shadow: var(--ss-elevation-xl);
   --ss-dropdown-border-color: var(--ss-material-border-color);
@@ -2223,6 +2258,8 @@
   --ss-footer-padding-x: var(--ss-layout-container-padding-x);
   --ss-header-backdrop-filter: var(--ss-material-bar-backdrop-filter);
   --ss-header-padding-x: var(--ss-layout-container-padding-x);
+  --ss-input-group-addon-font-family: var(--ss-control-font-family);
+  --ss-input-font-family: var(--ss-control-font-family);
   --ss-input-border-color: var(--ss-input-border);
   --ss-input-radius: var(--ss-input-border-radius);
   --ss-input-focus-border-color: var(--ss-input-border-focus);
@@ -2233,11 +2270,17 @@
   --ss-input-size-xl-radius: var(--ss-field-size-xl-radius);
   --ss-input-size-2xl-radius: var(--ss-field-size-2xl-radius);
   --ss-input-size-3xl-radius: var(--ss-field-size-3xl-radius);
+  --ss-label-font-family: var(--ss-control-font-family);
+  --ss-modal-backdrop-color: var(--ss-color-scrim);
   --ss-modal-background: var(--ss-material-surface);
   --ss-modal-shadow: var(--ss-elevation-xl);
+  --ss-nav-item-hover-background: var(--ss-material-item-hover-background);
+  --ss-nav-item-current-background: var(--ss-material-item-current-background);
   --ss-popover-border-color: var(--ss-material-border-color);
   --ss-popover-background: var(--ss-material-surface);
   --ss-popover-shadow: var(--ss-elevation-lg);
+  --ss-radio-font-family: var(--ss-control-font-family);
+  --ss-search-select-font-family: var(--ss-control-font-family);
   --ss-search-select-size-xs-radius: var(--ss-field-size-xs-radius);
   --ss-search-select-size-sm-radius: var(--ss-field-size-sm-radius);
   --ss-search-select-size-md-radius: var(--ss-field-size-md-radius);
@@ -2248,31 +2291,44 @@
   --ss-search-select-list-background: var(--ss-material-surface);
   --ss-search-select-list-border-color: var(--ss-material-border-color);
   --ss-search-select-list-shadow: var(--ss-elevation-md);
+  --ss-select-font-family: var(--ss-control-font-family);
   --ss-skeleton-line-gap: var(--ss-layout-placeholder-line-gap);
+  --ss-slider-font-family: var(--ss-control-font-family);
   --ss-step-upcoming-marker-background: var(--ss-material-surface);
+  --ss-switch-font-family: var(--ss-control-font-family);
+  --ss-textarea-font-family: var(--ss-control-font-family);
   --ss-toast-shadow: var(--ss-elevation-lg);
   --ss-tooltip-shadow: var(--ss-elevation-md);
+  --ss-typography-component-font-family: var(--ss-control-font-family);
+  --ss-typography-component-font-family-mono: var(--ss-control-font-family-mono);
 }
 
 [data-theme="light"] {
+  --ss-color-error-subtle: #fff5f5;
+  --ss-color-destructive-subtle: #fff5f5;
+  --ss-color-accent: #0e7490;
+  --ss-color-accent-text: #0e7490;
+  --ss-color-overlay: rgba(2, 6, 23, 0.12);
+  --ss-color-surface-translucent: rgba(255, 255, 255, 0.9);
+  --ss-color-scrim-opacity: 0.12;
   --ss-color-background: var(--ss-colors-white);
   --ss-color-foreground: var(--ss-colors-gray-950);
-  --ss-color-primary: var(--ss-colors-orange-700);
+  --ss-color-primary: var(--ss-colors-blue-700);
   --ss-color-primary-foreground: var(--ss-colors-white);
-  --ss-color-primary-hover: var(--ss-colors-orange-800);
-  --ss-color-primary-text: var(--ss-colors-orange-700);
+  --ss-color-primary-hover: var(--ss-colors-blue-800);
+  --ss-color-primary-text: var(--ss-colors-blue-700);
   --ss-color-secondary: var(--ss-colors-gray-100);
   --ss-color-secondary-foreground: var(--ss-colors-gray-900);
-  --ss-color-tertiary: var(--ss-colors-orange-700);
+  --ss-color-tertiary: var(--ss-colors-blue-700);
   --ss-color-tertiary-foreground: var(--ss-colors-white);
-  --ss-color-tertiary-text: var(--ss-colors-orange-700);
+  --ss-color-tertiary-text: var(--ss-colors-blue-700);
   --ss-color-quaternary: var(--ss-colors-gray-100);
   --ss-color-quaternary-foreground: var(--ss-colors-gray-900);
   --ss-color-muted: var(--ss-colors-gray-100);
   --ss-color-muted-foreground: var(--ss-colors-gray-500);
   --ss-color-border: var(--ss-colors-gray-200);
   --ss-color-input: var(--ss-colors-gray-200);
-  --ss-color-ring: var(--ss-colors-orange-700);
+  --ss-color-ring: var(--ss-colors-blue-700);
   --ss-color-card: var(--ss-colors-white);
   --ss-color-card-foreground: var(--ss-colors-gray-950);
   --ss-color-surface: var(--ss-colors-gray-50);
@@ -2297,6 +2353,19 @@
   --ss-color-info-foreground: var(--ss-colors-white);
   --ss-color-info-hover: var(--ss-colors-blue-700);
   --ss-color-info-text: var(--ss-colors-blue-600);
+  --ss-color-primary-subtle: var(--ss-colors-blue-50);
+  --ss-color-primary-border: var(--ss-colors-blue-200);
+  --ss-color-success-subtle: var(--ss-colors-green-50);
+  --ss-color-success-border: var(--ss-colors-green-200);
+  --ss-color-warning-subtle: var(--ss-colors-amber-50);
+  --ss-color-warning-border: var(--ss-colors-amber-200);
+  --ss-color-error-border: var(--ss-colors-red-200);
+  --ss-color-destructive-border: var(--ss-colors-red-200);
+  --ss-color-info-subtle: var(--ss-colors-blue-50);
+  --ss-color-info-border: var(--ss-colors-blue-200);
+  --ss-color-accent-foreground: var(--ss-colors-white);
+  --ss-color-neutral-strong: var(--ss-colors-gray-200);
+  --ss-color-scrim: var(--ss-color-foreground);
 }
 
 :where([data-theme], [data-style]) {
@@ -2304,6 +2373,7 @@
   --ss-material-bar-saturation: 1.5; /** Color boost of what shows through a translucent bar. */
   --ss-card-interactive-hover-lift: 2px; /** How far a card with an href rises on hover. Drawn with relative offset, not transform, so a floating panel inside keeps the viewport as its containing block. */
   --ss-card-spotlight-size: 320px; /** Radius of the spotlight highlight. */
+  --ss-language-switcher-gap: 0px; /** Space between items; 0 keeps them attached. */
   --ss-section-header-eyebrow-text-transform: uppercase; /** How the eyebrow is cased; none to keep it as written. */
   --ss-section-header-accent-font-style: normal; /** An accent is a color, not italics. */
   --ss-material-bar-opacity: var(--ss-opacity-translucent-bar); /** Opacity of a bar that stays over scrolling content, such as a sticky header. */
@@ -2320,6 +2390,7 @@
   --ss-combobox-shadow: var(--ss-control-shadow);
   --ss-date-picker-shadow: var(--ss-control-shadow);
   --ss-date-picker-popup-backdrop-filter: var(--ss-material-backdrop-filter);
+  --ss-drawer-backdrop-opacity: var(--ss-color-scrim-opacity);
   --ss-drawer-backdrop-filter: var(--ss-material-backdrop-filter);
   --ss-drawer-size-xs-inline: var(--ss-layout-overlay-width-xs);
   --ss-drawer-size-xs-block: var(--ss-layout-overlay-width-xs);
@@ -2343,6 +2414,7 @@
   --ss-header-collapse-at: var(--ss-layout-breakpoint-md); /** Below this width the navigation moves into a drawer opened by a menu button. */
   --ss-input-shadow: var(--ss-control-shadow);
   --ss-kbd-shadow: var(--ss-control-shadow);
+  --ss-modal-backdrop-opacity: var(--ss-color-scrim-opacity);
   --ss-modal-size-xs-max-width: var(--ss-layout-overlay-width-xs);
   --ss-modal-size-sm-max-width: var(--ss-layout-overlay-width-sm);
   --ss-modal-size-md-max-width: var(--ss-layout-overlay-width-md);
@@ -2369,6 +2441,8 @@
   --ss-field-horizontal-column-gap: var(--ss-space-3);
   --ss-field-horizontal-row-gap: var(--ss-space-1);
   --ss-field-disabled-opacity: var(--ss-control-disabled-opacity);
+  --ss-material-item-current-background: var(--ss-color-muted);
+  --ss-material-item-hover-background: var(--ss-color-muted);
   --ss-material-surface: var(--ss-color-card);
   --ss-material-border-color: var(--ss-color-border);
   --ss-material-bar-backdrop-filter: blur(var(--ss-material-bar-blur)) saturate(var(--ss-material-bar-saturation)); /** What shows through a translucent bar. */
@@ -2560,7 +2634,6 @@
   --ss-button-foreground: var(--ss-color-primary-foreground);
   --ss-button-background-hover: var(--ss-color-primary-hover);
   --ss-button-border-radius: var(--ss-shape-radius-control);
-  --ss-button-font-family: var(--ss-control-font-family);
   --ss-button-font-size: var(--ss-control-size-sm-font-size);
   --ss-button-padding-x: var(--ss-control-padding-x-roomy);
   --ss-button-padding-y: var(--ss-control-size-md-padding-y);
@@ -2666,7 +2739,6 @@
   --ss-button-soft-hover-border-opacity: var(--ss-control-accent-border-opacity);
   --ss-button-soft-text-blend: var(--ss-control-text-on-tint-blend); /** Share of soft-text-blend-color mixed into a soft button text, so it keeps its contrast on the tint. */
   --ss-button-soft-text-blend-color: var(--ss-color-foreground);
-  --ss-calendar-font-family: var(--ss-control-font-family);
   --ss-calendar-font-size: var(--ss-type-size-sm);
   --ss-calendar-foreground: var(--ss-color-foreground);
   --ss-calendar-heading-font-size: var(--ss-type-size-base);
@@ -2761,7 +2833,6 @@
   --ss-checkbox-group-master-spacing: var(--ss-space-1);
   --ss-checkbox-group-master-border-width: var(--ss-control-border-width);
   --ss-checkbox-group-master-border-color: var(--ss-color-border);
-  --ss-checkbox-font-family: var(--ss-control-font-family);
   --ss-checkbox-font-size: var(--ss-choice-size-md-font-size);
   --ss-checkbox-line-height: var(--ss-control-line-height);
   --ss-checkbox-foreground: var(--ss-color-foreground);
@@ -2834,7 +2905,6 @@
   --ss-code-focus-ring-color: var(--ss-color-ring);
   --ss-code-transition-duration: var(--ss-motion-duration-fast);
   --ss-code-transition-easing: var(--ss-motion-easing-standard);
-  --ss-combobox-font-family: var(--ss-control-font-family);
   --ss-combobox-font-size: var(--ss-control-size-sm-font-size);
   --ss-combobox-foreground: var(--ss-color-foreground);
   --ss-combobox-background: var(--ss-color-background);
@@ -2883,7 +2953,6 @@
   --ss-combobox-error-accent: var(--ss-color-error);
   --ss-combobox-destructive-accent: var(--ss-color-destructive);
   --ss-combobox-info-accent: var(--ss-color-info);
-  --ss-date-picker-font-family: var(--ss-control-font-family);
   --ss-date-picker-font-size: var(--ss-control-size-sm-font-size);
   --ss-date-picker-foreground: var(--ss-color-foreground);
   --ss-date-picker-background: var(--ss-color-background);
@@ -2959,8 +3028,6 @@
   --ss-divider-font-weight: var(--ss-type-weight-medium);
   --ss-divider-line-height: var(--ss-type-line-height-normal);
   --ss-drawer-backdrop-z-index: var(--ss-layout-layer-overlay);
-  --ss-drawer-backdrop-color: var(--ss-color-foreground);
-  --ss-drawer-backdrop-opacity: var(--ss-layout-overlay-backdrop-opacity);
   --ss-drawer-z-index: var(--ss-layout-layer-modal);
   --ss-drawer-gap: var(--ss-space-3);
   --ss-drawer-padding: var(--ss-space-5);
@@ -3093,6 +3160,11 @@
   --ss-header-focus-ring-width: var(--ss-control-focus-ring-width);
   --ss-header-focus-ring-offset: var(--ss-control-focus-ring-offset);
   --ss-header-focus-ring-color: var(--ss-color-ring);
+  --ss-header-transparent-foreground: var(--ss-type-ink-white);
+  --ss-header-transparent-item-foreground: color-mix(in srgb, var(--ss-type-ink-white) 88%, transparent);
+  --ss-header-transparent-item-hover-background: color-mix(in srgb, var(--ss-type-ink-black) 18%, transparent);
+  --ss-header-transparent-item-current-background: color-mix(in srgb, var(--ss-type-ink-black) 25%, transparent);
+  --ss-header-transparent-item-current-foreground: var(--ss-type-ink-white);
   --ss-icon-box-size: var(--ss-control-icon-size);
   --ss-icon-size-xs-font-size: var(--ss-type-size-xs);
   --ss-icon-size-sm-font-size: var(--ss-type-size-sm);
@@ -3121,7 +3193,6 @@
   --ss-input-group-addon-border-color: var(--ss-color-input);
   --ss-input-group-addon-background: var(--ss-color-muted);
   --ss-input-group-addon-foreground: var(--ss-color-muted-foreground);
-  --ss-input-group-addon-font-family: var(--ss-control-font-family);
   --ss-input-group-addon-font-size: var(--ss-control-size-sm-font-size);
   --ss-input-group-addon-radius: var(--ss-shape-radius-control);
   --ss-input-group-disabled-opacity: var(--ss-control-disabled-opacity);
@@ -3130,7 +3201,6 @@
   --ss-input-border: var(--ss-color-input);
   --ss-input-border-focus: var(--ss-color-ring);
   --ss-input-border-radius: var(--ss-shape-radius-control);
-  --ss-input-font-family: var(--ss-control-font-family);
   --ss-input-font-size: var(--ss-control-size-sm-font-size);
   --ss-input-padding-x: var(--ss-control-size-md-padding-x);
   --ss-input-padding-y: var(--ss-control-size-md-padding-y);
@@ -3167,7 +3237,7 @@
   --ss-input-size-3xl-font-size: var(--ss-field-size-3xl-font-size);
   --ss-input-neutral-border-color: var(--ss-color-border);
   --ss-input-surface-background: var(--ss-color-surface);
-  --ss-input-surface-hover-background: var(--ss-color-surface-alt);
+  --ss-input-surface-hover-background: var(--ss-color-secondary);
   --ss-input-primary-hover-background: var(--ss-color-surface);
   --ss-input-primary-focus-color: var(--ss-color-ring);
   --ss-input-primary-underline-hover-border-color: var(--ss-color-primary);
@@ -3215,7 +3285,6 @@
   --ss-kbd-size-lg-font-size: var(--ss-type-size-base);
   --ss-kbd-size-lg-min-size: var(--ss-space-8);
   --ss-kbd-size-lg-padding-x: var(--ss-space-2);
-  --ss-label-font-family: var(--ss-control-font-family);
   --ss-label-font-size: var(--ss-choice-size-md-font-size);
   --ss-label-line-height: var(--ss-control-line-height);
   --ss-label-foreground: var(--ss-color-foreground);
@@ -3230,6 +3299,27 @@
   --ss-label-size-xl-font-size: var(--ss-choice-size-xl-font-size);
   --ss-label-size-2xl-font-size: var(--ss-choice-size-2xl-font-size);
   --ss-label-size-3xl-font-size: var(--ss-choice-size-3xl-font-size);
+  --ss-language-switcher-padding: var(--ss-space-1);
+  --ss-language-switcher-background: var(--ss-color-card);
+  --ss-language-switcher-border-width: var(--ss-control-border-width);
+  --ss-language-switcher-border-color: var(--ss-color-border);
+  --ss-language-switcher-radius: var(--ss-shape-radius-control);
+  --ss-language-switcher-item-padding-x: var(--ss-control-size-xs-padding-x);
+  --ss-language-switcher-item-padding-y: var(--ss-control-size-xs-padding-y);
+  --ss-language-switcher-item-radius: var(--ss-shape-radius-subtle);
+  --ss-language-switcher-item-font-family: var(--ss-type-family-mono);
+  --ss-language-switcher-item-font-size: var(--ss-type-size-xs);
+  --ss-language-switcher-item-font-weight: var(--ss-type-weight-medium);
+  --ss-language-switcher-item-foreground: var(--ss-color-muted-foreground);
+  --ss-language-switcher-item-hover-background: var(--ss-color-secondary);
+  --ss-language-switcher-item-hover-foreground: var(--ss-color-secondary-foreground);
+  --ss-language-switcher-item-current-background: var(--ss-color-primary);
+  --ss-language-switcher-item-current-foreground: var(--ss-color-primary-foreground);
+  --ss-language-switcher-focus-ring-width: var(--ss-control-focus-ring-width);
+  --ss-language-switcher-focus-ring-offset: var(--ss-control-focus-ring-offset);
+  --ss-language-switcher-focus-ring-color: var(--ss-color-ring);
+  --ss-language-switcher-transition-duration: var(--ss-motion-duration-fast);
+  --ss-language-switcher-transition-easing: var(--ss-motion-easing-standard);
   --ss-link-font-family: var(--ss-type-family-sans);
   --ss-link-font-weight: var(--ss-type-weight-medium);
   --ss-link-line-height: var(--ss-type-line-height-normal);
@@ -3259,8 +3349,6 @@
   --ss-marquee-gap: var(--ss-space-8); /** Space between items, and between the end of the strip and its repeat. */
   --ss-marquee-fade-width: var(--ss-space-12); /** Width of the masked fade at each edge; zero for hard edges. */
   --ss-modal-backdrop-z-index: var(--ss-layout-layer-overlay);
-  --ss-modal-backdrop-color: var(--ss-color-foreground);
-  --ss-modal-backdrop-opacity: var(--ss-layout-overlay-backdrop-opacity);
   --ss-modal-z-index: var(--ss-layout-layer-modal);
   --ss-modal-gap: var(--ss-space-3);
   --ss-modal-width-offset: var(--ss-space-8);
@@ -3284,9 +3372,7 @@
   --ss-nav-item-font-weight: var(--ss-type-weight-medium);
   --ss-nav-item-transition-duration: var(--ss-motion-duration-fast);
   --ss-nav-item-transition-easing: var(--ss-motion-easing-standard);
-  --ss-nav-item-hover-background: var(--ss-color-muted);
   --ss-nav-item-hover-foreground: var(--ss-color-foreground);
-  --ss-nav-item-current-background: var(--ss-color-muted);
   --ss-nav-item-current-foreground: var(--ss-color-foreground);
   --ss-nav-item-focus-ring-width: var(--ss-control-focus-ring-width);
   --ss-nav-item-focus-ring-offset: var(--ss-control-focus-ring-offset);
@@ -3362,7 +3448,6 @@
   --ss-radio-group-choices-gap: var(--ss-space-2);
   --ss-radio-group-horizontal-column-gap: var(--ss-space-4);
   --ss-radio-group-disabled-opacity: var(--ss-control-disabled-opacity);
-  --ss-radio-font-family: var(--ss-control-font-family);
   --ss-radio-font-size: var(--ss-choice-size-md-font-size);
   --ss-radio-line-height: var(--ss-control-line-height);
   --ss-radio-foreground: var(--ss-color-foreground);
@@ -3399,7 +3484,6 @@
   --ss-reveal-easing: var(--ss-motion-easing-enter);
   --ss-reveal-distance: var(--ss-space-6); /** How far below its place a fade-up element starts. */
   --ss-reveal-word-distance: var(--ss-motion-offset-word); /** How far below its place each word starts, as a share of its own height. */
-  --ss-search-select-font-family: var(--ss-control-font-family);
   --ss-search-select-font-size: var(--ss-control-size-sm-font-size);
   --ss-search-select-foreground: var(--ss-color-foreground);
   --ss-search-select-background: var(--ss-color-background);
@@ -3502,7 +3586,6 @@
   --ss-section-header-size-lg-heading-font-size: var(--ss-type-size-4xl);
   --ss-section-header-size-lg-description-font-size: var(--ss-type-size-lg);
   --ss-section-header-size-lg-gap: var(--ss-space-4);
-  --ss-select-font-family: var(--ss-control-font-family);
   --ss-select-font-size: var(--ss-control-size-sm-font-size);
   --ss-select-foreground: var(--ss-color-foreground);
   --ss-select-background: var(--ss-color-background);
@@ -3577,7 +3660,6 @@
   --ss-skeleton-rect-height: var(--ss-space-32);
   --ss-skeleton-circle-size: var(--ss-space-10);
   --ss-slider-gap: var(--ss-control-inline-gap);
-  --ss-slider-font-family: var(--ss-control-font-family);
   --ss-slider-foreground: var(--ss-color-foreground);
   --ss-slider-disabled-foreground: var(--ss-color-muted-foreground);
   --ss-slider-accent: var(--ss-color-primary);
@@ -3699,7 +3781,6 @@
   --ss-stepper-summary-font-size: var(--ss-type-size-sm);
   --ss-stepper-summary-color: var(--ss-color-muted-foreground);
   --ss-stepper-font-family: var(--ss-type-family-sans);
-  --ss-switch-font-family: var(--ss-control-font-family);
   --ss-switch-font-size: var(--ss-choice-size-md-font-size);
   --ss-switch-line-height: var(--ss-control-line-height);
   --ss-switch-foreground: var(--ss-color-foreground);
@@ -3803,7 +3884,6 @@
   --ss-tabs-transition-easing: var(--ss-motion-easing-standard);
   --ss-tabs-indicator-duration: var(--ss-motion-duration-slide);
   --ss-tabs-indicator-easing: var(--ss-motion-easing-move);
-  --ss-textarea-font-family: var(--ss-control-font-family);
   --ss-textarea-font-size: var(--ss-control-size-sm-font-size);
   --ss-textarea-foreground: var(--ss-color-foreground);
   --ss-textarea-background: var(--ss-color-background);
@@ -3917,8 +3997,6 @@
   --ss-tooltip-enter-duration: var(--ss-motion-duration-tooltip);
   --ss-tooltip-enter-easing: var(--ss-motion-easing-enter);
   --ss-tooltip-enter-scale: var(--ss-motion-scale-tooltip);
-  --ss-typography-component-font-family: var(--ss-control-font-family);
-  --ss-typography-component-font-family-mono: var(--ss-control-font-family-mono);
   --ss-typography-component-color-default: var(--ss-color-foreground);
   --ss-typography-component-color-muted: var(--ss-color-muted-foreground);
   --ss-typography-component-color-primary: var(--ss-color-primary-text);
@@ -3957,6 +4035,8 @@
   --ss-typography-component-letter-spacing-normal: var(--ss-type-letter-spacing-normal);
   --ss-typography-component-letter-spacing-wide: var(--ss-type-letter-spacing-wide);
   --ss-typography-component-letter-spacing-wider: var(--ss-type-letter-spacing-wider);
+  --ss-button-font-family: var(--ss-control-font-family);
+  --ss-calendar-font-family: var(--ss-control-font-family);
   --ss-card-background: var(--ss-material-surface);
   --ss-card-elevated-shadow: var(--ss-elevation-card);
   --ss-card-border-color: var(--ss-material-border-color);
@@ -3964,6 +4044,8 @@
   --ss-chart-tooltip-background: var(--ss-material-surface);
   --ss-chart-tooltip-border-color: var(--ss-material-border-color);
   --ss-chart-tooltip-shadow: var(--ss-elevation-md);
+  --ss-checkbox-font-family: var(--ss-control-font-family);
+  --ss-combobox-font-family: var(--ss-control-font-family);
   --ss-combobox-size-xs-radius: var(--ss-field-size-xs-radius);
   --ss-combobox-size-sm-radius: var(--ss-field-size-sm-radius);
   --ss-combobox-size-md-radius: var(--ss-field-size-md-radius);
@@ -3971,6 +4053,7 @@
   --ss-combobox-size-xl-radius: var(--ss-field-size-xl-radius);
   --ss-combobox-size-2xl-radius: var(--ss-field-size-2xl-radius);
   --ss-combobox-size-3xl-radius: var(--ss-field-size-3xl-radius);
+  --ss-date-picker-font-family: var(--ss-control-font-family);
   --ss-date-picker-popup-background: var(--ss-material-surface);
   --ss-date-picker-popup-border-color: var(--ss-material-border-color);
   --ss-date-picker-popup-shadow: var(--ss-elevation-md);
@@ -3981,6 +4064,7 @@
   --ss-date-picker-size-xl-radius: var(--ss-field-size-xl-radius);
   --ss-date-picker-size-2xl-radius: var(--ss-field-size-2xl-radius);
   --ss-date-picker-size-3xl-radius: var(--ss-field-size-3xl-radius);
+  --ss-drawer-backdrop-color: var(--ss-color-scrim);
   --ss-drawer-background: var(--ss-material-surface);
   --ss-drawer-shadow: var(--ss-elevation-xl);
   --ss-dropdown-border-color: var(--ss-material-border-color);
@@ -3989,6 +4073,8 @@
   --ss-footer-padding-x: var(--ss-layout-container-padding-x);
   --ss-header-backdrop-filter: var(--ss-material-bar-backdrop-filter);
   --ss-header-padding-x: var(--ss-layout-container-padding-x);
+  --ss-input-group-addon-font-family: var(--ss-control-font-family);
+  --ss-input-font-family: var(--ss-control-font-family);
   --ss-input-border-color: var(--ss-input-border);
   --ss-input-radius: var(--ss-input-border-radius);
   --ss-input-focus-border-color: var(--ss-input-border-focus);
@@ -3999,11 +4085,17 @@
   --ss-input-size-xl-radius: var(--ss-field-size-xl-radius);
   --ss-input-size-2xl-radius: var(--ss-field-size-2xl-radius);
   --ss-input-size-3xl-radius: var(--ss-field-size-3xl-radius);
+  --ss-label-font-family: var(--ss-control-font-family);
+  --ss-modal-backdrop-color: var(--ss-color-scrim);
   --ss-modal-background: var(--ss-material-surface);
   --ss-modal-shadow: var(--ss-elevation-xl);
+  --ss-nav-item-hover-background: var(--ss-material-item-hover-background);
+  --ss-nav-item-current-background: var(--ss-material-item-current-background);
   --ss-popover-border-color: var(--ss-material-border-color);
   --ss-popover-background: var(--ss-material-surface);
   --ss-popover-shadow: var(--ss-elevation-lg);
+  --ss-radio-font-family: var(--ss-control-font-family);
+  --ss-search-select-font-family: var(--ss-control-font-family);
   --ss-search-select-size-xs-radius: var(--ss-field-size-xs-radius);
   --ss-search-select-size-sm-radius: var(--ss-field-size-sm-radius);
   --ss-search-select-size-md-radius: var(--ss-field-size-md-radius);
@@ -4014,8 +4106,14 @@
   --ss-search-select-list-background: var(--ss-material-surface);
   --ss-search-select-list-border-color: var(--ss-material-border-color);
   --ss-search-select-list-shadow: var(--ss-elevation-md);
+  --ss-select-font-family: var(--ss-control-font-family);
   --ss-skeleton-line-gap: var(--ss-layout-placeholder-line-gap);
+  --ss-slider-font-family: var(--ss-control-font-family);
   --ss-step-upcoming-marker-background: var(--ss-material-surface);
+  --ss-switch-font-family: var(--ss-control-font-family);
+  --ss-textarea-font-family: var(--ss-control-font-family);
   --ss-toast-shadow: var(--ss-elevation-lg);
   --ss-tooltip-shadow: var(--ss-elevation-md);
+  --ss-typography-component-font-family: var(--ss-control-font-family);
+  --ss-typography-component-font-family-mono: var(--ss-control-font-family-mono);
 }

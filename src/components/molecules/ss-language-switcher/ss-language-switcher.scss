@@ -1,0 +1,71 @@
+@use '../../../global/styles/control' as c;
+
+// Important, as on ss-header: reset.css's :defined { display: revert } would
+// otherwise win over the host rule.
+:host {
+  display: inline-block !important;
+}
+
+:host([hidden]) {
+  display: none !important;
+}
+
+.ss-language-switcher {
+  display: inline-flex;
+  box-sizing: border-box;
+  padding: c.t(language-switcher, padding);
+  background: c.t(language-switcher, background);
+  border: c.t(language-switcher, border-width) solid c.t(language-switcher, border-color);
+  border-radius: c.t(language-switcher, radius);
+}
+
+.ss-language-switcher__list {
+  display: flex;
+  align-items: center;
+  gap: c.t(language-switcher, gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ss-language-switcher__entry {
+  display: flex;
+}
+
+.ss-language-switcher__item {
+  display: inline-flex;
+  align-items: center;
+  padding: c.t(language-switcher, item-padding-y) c.t(language-switcher, item-padding-x);
+  border-radius: c.t(language-switcher, item-radius);
+  color: c.t(language-switcher, item-foreground);
+  font-family: c.t(language-switcher, item-font-family);
+  font-size: c.t(language-switcher, item-font-size);
+  font-weight: c.t(language-switcher, item-font-weight);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color c.t(language-switcher, transition-duration) c.t(language-switcher, transition-easing),
+    color c.t(language-switcher, transition-duration) c.t(language-switcher, transition-easing);
+
+  &:hover:not(.ss-language-switcher__item--current) {
+    background: c.t(language-switcher, item-hover-background);
+    color: c.t(language-switcher, item-hover-foreground);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include c.focus-outline(language-switcher, c.t(language-switcher, focus-ring-color));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.ss-language-switcher__item--current {
+  background: c.t(language-switcher, item-current-background);
+  color: c.t(language-switcher, item-current-foreground);
+}

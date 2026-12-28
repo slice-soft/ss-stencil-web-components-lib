@@ -35,10 +35,12 @@ import { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-st
 import { FieldOrientation } from "./components/molecules/ss-field/ss-field";
 import { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-file-drop";
 import { FileStatus, SsFileItemRemoveEvent } from "./components/molecules/ss-file-item/ss-file-item";
+import { BarWidth } from "./types/width";
 import { HeaderSolid } from "./components/organisms/ss-header/ss-header";
 import { IconSize } from "./components/atoms/ss-icon/ss-icon";
 import { SsInputType } from "./components/atoms/ss-input/ss-input";
 import { KbdSize } from "./components/atoms/ss-kbd/ss-kbd";
+import { Language } from "./utils/languages";
 import { LinkColor, LinkSize as LinkSize1, LinkTarget as LinkTarget1, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
 import { MarqueeDirection } from "./components/molecules/ss-marquee/ss-marquee";
 import { SsModalOpenChangeEvent } from "./components/organisms/ss-modal/ss-modal";
@@ -104,10 +106,12 @@ export { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-st
 export { FieldOrientation } from "./components/molecules/ss-field/ss-field";
 export { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-file-drop";
 export { FileStatus, SsFileItemRemoveEvent } from "./components/molecules/ss-file-item/ss-file-item";
+export { BarWidth } from "./types/width";
 export { HeaderSolid } from "./components/organisms/ss-header/ss-header";
 export { IconSize } from "./components/atoms/ss-icon/ss-icon";
 export { SsInputType } from "./components/atoms/ss-input/ss-input";
 export { KbdSize } from "./components/atoms/ss-kbd/ss-kbd";
+export { Language } from "./utils/languages";
 export { LinkColor, LinkSize as LinkSize1, LinkTarget as LinkTarget1, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
 export { MarqueeDirection } from "./components/molecules/ss-marquee/ss-marquee";
 export { SsModalOpenChangeEvent } from "./components/organisms/ss-modal/ss-modal";
@@ -1823,7 +1827,8 @@ export namespace Components {
      * (`ss-footer-group`), and a bottom line for the copyright and credits.
      * The columns wrap as the page narrows and stack on a phone, each at least
      * `layout.footer.group-min-width` wide. The content runs as wide as
-     * `layout.container.max-width`, centered, like the header.
+     * `layout.container.max-width`, centered, like the header; with
+     * `width="full"` it runs edge to edge, keeping the side padding.
      * Rendered as a `<footer>`, the page's `contentinfo` landmark when it is not
      * inside an article, aside, main, nav or section.
      */
@@ -1836,6 +1841,11 @@ export namespace Components {
           * Inline CSS styles applied to the footer element.
          */
         "inlineStyles"?: InlineStyles;
+        /**
+          * How wide the content runs: centered at the container width, or `full`, edge to edge with the side padding.
+          * @default 'contained'
+         */
+        "width": BarWidth;
         /**
           * Id applied to the footer element.
          */
@@ -1862,7 +1872,9 @@ export namespace Components {
      * while it is in the drawer.
      * `sticky` keeps the bar at the top while the page scrolls; `solid="scroll"`
      * leaves it transparent over the top of the page and draws its blurred surface
-     * once the page has scrolled. The blur is drawn on a layer under the bar, never
+     * once the page has scrolled. While transparent, the bar and the nav items in
+     * it take the `header.transparent-*` colors, made for a header over a dark
+     * hero; the menu drawer keeps the nav items' own. The blur is drawn on a layer under the bar, never
      * on the bar itself, which would then become the containing block of the
      * drawer.
      */
@@ -1899,6 +1911,11 @@ export namespace Components {
           * @default false
          */
         "sticky": boolean;
+        /**
+          * How wide the bar's content runs: centered at the container width, or `full`, edge to edge with the side padding.
+          * @default 'contained'
+         */
+        "width": BarWidth;
         /**
           * Id applied to the header element.
          */
@@ -2151,6 +2168,42 @@ export namespace Components {
         "size": Size;
         /**
           * Id applied to the rendered label element.
+         */
+        "xId"?: string;
+    }
+    /**
+     * Links to the same page in other languages, as a small segmented control.
+     * Switching language is navigation, so every language is a real link: an
+     * `<a>` with its `href`, `hreflang` and `lang` (so a screen reader reads each
+     * label in its own language), and `aria-current="true"` on the language the
+     * page is in. The links sit in a list inside a `<nav>` named by
+     * `accessibility-label`.
+     * The languages are data, `languages`: a property (an array) or an attribute
+     * (a JSON array) of `{ code, label, href }`. The component draws the links
+     * itself, so they carry its look; slotted links could not be styled. With no
+     * valid language it renders nothing, so no empty landmark is announced.
+     */
+    interface SsLanguageSwitcher {
+        /**
+          * Accessible name of the navigation.
+          * @default 'Language'
+         */
+        "accessibilityLabel": string;
+        /**
+          * Code of the language the page is in.
+         */
+        "current"?: string;
+        /**
+          * Inline CSS styles applied to the nav element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * The languages, `{ code, label, href }` each: an array, or a JSON array as an attribute.
+          * @default []
+         */
+        "languages": Language[] | string;
+        /**
+          * Id applied to the nav element.
          */
         "xId"?: string;
     }
@@ -4805,7 +4858,8 @@ declare global {
      * (`ss-footer-group`), and a bottom line for the copyright and credits.
      * The columns wrap as the page narrows and stack on a phone, each at least
      * `layout.footer.group-min-width` wide. The content runs as wide as
-     * `layout.container.max-width`, centered, like the header.
+     * `layout.container.max-width`, centered, like the header; with
+     * `width="full"` it runs edge to edge, keeping the side padding.
      * Rendered as a `<footer>`, the page's `contentinfo` landmark when it is not
      * inside an article, aside, main, nav or section.
      */
@@ -4836,7 +4890,9 @@ declare global {
      * while it is in the drawer.
      * `sticky` keeps the bar at the top while the page scrolls; `solid="scroll"`
      * leaves it transparent over the top of the page and draws its blurred surface
-     * once the page has scrolled. The blur is drawn on a layer under the bar, never
+     * once the page has scrolled. While transparent, the bar and the nav items in
+     * it take the `header.transparent-*` colors, made for a header over a dark
+     * hero; the menu drawer keeps the nav items' own. The blur is drawn on a layer under the bar, never
      * on the bar itself, which would then become the containing block of the
      * drawer.
      */
@@ -4907,6 +4963,24 @@ declare global {
     var HTMLSsLabelElement: {
         prototype: HTMLSsLabelElement;
         new (): HTMLSsLabelElement;
+    };
+    /**
+     * Links to the same page in other languages, as a small segmented control.
+     * Switching language is navigation, so every language is a real link: an
+     * `<a>` with its `href`, `hreflang` and `lang` (so a screen reader reads each
+     * label in its own language), and `aria-current="true"` on the language the
+     * page is in. The links sit in a list inside a `<nav>` named by
+     * `accessibility-label`.
+     * The languages are data, `languages`: a property (an array) or an attribute
+     * (a JSON array) of `{ code, label, href }`. The component draws the links
+     * itself, so they carry its look; slotted links could not be styled. With no
+     * valid language it renders nothing, so no empty landmark is announced.
+     */
+    interface HTMLSsLanguageSwitcherElement extends Components.SsLanguageSwitcher, HTMLStencilElement {
+    }
+    var HTMLSsLanguageSwitcherElement: {
+        prototype: HTMLSsLanguageSwitcherElement;
+        new (): HTMLSsLanguageSwitcherElement;
     };
     interface HTMLSsLinkElementEventMap {
         "ssClick": SsLinkClickEvent;
@@ -5716,6 +5790,7 @@ declare global {
         "ss-input-group": HTMLSsInputGroupElement;
         "ss-kbd": HTMLSsKbdElement;
         "ss-label": HTMLSsLabelElement;
+        "ss-language-switcher": HTMLSsLanguageSwitcherElement;
         "ss-link": HTMLSsLinkElement;
         "ss-marquee": HTMLSsMarqueeElement;
         "ss-modal": HTMLSsModalElement;
@@ -7536,7 +7611,8 @@ declare namespace LocalJSX {
      * (`ss-footer-group`), and a bottom line for the copyright and credits.
      * The columns wrap as the page narrows and stack on a phone, each at least
      * `layout.footer.group-min-width` wide. The content runs as wide as
-     * `layout.container.max-width`, centered, like the header.
+     * `layout.container.max-width`, centered, like the header; with
+     * `width="full"` it runs edge to edge, keeping the side padding.
      * Rendered as a `<footer>`, the page's `contentinfo` landmark when it is not
      * inside an article, aside, main, nav or section.
      */
@@ -7549,6 +7625,11 @@ declare namespace LocalJSX {
           * Inline CSS styles applied to the footer element.
          */
         "inlineStyles"?: InlineStyles;
+        /**
+          * How wide the content runs: centered at the container width, or `full`, edge to edge with the side padding.
+          * @default 'contained'
+         */
+        "width"?: BarWidth;
         /**
           * Id applied to the footer element.
          */
@@ -7575,7 +7656,9 @@ declare namespace LocalJSX {
      * while it is in the drawer.
      * `sticky` keeps the bar at the top while the page scrolls; `solid="scroll"`
      * leaves it transparent over the top of the page and draws its blurred surface
-     * once the page has scrolled. The blur is drawn on a layer under the bar, never
+     * once the page has scrolled. While transparent, the bar and the nav items in
+     * it take the `header.transparent-*` colors, made for a header over a dark
+     * hero; the menu drawer keeps the nav items' own. The blur is drawn on a layer under the bar, never
      * on the bar itself, which would then become the containing block of the
      * drawer.
      */
@@ -7612,6 +7695,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "sticky"?: boolean;
+        /**
+          * How wide the bar's content runs: centered at the container width, or `full`, edge to edge with the side padding.
+          * @default 'contained'
+         */
+        "width"?: BarWidth;
         /**
           * Id applied to the header element.
          */
@@ -7888,6 +7976,42 @@ declare namespace LocalJSX {
         "size"?: Size;
         /**
           * Id applied to the rendered label element.
+         */
+        "xId"?: string;
+    }
+    /**
+     * Links to the same page in other languages, as a small segmented control.
+     * Switching language is navigation, so every language is a real link: an
+     * `<a>` with its `href`, `hreflang` and `lang` (so a screen reader reads each
+     * label in its own language), and `aria-current="true"` on the language the
+     * page is in. The links sit in a list inside a `<nav>` named by
+     * `accessibility-label`.
+     * The languages are data, `languages`: a property (an array) or an attribute
+     * (a JSON array) of `{ code, label, href }`. The component draws the links
+     * itself, so they carry its look; slotted links could not be styled. With no
+     * valid language it renders nothing, so no empty landmark is announced.
+     */
+    interface SsLanguageSwitcher {
+        /**
+          * Accessible name of the navigation.
+          * @default 'Language'
+         */
+        "accessibilityLabel"?: string;
+        /**
+          * Code of the language the page is in.
+         */
+        "current"?: string;
+        /**
+          * Inline CSS styles applied to the nav element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * The languages, `{ code, label, href }` each: an array, or a JSON array as an attribute.
+          * @default []
+         */
+        "languages"?: Language[] | string;
+        /**
+          * Id applied to the nav element.
          */
         "xId"?: string;
     }
@@ -10344,6 +10468,7 @@ declare namespace LocalJSX {
     interface SsFooterAttributes {
         "xId": string;
         "accessibilityLabel": string;
+        "width": BarWidth;
         "inlineStyles": InlineStyles;
     }
     interface SsFooterGroupAttributes {
@@ -10354,6 +10479,7 @@ declare namespace LocalJSX {
         "accessibilityLabel": string;
         "sticky": boolean;
         "solid": HeaderSolid;
+        "width": BarWidth;
         "collapseAt": string;
         "menuLabel": string;
         "closeLabel": string;
@@ -10417,6 +10543,13 @@ declare namespace LocalJSX {
         "size": Size;
         "required": boolean;
         "disabled": boolean;
+        "inlineStyles": InlineStyles;
+    }
+    interface SsLanguageSwitcherAttributes {
+        "xId": string;
+        "languages": Language[] | string;
+        "current": string;
+        "accessibilityLabel": string;
         "inlineStyles": InlineStyles;
     }
     interface SsLinkAttributes {
@@ -10855,6 +10988,7 @@ declare namespace LocalJSX {
         "ss-input-group": Omit<SsInputGroup, keyof SsInputGroupAttributes> & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes]?: SsInputGroup[K] } & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes as `attr:${K}`]?: SsInputGroupAttributes[K] } & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes as `prop:${K}`]?: SsInputGroup[K] };
         "ss-kbd": Omit<SsKbd, keyof SsKbdAttributes> & { [K in keyof SsKbd & keyof SsKbdAttributes]?: SsKbd[K] } & { [K in keyof SsKbd & keyof SsKbdAttributes as `attr:${K}`]?: SsKbdAttributes[K] } & { [K in keyof SsKbd & keyof SsKbdAttributes as `prop:${K}`]?: SsKbd[K] };
         "ss-label": Omit<SsLabel, keyof SsLabelAttributes> & { [K in keyof SsLabel & keyof SsLabelAttributes]?: SsLabel[K] } & { [K in keyof SsLabel & keyof SsLabelAttributes as `attr:${K}`]?: SsLabelAttributes[K] } & { [K in keyof SsLabel & keyof SsLabelAttributes as `prop:${K}`]?: SsLabel[K] };
+        "ss-language-switcher": Omit<SsLanguageSwitcher, keyof SsLanguageSwitcherAttributes> & { [K in keyof SsLanguageSwitcher & keyof SsLanguageSwitcherAttributes]?: SsLanguageSwitcher[K] } & { [K in keyof SsLanguageSwitcher & keyof SsLanguageSwitcherAttributes as `attr:${K}`]?: SsLanguageSwitcherAttributes[K] } & { [K in keyof SsLanguageSwitcher & keyof SsLanguageSwitcherAttributes as `prop:${K}`]?: SsLanguageSwitcher[K] };
         "ss-link": Omit<SsLink, keyof SsLinkAttributes> & { [K in keyof SsLink & keyof SsLinkAttributes]?: SsLink[K] } & { [K in keyof SsLink & keyof SsLinkAttributes as `attr:${K}`]?: SsLinkAttributes[K] } & { [K in keyof SsLink & keyof SsLinkAttributes as `prop:${K}`]?: SsLink[K] };
         "ss-marquee": Omit<SsMarquee, keyof SsMarqueeAttributes> & { [K in keyof SsMarquee & keyof SsMarqueeAttributes]?: SsMarquee[K] } & { [K in keyof SsMarquee & keyof SsMarqueeAttributes as `attr:${K}`]?: SsMarqueeAttributes[K] } & { [K in keyof SsMarquee & keyof SsMarqueeAttributes as `prop:${K}`]?: SsMarquee[K] };
         "ss-modal": Omit<SsModal, keyof SsModalAttributes> & { [K in keyof SsModal & keyof SsModalAttributes]?: SsModal[K] } & { [K in keyof SsModal & keyof SsModalAttributes as `attr:${K}`]?: SsModalAttributes[K] } & { [K in keyof SsModal & keyof SsModalAttributes as `prop:${K}`]?: SsModal[K] };
@@ -11170,7 +11304,8 @@ declare module "@stencil/core" {
              * (`ss-footer-group`), and a bottom line for the copyright and credits.
              * The columns wrap as the page narrows and stack on a phone, each at least
              * `layout.footer.group-min-width` wide. The content runs as wide as
-             * `layout.container.max-width`, centered, like the header.
+             * `layout.container.max-width`, centered, like the header; with
+             * `width="full"` it runs edge to edge, keeping the side padding.
              * Rendered as a `<footer>`, the page's `contentinfo` landmark when it is not
              * inside an article, aside, main, nav or section.
              */
@@ -11191,7 +11326,9 @@ declare module "@stencil/core" {
              * while it is in the drawer.
              * `sticky` keeps the bar at the top while the page scrolls; `solid="scroll"`
              * leaves it transparent over the top of the page and draws its blurred surface
-             * once the page has scrolled. The blur is drawn on a layer under the bar, never
+             * once the page has scrolled. While transparent, the bar and the nav items in
+             * it take the `header.transparent-*` colors, made for a header over a dark
+             * hero; the menu drawer keeps the nav items' own. The blur is drawn on a layer under the bar, never
              * on the bar itself, which would then become the containing block of the
              * drawer.
              */
@@ -11218,6 +11355,19 @@ declare module "@stencil/core" {
              */
             "ss-kbd": LocalJSX.IntrinsicElements["ss-kbd"] & JSXBase.HTMLAttributes<HTMLSsKbdElement>;
             "ss-label": LocalJSX.IntrinsicElements["ss-label"] & JSXBase.HTMLAttributes<HTMLSsLabelElement>;
+            /**
+             * Links to the same page in other languages, as a small segmented control.
+             * Switching language is navigation, so every language is a real link: an
+             * `<a>` with its `href`, `hreflang` and `lang` (so a screen reader reads each
+             * label in its own language), and `aria-current="true"` on the language the
+             * page is in. The links sit in a list inside a `<nav>` named by
+             * `accessibility-label`.
+             * The languages are data, `languages`: a property (an array) or an attribute
+             * (a JSON array) of `{ code, label, href }`. The component draws the links
+             * itself, so they carry its look; slotted links could not be styled. With no
+             * valid language it renders nothing, so no empty landmark is announced.
+             */
+            "ss-language-switcher": LocalJSX.IntrinsicElements["ss-language-switcher"] & JSXBase.HTMLAttributes<HTMLSsLanguageSwitcherElement>;
             "ss-link": LocalJSX.IntrinsicElements["ss-link"] & JSXBase.HTMLAttributes<HTMLSsLinkElement>;
             /**
              * A strip of items that runs sideways in a loop, such as a row of names and

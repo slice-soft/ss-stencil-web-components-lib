@@ -163,4 +163,96 @@ describe('ss-header', () => {
     const height = await js<number>(page, `Math.round(document.querySelector('ss-header').shadowRoot.querySelector('ss-drawer .ss-drawer__panel').getBoundingClientRect().height)`);
     expect(height).toBe(800);
   });
+
+  describe('while transparent', () => {
+    // The color a token resolves to, read the way the item's own color is.
+    const token = (page: E2EPage, name: string, property = 'color') =>
+      js<string>(
+        page,
+        `(() => { const probe = document.createElement('div'); probe.style.${property} = 'var(${name})'; document.body.append(probe); const value = getComputedStyle(probe).${property}; probe.remove(); return value; })()`,
+      );
+    const item = (page: E2EPage, href: string, property = 'color') => js<string>(page, `getComputedStyle(document.querySelector('ss-nav-item[href="${href}"] a')).${property}`);
+    const CURRENT = HEADER.replace('<ss-nav accessibility-label="Sections">', '<ss-nav accessibility-label="Sections" value="#pricing">');
+
+    it('colors the bar and its nav items with the header transparent tokens before the page scrolls', async () => {
+      const page = await setup(1280, CURRENT);
+      expect(await js<string>(page, `getComputedStyle(${shadow}.querySelector('header')).color`)).toBe(await token(page, '--ss-header-transparent-foreground'));
+      expect(await item(page, '#features')).toBe(await token(page, '--ss-header-transparent-item-foreground'));
+      expect(await item(page, '#pricing')).toBe(await token(page, '--ss-header-transparent-item-current-foreground'));
+      expect(await item(page, '#pricing', 'backgroundColor')).toBe(await token(page, '--ss-header-transparent-item-current-background', 'backgroundColor'));
+    });
+
+    it('gives the nav items their own colors back once the page has scrolled', async () => {
+      const page = await setup(1280, CURRENT);
+      await page.evaluate(`window.scrollTo(0, 600)`);
+      await page.waitForChanges();
+      expect(await js<string>(page, `getComputedStyle(${shadow}.querySelector('header')).color`)).toBe(await token(page, '--ss-header-foreground'));
+      expect(await item(page, '#features')).toBe(await token(page, '--ss-nav-item-foreground'));
+      expect(await item(page, '#pricing')).toBe(await token(page, '--ss-nav-item-current-foreground'));
+      expect(await item(page, '#pricing', 'backgroundColor')).toBe(await token(page, '--ss-nav-item-current-background', 'backgroundColor'));
+    });
+
+    it('takes the transparent hover background on a hovered item', async () => {
+      const page = await setup(1280);
+      await (await page.find('ss-nav-item[href="#features"] a')).hover();
+      expect(await item(page, '#features', 'backgroundColor')).toBe(await token(page, '--ss-header-transparent-item-hover-background', 'backgroundColor'));
+      expect(await item(page, '#features')).toBe(await token(page, '--ss-header-transparent-foreground'));
+    });
+
+    it('draws the focus ring of an item in the transparent foreground', async () => {
+      const page = await setup(1280);
+      await page.keyboard.press('Tab'); // the brand link
+      await page.keyboard.press('Tab'); // the first item
+      expect(await item(page, '#features', 'outlineStyle')).toBe('solid');
+      expect(await item(page, '#features', 'outlineColor')).toBe(await token(page, '--ss-header-transparent-foreground'));
+    });
+
+    it('keeps the nav items in the menu drawer in their own colors while the bar is transparent', async () => {
+      const page = await setup(375);
+      await (await menuButton(page)).click();
+      await page.waitForChanges();
+      expect(await js<boolean>(page, `${shadow}.querySelector('header').classList.contains('ss-header--transparent')`)).toBe(true);
+      expect(await js<boolean>(page, `!!document.querySelector('ss-header > ss-nav').assignedSlot?.closest('ss-drawer')`)).toBe(true);
+      expect(await item(page, '#features')).toBe(await token(page, '--ss-nav-item-foreground'));
+      expect(await item(page, '#features')).not.toBe(await token(page, '--ss-header-transparent-item-foreground'));
+    });
+  });
+
+  describe('width', () => {
+    // The inner box against its host, and the token it should stop at.
+    const measure = (page: E2EPage) =>
+      page.evaluate(`(() => {
+        const host = document.querySelector('ss-header');
+        const inner = host.shadowRoot.querySelector('.ss-header__inner');
+        const probe = document.createElement('div');
+        probe.style.width = 'var(--ss-header-max-width)';
+        probe.style.paddingLeft = 'var(--ss-header-padding-x)';
+        document.body.append(probe);
+        const token = getComputedStyle(probe);
+        const result = {
+          host: Math.round(host.getBoundingClientRect().width),
+          inner: Math.round(inner.getBoundingClientRect().width),
+          padding: getComputedStyle(inner).paddingLeft,
+          maxWidth: Math.round(parseFloat(token.width)),
+          paddingToken: token.paddingLeft,
+        };
+        probe.remove();
+        return result;
+      })()`) as Promise<{ host: number; inner: number; padding: string; maxWidth: number; paddingToken: string }>;
+
+    it('centers the content at the container max width by default', async () => {
+      const page = await setup(2400);
+      const box = await measure(page);
+      expect(box.maxWidth).toBeLessThan(box.host);
+      expect(box.inner).toBe(box.maxWidth);
+      expect(box.padding).toBe(box.paddingToken);
+    });
+
+    it('runs edge to edge with width="full", keeping the side padding', async () => {
+      const page = await setup(2400, HEADER.replace('<ss-header sticky', '<ss-header width="full" sticky'));
+      const box = await measure(page);
+      expect(box.inner).toBe(box.host);
+      expect(box.padding).toBe(box.paddingToken);
+    });
+  });
 });

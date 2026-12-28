@@ -22,6 +22,10 @@
   gap: c.t(footer, gap);
 }
 
+.ss-footer__inner--full {
+  max-inline-size: none;
+}
+
 // The brand keeps its measure; the groups take the rest and drop below it
 // when there is no room for one column beside it.
 .ss-footer__top {

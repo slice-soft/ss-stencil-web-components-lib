@@ -1,4 +1,5 @@
 import { Component, Element, h, Prop, State } from '@stencil/core';
+import type { BarWidth } from '../../../types/width';
 import { slotHasContent } from '../../../utils/slot';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 
@@ -8,7 +9,8 @@ import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
  *
  * The columns wrap as the page narrows and stack on a phone, each at least
  * `layout.footer.group-min-width` wide. The content runs as wide as
- * `layout.container.max-width`, centered, like the header.
+ * `layout.container.max-width`, centered, like the header; with
+ * `width="full"` it runs edge to edge, keeping the side padding.
  *
  * Rendered as a `<footer>`, the page's `contentinfo` landmark when it is not
  * inside an article, aside, main, nav or section.
@@ -29,6 +31,8 @@ export class SsFooter {
   @Prop() xId?: string;
   /** Accessible name for the landmark, when the page has more than one. */
   @Prop() accessibilityLabel?: string;
+  /** How wide the content runs: centered at the container width, or `full`, edge to edge with the side padding. */
+  @Prop() width: BarWidth = 'contained';
   /** Inline CSS styles applied to the footer element. */
   @Prop() inlineStyles?: InlineStyles;
 
@@ -51,7 +55,7 @@ export class SsFooter {
     const b = 'ss-footer';
     return (
       <footer id={this.xId} class={b} style={resolveInlineStyles(this.inlineStyles)} aria-label={this.accessibilityLabel}>
-        <div class={`${b}__inner`}>
+        <div class={{ [`${b}__inner`]: true, [`${b}__inner--full`]: this.width === 'full' }}>
           <div class={`${b}__top`}>
             <div class={{ [`${b}__brand`]: true, [`${b}__part--empty`]: !this.filled.brand }}>
               <slot name="brand" onSlotchange={this.trackSlot('brand')} />

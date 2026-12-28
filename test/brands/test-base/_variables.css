@@ -61,4 +61,26 @@
   --ss-color-info-foreground: #ffffff;
   --ss-color-info-hover: #075985;
   --ss-color-info-text: #0369a1;
+  /* Design system 3.1 roles. The scrim keeps what the backdrops drew before
+     it existed (the foreground at 12%), so overlay snapshots did not move. */
+  --ss-color-primary-subtle: #eff6ff;
+  --ss-color-primary-border: #bfdbfe;
+  --ss-color-success-subtle: #f0fdf4;
+  --ss-color-success-border: #bbf7d0;
+  --ss-color-warning-subtle: #fffbeb;
+  --ss-color-warning-border: #fde68a;
+  --ss-color-error-subtle: #fef2f2;
+  --ss-color-error-border: #fecaca;
+  --ss-color-destructive-subtle: #fef2f2;
+  --ss-color-destructive-border: #fecaca;
+  --ss-color-info-subtle: #f0f9ff;
+  --ss-color-info-border: #bae6fd;
+  --ss-color-accent: #0f766e;
+  --ss-color-accent-foreground: #ffffff;
+  --ss-color-accent-text: #0f766e;
+  --ss-color-neutral-strong: #e5e7eb;
+  --ss-color-overlay: rgba(17, 24, 39, 0.12);
+  --ss-color-surface-translucent: rgba(255, 255, 255, 0.9);
+  --ss-color-scrim: #111827;
+  --ss-color-scrim-opacity: 0.12;
 }

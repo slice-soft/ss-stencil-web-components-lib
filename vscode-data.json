@@ -2306,7 +2306,7 @@
       "name": "ss-footer",
       "description": {
         "kind": "markdown",
-        "value": "The end of a page: the brand with a line about it, columns of links\n(`ss-footer-group`), and a bottom line for the copyright and credits.\n\nThe columns wrap as the page narrows and stack on a phone, each at least\n`layout.footer.group-min-width` wide. The content runs as wide as\n`layout.container.max-width`, centered, like the header.\n\nRendered as a `<footer>`, the page's `contentinfo` landmark when it is not\ninside an article, aside, main, nav or section."
+        "value": "The end of a page: the brand with a line about it, columns of links\n(`ss-footer-group`), and a bottom line for the copyright and credits.\n\nThe columns wrap as the page narrows and stack on a phone, each at least\n`layout.footer.group-min-width` wide. The content runs as wide as\n`layout.container.max-width`, centered, like the header; with\n`width=\"full\"` it runs edge to edge, keeping the side padding.\n\nRendered as a `<footer>`, the page's `contentinfo` landmark when it is not\ninside an article, aside, main, nav or section."
       },
       "attributes": [
         {
@@ -2316,6 +2316,18 @@
         {
           "name": "inline-styles",
           "description": "Inline CSS styles applied to the footer element."
+        },
+        {
+          "name": "width",
+          "description": "How wide the content runs: centered at the container width, or `full`, edge to edge with the side padding.",
+          "values": [
+            {
+              "name": "contained"
+            },
+            {
+              "name": "full"
+            }
+          ]
         },
         {
           "name": "x-id",
@@ -2340,7 +2352,7 @@
       "name": "ss-header",
       "description": {
         "kind": "markdown",
-        "value": "A site's header: the brand, the navigation and a few actions (a language\nswitch, a theme toggle, a call to action), in one bar.\n\nBelow `collapse-at` the navigation moves into an `ss-drawer` opened by a\nmenu button, so the section links stay reachable on a phone; the drawer\ntraps focus and hands it back to the button when it closes. A link followed\nin the drawer closes it. An `ss-nav` in the default slot is turned vertical\nwhile it is in the drawer.\n\n`sticky` keeps the bar at the top while the page scrolls; `solid=\"scroll\"`\nleaves it transparent over the top of the page and draws its blurred surface\nonce the page has scrolled. The blur is drawn on a layer under the bar, never\non the bar itself, which would then become the containing block of the\ndrawer."
+        "value": "A site's header: the brand, the navigation and a few actions (a language\nswitch, a theme toggle, a call to action), in one bar.\n\nBelow `collapse-at` the navigation moves into an `ss-drawer` opened by a\nmenu button, so the section links stay reachable on a phone; the drawer\ntraps focus and hands it back to the button when it closes. A link followed\nin the drawer closes it. An `ss-nav` in the default slot is turned vertical\nwhile it is in the drawer.\n\n`sticky` keeps the bar at the top while the page scrolls; `solid=\"scroll\"`\nleaves it transparent over the top of the page and draws its blurred surface\nonce the page has scrolled. While transparent, the bar and the nav items in\nit take the `header.transparent-*` colors, made for a header over a dark\nhero; the menu drawer keeps the nav items' own. The blur is drawn on a layer under the bar, never\non the bar itself, which would then become the containing block of the\ndrawer."
       },
       "attributes": [
         {
@@ -2378,6 +2390,18 @@
         {
           "name": "sticky",
           "description": "Keeps the bar at the top of the viewport while the page scrolls."
+        },
+        {
+          "name": "width",
+          "description": "How wide the bar's content runs: centered at the container width, or `full`, edge to edge with the side padding.",
+          "values": [
+            {
+              "name": "contained"
+            },
+            {
+              "name": "full"
+            }
+          ]
         },
         {
           "name": "x-id",
@@ -2878,6 +2902,35 @@
         {
           "name": "x-id",
           "description": "Id applied to the rendered label element."
+        }
+      ]
+    },
+    {
+      "name": "ss-language-switcher",
+      "description": {
+        "kind": "markdown",
+        "value": "Links to the same page in other languages, as a small segmented control.\n\nSwitching language is navigation, so every language is a real link: an\n`<a>` with its `href`, `hreflang` and `lang` (so a screen reader reads each\nlabel in its own language), and `aria-current=\"true\"` on the language the\npage is in. The links sit in a list inside a `<nav>` named by\n`accessibility-label`.\n\nThe languages are data, `languages`: a property (an array) or an attribute\n(a JSON array) of `{ code, label, href }`. The component draws the links\nitself, so they carry its look; slotted links could not be styled. With no\nvalid language it renders nothing, so no empty landmark is announced."
+      },
+      "attributes": [
+        {
+          "name": "accessibility-label",
+          "description": "Accessible name of the navigation."
+        },
+        {
+          "name": "current",
+          "description": "Code of the language the page is in."
+        },
+        {
+          "name": "inline-styles",
+          "description": "Inline CSS styles applied to the nav element."
+        },
+        {
+          "name": "languages",
+          "description": "The languages, `{ code, label, href }` each: an array, or a JSON array as an attribute."
+        },
+        {
+          "name": "x-id",
+          "description": "Id applied to the nav element."
         }
       ]
     },
