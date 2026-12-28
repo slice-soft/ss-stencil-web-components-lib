@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.12](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.11...ss-stencil-web-components-lib-v0.8.12) (2026-12-28)
+
+
+### Features
+
+* align with ss-design-system 3.1 — transparent header, language switcher, full-width layout ([#156](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/156)) ([94d3b71](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/94d3b71b26a1f0b1d8f1487d93a012068a0b30e2))
+
 ## [0.8.11](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.10...ss-stencil-web-components-lib-v0.8.11) (2026-12-08)
 
 
