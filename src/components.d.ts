@@ -39,6 +39,7 @@ import { HeaderSolid } from "./components/organisms/ss-header/ss-header";
 import { IconSize } from "./components/atoms/ss-icon/ss-icon";
 import { SsInputType } from "./components/atoms/ss-input/ss-input";
 import { KbdSize } from "./components/atoms/ss-kbd/ss-kbd";
+import { Language } from "./utils/languages";
 import { LinkColor, LinkSize as LinkSize1, LinkTarget as LinkTarget1, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
 import { MarqueeDirection } from "./components/molecules/ss-marquee/ss-marquee";
 import { SsModalOpenChangeEvent } from "./components/organisms/ss-modal/ss-modal";
@@ -108,6 +109,7 @@ export { HeaderSolid } from "./components/organisms/ss-header/ss-header";
 export { IconSize } from "./components/atoms/ss-icon/ss-icon";
 export { SsInputType } from "./components/atoms/ss-input/ss-input";
 export { KbdSize } from "./components/atoms/ss-kbd/ss-kbd";
+export { Language } from "./utils/languages";
 export { LinkColor, LinkSize as LinkSize1, LinkTarget as LinkTarget1, LinkUnderline, SsLinkClickEvent } from "./components/atoms/ss-link/ss-link";
 export { MarqueeDirection } from "./components/molecules/ss-marquee/ss-marquee";
 export { SsModalOpenChangeEvent } from "./components/organisms/ss-modal/ss-modal";
@@ -2153,6 +2155,41 @@ export namespace Components {
         "size": Size;
         /**
           * Id applied to the rendered label element.
+         */
+        "xId"?: string;
+    }
+    /**
+     * Links to the same page in other languages, as a small segmented control.
+     * Switching language is navigation, so every language is a real link: an
+     * `<a>` with its `href`, `hreflang` and `lang` (so a screen reader reads each
+     * label in its own language), and `aria-current="true"` on the language the
+     * page is in. The links sit in a list inside a `<nav>` named by
+     * `accessibility-label`.
+     * The languages are data, `languages`: a property (an array) or an attribute
+     * (a JSON array) of `{ code, label, href }`. The component draws the links
+     * itself, so they carry its look; slotted links could not be styled.
+     */
+    interface SsLanguageSwitcher {
+        /**
+          * Accessible name of the navigation.
+          * @default 'Language'
+         */
+        "accessibilityLabel": string;
+        /**
+          * Code of the language the page is in.
+         */
+        "current"?: string;
+        /**
+          * Inline CSS styles applied to the nav element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * The languages, `{ code, label, href }` each: an array, or a JSON array as an attribute.
+          * @default []
+         */
+        "languages": Language[] | string;
+        /**
+          * Id applied to the nav element.
          */
         "xId"?: string;
     }
@@ -4912,6 +4949,23 @@ declare global {
         prototype: HTMLSsLabelElement;
         new (): HTMLSsLabelElement;
     };
+    /**
+     * Links to the same page in other languages, as a small segmented control.
+     * Switching language is navigation, so every language is a real link: an
+     * `<a>` with its `href`, `hreflang` and `lang` (so a screen reader reads each
+     * label in its own language), and `aria-current="true"` on the language the
+     * page is in. The links sit in a list inside a `<nav>` named by
+     * `accessibility-label`.
+     * The languages are data, `languages`: a property (an array) or an attribute
+     * (a JSON array) of `{ code, label, href }`. The component draws the links
+     * itself, so they carry its look; slotted links could not be styled.
+     */
+    interface HTMLSsLanguageSwitcherElement extends Components.SsLanguageSwitcher, HTMLStencilElement {
+    }
+    var HTMLSsLanguageSwitcherElement: {
+        prototype: HTMLSsLanguageSwitcherElement;
+        new (): HTMLSsLanguageSwitcherElement;
+    };
     interface HTMLSsLinkElementEventMap {
         "ssClick": SsLinkClickEvent;
     }
@@ -5720,6 +5774,7 @@ declare global {
         "ss-input-group": HTMLSsInputGroupElement;
         "ss-kbd": HTMLSsKbdElement;
         "ss-label": HTMLSsLabelElement;
+        "ss-language-switcher": HTMLSsLanguageSwitcherElement;
         "ss-link": HTMLSsLinkElement;
         "ss-marquee": HTMLSsMarqueeElement;
         "ss-modal": HTMLSsModalElement;
@@ -7894,6 +7949,41 @@ declare namespace LocalJSX {
         "size"?: Size;
         /**
           * Id applied to the rendered label element.
+         */
+        "xId"?: string;
+    }
+    /**
+     * Links to the same page in other languages, as a small segmented control.
+     * Switching language is navigation, so every language is a real link: an
+     * `<a>` with its `href`, `hreflang` and `lang` (so a screen reader reads each
+     * label in its own language), and `aria-current="true"` on the language the
+     * page is in. The links sit in a list inside a `<nav>` named by
+     * `accessibility-label`.
+     * The languages are data, `languages`: a property (an array) or an attribute
+     * (a JSON array) of `{ code, label, href }`. The component draws the links
+     * itself, so they carry its look; slotted links could not be styled.
+     */
+    interface SsLanguageSwitcher {
+        /**
+          * Accessible name of the navigation.
+          * @default 'Language'
+         */
+        "accessibilityLabel"?: string;
+        /**
+          * Code of the language the page is in.
+         */
+        "current"?: string;
+        /**
+          * Inline CSS styles applied to the nav element.
+         */
+        "inlineStyles"?: InlineStyles;
+        /**
+          * The languages, `{ code, label, href }` each: an array, or a JSON array as an attribute.
+          * @default []
+         */
+        "languages"?: Language[] | string;
+        /**
+          * Id applied to the nav element.
          */
         "xId"?: string;
     }
@@ -10425,6 +10515,13 @@ declare namespace LocalJSX {
         "disabled": boolean;
         "inlineStyles": InlineStyles;
     }
+    interface SsLanguageSwitcherAttributes {
+        "xId": string;
+        "languages": Language[] | string;
+        "current": string;
+        "accessibilityLabel": string;
+        "inlineStyles": InlineStyles;
+    }
     interface SsLinkAttributes {
         "xId": string;
         "href": string;
@@ -10861,6 +10958,7 @@ declare namespace LocalJSX {
         "ss-input-group": Omit<SsInputGroup, keyof SsInputGroupAttributes> & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes]?: SsInputGroup[K] } & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes as `attr:${K}`]?: SsInputGroupAttributes[K] } & { [K in keyof SsInputGroup & keyof SsInputGroupAttributes as `prop:${K}`]?: SsInputGroup[K] };
         "ss-kbd": Omit<SsKbd, keyof SsKbdAttributes> & { [K in keyof SsKbd & keyof SsKbdAttributes]?: SsKbd[K] } & { [K in keyof SsKbd & keyof SsKbdAttributes as `attr:${K}`]?: SsKbdAttributes[K] } & { [K in keyof SsKbd & keyof SsKbdAttributes as `prop:${K}`]?: SsKbd[K] };
         "ss-label": Omit<SsLabel, keyof SsLabelAttributes> & { [K in keyof SsLabel & keyof SsLabelAttributes]?: SsLabel[K] } & { [K in keyof SsLabel & keyof SsLabelAttributes as `attr:${K}`]?: SsLabelAttributes[K] } & { [K in keyof SsLabel & keyof SsLabelAttributes as `prop:${K}`]?: SsLabel[K] };
+        "ss-language-switcher": Omit<SsLanguageSwitcher, keyof SsLanguageSwitcherAttributes> & { [K in keyof SsLanguageSwitcher & keyof SsLanguageSwitcherAttributes]?: SsLanguageSwitcher[K] } & { [K in keyof SsLanguageSwitcher & keyof SsLanguageSwitcherAttributes as `attr:${K}`]?: SsLanguageSwitcherAttributes[K] } & { [K in keyof SsLanguageSwitcher & keyof SsLanguageSwitcherAttributes as `prop:${K}`]?: SsLanguageSwitcher[K] };
         "ss-link": Omit<SsLink, keyof SsLinkAttributes> & { [K in keyof SsLink & keyof SsLinkAttributes]?: SsLink[K] } & { [K in keyof SsLink & keyof SsLinkAttributes as `attr:${K}`]?: SsLinkAttributes[K] } & { [K in keyof SsLink & keyof SsLinkAttributes as `prop:${K}`]?: SsLink[K] };
         "ss-marquee": Omit<SsMarquee, keyof SsMarqueeAttributes> & { [K in keyof SsMarquee & keyof SsMarqueeAttributes]?: SsMarquee[K] } & { [K in keyof SsMarquee & keyof SsMarqueeAttributes as `attr:${K}`]?: SsMarqueeAttributes[K] } & { [K in keyof SsMarquee & keyof SsMarqueeAttributes as `prop:${K}`]?: SsMarquee[K] };
         "ss-modal": Omit<SsModal, keyof SsModalAttributes> & { [K in keyof SsModal & keyof SsModalAttributes]?: SsModal[K] } & { [K in keyof SsModal & keyof SsModalAttributes as `attr:${K}`]?: SsModalAttributes[K] } & { [K in keyof SsModal & keyof SsModalAttributes as `prop:${K}`]?: SsModal[K] };
@@ -11226,6 +11324,18 @@ declare module "@stencil/core" {
              */
             "ss-kbd": LocalJSX.IntrinsicElements["ss-kbd"] & JSXBase.HTMLAttributes<HTMLSsKbdElement>;
             "ss-label": LocalJSX.IntrinsicElements["ss-label"] & JSXBase.HTMLAttributes<HTMLSsLabelElement>;
+            /**
+             * Links to the same page in other languages, as a small segmented control.
+             * Switching language is navigation, so every language is a real link: an
+             * `<a>` with its `href`, `hreflang` and `lang` (so a screen reader reads each
+             * label in its own language), and `aria-current="true"` on the language the
+             * page is in. The links sit in a list inside a `<nav>` named by
+             * `accessibility-label`.
+             * The languages are data, `languages`: a property (an array) or an attribute
+             * (a JSON array) of `{ code, label, href }`. The component draws the links
+             * itself, so they carry its look; slotted links could not be styled.
+             */
+            "ss-language-switcher": LocalJSX.IntrinsicElements["ss-language-switcher"] & JSXBase.HTMLAttributes<HTMLSsLanguageSwitcherElement>;
             "ss-link": LocalJSX.IntrinsicElements["ss-link"] & JSXBase.HTMLAttributes<HTMLSsLinkElement>;
             /**
              * A strip of items that runs sideways in a loop, such as a row of names and
