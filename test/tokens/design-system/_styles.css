@@ -40,12 +40,16 @@
   --ss-field-size-xl-radius: var(--ss-control-size-xl-radius);
   --ss-field-size-2xl-radius: var(--ss-control-size-2xl-radius);
   --ss-field-size-3xl-radius: var(--ss-control-size-3xl-radius);
+  --ss-material-item-current-background: var(--ss-color-muted);
+  --ss-material-item-hover-background: var(--ss-color-muted);
   --ss-material-surface: var(--ss-color-card);
   --ss-material-border-color: var(--ss-color-border);
 }
 
 [data-style="base"] [data-theme]:not([data-style]) {
   --ss-material-backdrop-filter: none;
+  --ss-material-item-current-background: var(--ss-color-muted);
+  --ss-material-item-hover-background: var(--ss-color-muted);
   --ss-material-surface: var(--ss-color-card);
   --ss-material-border-color: var(--ss-color-border);
 }
@@ -159,6 +163,8 @@
   --ss-elevation-card: 0 8px 32px 0 rgb(0 0 0 / calc(var(--ss-style-glass-shadow) * 1));
   --ss-material-backdrop-filter: blur(var(--ss-style-glass-blur)) saturate(var(--ss-style-glass-saturation));
   --ss-style-glass-radius: var(--ss-radius-xl); /** Corner radius of surfaces; menus take ×0.75. */
+  --ss-material-item-current-background: color-mix(in srgb, var(--ss-color-foreground) 8%, transparent);
+  --ss-material-item-hover-background: color-mix(in srgb, var(--ss-color-foreground) 3%, transparent);
   --ss-material-surface: color-mix(in srgb, var(--ss-color-card) var(--ss-style-glass-opacity), transparent);
   --ss-material-border-color: color-mix(in srgb, var(--ss-color-background) var(--ss-style-glass-rim), transparent);
   --ss-shape-radius-surface: var(--ss-style-glass-radius);
@@ -167,6 +173,8 @@
 
 [data-style="glass"] [data-theme]:not([data-style]) {
   --ss-material-backdrop-filter: blur(var(--ss-style-glass-blur)) saturate(var(--ss-style-glass-saturation));
+  --ss-material-item-current-background: color-mix(in srgb, var(--ss-color-foreground) 8%, transparent);
+  --ss-material-item-hover-background: color-mix(in srgb, var(--ss-color-foreground) 3%, transparent);
   --ss-material-surface: color-mix(in srgb, var(--ss-color-card) var(--ss-style-glass-opacity), transparent);
   --ss-material-border-color: color-mix(in srgb, var(--ss-color-background) var(--ss-style-glass-rim), transparent);
 }

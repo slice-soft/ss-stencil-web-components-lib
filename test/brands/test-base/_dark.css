@@ -47,4 +47,25 @@
   --ss-color-info-foreground: #ffffff;
   --ss-color-info-hover: #075985;
   --ss-color-info-text: #38bdf8;
+  /* Design system 3.1 roles; the scrim as the backdrops drew it before. */
+  --ss-color-primary-subtle: #172036;
+  --ss-color-primary-border: #1e3a8a;
+  --ss-color-success-subtle: #0f2417;
+  --ss-color-success-border: #166534;
+  --ss-color-warning-subtle: #2a1f0d;
+  --ss-color-warning-border: #92400e;
+  --ss-color-error-subtle: #2a1414;
+  --ss-color-error-border: #991b1b;
+  --ss-color-destructive-subtle: #2a1414;
+  --ss-color-destructive-border: #991b1b;
+  --ss-color-info-subtle: #0c1e2c;
+  --ss-color-info-border: #075985;
+  --ss-color-accent: #2dd4bf;
+  --ss-color-accent-foreground: #042f2e;
+  --ss-color-accent-text: #2dd4bf;
+  --ss-color-neutral-strong: #262626;
+  --ss-color-overlay: rgba(0, 0, 0, 0.6);
+  --ss-color-surface-translucent: rgba(23, 23, 23, 0.9);
+  --ss-color-scrim: #f5f5f5;
+  --ss-color-scrim-opacity: 0.12;
 }

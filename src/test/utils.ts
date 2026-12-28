@@ -2,8 +2,8 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { newE2EPage } from '@stencil/core/testing';
 import type { E2EPage, SpecPage } from '@stencil/core/testing';
-import { brandOverrides, designSystemCss } from './tokens';
-import type { TestBrand } from './tokens';
+import { brandOverrides, designSystemBrandCss, designSystemCss } from './tokens';
+import type { AnyBrand } from './tokens';
 
 export function getRoot(page: SpecPage): HTMLElement {
   expect(page.root).toBeDefined();
@@ -187,12 +187,17 @@ const APP_LOAD_TIMEOUT = 80_000;
  * centring transform was itself invalid without tokens, so the harm it did to
  * fixed descendants could not show up.
  */
-export async function useTokens(page: E2EPage, theme: 'light' | 'dark' = 'light', brand: TestBrand = 'test-base'): Promise<void> {
+export async function useTokens(page: E2EPage, theme: 'light' | 'dark' = 'light', brand: AnyBrand = 'test-base'): Promise<void> {
+  // A design-system brand is the design system's whole build for that brand,
+  // in place of test-base: see DESIGN_SYSTEM_BRANDS.
+  const brandCss =
+    typeof brand === 'object'
+      ? [designSystemBrandCss(brand.designSystem, '_variables.css'), designSystemBrandCss(brand.designSystem, '_dark.css')]
+      : [brandOverrides(brand, '_variables.css'), brandOverrides(brand, '_dark.css')];
   const css = [
     await designSystemCss('_variables.css'),
     await designSystemCss('_dark.css'),
-    brandOverrides(brand, '_variables.css'),
-    brandOverrides(brand, '_dark.css'),
+    ...brandCss,
     // Inert until an element sets data-style: see useStyle.
     await designSystemCss('_styles.css'),
     NO_TRANSITIONS,

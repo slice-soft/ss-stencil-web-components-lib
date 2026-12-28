@@ -11,30 +11,49 @@
 // Build the design system first (`npm run build` there), on the commit or
 // release the library should be tested against, and set that version in
 // test/tokens.config.json.
+//
+// The brands the design system ships and the library is checked against
+// (`brands` in test/tokens.config.json) come from the same build:
+// <dist>/brands/<brand>/css/_variables.css and _dark.css, copied to
+// test/tokens/design-system/brands/<brand>/. They are the design system's
+// output, never edited here — the only way a real brand's values reach a test.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import process from 'node:process';
 import { pathToFileURL } from 'node:url';
 
 const FILES = ['_variables.css', '_dark.css', '_styles.css'];
+const BRAND_FILES = ['_variables.css', '_dark.css'];
 
 export const DEFAULT_SOURCE = '../ss-design-system/dist/css';
 
-export function syncTokens({ root = process.cwd(), from = DEFAULT_SOURCE } = {}) {
+function read(path) {
+  if (!existsSync(path)) throw new Error(`${path} does not exist. Run \`npm run build\` in ss-design-system, or pass --from <dist/css>.`);
+  const css = readFileSync(path, 'utf8');
+  if (!css.includes('--ss-')) throw new Error(`${path} is not a design-token stylesheet`);
+  return css;
+}
+
+/** The design-system brands listed in test/tokens.config.json, if any. */
+export function configuredBrands(root = process.cwd()) {
+  const path = join(root, 'test/tokens.config.json');
+  if (!existsSync(path)) return [];
+  return JSON.parse(readFileSync(path, 'utf8')).brands ?? [];
+}
+
+export function syncTokens({ root = process.cwd(), from = DEFAULT_SOURCE, brands = configuredBrands(root) } = {}) {
   const source = resolve(root, from);
-  // Read everything before writing anything: a failure leaves the copy as it was.
-  const sheets = FILES.map(file => {
-    const path = join(source, file);
-    if (!existsSync(path)) throw new Error(`${path} does not exist. Run \`npm run build\` in ss-design-system, or pass --from <dist/css>.`);
-    const css = readFileSync(path, 'utf8');
-    if (!css.includes('--ss-')) throw new Error(`${path} is not a design-token stylesheet`);
-    return [file, css, path];
-  });
   const target = join(root, 'test/tokens/design-system');
-  mkdirSync(target, { recursive: true });
-  for (const [file, css, path] of sheets) {
-    writeFileSync(join(target, file), css);
-    console.log(`${file} ← ${path}`);
+  // Read everything before writing anything: a failure leaves the copy as it was.
+  const sheets = FILES.map(file => [join(target, file), join(source, file)]);
+  for (const brand of brands) {
+    for (const file of BRAND_FILES) sheets.push([join(target, 'brands', brand, file), join(source, '..', 'brands', brand, 'css', file)]);
+  }
+  const contents = sheets.map(([to, path]) => [to, read(path), path]);
+  for (const [to, css, path] of contents) {
+    mkdirSync(join(to, '..'), { recursive: true });
+    writeFileSync(to, css);
+    console.log(`${to.slice(target.length + 1)} ← ${path}`);
   }
 }
 

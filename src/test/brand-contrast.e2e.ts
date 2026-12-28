@@ -1,13 +1,13 @@
 import { newTestPage, useTokens } from './utils';
 import { contrast } from './contrast';
-import { TEST_BRANDS } from './tokens';
+import { ALL_BRANDS, brandName } from './tokens';
 
 const VARIANTS = ['default', 'primary', 'secondary', 'tertiary', 'quaternary', 'success', 'warning', 'info', 'error', 'destructive'];
 
-describe('solid buttons are legible in every test brand', () => {
-  for (const brand of TEST_BRANDS) {
+describe('solid buttons are legible in every test and design-system brand', () => {
+  for (const brand of ALL_BRANDS) {
     for (const theme of ['light', 'dark'] as const) {
-      it(`${brand} / ${theme}`, async () => {
+      it(`${brandName(brand)} / ${theme}`, async () => {
         const page = await newTestPage();
         await page.setContent(VARIANTS.map(v => `<ss-button color="${v}" label="${v}"></ss-button>`).join(''));
         await useTokens(page, theme, brand);
@@ -25,10 +25,10 @@ describe('solid buttons are legible in every test brand', () => {
   }
 });
 
-describe('outline and ghost buttons are legible on the page in every test brand', () => {
-  for (const brand of TEST_BRANDS) {
+describe('outline and ghost buttons are legible on the page in every test and design-system brand', () => {
+  for (const brand of ALL_BRANDS) {
     for (const theme of ['light', 'dark'] as const) {
-      it(`${brand} / ${theme}`, async () => {
+      it(`${brandName(brand)} / ${theme}`, async () => {
         const page = await newTestPage();
         await page.setContent(VARIANTS.flatMap(v => ['outline', 'ghost'].map(s => `<ss-button color="${v}" appearance="${s}" label="${v}"></ss-button>`)).join(''));
         await useTokens(page, theme, brand);
@@ -50,10 +50,10 @@ describe('outline and ghost buttons are legible on the page in every test brand'
 
 // A soft button draws its text on a tint of its own color, over the page.
 // The tint is translucent, so it is measured as a pixel over the page color.
-describe('soft buttons and the contrast color are legible in every test brand', () => {
-  for (const brand of TEST_BRANDS) {
+describe('soft buttons and the contrast color are legible in every test and design-system brand', () => {
+  for (const brand of ALL_BRANDS) {
     for (const theme of ['light', 'dark'] as const) {
-      it(`${brand} / ${theme}`, async () => {
+      it(`${brandName(brand)} / ${theme}`, async () => {
         const page = await newTestPage();
         const soft = [...VARIANTS, 'contrast'].map(v => `<ss-button color="${v}" appearance="soft" label="${v}"></ss-button>`);
         await page.setContent(soft.join('') + '<ss-button color="contrast" label="contrast solid"></ss-button>');
@@ -86,10 +86,10 @@ describe('soft buttons and the contrast color are legible in every test brand', 
 
 // The subtle and outline badges sit on cards as often as on the page. Their
 // text was the accent, a fill color: gray-100 on white for the neutrals.
-describe('subtle and outline badges are legible on a card in every test brand', () => {
-  for (const brand of TEST_BRANDS) {
+describe('subtle and outline badges are legible on a card in every test and design-system brand', () => {
+  for (const brand of ALL_BRANDS) {
     for (const theme of ['light', 'dark'] as const) {
-      it(`${brand} / ${theme}`, async () => {
+      it(`${brandName(brand)} / ${theme}`, async () => {
         const page = await newTestPage();
         const badges = VARIANTS.flatMap(v => ['subtle', 'outline'].map(a => `<ss-badge color="${v}" appearance="${a}" label="${v}"></ss-badge>`)).join('');
         await page.setContent(`<div style="background: var(--ss-color-card)">${badges}</div>`);

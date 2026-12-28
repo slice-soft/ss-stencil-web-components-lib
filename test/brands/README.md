@@ -3,6 +3,13 @@
 Brands the library is tested and demonstrated with. **None is a real brand,
 none is a client.** Client brands are generated outside both repositories.
 
+Brands the design system itself ships (`brands` in `test/tokens.config.json`,
+today `abeki`) are not test brands and never live here. `npm run tokens:sync`
+copies their build output into `test/tokens/design-system/brands/<brand>/`
+with the rest of the design-system copy, and `brand-contrast.e2e.ts` runs its
+checks in them as well (`useTokens(page, theme, { designSystem: 'abeki' })`),
+in place of test-base. Nothing else loads them.
+
 Load order, in tests (`useTokens`) and in the local playground:
 
 1. `test/tokens/design-system/` — ss-design-system at the release named in

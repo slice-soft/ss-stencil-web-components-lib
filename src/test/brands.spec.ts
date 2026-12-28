@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
-import { brandOverrides, designSystemCss, TEST_BRANDS } from './tokens';
+import { brandOverrides, DESIGN_SYSTEM_BRANDS, designSystemBrandCss, designSystemCss, TEST_BRANDS } from './tokens';
 
 const declared = (css: string) => [...css.matchAll(/(--ss-[\w-]+)\s*:/g)].map(m => m[1]);
 // Brand-level: semantic colors, brand and division. --ss-color-keywords-* is a
@@ -46,6 +46,26 @@ describe('test brands', () => {
         const names = declared(ownFile(brand, file));
         expect(names.filter(name => components.some(prefix => name.startsWith(prefix)))).toEqual([]);
         expect(names.filter(name => !/^--ss-(color|brand|division|shape|control)-/.test(name))).toEqual([]);
+      }
+    });
+  }
+
+  it('design-system brands come only from the synced copy, never from test/brands', () => {
+    const own = readdirSync(join(process.cwd(), 'test/brands'), { withFileTypes: true })
+      .filter(e => e.isDirectory())
+      .map(e => e.name);
+    expect(own.filter(name => DESIGN_SYSTEM_BRANDS.includes(name))).toEqual([]);
+    const synced = readdirSync(join(process.cwd(), 'test/tokens/design-system/brands'));
+    expect(synced.sort()).toEqual([...DESIGN_SYSTEM_BRANDS].sort());
+  });
+
+  for (const brand of DESIGN_SYSTEM_BRANDS) {
+    it(`design-system brand ${brand} declares only variables the pinned design system declares`, async () => {
+      for (const file of ['_variables.css', '_dark.css'] as const) {
+        const known = new Set(declared(await designSystemCss(file)));
+        const names = declared(designSystemBrandCss(brand, file));
+        expect(names.length).toBeGreaterThan(0);
+        expect(names.filter(name => !known.has(name))).toEqual([]);
       }
     });
   }
