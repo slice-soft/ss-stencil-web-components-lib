@@ -3255,6 +3255,14 @@
           ]
         },
         {
+          "name": "rel",
+          "description": "Link relationship; defaults to noopener noreferrer when target is _blank. Only applies with `href`."
+        },
+        {
+          "name": "target",
+          "description": "Where the link opens, e.g. `_blank`. Only applies with `href`."
+        },
+        {
           "name": "value",
           "description": "Value that identifies the item to `ss-nav`. Defaults to the href."
         }

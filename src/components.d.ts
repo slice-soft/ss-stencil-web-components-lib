@@ -2443,6 +2443,14 @@ export namespace Components {
          */
         "orientation": Orientation;
         /**
+          * Link relationship; defaults to noopener noreferrer when target is _blank. Only applies with `href`.
+         */
+        "rel"?: string;
+        /**
+          * Where the link opens, e.g. `_blank`. Only applies with `href`.
+         */
+        "target"?: string;
+        /**
           * Value that identifies the item to `ss-nav`. Defaults to the href.
          */
         "value"?: string;
@@ -8263,6 +8271,14 @@ declare namespace LocalJSX {
          */
         "orientation"?: Orientation;
         /**
+          * Link relationship; defaults to noopener noreferrer when target is _blank. Only applies with `href`.
+         */
+        "rel"?: string;
+        /**
+          * Where the link opens, e.g. `_blank`. Only applies with `href`.
+         */
+        "target"?: string;
+        /**
           * Value that identifies the item to `ss-nav`. Defaults to the href.
          */
         "value"?: string;
@@ -10596,6 +10612,8 @@ declare namespace LocalJSX {
     }
     interface SsNavItemAttributes {
         "href": string;
+        "target": string;
+        "rel": string;
         "label": string;
         "value": string;
         "disabled": boolean;

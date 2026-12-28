@@ -20,14 +20,16 @@ disabled link.
 
 ## Properties
 
-| Property      | Attribute     | Description                                                        | Type                         | Default        |
-| ------------- | ------------- | ------------------------------------------------------------------ | ---------------------------- | -------------- |
-| `current`     | `current`     | Whether this is the page the reader is on. Set by `ss-nav`.        | `boolean`                    | `false`        |
-| `disabled`    | `disabled`    | Disables the item; it can no longer be followed or reached by Tab. | `boolean`                    | `false`        |
-| `href`        | `href`        | Where the item leads.                                              | `string`                     | `undefined`    |
-| `label`       | `label`       | Item text, used when no slot content is provided.                  | `string`                     | `undefined`    |
-| `orientation` | `orientation` | Direction of the navigation it sits in. Set by `ss-nav`.           | `"horizontal" \| "vertical"` | `'horizontal'` |
-| `value`       | `value`       | Value that identifies the item to `ss-nav`. Defaults to the href.  | `string`                     | `undefined`    |
+| Property      | Attribute     | Description                                                                                         | Type                         | Default        |
+| ------------- | ------------- | --------------------------------------------------------------------------------------------------- | ---------------------------- | -------------- |
+| `current`     | `current`     | Whether this is the page the reader is on. Set by `ss-nav`.                                         | `boolean`                    | `false`        |
+| `disabled`    | `disabled`    | Disables the item; it can no longer be followed or reached by Tab.                                  | `boolean`                    | `false`        |
+| `href`        | `href`        | Where the item leads.                                                                               | `string`                     | `undefined`    |
+| `label`       | `label`       | Item text, used when no slot content is provided.                                                   | `string`                     | `undefined`    |
+| `orientation` | `orientation` | Direction of the navigation it sits in. Set by `ss-nav`.                                            | `"horizontal" \| "vertical"` | `'horizontal'` |
+| `rel`         | `rel`         | Link relationship; defaults to noopener noreferrer when target is _blank. Only applies with `href`. | `string`                     | `undefined`    |
+| `target`      | `target`      | Where the link opens, e.g. `_blank`. Only applies with `href`.                                      | `string`                     | `undefined`    |
+| `value`       | `value`       | Value that identifies the item to `ss-nav`. Defaults to the href.                                   | `string`                     | `undefined`    |
 
 
 ## Slots
