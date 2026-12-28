@@ -26,4 +26,9 @@ describe('ss-footer', () => {
     expect(empty(shadow, 'brand')).toBe(false);
     expect(empty(shadow, 'bottom')).toBe(false);
   });
+
+  it('is contained by default, and full with width="full"', async () => {
+    expect((await footer(`<ss-footer></ss-footer>`)).querySelector('.ss-footer__inner').classList.contains('ss-footer__inner--full')).toBe(false);
+    expect((await footer(`<ss-footer width="full"></ss-footer>`)).querySelector('.ss-footer__inner').classList.contains('ss-footer__inner--full')).toBe(true);
+  });
 });

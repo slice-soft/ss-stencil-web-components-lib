@@ -10,10 +10,10 @@ const FOOTER = `
     <small slot="bottom">&copy; 2026 SliceSoft</small>
   </ss-footer>`;
 
-async function setup(width: number): Promise<E2EPage> {
+async function setup(width: number, content = FOOTER): Promise<E2EPage> {
   const page = await newTestPage();
   await page.setViewport({ width, height: 900 });
-  await page.setContent(FOOTER);
+  await page.setContent(content);
   await useTokens(page);
   await page.waitForChanges();
   return page;
@@ -58,5 +58,43 @@ describe('ss-footer', () => {
     const page = await setup(320);
     const overflow = await page.evaluate(`document.documentElement.scrollWidth > document.documentElement.clientWidth`);
     expect(overflow).toBe(false);
+  });
+
+  describe('width', () => {
+    // The inner box against its host, and the token it should stop at.
+    const measure = (page: E2EPage) =>
+      page.evaluate(`(() => {
+        const host = document.querySelector('ss-footer');
+        const inner = host.shadowRoot.querySelector('.ss-footer__inner');
+        const probe = document.createElement('div');
+        probe.style.width = 'var(--ss-footer-max-width)';
+        probe.style.paddingLeft = 'var(--ss-footer-padding-x)';
+        document.body.append(probe);
+        const token = getComputedStyle(probe);
+        const result = {
+          host: Math.round(host.getBoundingClientRect().width),
+          inner: Math.round(inner.getBoundingClientRect().width),
+          padding: getComputedStyle(inner).paddingLeft,
+          maxWidth: Math.round(parseFloat(token.width)),
+          paddingToken: token.paddingLeft,
+        };
+        probe.remove();
+        return result;
+      })()`) as Promise<{ host: number; inner: number; padding: string; maxWidth: number; paddingToken: string }>;
+
+    it('centers the content at the container max width by default', async () => {
+      const page = await setup(2400);
+      const box = await measure(page);
+      expect(box.maxWidth).toBeLessThan(box.host);
+      expect(box.inner).toBe(box.maxWidth);
+      expect(box.padding).toBe(box.paddingToken);
+    });
+
+    it('runs edge to edge with width="full", keeping the side padding', async () => {
+      const page = await setup(2400, FOOTER.replace('<ss-footer>', '<ss-footer width="full">'));
+      const box = await measure(page);
+      expect(box.inner).toBe(box.host);
+      expect(box.padding).toBe(box.paddingToken);
+    });
   });
 });

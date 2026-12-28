@@ -66,6 +66,10 @@
   padding-inline: c.t(header, padding-x);
 }
 
+.ss-header__inner--full {
+  max-inline-size: none;
+}
+
 .ss-header__brand {
   display: flex;
   align-items: center;

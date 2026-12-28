@@ -1,5 +1,6 @@
 import { Component, Element, h, Prop, State, Watch } from '@stencil/core';
 import type { SsDrawerOpenChangeEvent } from '../ss-drawer/ss-drawer';
+import type { BarWidth } from '../../../types/width';
 import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
 
 export type HeaderSolid = 'always' | 'scroll';
@@ -44,6 +45,8 @@ export class SsHeader {
   @Prop({ reflect: true }) sticky: boolean = false;
   /** When the bar draws its surface: always, or only once the page has scrolled. */
   @Prop() solid: HeaderSolid = 'always';
+  /** How wide the bar's content runs: centered at the container width, or `full`, edge to edge with the side padding. */
+  @Prop() width: BarWidth = 'contained';
   /** Width below which the navigation moves into a drawer; defaults to the `header.collapse-at` token. */
   @Prop() collapseAt?: string;
   /** Accessible name of the menu button and of the drawer. */
@@ -173,7 +176,7 @@ export class SsHeader {
         style={resolveInlineStyles(this.inlineStyles)}
         aria-label={this.accessibilityLabel}
       >
-        <div class={`${b}__inner`}>
+        <div class={{ [`${b}__inner`]: true, [`${b}__inner--full`]: this.width === 'full' }}>
           <div class={`${b}__brand`}>
             <slot name="brand" />
           </div>

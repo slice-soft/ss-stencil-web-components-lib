@@ -12,18 +12,20 @@ The end of a page: the brand with a line about it, columns of links
 
 The columns wrap as the page narrows and stack on a phone, each at least
 `layout.footer.group-min-width` wide. The content runs as wide as
-`layout.container.max-width`, centered, like the header.
+`layout.container.max-width`, centered, like the header; with
+`width="full"` it runs edge to edge, keeping the side padding.
 
 Rendered as a `<footer>`, the page's `contentinfo` landmark when it is not
 inside an article, aside, main, nav or section.
 
 ## Properties
 
-| Property             | Attribute             | Description                                                        | Type     | Default     |
-| -------------------- | --------------------- | ------------------------------------------------------------------ | -------- | ----------- |
-| `accessibilityLabel` | `accessibility-label` | Accessible name for the landmark, when the page has more than one. | `string` | `undefined` |
-| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the footer element.                   | `string` | `undefined` |
-| `xId`                | `x-id`                | Id applied to the footer element.                                  | `string` | `undefined` |
+| Property             | Attribute             | Description                                                                                                | Type                    | Default       |
+| -------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------- | ------------- |
+| `accessibilityLabel` | `accessibility-label` | Accessible name for the landmark, when the page has more than one.                                         | `string`                | `undefined`   |
+| `inlineStyles`       | `inline-styles`       | Inline CSS styles applied to the footer element.                                                           | `string`                | `undefined`   |
+| `width`              | `width`               | How wide the content runs: centered at the container width, or `full`, edge to edge with the side padding. | `"contained" \| "full"` | `'contained'` |
+| `xId`                | `x-id`                | Id applied to the footer element.                                                                          | `string`                | `undefined`   |
 
 
 ## Slots

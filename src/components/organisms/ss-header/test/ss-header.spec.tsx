@@ -31,4 +31,9 @@ describe('ss-header', () => {
     expect(shadow.querySelector('.ss-header__menu-button')).toBeNull();
     expect(shadow.querySelector('ss-drawer')).toBeNull();
   });
+
+  it('is contained by default, and full with width="full"', async () => {
+    expect((await header(`<ss-header></ss-header>`)).querySelector('.ss-header__inner').classList.contains('ss-header__inner--full')).toBe(false);
+    expect((await header(`<ss-header width="full"></ss-header>`)).querySelector('.ss-header__inner').classList.contains('ss-header__inner--full')).toBe(true);
+  });
 });

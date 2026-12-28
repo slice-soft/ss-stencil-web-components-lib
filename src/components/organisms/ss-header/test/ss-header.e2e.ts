@@ -205,4 +205,42 @@ describe('ss-header', () => {
       expect(await item(page, '#features')).toBe(await token(page, '--ss-nav-item-foreground'));
     });
   });
+
+  describe('width', () => {
+    // The inner box against its host, and the token it should stop at.
+    const measure = (page: E2EPage) =>
+      page.evaluate(`(() => {
+        const host = document.querySelector('ss-header');
+        const inner = host.shadowRoot.querySelector('.ss-header__inner');
+        const probe = document.createElement('div');
+        probe.style.width = 'var(--ss-header-max-width)';
+        probe.style.paddingLeft = 'var(--ss-header-padding-x)';
+        document.body.append(probe);
+        const token = getComputedStyle(probe);
+        const result = {
+          host: Math.round(host.getBoundingClientRect().width),
+          inner: Math.round(inner.getBoundingClientRect().width),
+          padding: getComputedStyle(inner).paddingLeft,
+          maxWidth: Math.round(parseFloat(token.width)),
+          paddingToken: token.paddingLeft,
+        };
+        probe.remove();
+        return result;
+      })()`) as Promise<{ host: number; inner: number; padding: string; maxWidth: number; paddingToken: string }>;
+
+    it('centers the content at the container max width by default', async () => {
+      const page = await setup(2400);
+      const box = await measure(page);
+      expect(box.maxWidth).toBeLessThan(box.host);
+      expect(box.inner).toBe(box.maxWidth);
+      expect(box.padding).toBe(box.paddingToken);
+    });
+
+    it('runs edge to edge with width="full", keeping the side padding', async () => {
+      const page = await setup(2400, HEADER.replace('<ss-header sticky', '<ss-header width="full" sticky'));
+      const box = await measure(page);
+      expect(box.inner).toBe(box.host);
+      expect(box.padding).toBe(box.paddingToken);
+    });
+  });
 });

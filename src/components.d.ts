@@ -35,6 +35,7 @@ import { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-st
 import { FieldOrientation } from "./components/molecules/ss-field/ss-field";
 import { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-file-drop";
 import { FileStatus, SsFileItemRemoveEvent } from "./components/molecules/ss-file-item/ss-file-item";
+import { BarWidth } from "./types/width";
 import { HeaderSolid } from "./components/organisms/ss-header/ss-header";
 import { IconSize } from "./components/atoms/ss-icon/ss-icon";
 import { SsInputType } from "./components/atoms/ss-input/ss-input";
@@ -105,6 +106,7 @@ export { EmptyStateSize, HeadingLevel } from "./components/molecules/ss-empty-st
 export { FieldOrientation } from "./components/molecules/ss-field/ss-field";
 export { SsFilesSelectedEvent } from "./components/molecules/ss-file-drop/ss-file-drop";
 export { FileStatus, SsFileItemRemoveEvent } from "./components/molecules/ss-file-item/ss-file-item";
+export { BarWidth } from "./types/width";
 export { HeaderSolid } from "./components/organisms/ss-header/ss-header";
 export { IconSize } from "./components/atoms/ss-icon/ss-icon";
 export { SsInputType } from "./components/atoms/ss-input/ss-input";
@@ -1825,7 +1827,8 @@ export namespace Components {
      * (`ss-footer-group`), and a bottom line for the copyright and credits.
      * The columns wrap as the page narrows and stack on a phone, each at least
      * `layout.footer.group-min-width` wide. The content runs as wide as
-     * `layout.container.max-width`, centered, like the header.
+     * `layout.container.max-width`, centered, like the header; with
+     * `width="full"` it runs edge to edge, keeping the side padding.
      * Rendered as a `<footer>`, the page's `contentinfo` landmark when it is not
      * inside an article, aside, main, nav or section.
      */
@@ -1838,6 +1841,11 @@ export namespace Components {
           * Inline CSS styles applied to the footer element.
          */
         "inlineStyles"?: InlineStyles;
+        /**
+          * How wide the content runs: centered at the container width, or `full`, edge to edge with the side padding.
+          * @default 'contained'
+         */
+        "width": BarWidth;
         /**
           * Id applied to the footer element.
          */
@@ -1903,6 +1911,11 @@ export namespace Components {
           * @default false
          */
         "sticky": boolean;
+        /**
+          * How wide the bar's content runs: centered at the container width, or `full`, edge to edge with the side padding.
+          * @default 'contained'
+         */
+        "width": BarWidth;
         /**
           * Id applied to the header element.
          */
@@ -4844,7 +4857,8 @@ declare global {
      * (`ss-footer-group`), and a bottom line for the copyright and credits.
      * The columns wrap as the page narrows and stack on a phone, each at least
      * `layout.footer.group-min-width` wide. The content runs as wide as
-     * `layout.container.max-width`, centered, like the header.
+     * `layout.container.max-width`, centered, like the header; with
+     * `width="full"` it runs edge to edge, keeping the side padding.
      * Rendered as a `<footer>`, the page's `contentinfo` landmark when it is not
      * inside an article, aside, main, nav or section.
      */
@@ -7595,7 +7609,8 @@ declare namespace LocalJSX {
      * (`ss-footer-group`), and a bottom line for the copyright and credits.
      * The columns wrap as the page narrows and stack on a phone, each at least
      * `layout.footer.group-min-width` wide. The content runs as wide as
-     * `layout.container.max-width`, centered, like the header.
+     * `layout.container.max-width`, centered, like the header; with
+     * `width="full"` it runs edge to edge, keeping the side padding.
      * Rendered as a `<footer>`, the page's `contentinfo` landmark when it is not
      * inside an article, aside, main, nav or section.
      */
@@ -7608,6 +7623,11 @@ declare namespace LocalJSX {
           * Inline CSS styles applied to the footer element.
          */
         "inlineStyles"?: InlineStyles;
+        /**
+          * How wide the content runs: centered at the container width, or `full`, edge to edge with the side padding.
+          * @default 'contained'
+         */
+        "width"?: BarWidth;
         /**
           * Id applied to the footer element.
          */
@@ -7673,6 +7693,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "sticky"?: boolean;
+        /**
+          * How wide the bar's content runs: centered at the container width, or `full`, edge to edge with the side padding.
+          * @default 'contained'
+         */
+        "width"?: BarWidth;
         /**
           * Id applied to the header element.
          */
@@ -10440,6 +10465,7 @@ declare namespace LocalJSX {
     interface SsFooterAttributes {
         "xId": string;
         "accessibilityLabel": string;
+        "width": BarWidth;
         "inlineStyles": InlineStyles;
     }
     interface SsFooterGroupAttributes {
@@ -10450,6 +10476,7 @@ declare namespace LocalJSX {
         "accessibilityLabel": string;
         "sticky": boolean;
         "solid": HeaderSolid;
+        "width": BarWidth;
         "collapseAt": string;
         "menuLabel": string;
         "closeLabel": string;
@@ -11274,7 +11301,8 @@ declare module "@stencil/core" {
              * (`ss-footer-group`), and a bottom line for the copyright and credits.
              * The columns wrap as the page narrows and stack on a phone, each at least
              * `layout.footer.group-min-width` wide. The content runs as wide as
-             * `layout.container.max-width`, centered, like the header.
+             * `layout.container.max-width`, centered, like the header; with
+             * `width="full"` it runs edge to edge, keeping the side padding.
              * Rendered as a `<footer>`, the page's `contentinfo` landmark when it is not
              * inside an article, aside, main, nav or section.
              */
