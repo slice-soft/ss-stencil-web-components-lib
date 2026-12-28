@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'fs';
+import { existsSync, readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { brandOverrides, DESIGN_SYSTEM_BRANDS, designSystemBrandCss, designSystemCss, TEST_BRANDS } from './tokens';
 
@@ -55,7 +55,8 @@ describe('test brands', () => {
       .filter(e => e.isDirectory())
       .map(e => e.name);
     expect(own.filter(name => DESIGN_SYSTEM_BRANDS.includes(name))).toEqual([]);
-    const synced = readdirSync(join(process.cwd(), 'test/tokens/design-system/brands'));
+    const dir = join(process.cwd(), 'test/tokens/design-system/brands');
+    const synced = existsSync(dir) ? readdirSync(dir) : [];
     expect(synced.sort()).toEqual([...DESIGN_SYSTEM_BRANDS].sort());
   });
 

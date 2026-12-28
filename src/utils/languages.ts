@@ -11,12 +11,12 @@ export interface Language {
 const isLanguage = (entry: unknown): entry is Language => {
   if (!entry || typeof entry !== 'object') return false;
   const { code, label, href } = entry as Record<string, unknown>;
-  return typeof code === 'string' && code.trim() !== '' && typeof label === 'string' && typeof href === 'string';
+  return typeof code === 'string' && code.trim() !== '' && typeof label === 'string' && typeof href === 'string' && href.trim() !== '';
 };
 
 /**
  * The languages of a switcher, from a property (an array) or an attribute (a
- * JSON array). Entries without a code, a label or an href are dropped, as is
+ * JSON array). Entries without a code, a label or a non-empty href are dropped, as is
  * a code already listed.
  */
 export function parseLanguages(input: Language[] | string | null | undefined): Language[] {

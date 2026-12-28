@@ -19,8 +19,17 @@ describe('parseLanguages', () => {
     expect(parseLanguages('{"code":"en"}')).toEqual([]);
   });
 
-  it('drops entries without a code, a label or an href, and repeated codes', () => {
-    const input = [EN, { code: '', label: 'X', href: '/' }, { code: 'fr', label: 'FR' }, null, 'de', { ...EN, code: 'EN', label: 'again' }, ES];
+  it('drops entries without a code, a label or a non-empty href, and repeated codes', () => {
+    const input = [
+      EN,
+      { code: '', label: 'X', href: '/' },
+      { code: 'fr', label: 'FR' },
+      { code: 'it', label: 'IT', href: '  ' },
+      null,
+      'de',
+      { ...EN, code: 'EN', label: 'again' },
+      ES,
+    ];
     expect(parseLanguages(input as never)).toEqual([EN, ES]);
   });
 });

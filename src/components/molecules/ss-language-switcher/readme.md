@@ -17,7 +17,8 @@ page is in. The links sit in a list inside a `<nav>` named by
 
 The languages are data, `languages`: a property (an array) or an attribute
 (a JSON array) of `{ code, label, href }`. The component draws the links
-itself, so they carry its look; slotted links could not be styled.
+itself, so they carry its look; slotted links could not be styled. With no
+valid language it renders nothing, so no empty landmark is announced.
 
 ## Properties
 

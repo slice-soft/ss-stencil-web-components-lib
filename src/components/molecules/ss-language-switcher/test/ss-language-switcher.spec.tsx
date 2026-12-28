@@ -55,8 +55,9 @@ describe('ss-language-switcher', () => {
     expect(nav.id).toBe('lang');
   });
 
-  it('renders an empty list with no languages', async () => {
-    const { shadow } = await render(`<ss-language-switcher></ss-language-switcher>`);
-    expect(shadow.querySelectorAll('li').length).toBe(0);
+  it('renders no nav at all with no languages, or none valid', async () => {
+    expect((await render(`<ss-language-switcher></ss-language-switcher>`)).shadow.querySelector('nav')).toBeNull();
+    expect((await render(`<ss-language-switcher languages="[{"></ss-language-switcher>`)).shadow.querySelector('nav')).toBeNull();
+    expect((await render(`<ss-language-switcher></ss-language-switcher>`, [{ code: 'en', label: 'EN', href: '' }])).shadow.querySelector('nav')).toBeNull();
   });
 });

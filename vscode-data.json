@@ -2909,7 +2909,7 @@
       "name": "ss-language-switcher",
       "description": {
         "kind": "markdown",
-        "value": "Links to the same page in other languages, as a small segmented control.\n\nSwitching language is navigation, so every language is a real link: an\n`<a>` with its `href`, `hreflang` and `lang` (so a screen reader reads each\nlabel in its own language), and `aria-current=\"true\"` on the language the\npage is in. The links sit in a list inside a `<nav>` named by\n`accessibility-label`.\n\nThe languages are data, `languages`: a property (an array) or an attribute\n(a JSON array) of `{ code, label, href }`. The component draws the links\nitself, so they carry its look; slotted links could not be styled."
+        "value": "Links to the same page in other languages, as a small segmented control.\n\nSwitching language is navigation, so every language is a real link: an\n`<a>` with its `href`, `hreflang` and `lang` (so a screen reader reads each\nlabel in its own language), and `aria-current=\"true\"` on the language the\npage is in. The links sit in a list inside a `<nav>` named by\n`accessibility-label`.\n\nThe languages are data, `languages`: a property (an array) or an attribute\n(a JSON array) of `{ code, label, href }`. The component draws the links\nitself, so they carry its look; slotted links could not be styled. With no\nvalid language it renders nothing, so no empty landmark is announced."
       },
       "attributes": [
         {

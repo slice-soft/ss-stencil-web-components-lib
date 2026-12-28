@@ -13,7 +13,8 @@ import { type InlineStyles, resolveInlineStyles } from '../../../utils/style';
  *
  * The languages are data, `languages`: a property (an array) or an attribute
  * (a JSON array) of `{ code, label, href }`. The component draws the links
- * itself, so they carry its look; slotted links could not be styled.
+ * itself, so they carry its look; slotted links could not be styled. With no
+ * valid language it renders nothing, so no empty landmark is announced.
  */
 @Component({
   tag: 'ss-language-switcher',
@@ -34,10 +35,13 @@ export class SsLanguageSwitcher {
 
   render() {
     const b = 'ss-language-switcher';
+    const languages = parseLanguages(this.languages);
+    // No languages, no landmark: an empty navigation is still announced.
+    if (!languages.length) return null;
     return (
       <nav id={this.xId} class={b} aria-label={this.accessibilityLabel} style={resolveInlineStyles(this.inlineStyles)}>
         <ul class={`${b}__list`}>
-          {parseLanguages(this.languages).map(({ code, label, href }) => {
+          {languages.map(({ code, label, href }) => {
             const current = sameLanguage(code, this.current);
             return (
               <li class={`${b}__entry`}>

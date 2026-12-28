@@ -18,6 +18,7 @@
   color: c.t(header, foreground);
   border-block-end: c.t(header, border-width) solid transparent;
   transition:
+    color c.t(header, transition-duration) c.t(header, transition-easing),
     background-color c.t(header, transition-duration) c.t(header, transition-easing),
     border-color c.t(header, transition-duration) c.t(header, transition-easing);
   @include c.backdrop-layer(header);
@@ -52,6 +53,7 @@
     --ss-nav-item-hover-background: #{c.t(header, transparent-item-hover-background)};
     --ss-nav-item-current-background: #{c.t(header, transparent-item-current-background)};
     --ss-nav-item-current-foreground: #{c.t(header, transparent-item-current-foreground)};
+    --ss-nav-item-focus-ring-color: #{c.t(header, transparent-foreground)};
   }
 }
 

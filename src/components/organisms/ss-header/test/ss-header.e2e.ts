@@ -196,13 +196,25 @@ describe('ss-header', () => {
       const page = await setup(1280);
       await (await page.find('ss-nav-item[href="#features"] a')).hover();
       expect(await item(page, '#features', 'backgroundColor')).toBe(await token(page, '--ss-header-transparent-item-hover-background', 'backgroundColor'));
+      expect(await item(page, '#features')).toBe(await token(page, '--ss-header-transparent-foreground'));
     });
 
-    it('leaves the items in the menu drawer their own colors', async () => {
+    it('draws the focus ring of an item in the transparent foreground', async () => {
+      const page = await setup(1280);
+      await page.keyboard.press('Tab'); // the brand link
+      await page.keyboard.press('Tab'); // the first item
+      expect(await item(page, '#features', 'outlineStyle')).toBe('solid');
+      expect(await item(page, '#features', 'outlineColor')).toBe(await token(page, '--ss-header-transparent-foreground'));
+    });
+
+    it('keeps the nav items in the menu drawer in their own colors while the bar is transparent', async () => {
       const page = await setup(375);
       await (await menuButton(page)).click();
       await page.waitForChanges();
+      expect(await js<boolean>(page, `${shadow}.querySelector('header').classList.contains('ss-header--transparent')`)).toBe(true);
+      expect(await js<boolean>(page, `!!document.querySelector('ss-header > ss-nav').assignedSlot?.closest('ss-drawer')`)).toBe(true);
       expect(await item(page, '#features')).toBe(await token(page, '--ss-nav-item-foreground'));
+      expect(await item(page, '#features')).not.toBe(await token(page, '--ss-header-transparent-item-foreground'));
     });
   });
 
