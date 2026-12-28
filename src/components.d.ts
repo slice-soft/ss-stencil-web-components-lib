@@ -2382,7 +2382,8 @@ export namespace Components {
      * `preventDefault()` on it: the browser then does not follow the link, and the
      * app routes instead. The current item moves either way. A modified click —
      * Ctrl, Cmd, Shift or Alt, which the reader uses to open a new tab or window —
-     * is left to the browser and changes nothing here.
+     * is left to the browser and changes nothing here. So is a click on an item
+     * with a `target` other than `_self`: it opens elsewhere.
      */
     interface SsNav {
         /**
@@ -5072,7 +5073,8 @@ declare global {
      * `preventDefault()` on it: the browser then does not follow the link, and the
      * app routes instead. The current item moves either way. A modified click —
      * Ctrl, Cmd, Shift or Alt, which the reader uses to open a new tab or window —
-     * is left to the browser and changes nothing here.
+     * is left to the browser and changes nothing here. So is a click on an item
+     * with a `target` other than `_self`: it opens elsewhere.
      */
     interface HTMLSsNavElement extends Components.SsNav, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSsNavElementEventMap>(type: K, listener: (this: HTMLSsNavElement, ev: SsNavCustomEvent<HTMLSsNavElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8206,7 +8208,8 @@ declare namespace LocalJSX {
      * `preventDefault()` on it: the browser then does not follow the link, and the
      * app routes instead. The current item moves either way. A modified click —
      * Ctrl, Cmd, Shift or Alt, which the reader uses to open a new tab or window —
-     * is left to the browser and changes nothing here.
+     * is left to the browser and changes nothing here. So is a click on an item
+     * with a `target` other than `_self`: it opens elsewhere.
      */
     interface SsNav {
         /**
@@ -11428,7 +11431,8 @@ declare module "@stencil/core" {
              * `preventDefault()` on it: the browser then does not follow the link, and the
              * app routes instead. The current item moves either way. A modified click —
              * Ctrl, Cmd, Shift or Alt, which the reader uses to open a new tab or window —
-             * is left to the browser and changes nothing here.
+             * is left to the browser and changes nothing here. So is a click on an item
+             * with a `target` other than `_self`: it opens elsewhere.
              */
             "ss-nav": LocalJSX.IntrinsicElements["ss-nav"] & JSXBase.HTMLAttributes<HTMLSsNavElement>;
             /**

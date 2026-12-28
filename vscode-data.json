@@ -3186,7 +3186,7 @@
       "name": "ss-nav",
       "description": {
         "kind": "markdown",
-        "value": "A site's navigation: a named landmark holding a list of links, one of them\nmarked as the page the reader is on.\n\nEvery item is a real link, so it opens in a new tab, can be copied, and is\nreached by Tab like any other — site navigation is not an application menu,\nand giving it menu roles would take those away and change what the keys do.\n\nAn app that routes on the client listens for `ssChange` and calls\n`preventDefault()` on it: the browser then does not follow the link, and the\napp routes instead. The current item moves either way. A modified click —\nCtrl, Cmd, Shift or Alt, which the reader uses to open a new tab or window —\nis left to the browser and changes nothing here."
+        "value": "A site's navigation: a named landmark holding a list of links, one of them\nmarked as the page the reader is on.\n\nEvery item is a real link, so it opens in a new tab, can be copied, and is\nreached by Tab like any other — site navigation is not an application menu,\nand giving it menu roles would take those away and change what the keys do.\n\nAn app that routes on the client listens for `ssChange` and calls\n`preventDefault()` on it: the browser then does not follow the link, and the\napp routes instead. The current item moves either way. A modified click —\nCtrl, Cmd, Shift or Alt, which the reader uses to open a new tab or window —\nis left to the browser and changes nothing here. So is a click on an item\nwith a `target` other than `_self`: it opens elsewhere."
       },
       "attributes": [
         {

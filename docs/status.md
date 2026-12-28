@@ -3,7 +3,7 @@
 Where the component layers stand. Update this when you finish a piece of work;
 it is what a session with no memory of the last one reads first.
 
-Last updated: 2026-12-28 · 174 test suites, 1517 tests.
+Last updated: 2026-12-28 · 174 test suites, 1519 tests.
 
 ## What exists
 
@@ -97,7 +97,7 @@ variant, width.
 | 46 | Header: transparent colors | Issue #152. With `solid="scroll"`, before the page scrolls, the bar takes `header.transparent-foreground`, and the nav items in the bar take `header.transparent-item-*`: the header sets the nav item's own tokens (`--ss-nav-item-foreground`, `-hover-foreground`, `-hover-background`, `-current-background`, `-current-foreground`) on the wrapper of its default slot, which the slotted items inherit. The token lint reads only `var()`, so declaring another component's token while reading only header tokens passes it; it is the token-level form of coordinating children, used because the colors are the header's (the design system defined them on the header) and no nav item prop could name them. Hover text has no token of its own and uses `transparent-foreground`. The drawer keeps the nav items' own colors |
 | 47 | Language switcher | Issue #153. `ss-language-switcher` (molecule, shadow): a `<nav>` (`accessibility-label`, default "Language") with a list of real links, `href`, `hreflang` and `lang` each (a label is read in its own language), `aria-current="true"` on `current` (compared without case). Data-driven: `languages` is `{ code, label, href }[]`, as a property or a JSON attribute (`utils/languages` `parseLanguages` drops incomplete entries and repeated codes); slotted links could not be styled. Reads only `--ss-language-switcher-*`, all defined by the design system in 3.1; none was missing. The current link keeps its `href` |
 | 48 | Header and footer width | Issue #154. `width: 'contained' \| 'full'` (default `contained`, type `BarWidth` in `types/width`) on `ss-header` and `ss-footer`. `full` drops `max-width` on the inner box; the side padding stays `padding-x`. Replaces setting `--ss-header-max-width: none` from the page |
-| 49 | Nav item: current under the pointer, target and rel | The hover rule outranked `--current`, so the current item dimmed under the pointer; it now excludes it (in the header's transparent bar too). `ss-nav-item` takes `target` and `rel` (`noopener noreferrer` with `_blank`, only with an `href`). Open: `ss-nav` still moves `current` to a `target="_blank"` item on click, though the page does not change |
+| 49 | Nav item: current under the pointer, target and rel | The hover rule outranked `--current`, so the current item dimmed under the pointer; it now excludes it (in the header's transparent bar too). `ss-nav-item` takes `target` and `rel` (`noopener noreferrer` with `_blank`, only with an `href`). `ss-nav` ignores a click on an item whose `target` is not `_self`: no `ssChange`, `current` stays |
 
 ## Playground and release readiness
 

@@ -9,7 +9,7 @@ export interface SsNavChangeEvent {
   href?: string;
 }
 
-type Item = HTMLElement & { value?: string; href?: string; label?: string; disabled?: boolean; current?: boolean; orientation?: Orientation };
+type Item = HTMLElement & { value?: string; href?: string; label?: string; target?: string; disabled?: boolean; current?: boolean; orientation?: Orientation };
 
 /**
  * A site's navigation: a named landmark holding a list of links, one of them
@@ -23,7 +23,8 @@ type Item = HTMLElement & { value?: string; href?: string; label?: string; disab
  * `preventDefault()` on it: the browser then does not follow the link, and the
  * app routes instead. The current item moves either way. A modified click —
  * Ctrl, Cmd, Shift or Alt, which the reader uses to open a new tab or window —
- * is left to the browser and changes nothing here.
+ * is left to the browser and changes nothing here. So is a click on an item
+ * with a `target` other than `_self`: it opens elsewhere.
  *
  * @slot - The `ss-nav-item` links, in order.
  */
@@ -84,6 +85,9 @@ export class SsNav {
 
     // The reader is opening a new tab or window; this page stays where it is.
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    // The link opens somewhere else, so the current page does not change.
+    if (item.target && item.target !== '_self') return;
 
     const value = this.itemValue(item);
     const change = this.ssChange.emit({ xId: this.xId, value, href: item.href });
