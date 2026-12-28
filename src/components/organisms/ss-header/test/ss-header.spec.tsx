@@ -21,6 +21,11 @@ describe('ss-header', () => {
     expect((await header(`<ss-header solid="scroll"></ss-header>`)).querySelector('header').classList.contains('ss-header--solid')).toBe(false);
   });
 
+  it('is transparent only before a scroll with solid="scroll"', async () => {
+    expect((await header(`<ss-header></ss-header>`)).querySelector('header').classList.contains('ss-header--transparent')).toBe(false);
+    expect((await header(`<ss-header solid="scroll"></ss-header>`)).querySelector('header').classList.contains('ss-header--transparent')).toBe(true);
+  });
+
   it('has no menu button while the navigation fits', async () => {
     const shadow = await header(`<ss-header></ss-header>`);
     expect(shadow.querySelector('.ss-header__menu-button')).toBeNull();

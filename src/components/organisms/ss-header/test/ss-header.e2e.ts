@@ -163,4 +163,46 @@ describe('ss-header', () => {
     const height = await js<number>(page, `Math.round(document.querySelector('ss-header').shadowRoot.querySelector('ss-drawer .ss-drawer__panel').getBoundingClientRect().height)`);
     expect(height).toBe(800);
   });
+
+  describe('while transparent', () => {
+    // The color a token resolves to, read the way the item's own color is.
+    const token = (page: E2EPage, name: string, property = 'color') =>
+      js<string>(
+        page,
+        `(() => { const probe = document.createElement('div'); probe.style.${property} = 'var(${name})'; document.body.append(probe); const value = getComputedStyle(probe).${property}; probe.remove(); return value; })()`,
+      );
+    const item = (page: E2EPage, href: string, property = 'color') => js<string>(page, `getComputedStyle(document.querySelector('ss-nav-item[href="${href}"] a')).${property}`);
+    const CURRENT = HEADER.replace('<ss-nav accessibility-label="Sections">', '<ss-nav accessibility-label="Sections" value="#pricing">');
+
+    it('colors the bar and its nav items with the header transparent tokens before the page scrolls', async () => {
+      const page = await setup(1280, CURRENT);
+      expect(await js<string>(page, `getComputedStyle(${shadow}.querySelector('header')).color`)).toBe(await token(page, '--ss-header-transparent-foreground'));
+      expect(await item(page, '#features')).toBe(await token(page, '--ss-header-transparent-item-foreground'));
+      expect(await item(page, '#pricing')).toBe(await token(page, '--ss-header-transparent-item-current-foreground'));
+      expect(await item(page, '#pricing', 'backgroundColor')).toBe(await token(page, '--ss-header-transparent-item-current-background', 'backgroundColor'));
+    });
+
+    it('gives the nav items their own colors back once the page has scrolled', async () => {
+      const page = await setup(1280, CURRENT);
+      await page.evaluate(`window.scrollTo(0, 600)`);
+      await page.waitForChanges();
+      expect(await js<string>(page, `getComputedStyle(${shadow}.querySelector('header')).color`)).toBe(await token(page, '--ss-header-foreground'));
+      expect(await item(page, '#features')).toBe(await token(page, '--ss-nav-item-foreground'));
+      expect(await item(page, '#pricing')).toBe(await token(page, '--ss-nav-item-current-foreground'));
+      expect(await item(page, '#pricing', 'backgroundColor')).toBe(await token(page, '--ss-nav-item-current-background', 'backgroundColor'));
+    });
+
+    it('takes the transparent hover background on a hovered item', async () => {
+      const page = await setup(1280);
+      await (await page.find('ss-nav-item[href="#features"] a')).hover();
+      expect(await item(page, '#features', 'backgroundColor')).toBe(await token(page, '--ss-header-transparent-item-hover-background', 'backgroundColor'));
+    });
+
+    it('leaves the items in the menu drawer their own colors', async () => {
+      const page = await setup(375);
+      await (await menuButton(page)).click();
+      await page.waitForChanges();
+      expect(await item(page, '#features')).toBe(await token(page, '--ss-nav-item-foreground'));
+    });
+  });
 });

@@ -18,7 +18,9 @@ const DEFAULT_COLLAPSE_AT = '768px';
  *
  * `sticky` keeps the bar at the top while the page scrolls; `solid="scroll"`
  * leaves it transparent over the top of the page and draws its blurred surface
- * once the page has scrolled. The blur is drawn on a layer under the bar, never
+ * once the page has scrolled. While transparent, the bar and the nav items in
+ * it take the `header.transparent-*` colors, made for a header over a dark
+ * hero; the menu drawer keeps the nav items' own. The blur is drawn on a layer under the bar, never
  * on the bar itself, which would then become the containing block of the
  * drawer.
  *
@@ -167,7 +169,7 @@ export class SsHeader {
     return (
       <header
         id={this.xId}
-        class={{ [b]: true, [`${b}--solid`]: solid, [`${b}--collapsed`]: this.collapsed }}
+        class={{ [b]: true, [`${b}--solid`]: solid, [`${b}--transparent`]: !solid, [`${b}--collapsed`]: this.collapsed }}
         style={resolveInlineStyles(this.inlineStyles)}
         aria-label={this.accessibilityLabel}
       >
