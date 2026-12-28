@@ -71,6 +71,14 @@ to render differently **sets a prop on it**.
 addon meets the field, so `ss-input` takes `join="start" | "end" | "both"` and the
 group sets it. `ss-button-group attached` does the same for a segmented row.
 
+When the values belong to the wrapper, a token can carry them instead:
+`ss-header` gives its slotted nav items its `transparent-item-*` colors by
+declaring `--ss-nav-item-foreground: var(--ss-header-transparent-item-foreground)`
+(and the rest) on the wrapper of its slot, which the items inherit through the
+flat tree. The token lint checks only what a stylesheet reads with `var()`, so
+this passes it. Declare on an element inside the wrapper's shadow root, never
+on `:root` or the host's ancestors, so it reaches only its own children.
+
 Forward only what the wrapper was actually given, and clear only what it set
 itself — `ss-field` tracks this so it never silently re-enables a control the
 caller disabled.
@@ -325,6 +333,12 @@ instead — the `has` trap is not instrumented.
   (structure; refresh with `npm run tokens:sync`, never by hand), then the
   generic `test/brands/test-base/`, which overrides every brand-level value.
   Expected colors in tests are test-base's. See `test/brands/README.md`.
+  The one exception is the brands the design system ships (`brands` in
+  `test/tokens.config.json`): synced with the copy into
+  `test/tokens/design-system/brands/`, loaded only by the contrast e2e.
+- **A component module exports only its class and its own type
+  declarations.** `export type { X } from '…'` in a component file passes
+  spec, e2e and lint, and fails `npm run build` (Stencil's bundling rule).
 - **Every e2e page shares one localStorage.** Test pages are served from one
   origin, so a value one test stores is there in the next, and the order of
   tests decides the result. Clear it from the page (`<script>localStorage.clear()</script>`

@@ -3,7 +3,7 @@
 Where the component layers stand. Update this when you finish a piece of work;
 it is what a session with no memory of the last one reads first.
 
-Last updated: 2026-12-05 · 155 test suites, 1379 tests.
+Last updated: 2026-12-28 · 172 test suites, 1511 tests.
 
 ## What exists
 
@@ -11,9 +11,9 @@ Last updated: 2026-12-05 · 155 test suites, 1379 tests.
 kbd, label, link, option, progress, radio, select, skeleton, slider, sparkline,
 spinner, switch, textarea, theme-toggle, tooltip, typography.
 
-**Molecules (26)** — alert, avatar-group, bento, bento-item, breadcrumb,
+**Molecules (27)** — alert, avatar-group, bento, bento-item, breadcrumb,
 breadcrumb-item, button-group, calendar, card, checkbox-group, code, empty-state, field,
-file-drop, file-item, input-group, marquee, pagination, radio-group, reveal, section-header, stat, step,
+file-drop, file-item, input-group, language-switcher, marquee, pagination, radio-group, reveal, section-header, stat, step,
 stepper, timeline, timeline-item.
 
 **Organisms (20)** — accordion, accordion-item, chart, date-picker, drawer,
@@ -21,9 +21,9 @@ dropdown, dropdown-item, footer, footer-group, header, modal, nav, nav-item, pop
 table, tabs, toast, toaster.
 
 **Shared helpers** — `utils/`: a11y, bytes, children, dismiss, files, focus,
-code, date, grid, id, keys, options, popup, position, range, roving, scale, series, slot,
+code, date, grid, id, keys, languages, options, popup, position, range, roving, scale, series, slot,
 style, theme, trend, visibility, words. `types/`: control-events, join, popup, size, typography,
-variant.
+variant, width.
 
 ## Done, in the order it was built
 
@@ -93,6 +93,10 @@ variant.
 | 42 | Reveal | Issue #138. `ss-reveal` (molecule, shadow): content appears the first time it scrolls into view. `effect`: `fade-up` (rises `reveal.distance` and fades), `fade`, `words` (each word of the slotted text lifts by `reveal.word-distance`, half its height, `stagger` ms apart, default 60). `delay`, `once` (default true; off, it hides again on leaving), `threshold` (0.15). One IntersectionObserver per threshold for the whole page (`utils/visibility` `observeVisibility`). Nothing is hidden before the component loads (the hidden state is a class it sets), so content stays visible without JS; under `prefers-reduced-motion: reduce` it never arms, and the CSS is also inside `no-preference`. The shown state ends at `translate: none`, not a zero translation, so it is never the containing block of a fixed panel inside. `words` wraps text nodes in `span[data-ss-word]` in the page (`utils/words` `splitWords`; elements such as `<em>` keep their place, spaces stay text, `code`/`pre` are skipped), with each word's motion set inline, since the shadow stylesheet cannot reach the caller's nodes; the heading's accessible name is unchanged. mock-doc cannot insert a DocumentFragment, so words are inserted node by node. DS 2.24.0 adds `motion.offset.word` |
 | 43 | Footer | Issue #133. `ss-footer` (organism, shadow): a `<footer>` (the `contentinfo` landmark; `accessibility-label` when a page has several) with `slot="brand"` (muted text, at most `layout.footer.brand-max-width`), the default slot for columns, and `slot="bottom"` (above a border, space-between, wraps). The content is centered at `layout.container.max-width` with `layout.container.padding-x` — new system roles the header will share. The columns are a grid of `repeat(auto-fit, minmax(min(100%, column-min-width), 1fr))`, so three sit side by side at 1280px and stack at 360px with no fixed breakpoint; the groups drop below the brand when there is no room beside it. `ss-footer-group` (shadow): `label` names a `role=group` (an IDREF inside its own shadow root) and the `ss-link` children stack; a link without its own `color`/`size` gets `muted`/`sm` (re-applied for late links through `observeChildren`). `ss-link` gained `color="muted"` (`link.muted.accent` = `muted-foreground`, darkening toward `hover-mix-color`) |
 | 44 | Header | Issue #132. `ss-header` (organism, shadow): a `<header>` (the `banner` landmark) with `slot="brand"`, the default slot (an `ss-nav`), and `slot="actions"`, which always stay in the bar. Below `collapse-at` (prop, else the `header.collapse-at` token read from the host's computed style, else 768px; a media query cannot read a custom property) the default slot is rendered inside an `ss-drawer` (end, sm) opened by a menu button (`menu-label`, `aria-expanded`, `aria-haspopup=dialog`): one `<slot>` element, drawn in the bar or in the drawer by state. The header turns each `ss-nav` it holds vertical while collapsed and back only the ones it turned. A followed link closes the drawer; Escape closes it and focus returns to the menu button. `sticky` (host `position: sticky`, `header.z-index` = `layout.layer.sticky`); `solid="scroll"` keeps it transparent until `scrollY > 0`, then draws `header.background` at `background-opacity` (`material.bar-opacity`, 0.8) with `material.bar-backdrop-filter` on a `backdrop-layer` under the bar, never on it. Content at `layout.container.max-width`. Needed `utils/focus` to work across a shadow root: `getTabbable` follows a `<slot>` to its assigned nodes, `composedContains` walks the flat tree (used by the focus trap and the drawer), and `isTabbable` uses `checkVisibility()` — `offsetParent` is null for a link slotted into the drawer's fixed panel inside the header's shadow root. Overlay e2e (modal, drawer, popover, dropdown, date picker, search select, tooltip, toast: 206) unchanged |
+| 45 | Design system 3.1 | Issue #155. The token copy is synced from the ss-design-system 3.1.0 release (`test/tokens.config.json`). test-base declares 3.1's new color roles (`*-subtle`, `*-border`, `accent*`, `neutral-strong`, `overlay`, `surface-translucent`, `scrim`, `scrim-opacity`); its scrim is the foreground at 12%, what the drawer and modal backdrops drew before `color.scrim` existed, so no overlay snapshot moved. The sync also copies the brands the design system ships that are listed under `brands` in that file (`abeki`) into `test/tokens/design-system/brands/<brand>/`; `brand-contrast.e2e.ts` runs in them as well as in the test brands, loading the brand's whole build in place of test-base (`useTokens(page, theme, { designSystem: 'abeki' })`). They are not test brands and never go in `test/brands/` (`brands.spec.ts` checks both), so a real brand's values reach a test only as the design system's own output. abeki passes every contrast check |
+| 46 | Header: transparent colors | Issue #152. With `solid="scroll"`, before the page scrolls, the bar takes `header.transparent-foreground`, and the nav items in the bar take `header.transparent-item-*`: the header sets the nav item's own tokens (`--ss-nav-item-foreground`, `-hover-foreground`, `-hover-background`, `-current-background`, `-current-foreground`) on the wrapper of its default slot, which the slotted items inherit. The token lint reads only `var()`, so declaring another component's token while reading only header tokens passes it; it is the token-level form of coordinating children, used because the colors are the header's (the design system defined them on the header) and no nav item prop could name them. Hover text has no token of its own and uses `transparent-foreground`. The drawer keeps the nav items' own colors |
+| 47 | Language switcher | Issue #153. `ss-language-switcher` (molecule, shadow): a `<nav>` (`accessibility-label`, default "Language") with a list of real links, `href`, `hreflang` and `lang` each (a label is read in its own language), `aria-current="true"` on `current` (compared without case). Data-driven: `languages` is `{ code, label, href }[]`, as a property or a JSON attribute (`utils/languages` `parseLanguages` drops incomplete entries and repeated codes); slotted links could not be styled. Reads only `--ss-language-switcher-*`, all defined by the design system in 3.1; none was missing. The current link keeps its `href` |
+| 48 | Header and footer width | Issue #154. `width: 'contained' \| 'full'` (default `contained`, type `BarWidth` in `types/width`) on `ss-header` and `ss-footer`. `full` drops `max-width` on the inner box; the side padding stays `padding-x`. Replaces setting `--ss-header-max-width: none` from the page |
 
 ## Playground and release readiness
 
@@ -167,3 +171,7 @@ browser coverage for interactive behavior.
 - **Slot changes alone do not re-render a molecule.** Components read their slots
   before rendering; a prop change re-reads them. Where dynamic content matters,
   `slotchange` is wired to ask for a render — `ss-input-group` does this.
+- **Three ss-code tests fail on a Mac, on main too.** `ss-code.e2e` "with no
+  header, the copy button shows on a device that cannot hover" and the light
+  and dark `code.styles.e2e` snapshots (the copy button's opacity 0, not 1):
+  the `hover: none` emulation does not take locally. Not yet investigated.
