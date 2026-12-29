@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.13](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.12...ss-stencil-web-components-lib-v0.8.13) (2026-12-29)
+
+
+### Bug Fixes
+
+* **nav-item:** current item keeps its style on hover; target and rel for links ([#158](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/158)) ([66aa9c8](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/66aa9c84c407833729543d6ec05804fa173fe3a8))
+
 ## [0.8.12](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.11...ss-stencil-web-components-lib-v0.8.12) (2026-12-28)
 
 
