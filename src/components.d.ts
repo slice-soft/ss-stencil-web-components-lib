@@ -2382,7 +2382,8 @@ export namespace Components {
      * `preventDefault()` on it: the browser then does not follow the link, and the
      * app routes instead. The current item moves either way. A modified click —
      * Ctrl, Cmd, Shift or Alt, which the reader uses to open a new tab or window —
-     * is left to the browser and changes nothing here.
+     * is left to the browser and changes nothing here. So is a click on an item
+     * with a `target` other than `_self`: it opens elsewhere.
      */
     interface SsNav {
         /**
@@ -2442,6 +2443,14 @@ export namespace Components {
           * @default 'horizontal'
          */
         "orientation": Orientation;
+        /**
+          * Link relationship; defaults to noopener noreferrer when target is _blank. Only applies with `href`.
+         */
+        "rel"?: string;
+        /**
+          * Where the link opens, e.g. `_blank`. Only applies with `href`.
+         */
+        "target"?: string;
         /**
           * Value that identifies the item to `ss-nav`. Defaults to the href.
          */
@@ -5064,7 +5073,8 @@ declare global {
      * `preventDefault()` on it: the browser then does not follow the link, and the
      * app routes instead. The current item moves either way. A modified click —
      * Ctrl, Cmd, Shift or Alt, which the reader uses to open a new tab or window —
-     * is left to the browser and changes nothing here.
+     * is left to the browser and changes nothing here. So is a click on an item
+     * with a `target` other than `_self`: it opens elsewhere.
      */
     interface HTMLSsNavElement extends Components.SsNav, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSsNavElementEventMap>(type: K, listener: (this: HTMLSsNavElement, ev: SsNavCustomEvent<HTMLSsNavElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8198,7 +8208,8 @@ declare namespace LocalJSX {
      * `preventDefault()` on it: the browser then does not follow the link, and the
      * app routes instead. The current item moves either way. A modified click —
      * Ctrl, Cmd, Shift or Alt, which the reader uses to open a new tab or window —
-     * is left to the browser and changes nothing here.
+     * is left to the browser and changes nothing here. So is a click on an item
+     * with a `target` other than `_self`: it opens elsewhere.
      */
     interface SsNav {
         /**
@@ -8262,6 +8273,14 @@ declare namespace LocalJSX {
           * @default 'horizontal'
          */
         "orientation"?: Orientation;
+        /**
+          * Link relationship; defaults to noopener noreferrer when target is _blank. Only applies with `href`.
+         */
+        "rel"?: string;
+        /**
+          * Where the link opens, e.g. `_blank`. Only applies with `href`.
+         */
+        "target"?: string;
         /**
           * Value that identifies the item to `ss-nav`. Defaults to the href.
          */
@@ -10596,6 +10615,8 @@ declare namespace LocalJSX {
     }
     interface SsNavItemAttributes {
         "href": string;
+        "target": string;
+        "rel": string;
         "label": string;
         "value": string;
         "disabled": boolean;
@@ -11410,7 +11431,8 @@ declare module "@stencil/core" {
              * `preventDefault()` on it: the browser then does not follow the link, and the
              * app routes instead. The current item moves either way. A modified click —
              * Ctrl, Cmd, Shift or Alt, which the reader uses to open a new tab or window —
-             * is left to the browser and changes nothing here.
+             * is left to the browser and changes nothing here. So is a click on an item
+             * with a `target` other than `_self`: it opens elsewhere.
              */
             "ss-nav": LocalJSX.IntrinsicElements["ss-nav"] & JSXBase.HTMLAttributes<HTMLSsNavElement>;
             /**

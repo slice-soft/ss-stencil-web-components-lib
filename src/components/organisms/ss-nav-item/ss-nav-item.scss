@@ -17,7 +17,7 @@
   text-decoration: none;
   transition: background-color c.t(nav-item, transition-duration) c.t(nav-item, transition-easing);
 
-  &:hover:not(.ss-nav-item--disabled) {
+  &:hover:not(.ss-nav-item--disabled, .ss-nav-item--current) {
     background: c.t(nav-item, hover-background);
     color: c.t(nav-item, hover-foreground);
   }

@@ -18,7 +18,8 @@ An app that routes on the client listens for `ssChange` and calls
 `preventDefault()` on it: the browser then does not follow the link, and the
 app routes instead. The current item moves either way. A modified click —
 Ctrl, Cmd, Shift or Alt, which the reader uses to open a new tab or window —
-is left to the browser and changes nothing here.
+is left to the browser and changes nothing here. So is a click on an item
+with a `target` other than `_self`: it opens elsewhere.
 
 ## Properties
 

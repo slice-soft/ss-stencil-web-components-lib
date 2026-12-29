@@ -27,6 +27,10 @@ export class SsNavItem {
 
   /** Where the item leads. */
   @Prop() href?: string;
+  /** Where the link opens, e.g. `_blank`. Only applies with `href`. */
+  @Prop() target?: string;
+  /** Link relationship; defaults to noopener noreferrer when target is _blank. Only applies with `href`. */
+  @Prop() rel?: string;
   /** Item text, used when no slot content is provided. */
   @Prop() label?: string;
   /** Value that identifies the item to `ss-nav`. Defaults to the href. */
@@ -75,7 +79,13 @@ export class SsNavItem {
     this.stopChildren = undefined;
   }
 
+  private get computedRel() {
+    if (this.rel) return this.rel;
+    return this.target === '_blank' ? 'noopener noreferrer' : undefined;
+  }
+
   render() {
+    const href = this.disabled ? undefined : this.href;
     const hasIcon = !!this.el.querySelector('[slot="icon"]');
 
     return (
@@ -84,7 +94,9 @@ export class SsNavItem {
       <Host role="listitem">
         <a
           class={this.getClasses()}
-          href={this.disabled ? undefined : this.href}
+          href={href}
+          target={href ? this.target : undefined}
+          rel={href ? this.computedRel : undefined}
           role={this.disabled ? 'link' : undefined}
           aria-disabled={this.disabled ? 'true' : undefined}
           aria-current={this.current ? 'page' : undefined}

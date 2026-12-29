@@ -55,6 +55,29 @@ describe('ss-nav following a link', () => {
   });
 });
 
+describe('ss-nav following a link that opens elsewhere', () => {
+  it.each([
+    ['_blank', 'Overview', 0],
+    ['_self', 'Docs', 1],
+  ])('with target %s leaves %s current', async (target, current, changes) => {
+    const page = await setup(`
+      <ss-nav value="#overview" accessibility-label="Sections">
+        <ss-nav-item href="#overview">Overview</ss-nav-item>
+        <ss-nav-item href="#docs" target="${target}">Docs</ss-nav-item>
+      </ss-nav>
+    `);
+    const spy = await page.spyOnEvent('ssChange');
+    // Runs after the nav's own handler: no tab is opened by the test.
+    await page.evaluate(() => document.addEventListener('click', event => event.preventDefault()));
+
+    await page.click('ss-nav-item:last-child a');
+    await page.waitForChanges();
+
+    expect(await currentLink(page)).toBe(current);
+    expect(spy).toHaveReceivedEventTimes(changes);
+  });
+});
+
 describe('ss-nav semantics', () => {
   it('is a navigation landmark with the name it was given', async () => {
     const page = await setup();
