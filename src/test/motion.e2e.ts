@@ -144,10 +144,21 @@ describe('motion', () => {
       const el = document.querySelector('.ss-drawer__panel');
       return { properties: el.getAnimations().map(a => a.transitionProperty).filter(Boolean).sort(), translate: getComputedStyle(el).translate };
     })()`)) as { properties: string[]; translate: string };
-    expect(panel.properties).toEqual(expect.arrayContaining(['opacity', 'translate']));
+    // No fade: under an opacity below 1 its backdrop filter has nothing to blur,
+    // and the blur would pop in when the entrance ends.
+    expect(panel.properties).toEqual(['translate']);
     // On its way in from the right: still pushed out to the right.
     expect(parseFloat(panel.translate)).toBeGreaterThan(0);
     expect((await running(page, '.ss-drawer__backdrop')).properties).toContain('opacity');
+  });
+
+  it('a closing drawer slides out without fading', async () => {
+    const page = await motionPage('<ss-drawer heading="D" placement="end" open><p>Body</p></ss-drawer>');
+    await page.evaluate(`document.querySelector('.ss-drawer__panel').getAnimations().forEach(a => a.finish())`);
+    await page.evaluate(`document.querySelector('ss-drawer').open = false`);
+    await page.waitForChanges();
+    expect((await running(page, '.ss-drawer')).display).not.toBe('none');
+    expect((await running(page, '.ss-drawer__panel')).properties).toEqual(['translate']);
   });
 
   it('with reduced motion a drawer only fades', async () => {
