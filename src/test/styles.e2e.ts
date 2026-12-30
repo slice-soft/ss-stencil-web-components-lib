@@ -85,6 +85,9 @@ const OWN_PART: Record<string, string> = {
 /** Each case's own part, keyed by case (`brutal:card`). */
 async function measure(page: E2EPage) {
   const all = await computedParts(page, PARTS, undefined, PROPS);
+  // A closed popover holds its own filter, ready for its next entrance, and an
+  // open one does not: like opacity, it depends on which overlay stayed open.
+  for (const [key, styles] of Object.entries(all)) if (key.endsWith('/popover')) delete styles['backdrop-filter'];
   return Object.fromEntries(
     Object.entries(all)
       .map(([key, styles]) => [key.split('/'), styles] as const)
@@ -158,7 +161,6 @@ describe('visual styles', () => {
     const blur = 'blur(16px) saturate(1.4)';
     for (const [key, selector] of [
       ['glass:card', '.ss-card'],
-      ['glass:popover', '.ss-popover__panel'],
       ['modal', '.ss-modal__dialog'],
     ]) {
       // On the layer, never the surface: a dropdown opened inside must still
@@ -169,6 +171,14 @@ describe('visual styles', () => {
     expect((await layer(page, 'glass:dropdown', '.ss-dropdown__menu')).own).toBe(blur);
     const s = await measure(page);
     expect(s['glass:card']['background-color']).toMatch(/^color\(srgb .* \/ 0\.62\)$/);
+  });
+
+  it('glass blurs behind an open popover the same way', async () => {
+    // On its own page: other open overlays would close it.
+    const page = await newTestPage();
+    await page.setContent('<div data-style="glass"><ss-popover data-case="popover" open heading="P"><ss-button slot="trigger" label="P"></ss-button></ss-popover></div>');
+    await useTokens(page);
+    expect(await layer(page, 'popover', '.ss-popover__panel')).toEqual({ own: 'none', layer: 'blur(16px) saturate(1.4)' });
   });
 
   it('base, by name, brings a region inside a styled page back to the stock look', async () => {

@@ -32,7 +32,7 @@
   font-family: c.t(popover, font-family);
   font-size: c.t(popover, font-size);
   @include c.backdrop-layer(popover);
-  @include c.enter-scale(popover);
+  @include c.enter-scale(popover, $layered: true);
 
   &[hidden] {
     display: none;

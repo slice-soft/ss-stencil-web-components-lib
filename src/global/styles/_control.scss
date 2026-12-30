@@ -120,21 +120,41 @@ $variants: default, brand, primary, secondary, tertiary, quaternary, success, wa
   }
 }
 
+// The backdrop layer of a surface that fades. While the surface's opacity is
+// below 1 its ::before has nothing behind it to filter, and the blur would pop
+// in when the fade ends. So the surface itself holds the filter while it moves
+// (its transform makes it a containing block then anyway) and hands it to the
+// layer on the last frame; leaving, it takes it back on the first. Use:
+//   transition: …, #{backdrop-handoff($c)};
+//   [hidden]: @include backdrop-held($c);
+//   @starting-style: backdrop-filter: t($c, backdrop-filter);
+@function backdrop-handoff($c) {
+  @return backdrop-filter t($c, enter-duration) var(--_backdrop-handoff, step-end);
+}
+
+@mixin backdrop-held($c) {
+  --_backdrop-handoff: step-start;
+  backdrop-filter: t($c, backdrop-filter);
+}
+
 // An overlay that grows into place: opacity and scale on the way in
 // (@starting-style), and back the same way when [hidden] — display waits for
 // the transition to end (allow-discrete), so the exit plays. Duration, curve
 // and starting scale are the component's enter-* tokens, which a visual style
-// moves. With reduced motion only the fade remains.
-@mixin enter-scale($c) {
+// moves. With reduced motion only the fade remains. $layered: the surface
+// draws its filter with backdrop-layer, which cannot blur during a fade.
+@mixin enter-scale($c, $layered: false) {
   --_enter-scale: #{t($c, enter-scale)};
   transition:
     opacity t($c, enter-duration) t($c, enter-easing),
     transform t($c, enter-duration) t($c, enter-easing),
-    display t($c, enter-duration) allow-discrete;
+    display t($c, enter-duration) allow-discrete,
+    if($layered, backdrop-handoff($c), null);
 
   &[hidden] {
     opacity: 0;
     transform: scale(var(--_enter-scale));
+    @if $layered { @include backdrop-held($c); }
   }
 
   // The class twice: Stencil scopes ordinary rules (adding a class) but not
@@ -144,6 +164,7 @@ $variants: default, brand, primary, secondary, tertiary, quaternary, success, wa
       #{&}#{&} {
         opacity: 0;
         transform: scale(var(--_enter-scale));
+        @if $layered { backdrop-filter: t($c, backdrop-filter); }
       }
     }
   }
