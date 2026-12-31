@@ -144,10 +144,20 @@ describe('motion', () => {
       const el = document.querySelector('.ss-drawer__panel');
       return { properties: el.getAnimations().map(a => a.transitionProperty).filter(Boolean).sort(), translate: getComputedStyle(el).translate };
     })()`)) as { properties: string[]; translate: string };
-    expect(panel.properties).toEqual(expect.arrayContaining(['opacity', 'translate']));
+    // No fade: the page would show sharp through the panel while it slides.
+    expect(panel.properties).toEqual(['translate']);
     // On its way in from the right: still pushed out to the right.
     expect(parseFloat(panel.translate)).toBeGreaterThan(0);
     expect((await running(page, '.ss-drawer__backdrop')).properties).toContain('opacity');
+  });
+
+  it('a closing drawer slides out without fading', async () => {
+    const page = await motionPage('<ss-drawer heading="D" placement="end" open><p>Body</p></ss-drawer>');
+    await page.evaluate(`document.querySelector('.ss-drawer__panel').getAnimations().forEach(a => a.finish())`);
+    await page.evaluate(`document.querySelector('ss-drawer').open = false`);
+    await page.waitForChanges();
+    expect((await running(page, '.ss-drawer')).display).not.toBe('none');
+    expect((await running(page, '.ss-drawer__panel')).properties).toEqual(['translate']);
   });
 
   it('with reduced motion a drawer only fades', async () => {
@@ -156,6 +166,32 @@ describe('motion', () => {
     await page.waitForChanges();
     expect(await page.evaluate(`getComputedStyle(document.querySelector('.ss-drawer__panel')).translate`)).toBe('none');
     expect((await running(page, '.ss-drawer__panel')).properties).toContain('opacity');
+  });
+
+  // Faded, the surface's own ::before has nothing behind it to blur: the surface
+  // holds the filter while it moves, and drops it once still, or it would be
+  // the containing block of a fixed dropdown inside it.
+  it.each([
+    ['ss-modal', '.ss-modal__dialog', false],
+    ['ss-popover', '.ss-popover__panel', false],
+    ['ss-drawer', '.ss-drawer__panel', false],
+    ['ss-drawer', '.ss-drawer__panel', true],
+  ])('%s: %s is blurred while it moves (reduced motion: %s)', async (tag, surface, reduce) => {
+    const page = await motionPage(`<div data-style="glass"><${tag} heading="H"><p>Body</p></${tag}></div>`, reduce);
+    const filter = () => page.evaluate(`getComputedStyle(document.querySelector('${surface}')).backdropFilter`);
+    const toggle = async (open: boolean) => {
+      await page.evaluate(`document.querySelector('${tag}').open = ${open}`);
+      await page.waitForChanges();
+      await page.waitForFunction(`document.querySelector('${surface}').getAnimations().length > 0`);
+    };
+
+    await toggle(true);
+    expect(await filter()).toContain('blur');
+    await page.evaluate(`document.getAnimations().forEach(a => a.finish())`);
+    expect(await filter()).toBe('none');
+
+    await toggle(false);
+    expect(await filter()).toContain('blur');
   });
 
   it('a progress fill moves to its new value', async () => {

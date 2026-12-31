@@ -4,8 +4,11 @@
    same way: the drawer keeps its box until they finish (allow-discrete).
    `--_from` is where the panel waits off screen; once open it has no
    translate at all, so it never becomes the containing block of a fixed
-   dropdown inside it (see ss-modal.scss). */
+   dropdown inside it (see ss-modal.scss).
+   The panel does not fade, so the page never shows sharp through it. With
+   reduced motion there is no slide, and it fades instead. */
 .ss-drawer {
+  --_from-opacity: 1;
   transition: display c.t(drawer, enter-duration) allow-discrete;
 }
 
@@ -20,6 +23,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ss-drawer.ss-drawer {
     --_from: none;
+    --_from-opacity: 0;
   }
 }
 
@@ -32,7 +36,8 @@
 }
 
 .ss-drawer[hidden] .ss-drawer__panel {
-  opacity: 0;
+  @include c.backdrop-held(drawer);
+  opacity: var(--_from-opacity);
   translate: var(--_from);
 }
 
@@ -60,7 +65,8 @@
   @include c.backdrop-layer(drawer);
   transition:
     opacity c.t(drawer, enter-duration) c.t(drawer, enter-easing),
-    translate c.t(drawer, enter-duration) c.t(drawer, enter-easing);
+    translate c.t(drawer, enter-duration) c.t(drawer, enter-easing),
+    c.backdrop-handoff(drawer);
 
   &:focus-visible {
     outline: 0;
@@ -162,7 +168,8 @@
   }
 
   .ss-drawer > .ss-drawer__panel {
-    opacity: 0;
+    backdrop-filter: c.t(drawer, backdrop-filter);
+    opacity: var(--_from-opacity);
     translate: var(--_from);
   }
 }
