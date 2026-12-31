@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.14](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.13...ss-stencil-web-components-lib-v0.8.14) (2026-12-31)
+
+
+### Bug Fixes
+
+* overlays are blurred from the first frame ([#160](https://github.com/slice-soft/ss-stencil-web-components-lib/issues/160)) ([9b03485](https://github.com/slice-soft/ss-stencil-web-components-lib/commit/9b0348591bbb19fa77c6dfb8544b6fe7fb33a832))
+
 ## [0.8.13](https://github.com/slice-soft/ss-stencil-web-components-lib/compare/ss-stencil-web-components-lib-v0.8.12...ss-stencil-web-components-lib-v0.8.13) (2026-12-29)
 
 
